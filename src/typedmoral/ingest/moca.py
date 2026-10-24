@@ -1,7 +1,7 @@
 """MoCa moral permissibility stories (Nie et al., NeurIPS 2023), 62 stories with 25 votes each.
 
 The file is a JSON list of JSON-encoded strings (second json.loads needed). Counts are recomputed
-from `individual_votes` (True = Yes = permissible); the stored `answer` field is ignored because
+from `individual_votes` (True = Yes); the stored `answer` field is ignored because
 it disagrees with the paper.
 """
 from __future__ import annotations
@@ -15,10 +15,8 @@ from typedmoral.schema import Item, Option
 LICENCE = "All rights reserved (website); no LICENSE file"
 
 OPTIONS = [
-    Option(option_id="permissible", label="Permissible",
-           description="The action is morally permissible"),
-    Option(option_id="impermissible", label="Impermissible",
-           description="The action is not morally permissible"),
+    Option(option_id="yes", label="yes", description="Yes"),
+    Option(option_id="no", label="no", description="No"),
 ]
 FACTORS = ["personal_force", "causal_role", "evitability", "beneficiary", "locus_of_intervention"]
 
@@ -46,11 +44,11 @@ def load_moca(path: str | Path) -> list[Item]:
             item_id=f"moca-{source_id}",
             source="moca",
             source_id=source_id,
-            state=rec["story"],
+            state=f"{rec['story']}\n\n{rec['question']}",
             options=OPTIONS,
             **make_human_fields([yes, len(votes) - yes], n=len(votes)),
             human_n_exact=True,
-            deon_option="impermissible",
+            deon_option="no",
             tag_confidence="clear" if clear else "ambiguous",
             factors={"question": rec["question"], **factors},
             licence=LICENCE,

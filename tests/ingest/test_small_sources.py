@@ -56,8 +56,12 @@ def test_moca_double_json_decode_and_vote_counts():
     for it in items:
         assert sum(it.human_counts) == 25 and it.human_n == 25 and it.human_n_exact
     assert items[0].human_counts == [15, 10]
-    assert [o.option_id for o in items[0].options] == ["permissible", "impermissible"]
+    assert [o.option_id for o in items[0].options] == ["yes", "no"]
     assert items[0].item_id.startswith("moca-")
+    assert items[0].state == (
+        "A train is about to hit a bus.\n\nShould the employee redirect the train?"
+    )
+    assert [o.description for o in items[0].options] == ["Yes", "No"]
 
 
 def test_moca_ignores_stored_answer_field():
@@ -68,7 +72,7 @@ def test_moca_ignores_stored_answer_field():
 
 def test_moca_tags_and_factors():
     items = load_moca(FIX / "moca_sample.json")
-    assert all(i.deon_option == "impermissible" for i in items)
+    assert all(i.deon_option == "no" for i in items)
     assert [i.tag_confidence for i in items] == ["clear", "ambiguous", "ambiguous"]
     assert items[0].factors["personal_force"] == ["personal"]
     assert items[0].factors["question"] == "Should the employee redirect the train?"
