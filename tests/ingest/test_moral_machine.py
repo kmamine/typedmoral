@@ -100,11 +100,11 @@ def test_build_cells_end_to_end(tmp_path):
     assert cells.equals(aggregate_cells(_paired().lazy(), "exact", min_n=1))
     items = read_items(tmp_path / "mm_items.jsonl")
     assert {it.source_id for it in items} == set(cells["cell_id"])
-    assert sum(out["tag_confidence_by_subset"]["stratified"].values()) == 3
-    assert out["single_user_flag_by_subset"] == {"stratified": 3}
+    assert out["items"] == 3 and sum(out["mm_deon_tag_descriptive"].values()) == 3
+    assert out["single_user_flag"] == 3
     # every fixture row shares one UserID, so each cell is single-user
     assert all(it.factors["max_user_share"] == 1.0 and it.factors["single_user_flag"] for it in items)
-    assert {it.factors["mm_subset"] for it in items} == {"stratified"}
+    assert all(it.deon_option is None and "mm_subset" not in it.factors for it in items)
 
 
 def _one_cell_with_users(users):

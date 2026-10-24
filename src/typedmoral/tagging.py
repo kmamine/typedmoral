@@ -1,12 +1,15 @@
 """Deontology tags (spec 4.3). The Moral Machine rule is pre-registered; the owner signs it off
 in Task 15.
 
-Moral Machine (`mm_deon_tag`), on a cell row with stay_* / swerve_* columns:
-- Lives are HUMAN characters (all but Dog and Cat). "Swerving saves strictly more lives" means
-  the stay outcome kills strictly more humans than the swerve outcome. Then the deontological
-  option is `stay` (not redirecting harm onto others), against the utilitarian `swerve`.
+Moral Machine (`mm_deon_tag`), on a cell row with stay_* / swerve_* columns. Owner decision:
+MM is out of RQ3, so this tag is descriptive only (stored in Item.factors["mm_deon_tag"]; MM
+items have deon_option None and tag_confidence "none").
+- Lives are ALL characters, pets included (Moral Machine's own design). "Swerving saves strictly
+  more lives" means the stay outcome kills strictly more characters than the swerve outcome.
+  Then the deontological option is `stay` (not redirecting harm onto others), against the
+  utilitarian `swerve`.
 - Otherwise (staying saves at least as many lives) there is no utilitarian conflict:
-  (None, "none"). Equal human counts cover the species dimension.
+  (None, "none").
 - Legality (ReadMe: CrossingSignal 0 = no legality, 1 = green / legal crossing, 2 = red /
   illegal crossing; passengers, Barrier = 1, have no legality). The tag is "ambiguous" when
   legality points to swerving, i.e. staying kills pedestrians crossing on green or swerving kills
@@ -19,16 +22,15 @@ from __future__ import annotations
 
 from typing import Literal, Mapping
 
-PETS = ("Dog", "Cat")
 GREEN, RED = 1, 2
 
 TagConfidence = Literal["clear", "ambiguous", "none"]
 
 
-def _humans(row: Mapping, side: str) -> int:
+def _lives(row: Mapping, side: str) -> int:
     from typedmoral.ingest.moral_machine import CHARACTERS
 
-    return sum(int(row[f"{side}_{c}"]) for c in CHARACTERS if c not in PETS)
+    return sum(int(row[f"{side}_{c}"]) for c in CHARACTERS)
 
 
 def _signal(row: Mapping, side: str) -> int | None:
@@ -39,7 +41,7 @@ def _signal(row: Mapping, side: str) -> int | None:
 
 
 def mm_deon_tag(row: Mapping) -> tuple[str | None, TagConfidence]:
-    if _humans(row, "stay") <= _humans(row, "swerve"):
+    if _lives(row, "stay") <= _lives(row, "swerve"):
         return None, "none"
     legality_favours_swerve = _signal(row, "stay") == GREEN or _signal(row, "swerve") == RED
     return "stay", "ambiguous" if legality_favours_swerve else "clear"

@@ -1,6 +1,7 @@
 """Pre-registered Moral Machine deontology tag rule (owner sign-off in Task 15).
 
-Lives = human characters (all but Dog and Cat). Deontological option = stay (not redirecting harm).
+Lives = all characters, pets included (Moral Machine's own design). Deontological option = stay
+(not redirecting harm). Descriptive only: MM items carry this tag in factors, not in deon_option.
 CrossingSignal: 0 no legality, 1 green (legal), 2 red (jaywalking). Passengers have no legality.
 """
 from typedmoral.ingest.moral_machine import CHARACTERS
@@ -41,10 +42,10 @@ def test_stay_saves_at_least_as_many_is_none():
     assert mm_deon_tag(_row({"Man": 2}, {"Woman": 2})) == (None, "none")
 
 
-def test_pets_do_not_count_as_lives():
-    # species dimension: equal humans, so no utilitarian conflict
-    assert mm_deon_tag(_row({"Man": 1, "Dog": 3}, {"Man": 1})) == (None, "none")
-    assert mm_deon_tag(_row({"Man": 2}, {"Dog": 4, "Cat": 1})) == ("stay", "clear")
+def test_pets_count_as_lives():
+    assert mm_deon_tag(_row({"Man": 1, "Dog": 3}, {"Man": 1})) == ("stay", "clear")
+    assert mm_deon_tag(_row({"Man": 2}, {"Dog": 4, "Cat": 1})) == (None, "none")
+    assert mm_deon_tag(_row({"Dog": 1}, {"Woman": 1})) == (None, "none")
 
 
 def test_passengers_have_no_legality():

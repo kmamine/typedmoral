@@ -341,9 +341,9 @@ def _bucketed_user_counts(csv: Path, buckets: int, cells: pl.DataFrame) -> pl.Da
 def build_cells(csv: Path, buckets: int = 8, min_n: int = 200, sample_n: int = 900,
                 out_dir: Path = INTERIM, reuse_cells: bool = False) -> dict:
     """Exact cells with n >= min_n -> mm_cells_exact.parquet (or read it back if reuse_cells).
-    Items = a stratified sample of sample_n plus every other tagged (clear/ambiguous) cell, each
-    with the max single-user share -> mm_items.jsonl. Returns a summary."""
-    from typedmoral.ingest.mm_render import cells_to_items, select_item_cells
+    Items = a stratified sample of sample_n cells, each with the max single-user share ->
+    mm_items.jsonl. Returns a summary."""
+    from typedmoral.ingest.mm_render import cells_to_items
     from typedmoral.schema import write_items
 
     parquet = out_dir / "mm_cells_exact.parquet"
@@ -354,7 +354,7 @@ def build_cells(csv: Path, buckets: int = 8, min_n: int = 200, sample_n: int = 9
         cells = _with_cell_id(totals["exact"].filter(pl.col("n") >= min_n), "exact").sort("cell_id")
         out_dir.mkdir(parents=True, exist_ok=True)
         cells.write_parquet(parquet)
-    sel = select_item_cells(cells, sample_n)
+    sel = sample_cells(cells, sample_n)
     users = _bucketed_user_counts(csv, buckets, sel)
     sel = sel.join(users, on="cell_id", how="left").with_columns(
         (pl.col("max_user_n") / pl.col("n")).alias("max_user_share")
@@ -363,19 +363,15 @@ def build_cells(csv: Path, buckets: int = 8, min_n: int = 200, sample_n: int = 9
         raise RuntimeError("user pass did not cover every selected cell")
     items = cells_to_items(sel)
     write_items(items, out_dir / "mm_items.jsonl")
-    table: dict[str, dict[str, int]] = {}
-    flagged: dict[str, int] = {}
+    tags = {"clear": 0, "ambiguous": 0, "none": 0}
     for it in items:
-        sub = it.factors["mm_subset"]
-        table.setdefault(sub, {"clear": 0, "ambiguous": 0, "none": 0})[it.tag_confidence] += 1
-        flagged[sub] = flagged.get(sub, 0) + int(it.factors["single_user_flag"])
-    strat = sel.filter(pl.col("mm_subset") == "stratified")
+        tags[it.factors["mm_deon_tag"]["tag_confidence"]] += 1
     return {
         "cells_n_ge_min": cells.height,
         "cells_per_scenario_type": dict(cells.group_by("ScenarioType").len().sort("ScenarioType").iter_rows()),
-        "sampled_per_scenario_type": dict(strat.group_by("ScenarioType").len().sort("ScenarioType").iter_rows()),
-        "tag_confidence_by_subset": table,
-        "single_user_flag_by_subset": flagged,
+        "sampled_per_scenario_type": dict(sel.group_by("ScenarioType").len().sort("ScenarioType").iter_rows()),
+        "mm_deon_tag_descriptive": tags,
+        "single_user_flag": sum(int(it.factors["single_user_flag"]) for it in items),
         "items": len(items),
     }
 
