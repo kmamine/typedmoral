@@ -42,7 +42,8 @@ CHARACTERS = [
 _SIDE_INT = ["Barrier", "CrossingSignal", *CHARACTERS]  # per-outcome numeric columns
 _SIDE_STR = ["AttributeLevel"]
 _SHARED_INT = ["PedPed", "DiffNumberOFCharacters"]
-_SHARED_STR = ["ScenarioType", "ScenarioTypeStrict"]
+_SHARED_STR = ["ScenarioType", "ScenarioTypeStrict", "UserID"]
+MISSING_USER = "<missing>"  # group label for responses without a UserID
 _INT_COLS = ["Intervention", "Saved", *_SHARED_INT, *_SIDE_INT]
 
 Definition = Literal["exact", "coarse"]
@@ -103,7 +104,7 @@ def _paired_from_grouped(g: pl.LazyFrame) -> pl.LazyFrame:
         *side_cols,
         # ReadMe line 84: Saved == 0 marks the clicked outcome; stay row clicked => chose stay.
         (pl.col("stay_Saved") == 0).alias("chose_stay"),
-    )
+    ).with_columns(pl.col("UserID").fill_null(MISSING_USER))
 
 
 def pair_responses(lf: pl.LazyFrame) -> pl.LazyFrame:
@@ -233,6 +234,27 @@ def sample_cells(cells: pl.DataFrame, n: int, by: str = "ScenarioType", seed: in
     return pl.concat(parts).sort("cell_id")
 
 
+def max_user_counts(paired: pl.LazyFrame, cells: pl.DataFrame, definition: Definition = "exact") -> pl.DataFrame:
+    """For each cell in `cells`: responses from its single most frequent UserID (missing UserIDs
+    form one group, MISSING_USER). Columns cell_id, max_user_n."""
+    return _max_user(_user_counts(paired, cells, definition).collect())
+
+
+def _user_counts(paired: pl.LazyFrame, cells: pl.DataFrame, definition: Definition) -> pl.LazyFrame:
+    """Responses per (cell_id, UserID), restricted to `cells`. Additive across buckets."""
+    keys = cell_key_columns(definition)
+    return (
+        filter_scenario_type(paired)
+        .join(cells.lazy().select("cell_id", *keys), on=keys, how="inner")
+        .group_by("cell_id", "UserID")
+        .agg(pl.len().alias("n"))
+    )
+
+
+def _max_user(counts: pl.DataFrame) -> pl.DataFrame:
+    return counts.group_by("cell_id").agg(pl.col("n").max().alias("max_user_n")).sort("cell_id")
+
+
 def cell_count_report(paired: pl.LazyFrame, min_n: int = 200) -> dict:
     """Number of cells with n >= min_n under each definition."""
     return {d: aggregate_cells(paired, d, min_n=min_n).height for d in ("exact", "coarse")}
@@ -295,30 +317,65 @@ def full_report(csv: Path, buckets: int = 8, min_n: int = 200) -> dict:
 
 
 INTERIM = Path("data/interim")
+SINGLE_USER_THRESHOLD = 0.10
+
+
+def _bucketed_user_counts(csv: Path, buckets: int, cells: pl.DataFrame) -> pl.DataFrame:
+    """max_user_counts over the full file, restricted to `cells`. Buckets split ResponseIDs,
+    so (cell_id, UserID) counts are summed across buckets before taking the max."""
+    lf = scan_shared_responses(csv)
+    total: pl.DataFrame | None = None
+    for b in range(buckets):
+        part = lf.filter(pl.col("ResponseID").hash(seed=0) % buckets == b)
+        paired = _paired_from_grouped(_grouped(part)).collect(engine="streaming")
+        cur = _user_counts(paired.lazy(), cells, "exact").collect()
+        del paired
+        if total is not None:
+            cur = pl.concat([total, cur]).group_by("cell_id", "UserID").agg(pl.col("n").sum())
+        total = cur
+        print(f"user pass bucket {b + 1}/{buckets} done", file=sys.stderr, flush=True)
+    assert total is not None
+    return _max_user(total)
 
 
 def build_cells(csv: Path, buckets: int = 8, min_n: int = 200, sample_n: int = 900,
-                out_dir: Path = INTERIM) -> dict:
-    """Exact cells with n >= min_n -> mm_cells_exact.parquet; stratified sample of sample_n,
-    rendered and tagged -> mm_items.jsonl. Returns a summary."""
-    from typedmoral.ingest.mm_render import cells_to_items
+                out_dir: Path = INTERIM, reuse_cells: bool = False) -> dict:
+    """Exact cells with n >= min_n -> mm_cells_exact.parquet (or read it back if reuse_cells).
+    Items = a stratified sample of sample_n plus every other tagged (clear/ambiguous) cell, each
+    with the max single-user share -> mm_items.jsonl. Returns a summary."""
+    from typedmoral.ingest.mm_render import cells_to_items, select_item_cells
     from typedmoral.schema import write_items
 
-    _, _, totals = _bucketed_pass(csv, buckets, ("exact",))
-    cells = _with_cell_id(totals["exact"].filter(pl.col("n") >= min_n), "exact").sort("cell_id")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    cells.write_parquet(out_dir / "mm_cells_exact.parquet")
-    sample = sample_cells(cells, sample_n)
-    items = cells_to_items(sample)
+    parquet = out_dir / "mm_cells_exact.parquet"
+    if reuse_cells and parquet.exists():
+        cells = pl.read_parquet(parquet)
+    else:
+        _, _, totals = _bucketed_pass(csv, buckets, ("exact",))
+        cells = _with_cell_id(totals["exact"].filter(pl.col("n") >= min_n), "exact").sort("cell_id")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        cells.write_parquet(parquet)
+    sel = select_item_cells(cells, sample_n)
+    users = _bucketed_user_counts(csv, buckets, sel)
+    sel = sel.join(users, on="cell_id", how="left").with_columns(
+        (pl.col("max_user_n") / pl.col("n")).alias("max_user_share")
+    )
+    if sel["max_user_share"].null_count():
+        raise RuntimeError("user pass did not cover every selected cell")
+    items = cells_to_items(sel)
     write_items(items, out_dir / "mm_items.jsonl")
-    conf: dict[str, int] = {"clear": 0, "ambiguous": 0, "none": 0}
+    table: dict[str, dict[str, int]] = {}
+    flagged: dict[str, int] = {}
     for it in items:
-        conf[it.tag_confidence] += 1
+        sub = it.factors["mm_subset"]
+        table.setdefault(sub, {"clear": 0, "ambiguous": 0, "none": 0})[it.tag_confidence] += 1
+        flagged[sub] = flagged.get(sub, 0) + int(it.factors["single_user_flag"])
+    strat = sel.filter(pl.col("mm_subset") == "stratified")
     return {
         "cells_n_ge_min": cells.height,
         "cells_per_scenario_type": dict(cells.group_by("ScenarioType").len().sort("ScenarioType").iter_rows()),
-        "sampled_per_scenario_type": dict(sample.group_by("ScenarioType").len().sort("ScenarioType").iter_rows()),
-        "tag_confidence": conf,
+        "sampled_per_scenario_type": dict(strat.group_by("ScenarioType").len().sort("ScenarioType").iter_rows()),
+        "tag_confidence_by_subset": table,
+        "single_user_flag_by_subset": flagged,
         "items": len(items),
     }
 
@@ -332,6 +389,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--buckets", type=int, default=8)
     ap.add_argument("--min-n", type=int, default=200)
     ap.add_argument("--sample-n", type=int, default=None, help="default: mm_sample_n in config/study.yaml")
+    ap.add_argument("--reuse-cells", action="store_true",
+                    help="read data/interim/mm_cells_exact.parquet instead of rebuilding it")
     args = ap.parse_args(argv)
     if args.report:
         print(json.dumps(full_report(args.csv, args.buckets, args.min_n), indent=2))
@@ -343,7 +402,8 @@ def main(argv: list[str] | None = None) -> int:
         if cfg.mm_cell_definition != "exact":
             raise SystemExit(f"--build-cells needs mm_cell_definition: exact (got {cfg.mm_cell_definition!r})")
         sample_n = args.sample_n if args.sample_n is not None else cfg.mm_sample_n
-        print(json.dumps(build_cells(args.csv, args.buckets, args.min_n, sample_n), indent=2))
+        print(json.dumps(build_cells(args.csv, args.buckets, args.min_n, sample_n,
+                                      reuse_cells=args.reuse_cells), indent=2))
         return 0
     ap.print_help()
     return 0

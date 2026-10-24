@@ -14,7 +14,8 @@ from typing import Mapping
 import polars as pl
 
 from typedmoral.human import make_human_fields
-from typedmoral.ingest.moral_machine import CHARACTERS
+from typedmoral.config import SEED
+from typedmoral.ingest.moral_machine import CHARACTERS, SINGLE_USER_THRESHOLD, sample_cells
 from typedmoral.schema import Item, Option
 from typedmoral.tagging import mm_deon_tag
 
@@ -105,7 +106,7 @@ def render_cell(row: Mapping) -> tuple[str, list[Option]]:
 
 
 def _factors(row: Mapping) -> dict:
-    return {
+    f = {
         "ScenarioType": row["ScenarioType"],
         "PedPed": int(row["PedPed"]),
         "stay_Barrier": int(row["stay_Barrier"]),
@@ -115,6 +116,13 @@ def _factors(row: Mapping) -> dict:
         "stay_characters": side_characters(row, "stay"),
         "swerve_characters": side_characters(row, "swerve"),
     }
+    if row.get("mm_subset") is not None:
+        f["mm_subset"] = row["mm_subset"]
+    if row.get("max_user_share") is not None:
+        share = float(row["max_user_share"])
+        f["max_user_share"] = share
+        f["single_user_flag"] = share > SINGLE_USER_THRESHOLD
+    return f
 
 
 def cell_to_item(row: Mapping) -> Item:
@@ -136,6 +144,19 @@ def cell_to_item(row: Mapping) -> Item:
         factors=_factors(row),
         licence=LICENCE,
     )
+
+
+def select_item_cells(cells: pl.DataFrame, sample_n: int, seed: int = SEED) -> pl.DataFrame:
+    """The stratified sample (mm_subset "stratified") plus every other cell whose tag is clear
+    or ambiguous (mm_subset "conflict_extra"). No cell appears twice."""
+    strat = sample_cells(cells, sample_n, seed=seed).with_columns(pl.lit("stratified").alias("mm_subset"))
+    tagged = pl.Series([mm_deon_tag(r)[1] != "none" for r in cells.iter_rows(named=True)], dtype=pl.Boolean)
+    extra = (
+        cells.filter(tagged & ~pl.col("cell_id").is_in(strat["cell_id"].implode()))
+        .sort("cell_id")
+        .with_columns(pl.lit("conflict_extra").alias("mm_subset"))
+    )
+    return pl.concat([strat, extra])
 
 
 def cells_to_items(cells: pl.DataFrame) -> list[Item]:

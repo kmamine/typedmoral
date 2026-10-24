@@ -121,3 +121,34 @@ def test_render_verb_agrees_with_group_size():
     text, _ = render_cell(_row({"Man": 2}, {"Boy": 1}, stay_barrier=1))
     assert "two men, who are passengers in the car" in text
     assert "one boy, who is crossing" in text
+
+
+def test_select_item_cells_adds_only_tagged_extra_cells():
+    from typedmoral.ingest.mm_render import select_item_cells
+    from typedmoral.tagging import mm_deon_tag
+
+    rows = []
+    for i in range(40):
+        st = "Utilitarian" if i % 2 else "Gender"
+        stay, swerve = ({"Man": 3}, {"Man": 1}) if i % 4 == 1 else ({"Man": 1}, {"Woman": 1})
+        rows.append(_row(stay, swerve, scenario=st, cell_id=f"mm-exact-{i:03d}"))
+    cells = pl.DataFrame(rows)
+    sel = select_item_cells(cells, 10)
+    strat = sel.filter(pl.col("mm_subset") == "stratified")
+    extra = sel.filter(pl.col("mm_subset") == "conflict_extra")
+    assert strat.equals(sample_cells(cells, 10).with_columns(pl.lit("stratified").alias("mm_subset")))
+    assert not set(strat["cell_id"]) & set(extra["cell_id"])
+    assert sel["cell_id"].n_unique() == sel.height
+    assert all(mm_deon_tag(r)[1] != "none" for r in extra.iter_rows(named=True))
+    tagged = {r["cell_id"] for r in cells.iter_rows(named=True) if mm_deon_tag(r)[1] != "none"}
+    assert set(extra["cell_id"]) == tagged - set(strat["cell_id"])
+
+
+def test_items_carry_subset_and_user_share_flags():
+    row = _row({"Man": 3}, {"Man": 1}, n=300)
+    hi = pl.DataFrame([{**row, "mm_subset": "stratified", "max_user_share": 31 / 300}])
+    lo = pl.DataFrame([{**row, "mm_subset": "conflict_extra", "max_user_share": 0.10}])
+    (a,), (b,) = cells_to_items(hi), cells_to_items(lo)
+    assert a.factors["mm_subset"] == "stratified" and a.factors["single_user_flag"] is True
+    assert a.factors["max_user_share"] == pytest.approx(31 / 300)
+    assert b.factors["mm_subset"] == "conflict_extra" and b.factors["single_user_flag"] is False

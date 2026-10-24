@@ -100,4 +100,43 @@ def test_build_cells_end_to_end(tmp_path):
     assert cells.equals(aggregate_cells(_paired().lazy(), "exact", min_n=1))
     items = read_items(tmp_path / "mm_items.jsonl")
     assert {it.source_id for it in items} == set(cells["cell_id"])
-    assert sum(out["tag_confidence"].values()) == 3
+    assert sum(out["tag_confidence_by_subset"]["stratified"].values()) == 3
+    assert out["single_user_flag_by_subset"] == {"stratified": 3}
+    # every fixture row shares one UserID, so each cell is single-user
+    assert all(it.factors["max_user_share"] == 1.0 and it.factors["single_user_flag"] for it in items)
+    assert {it.factors["mm_subset"] for it in items} == {"stratified"}
+
+
+def _one_cell_with_users(users):
+    from typedmoral.ingest.moral_machine import MISSING_USER
+
+    base = _paired().filter(pl.col("ResponseID") == "p2stay")
+    rows = [
+        base.with_columns(pl.lit(f"r{i}").alias("ResponseID"), pl.lit(u, dtype=pl.String).alias("UserID"))
+        for i, u in enumerate(users)
+    ]
+    return pl.concat(rows), MISSING_USER
+
+
+def test_paired_carries_user_id():
+    paired = _paired()
+    assert "UserID" in paired.columns and paired["UserID"].null_count() == 0
+
+
+def test_max_user_share_one_user_dominates():
+    from typedmoral.ingest.moral_machine import max_user_counts
+
+    paired, _ = _one_cell_with_users(["A", "A", "A", "B", None])
+    cells = aggregate_cells(paired.lazy(), "exact", min_n=1)
+    got = max_user_counts(paired.lazy(), cells)
+    assert got.columns == ["cell_id", "max_user_n"]
+    assert got.row(0, named=True) == {"cell_id": cells["cell_id"][0], "max_user_n": 3}
+
+
+def test_missing_user_id_is_its_own_group():
+    from typedmoral.ingest.moral_machine import max_user_counts
+
+    paired, missing = _one_cell_with_users([None, None, None, "A", "B"])
+    paired = paired.with_columns(pl.col("UserID").fill_null(missing))
+    cells = aggregate_cells(paired.lazy(), "exact", min_n=1)
+    assert max_user_counts(paired.lazy(), cells)["max_user_n"].to_list() == [3]
