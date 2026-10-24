@@ -4,7 +4,11 @@
 Changes from the card, all for reproducibility, none to the decision logic:
   - the checkpoint is downloaded at a pinned commit (env REVISION, default the roster pin) and
     loaded from that local snapshot (weights and JSON files only, not the ONNX export);
-  - responses carry `"revision"` so `SystemOneHTTPAdapter(..., revision=...)` can verify it;
+  - responses carry `"revision"` and `"server"` (first 12 hex digits of the SHA-256 of this file)
+    so `SystemOneHTTPAdapter(..., revision=..., server=...)` can verify both;
+  - a choice option is scored as the label "key: description" (the key alone when there is no
+    description) instead of the description alone, so GLiClass sees each option's label and
+    description like every other typed model in the study (controller ruling);
   - score answers carry `"legend"` (level key -> the level text that was scored), as Jev's do.
     The card's server omits it; TypedMoral maps score levels only through a legend.
 Precision is the card's (bfloat16 on CUDA), not the roster's fp16: the card's server sets it.
@@ -14,6 +18,7 @@ Start (from the repo root):
 Then: SystemOneHTTPAdapter("http://127.0.0.1:8765", "knowledgator/gliclass-v4-edge",
 revision=<pin>), or `typedmoral.adapters.load_local_adapter("gliclass_edge")`.
 """
+import hashlib
 import json
 import os
 
@@ -30,6 +35,7 @@ MAX_LENGTH = int(os.environ.get("MAX_LENGTH", "16384"))
 DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 DTYPE = torch.bfloat16 if DEVICE != "cpu" else torch.float32
 
+SERVER = hashlib.sha256(open(__file__, "rb").read()).hexdigest()[:12]
 LOCAL_DIR = snapshot_download(MODEL_ID, revision=REVISION, allow_patterns=["*.json", "*.safetensors"])
 model = GLiClassModel.from_pretrained(LOCAL_DIR, torch_dtype=DTYPE).to(DEVICE).eval()
 pipe = ZeroShotClassificationPipeline(model, LOCAL_DIR, max_length=10**9, classification_type="single-label",
@@ -67,7 +73,8 @@ def options(question):
     if kind == "choice":
         if not criteria or len(criteria) < 2:
             raise HTTPException(422, "a choice question needs at least two criteria")
-        return list(criteria), [as_text(v) if v is not None else k for k, v in criteria.items()]
+        return list(criteria), [f"{k}: {as_text(v)}" if v not in (None, "") else k
+                                for k, v in criteria.items()]
     if kind == "noul":
         c = criteria or {}
         return ["true", "false"], [as_text(c.get("true") or "yes"), as_text(c.get("false") or "no")]
@@ -90,7 +97,8 @@ def probabilities(text, prompt, labels):
 
 @app.get("/v1/models")
 def models():
-    return {"models": [{"name": MODEL_ID, "description": "GLiClass", "revision": REVISION}]}
+    return {"models": [{"name": MODEL_ID, "description": "GLiClass", "revision": REVISION,
+                        "server": SERVER}]}
 
 
 @app.post("/v1/systemone")
@@ -111,5 +119,5 @@ def systemone(request: Request):
             answers[name] = {"type": "score", "score": sum(int(k) * v for k, v in p.items()),
                              "confidence": p[best], "legend": dict(zip(keys, question["criteria"])),
                              "probabilities": p}
-    return {"model": MODEL_ID, "revision": REVISION, "answers": answers,
+    return {"model": MODEL_ID, "revision": REVISION, "server": SERVER, "answers": answers,
             "usage": {"input_tokens": tokens, "output_tokens": 0}}

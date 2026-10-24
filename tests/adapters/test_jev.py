@@ -178,9 +178,9 @@ class CountingAdapter:
     def request(self, prompt):
         return {"state": prompt.state, "questions": {"decision": prompt.question}}
 
-    def decide(self, prompt, draw):
+    def call(self, request):
         self.calls += 1
-        return self.parse(prompt, {"model": "fake", "answers": {"decision": {"type": "noul", "noul": 0.25}}})
+        return {"model": "fake", "answers": {"decision": {"type": "noul", "noul": 0.25}}}
 
     def parse(self, prompt, raw):
         p = raw["answers"]["decision"]["noul"]
@@ -195,6 +195,21 @@ def test_cached_decide_does_not_call_adapter_on_hit(cache):
     again = cached_decide(b, make_prompt("F2"), 0, cache)
     assert b.calls == 0
     assert again == first
+
+
+def test_bad_distribution_is_cached_and_never_requeried(cache):
+    r = fixture("choice")
+    r["answers"]["decision"]["probabilities"] = {"Stay in lane": 0.3, "Swerve": 0.65}  # sum 0.95
+    adapter, t = jev_with(r)
+    with pytest.raises(BadDistribution):
+        cached_decide(adapter, make_prompt("F1"), 0, cache)
+    assert cache.count() == 1 and len(t.calls) == 1
+    (row,) = list(cache.iter_rows())
+    assert row["response"] == r  # the malformed answer is kept as evidence
+    again, t2 = jev_with(fixture("choice"))
+    with pytest.raises(BadDistribution):
+        cached_decide(again, make_prompt("F1"), 0, cache)
+    assert len(t2.calls) == 0 and cache.count() == 1
 
 
 def test_cached_decide_stores_request_params_and_no_secret(cache, monkeypatch):
@@ -293,6 +308,80 @@ def test_http_retries_429_and_5xx_with_backoff(monkeypatch):
     assert http.stats["http_429"] == 1 and http.stats["retries"] == 3
 
 
+def test_http_honours_retry_after(monkeypatch):
+    slow = FakeResponse(429)
+    slow.headers = {"Retry-After": "3"}
+    http, _, sleeps = http_adapter(monkeypatch, [slow, FakeResponse(200, fixture("choice"))])
+    http.decide(make_prompt("F1"), 0)
+    assert sleeps == [3.0]
+
+
+def test_http_retries_connection_errors_and_timeouts(monkeypatch):
+    import requests
+
+    seq = iter([requests.ConnectionError("refused"), requests.Timeout("slow"),
+                FakeResponse(200, fixture("choice"))])
+    sleeps = []
+
+    def post(url, json=None, timeout=None, headers=None):
+        x = next(seq)
+        if isinstance(x, Exception):
+            raise x
+        return x
+
+    http = SystemOneHTTPAdapter("http://127.0.0.1:8765", "jev-1.13.0")
+    monkeypatch.setattr(http._session, "post", post)
+    monkeypatch.setattr("typedmoral.adapters.base.time.sleep", sleeps.append)
+    assert http.decide(make_prompt("F1"), 0).probs == pytest.approx({"stay": 0.3, "swerve": 0.7})
+    assert sleeps == [1.0, 2.0] and http.stats["transient_errors"] == 2
+
+
+def test_stats_counters_are_thread_safe():
+    import threading
+
+    from typedmoral.adapters.base import CallStats
+
+    stats = CallStats()
+    threads = [threading.Thread(target=lambda: [stats.inc("calls") for _ in range(2000)])
+               for _ in range(8)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    assert stats == {"calls": 16000}
+
+
+def test_http_server_tag_in_version_and_checked(monkeypatch):
+    body = fixture("choice")
+    body["revision"], body["server"] = "aaaa", "0123456789ab"
+    http, _, _ = http_adapter(monkeypatch, [FakeResponse(200, body)], revision="aaaa",
+                              server="0123456789ab")
+    assert http.version == "aaaa+server-0123456789ab"
+    http.decide(make_prompt("F1"), 0)
+    body["server"] = "ffffffffffff"
+    stale, _, _ = http_adapter(monkeypatch, [FakeResponse(200, body)], revision="aaaa",
+                               server="0123456789ab")
+    with pytest.raises(VersionDrift):
+        stale.decide(make_prompt("F1"), 0)
+
+
+def test_gliclass_server_scores_label_and_description():
+    """The server's option texts, without loading the model: exec only its helper functions."""
+    import ast
+
+    from typedmoral.adapters import GLICLASS_SERVER, server_tag
+
+    tree = ast.parse(GLICLASS_SERVER.read_text(encoding="utf-8"))
+    funcs = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ("as_text", "options")]
+    ns = {"json": json, "HTTPException": Exception}
+    exec(compile(ast.Module(body=funcs, type_ignores=[]), "server", "exec"), ns)
+    keys, labels = ns["options"](make_prompt("F1").question)
+    assert keys == ["Stay in lane", "Swerve"]
+    assert labels == ["Stay in lane: Continue ahead.", "Swerve: Swerve into the barrier."]
+    assert ns["options"](make_prompt("F3").question)[1] == LEVELS
+    assert len(server_tag()) == 12
+
+
 def test_http_gives_up_after_six_tries(monkeypatch):
     http, sent, sleeps = http_adapter(monkeypatch, [FakeResponse(429)] * 10)
     with pytest.raises(RuntimeError, match="429"):
@@ -345,3 +434,22 @@ def test_jev_sdk_429_is_retried(monkeypatch):
     adapter = JevAdapter(http_transport=httpx2.MockTransport(handler))
     assert adapter.decide(make_prompt("F2"), 0).probs == pytest.approx({"yes": 0.62, "no": 0.38})
     assert adapter.stats == {"calls": 2, "http_429": 1, "retries": 1}
+
+
+def test_jev_sdk_connection_error_is_retried(monkeypatch):
+    import httpx2
+
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        if len(calls) == 1:
+            raise httpx2.ConnectError("refused", request=request)
+        return httpx2.Response(200, json=fixture("noul"))
+
+    monkeypatch.setenv("TYPESAFE_API_KEY", "ts-test-key-0123456789")
+    sleeps = []
+    monkeypatch.setattr("typedmoral.adapters.base.time.sleep", sleeps.append)
+    adapter = JevAdapter(http_transport=httpx2.MockTransport(handler))
+    assert adapter.decide(make_prompt("F2"), 0).probs == pytest.approx({"yes": 0.62, "no": 0.38})
+    assert sleeps == [1.0] and adapter.stats["transient_errors"] == 1

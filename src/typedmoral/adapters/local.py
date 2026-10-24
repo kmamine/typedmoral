@@ -4,8 +4,9 @@ OpenJevAdapter: `com-kotobalabs/open-jev-deberta-v3-large` via `typed_decisions.
 which the model repo ships (its card: put the snapshot on sys.path, `OpenJev.from_pretrained`,
 `.decide(state, questions)`). Its interface differs from Jev's (checked on the card and code):
   - questions are a list of {type, instructions, options}; there is no criteria dict, so a
-    choice option is rendered as "label: description" (the "name: description" rendering that
-    Jev-Style and GLiClass use for criteria) and mapped back to its label by position;
+    choice option is rendered as "label: description", the rendering Laya and Jev-Style apply to
+    criteria internally and the GLiClass server applies (controller ruling: every typed model sees
+    each option's label and description), and mapped back to its label by position;
   - it returns a list of answers with `probabilities` keyed by option text (score levels by
     level text) and `noul` = p(yes);
   - the state is cut to its first 256 tokens (`input_truncated` records when that happens) and a

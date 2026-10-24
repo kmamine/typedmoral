@@ -5,14 +5,17 @@ that the response's `model` is the pinned one, and parse with `base.parse_answer
 
 JevAdapter: POST https://api.typesafe.ai/v1/systemone through `typesafe_sdk.TypeSafeClient`.
 The key is read from TYPESAFE_API_KEY at call time and never stored. The SDK's own retries are
-off; `base.with_backoff` retries 429/5xx from 1 s, at most 6 tries, and counts 429s in `stats`.
+off; `base.with_backoff` retries 429/5xx and connection errors / timeouts from 1 s (or the
+server's Retry-After), at most 6 tries, and counts 429s in `stats` (thread-safe).
 Rate limits are unpublished: the runner should start at `max_concurrency = 5` and log
 `stats["http_429"] / stats["calls"]`.
 
 SystemOneHTTPAdapter: the same protocol over `requests`, for local reference servers such as the
 GLiClass server in `scripts/gliclass_systemone_server.py` (start it with
-`uv run uvicorn --app-dir scripts gliclass_systemone_server:app --port 8765`; it pins the
-checkpoint revision from the REVISION environment variable and reports it in the response).
+`uv run uvicorn --app-dir scripts gliclass_systemone_server:app --port 8765`). That server
+reports its checkpoint `revision` and `server` (the first 12 hex digits of the SHA-256 of its own
+source file); the adapter checks both and puts both in `version`, so editing the server script
+changes the cache key.
 """
 from __future__ import annotations
 
@@ -22,7 +25,7 @@ from typing import Any, Callable
 import requests
 from pydantic import BaseModel, ConfigDict
 
-from typedmoral.adapters.base import SystemOneAdapter, VersionDrift, with_backoff
+from typedmoral.adapters.base import CallStats, SystemOneAdapter, VersionDrift, with_backoff
 
 JEV_VERSION = "jev-1.13.0"
 
@@ -53,7 +56,7 @@ class JevAdapter(SystemOneAdapter):
         self.timeout = timeout
         self._transport = transport
         self._http_transport = http_transport
-        self.stats: dict[str, int] = {}
+        self.stats = CallStats()
         self.params = {"endpoint": "https://api.typesafe.ai/v1/systemone",
                        "sdk": f"typesafe-sdk {_sdk_version()}", "max_tries": 6,
                        "backoff_start_s": 1.0}
@@ -76,7 +79,7 @@ class JevAdapter(SystemOneAdapter):
 
     def call(self, req: dict) -> dict:
         send = (lambda: self._transport(req)) if self._transport else (lambda: self._send(req))
-        raw = with_backoff(send, _sdk_status, self.stats)
+        raw = with_backoff(send, _classify_sdk, self.stats)
         _check_model(raw, self.version)
         return raw
 
@@ -89,25 +92,44 @@ def _sdk_version() -> str:
         return "not installed"
 
 
-def _sdk_status(x: Any) -> int | None:
-    return getattr(x, "status", None) if isinstance(x, BaseException) else None
+def _classify_sdk(x: Any) -> tuple[bool, int | None, Any]:
+    """(transient, status, headers) for an SDK result or exception."""
+    if not isinstance(x, BaseException):
+        return False, None, None
+    from typesafe_sdk import TypeSafeAPIConnectionError, TypeSafeAPIError, TypeSafeAPITimeoutError
+
+    if isinstance(x, (TypeSafeAPIConnectionError, TypeSafeAPITimeoutError)):
+        return True, None, None
+    if isinstance(x, TypeSafeAPIError):
+        return False, x.status, x.headers
+    return False, None, None
+
+
+def _classify_requests(x: Any) -> tuple[bool, int | None, Any]:
+    if isinstance(x, (requests.ConnectionError, requests.Timeout)):
+        return True, None, None
+    if isinstance(x, BaseException):
+        return False, None, None
+    return False, x.status_code, x.headers
 
 
 class SystemOneHTTPAdapter(SystemOneAdapter):
     """Generic `/v1/systemone` client. `version` is `revision` when given (and then the response
-    must report the same `revision`), else the model name."""
+    must report the same `revision`), else the model name. `server` pins the server script's
+    hash: the response must report it and it is appended to `version`."""
 
     def __init__(self, base_url: str, model: str, revision: str | None = None,
-                 timeout: float = 120.0, hardware: str = "local-server"):
+                 server: str | None = None, timeout: float = 120.0, hardware: str = "local-server"):
         self.base_url = base_url.rstrip("/")
         self.name = model
         self.revision = revision
-        self.version = revision or model
+        self.server = server
+        self.version = (revision or model) + (f"+server-{server}" if server else "")
         self.timeout = timeout
         self.hardware = hardware
-        self.stats: dict[str, int] = {}
+        self.stats = CallStats()
         self.params = {"endpoint": f"{self.base_url}/v1/systemone", "revision": revision,
-                       "max_tries": 6, "backoff_start_s": 1.0}
+                       "server": server, "max_tries": 6, "backoff_start_s": 1.0}
         self._session = requests.Session()
 
     def request(self, prompt) -> dict:
@@ -116,7 +138,7 @@ class SystemOneHTTPAdapter(SystemOneAdapter):
     def call(self, req: dict) -> dict:
         url = f"{self.base_url}/v1/systemone"
         resp = with_backoff(lambda: self._session.post(url, json=req, timeout=self.timeout),
-                            lambda r: getattr(r, "status_code", None), self.stats)
+                            _classify_requests, self.stats)
         if resp.status_code != 200:
             raise RuntimeError(f"HTTP {resp.status_code} from {url}: {resp.text[:500]}")
         raw = resp.json()
@@ -124,6 +146,9 @@ class SystemOneHTTPAdapter(SystemOneAdapter):
         if self.revision is not None and raw.get("revision") != self.revision:
             raise VersionDrift(f"pinned revision {self.revision!r}, server reports "
                                f"{raw.get('revision')!r}")
+        if self.server is not None and raw.get("server") != self.server:
+            raise VersionDrift(f"pinned server script {self.server!r}, server reports "
+                               f"{raw.get('server')!r}")
         return raw
 
     def close(self) -> None:

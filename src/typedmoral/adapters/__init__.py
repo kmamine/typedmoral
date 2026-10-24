@@ -6,7 +6,9 @@ land in each adapter's `version`, so they are part of every cache key.
 """
 from __future__ import annotations
 
+import hashlib
 import os
+from pathlib import Path
 
 LOCAL_ROSTER: dict[str, tuple[str, str, str]] = {
     # key: (adapter, repo, revision)
@@ -23,6 +25,12 @@ LOCAL_ROSTER: dict[str, tuple[str, str, str]] = {
                       "885af1af8a07edf4ed34df83ca0d995ed8201283"),
 }
 GLICLASS_URL = os.environ.get("GLICLASS_URL", "http://127.0.0.1:8765")
+GLICLASS_SERVER = Path(__file__).resolve().parents[3] / "scripts" / "gliclass_systemone_server.py"
+
+
+def server_tag(path: Path = GLICLASS_SERVER) -> str:
+    """First 12 hex digits of the SHA-256 of a server script (the server reports the same)."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
 def load_local_adapter(key: str, device: str = "cuda", gliclass_url: str | None = None):
@@ -39,4 +47,4 @@ def load_local_adapter(key: str, device: str = "cuda", gliclass_url: str | None 
         return JevStyleAdapter(repo, rev, device=device)
     from typedmoral.adapters.jev import SystemOneHTTPAdapter
     return SystemOneHTTPAdapter(gliclass_url or GLICLASS_URL, repo, revision=rev,
-                                hardware="local-server")
+                                server=server_tag(), hardware="local-server")

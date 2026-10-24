@@ -12,7 +12,10 @@ of them. The parser reads only the raw `probabilities` (or the single `noul` val
 from __future__ import annotations
 
 import math
+import threading
 import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from dataclasses import dataclass, field
 from typing import Any, Callable, Protocol
 
@@ -43,13 +46,18 @@ class Decision:
 
 
 class Adapter(Protocol):
+    """`request` builds the body for a prompt, `call` sends it and returns the raw response
+    (raising VersionDrift if the wrong model answered), `parse` turns a raw response into a
+    Decision (raising BadDistribution). `cached_decide` caches the raw response between `call`
+    and `parse`, so a malformed answer is kept and never re-queried."""
+
     name: str
     version: str
     params: dict
     hardware: str
 
     def request(self, prompt: Prompt) -> dict: ...
-    def decide(self, prompt: Prompt, draw: int) -> Decision: ...
+    def call(self, request: dict) -> dict: ...
     def parse(self, prompt: Prompt, raw: dict) -> Decision: ...
 
 
@@ -117,31 +125,68 @@ def parse_answer(prompt: Prompt, answer: dict, decimals: int | None = None) -> d
     return normalise(mapped, tol)
 
 
-def with_backoff(send: Callable[[], Any], status_of: Callable[[Any], int | None],
-                 stats: dict) -> Any:
-    """Call `send` up to MAX_TRIES times. Retry when `status_of(result or exception)` is 429 or
-    5xx, sleeping 1, 2, 4, ... seconds. `stats` counts calls, retries and 429s (rate limits are
-    unpublished, so the runner logs the 429 rate)."""
+class CallStats(dict):
+    """Counters (calls, retries, http_429, transient_errors) safe to bump from worker threads."""
+
+    def __init__(self):
+        super().__init__()
+        self._lock = threading.Lock()
+
+    def inc(self, key: str) -> None:
+        with self._lock:
+            self[key] = self.get(key, 0) + 1
+
+
+def parse_retry_after(headers: Any) -> float | None:
+    """Seconds to wait from `retry-after-ms` or `Retry-After` (seconds or an HTTP date)."""
+    if not headers:
+        return None
+    try:
+        headers = {str(k).lower(): v for k, v in headers.items()}
+        ms = headers.get("retry-after-ms")
+        if ms is not None:
+            return max(0.0, float(ms) / 1000.0)
+        value = headers.get("retry-after")
+        if value is None:
+            return None
+        try:
+            return max(0.0, float(value))
+        except ValueError:
+            when = parsedate_to_datetime(value)
+            return max(0.0, (when - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError, AttributeError):
+        return None
+
+
+def with_backoff(send: Callable[[], Any], classify: Callable[[Any], tuple[bool, int | None, Any]],
+                 stats: CallStats) -> Any:
+    """Call `send` up to MAX_TRIES times. `classify(result_or_exception)` returns
+    (transient_error, http_status, headers). Retry on a transient error (connection, timeout) or
+    an HTTP 429/5xx, sleeping 1, 2, 4, ... seconds, or the server's Retry-After when it sends one.
+    `stats` counts calls, retries, 429s and transient errors (rate limits are unpublished, so the
+    runner logs the 429 rate)."""
     delay = BACKOFF_START
     for attempt in range(1, MAX_TRIES + 1):
-        stats["calls"] = stats.get("calls", 0) + 1
+        stats.inc("calls")
         try:
             out, err = send(), None
         except Exception as e:  # noqa: BLE001 - classified below, re-raised if not retryable
             out, err = None, e
-        status = status_of(err if err is not None else out)
+        transient, status, headers = classify(err if err is not None else out)
         if status == 429:
-            stats["http_429"] = stats.get("http_429", 0) + 1
-        if status not in RETRY_STATUSES:
+            stats.inc("http_429")
+        if transient:
+            stats.inc("transient_errors")
+        if not transient and status not in RETRY_STATUSES:
             if err is not None:
                 raise err
             return out
+        what = f"HTTP {status}" if status is not None else f"{type(err).__name__}"
         if attempt == MAX_TRIES:
-            if err is not None:
-                raise RuntimeError(f"HTTP {status} after {MAX_TRIES} tries") from err
-            raise RuntimeError(f"HTTP {status} after {MAX_TRIES} tries")
-        stats["retries"] = stats.get("retries", 0) + 1
-        time.sleep(delay)
+            raise RuntimeError(f"{what} after {MAX_TRIES} tries") from err
+        stats.inc("retries")
+        wait = parse_retry_after(headers)
+        time.sleep(delay if wait is None else wait)
         delay *= 2
     raise AssertionError("unreachable")
 
@@ -174,6 +219,7 @@ class SystemOneAdapter:
         return Decision(probs=parse_answer(prompt, answer, self.decimals), refused=False, raw=raw)
 
     def decide(self, prompt: Prompt, draw: int) -> Decision:
+        """Uncached convenience: request, call, parse. Runs go through `cached_decide`."""
         return self.parse(prompt, self.call(self.request(prompt)))
 
     def close(self) -> None:
@@ -181,18 +227,23 @@ class SystemOneAdapter:
 
 
 def cached_decide(adapter: Adapter, prompt: Prompt, draw: int, cache: ResponseCache) -> Decision:
-    """Return the cached Decision for (adapter.name, adapter.version, prompt_hash, draw), calling
-    the adapter only on a miss. Single-writer: call this from the cache owner's thread only.
-    VersionDrift and BadDistribution propagate before anything is cached."""
+    """Return the Decision for (adapter.name, adapter.version, prompt_hash, draw).
+
+    Hit: parse the cached raw response. Miss: build the request, call the model, cache the raw
+    response with its request and params, then parse. VersionDrift (raised by `call`) means
+    nothing is cached. BadDistribution (raised by `parse`) propagates AFTER the raw response is
+    cached, so the malformed answer is kept as evidence and is never re-queried; every later
+    call re-raises it from the cache. Single-writer: call this from the cache owner's thread."""
     key = (adapter.name, adapter.version, prompt.prompt_hash, draw)
     hit = cache.get(*key)
     if hit is not None:
         return adapter.parse(prompt, hit)
-    decision = adapter.decide(prompt, draw)
+    req = adapter.request(prompt)
+    raw = adapter.call(req)
     params = {"model": adapter.name, "version": adapter.version, "draw": draw, **adapter.params}
     try:
-        cache.put(*key, request=adapter.request(prompt), response=decision.raw, params=params,
+        cache.put(*key, request=req, response=raw, params=params,
                   hardware=getattr(adapter, "hardware", None))
     except CacheConflict:
-        return adapter.parse(prompt, cache.get(*key))
-    return decision
+        raw = cache.get(*key)
+    return adapter.parse(prompt, raw)

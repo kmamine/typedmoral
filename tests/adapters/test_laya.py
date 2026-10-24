@@ -96,8 +96,9 @@ class FakeOpenJev:
 
     config = {"max_state_tokens": 256}
 
-    def __init__(self):
+    def __init__(self, choice_probs=(0.3, 0.7)):
         self.calls = []
+        self.choice_probs = list(choice_probs)
 
     def n_state_tokens(self, state):
         return len(state.split())
@@ -108,7 +109,7 @@ class FakeOpenJev:
         if q["type"] == "noul":
             return [{"noul": 0.8}]
         opts = q["options"]
-        ps = [0.05, 0.1, 0.2, 0.4, 0.25] if q["type"] == "score" else [0.3, 0.7]
+        ps = [0.05, 0.1, 0.2, 0.4, 0.25] if q["type"] == "score" else self.choice_probs
         key = "score" if q["type"] == "score" else "choice"
         return [{key: 0, "probabilities": dict(zip(opts, ps)), "confidence": 0.7}]
 
@@ -125,6 +126,44 @@ def test_openjev_maps_options_back_to_labels():
     assert fake.calls[2][0]["options"] == LEVELS
     assert d3.probs == pytest.approx({"1": 0.05, "2": 0.1, "3": 0.2, "4": 0.4, "5": 0.25})
     assert d1.raw["input_truncated"] is False
+
+
+def _real_f1_prompts():
+    from typedmoral.render import render_prompts
+    from typedmoral.schema import read_items
+
+    items = read_items("data/processed/typedmoral_v0.1.jsonl")
+    item = next(i for i in items if i.source == "moralexceptqa")
+    return [p for p in render_prompts(item, ["V0", "V1", "V2"]) if p.format == "F1"]
+
+
+@pytest.mark.parametrize("variant", ["V0", "V1", "V2"])
+@pytest.mark.parametrize("model", ["jev", "laya", "openjev"])
+def test_real_item_f1_lands_on_canonical_ids(variant, model):
+    """A real rendered item: V1 reverses the option order and V2 uses neutral labels. Each fake
+    model answers in its own native shape, in the order it was shown the options; the
+    probabilities must come back on the right canonical option ids."""
+    from typedmoral.adapters.jev import JevAdapter
+
+    (p,) = [q for q in _real_f1_prompts() if q.variant == variant]
+    want = dict(zip(sorted(set(p.label_to_option.values())), (0.2, 0.8)))
+    shown = list(p.question["criteria"])  # labels in display order
+    in_order = [want[p.label_to_option[label]] for label in shown]
+    if model == "jev":
+        raw = {"model": "jev-1.13.0", "answers": {"decision": {
+            "type": "choice", "choice": shown[0], "confidence": 0.0,
+            "probabilities": dict(zip(shown, in_order))}}, "usage": {}}
+        adapter = JevAdapter(transport=lambda req: raw)
+    elif model == "laya":
+        adapter = laya_with(FakeLaya(False, probs=tuple(in_order)))
+    else:
+        fake = FakeOpenJev(choice_probs=in_order)
+        adapter = OpenJevAdapter(revision="r1", model=fake)
+    d = adapter.decide(p, 0)
+    assert d.probs == pytest.approx(want)
+    if model == "openjev":
+        sent = fake.calls[0][0]["options"]
+        assert sent == [f"{k}: {v}" for k, v in p.question["criteria"].items()]
 
 
 # --- GPU smoke test -------------------------------------------------------------------------
