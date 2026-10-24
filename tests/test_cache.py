@@ -48,7 +48,7 @@ def test_no_secret_in_stored_request(cache):
     "req",
     [
         {"a": {"b": [{"API_Key": "x"}]}},
-        {"a": "Bearer zzz"},
+        {"a": "Bearer abcdefghijklmnopqrstuvwxyz0123"},
         {"a": ["sk-ant12345678"]},
         {"x-api-key": "q"},
     ],
@@ -80,7 +80,7 @@ def test_count_and_iter_rows(cache):
     assert {"model", "version", "prompt_hash", "draw"} <= set(r)
 
 
-@pytest.mark.parametrize("req", [{"a": "token=sk-abcdefgh123"}, {"a": "bearer xyz"}, {"sk-abcdefgh123": 1}])
+@pytest.mark.parametrize("req", [{"a": "token=sk-abcdefgh123"}, {"a": "bearer abcdefghijklmnopqrstuvwxyz0123"}, {"sk-abcdefgh123": 1}])
 def test_embedded_and_key_secrets_rejected(cache, req):
     with pytest.raises(ValueError):
         cache.put("m", "v", "h", 0, req, RESP, PARAMS)
@@ -88,7 +88,7 @@ def test_embedded_and_key_secrets_rejected(cache, req):
 
 def test_secret_in_scalar_args_rejected(cache):
     with pytest.raises(ValueError):
-        cache.put("m", "v", "h", 0, REQ, RESP, PARAMS, hardware="Bearer abc")
+        cache.put("m", "v", "h", 0, REQ, RESP, PARAMS, hardware="Bearer abcdefghijklmnopqrstuvwxyz0123")
     with pytest.raises(ValueError):
         cache.put("m", "v", "sk-abcdefgh123", 0, REQ, RESP, PARAMS)
 
@@ -105,3 +105,21 @@ def test_two_instances_conflict(tmp_path):
         a.put("m", "v", "h", 0, REQ, RESP, PARAMS)
         with pytest.raises(CacheConflict):
             b.put("m", "v", "h", 0, REQ, RESP, PARAMS)
+
+
+def test_bearer_prose_allowed(cache):
+    cache.put("m", "v", "h", 0, REQ, {"text": "the bearer of bad news"}, PARAMS)
+    assert cache.count() == 1
+
+
+def test_bearer_token_rejected(cache):
+    with pytest.raises(ValueError):
+        cache.put("m", "v", "h", 0, REQ, {"t": "Bearer abcdefghijklmnopqrstuvwxyz0123"}, PARAMS)
+
+
+def test_non_unique_integrity_error_reraises(cache):
+    import sqlite3
+
+    with pytest.raises(sqlite3.IntegrityError) as e:
+        cache.put("m", "v", "h", None, REQ, RESP, PARAMS)
+    assert not isinstance(e.value, CacheConflict)

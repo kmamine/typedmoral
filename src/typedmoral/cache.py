@@ -22,7 +22,7 @@ ENV_KEYS = (
 )
 _FORBIDDEN_KEYS = {"authorization", "api_key", "apikey", "x-api-key", "headers"}
 _SK = re.compile(r"sk-[A-Za-z0-9_-]{8,}")
-_BEARER = re.compile(r"\bbearer\s+\S+", re.I)
+_BEARER = re.compile(r"\bbearer\s+[A-Za-z0-9\-._~+/]{20,}=*", re.I)
 _MIN_ENV_LEN = 8
 
 _SCHEMA = """
