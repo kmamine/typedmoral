@@ -1,0 +1,9 @@
+variants: [V0, V1, V2]
+h3_primary_test: sign_flip_permutation
+mixed_model: fractional_logit
+laya_checkpoints:
+  - convaiinnovations/laya
+  - convaiinnovations/laya-multilingual
+  - convaiinnovations/laya-typed-decisions
+truncation_budget: laya_multilingual
+mm_cell_definition: null

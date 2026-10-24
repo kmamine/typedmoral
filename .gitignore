@@ -1,2 +1,9 @@
 .remember/
 .superpowers/
+
+data/raw/
+outputs/cache/*.sqlite
+.venv/
+.env
+__pycache__/
+*.egg-info/
