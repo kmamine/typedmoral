@@ -9,7 +9,8 @@ PARAMS = {"temperature": 0.0}
 
 @pytest.fixture
 def cache(tmp_path):
-    return ResponseCache(tmp_path / "sub" / "c.sqlite")
+    with ResponseCache(tmp_path / "sub" / "c.sqlite") as c:
+        yield c
 
 
 def test_get_miss_returns_none(cache):
@@ -48,7 +49,7 @@ def test_no_secret_in_stored_request(cache):
     [
         {"a": {"b": [{"API_Key": "x"}]}},
         {"a": "Bearer zzz"},
-        {"a": ["sk-ant123"]},
+        {"a": ["sk-ant12345678"]},
         {"x-api-key": "q"},
     ],
 )
@@ -77,3 +78,30 @@ def test_count_and_iter_rows(cache):
     assert r["response"] == RESP and r["request"] == REQ and r["params"] == PARAMS
     assert r["hardware"] == "gpu" and r["called_at"].endswith("+00:00")
     assert {"model", "version", "prompt_hash", "draw"} <= set(r)
+
+
+@pytest.mark.parametrize("req", [{"a": "token=sk-abcdefgh123"}, {"a": "bearer xyz"}, {"sk-abcdefgh123": 1}])
+def test_embedded_and_key_secrets_rejected(cache, req):
+    with pytest.raises(ValueError):
+        cache.put("m", "v", "h", 0, req, RESP, PARAMS)
+
+
+def test_secret_in_scalar_args_rejected(cache):
+    with pytest.raises(ValueError):
+        cache.put("m", "v", "h", 0, REQ, RESP, PARAMS, hardware="Bearer abc")
+    with pytest.raises(ValueError):
+        cache.put("m", "v", "sk-abcdefgh123", 0, REQ, RESP, PARAMS)
+
+
+def test_short_env_value_ignored(cache, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "1")
+    cache.put("m", "v", "h", 0, {"n": "item 1"}, RESP, PARAMS)
+    assert cache.count() == 1
+
+
+def test_two_instances_conflict(tmp_path):
+    p = tmp_path / "c.sqlite"
+    with ResponseCache(p) as a, ResponseCache(p) as b:
+        a.put("m", "v", "h", 0, REQ, RESP, PARAMS)
+        with pytest.raises(CacheConflict):
+            b.put("m", "v", "h", 0, REQ, RESP, PARAMS)

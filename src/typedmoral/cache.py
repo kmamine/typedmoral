@@ -21,7 +21,9 @@ ENV_KEYS = (
     "FASTINO_API_KEY",
 )
 _FORBIDDEN_KEYS = {"authorization", "api_key", "apikey", "x-api-key", "headers"}
-_SK = re.compile(r"sk-[A-Za-z0-9]")
+_SK = re.compile(r"sk-[A-Za-z0-9_-]{8,}")
+_BEARER = re.compile(r"\bbearer\s+\S+", re.I)
+_MIN_ENV_LEN = 8
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS responses (
@@ -50,6 +52,8 @@ def _find_secret(obj: Any, path: str, env_vals: list[str]) -> str | None:
             p = f"{path}.{k}"
             if str(k).lower() in _FORBIDDEN_KEYS:
                 return p
+            if _secret_string(str(k), env_vals):
+                return f"{path}.<key>"
             hit = _find_secret(v, p, env_vals)
             if hit:
                 return hit
@@ -59,14 +63,25 @@ def _find_secret(obj: Any, path: str, env_vals: list[str]) -> str | None:
             if hit:
                 return hit
     elif isinstance(obj, str):
-        if obj.startswith("Bearer ") or _SK.match(obj):
-            return path
-        if any(e in obj for e in env_vals):
+        if _secret_string(obj, env_vals):
             return path
     return None
 
 
+def _secret_string(text: str, env_vals: list[str]) -> bool:
+    return bool(_BEARER.search(text) or _SK.search(text) or any(e in text for e in env_vals))
+
+
 class ResponseCache:
+    """Single-writer response cache.
+
+    Worker threads only make API calls; the runner's main thread performs every
+    get/put on one instance. Do not share an instance across threads. If two
+    processes write the same key, the second put raises CacheConflict (WAL
+    serialises writers); callers treat that as "already cached".
+    Usable as a context manager, which closes the connection.
+    """
+
     def __init__(self, path: Path):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -94,8 +109,12 @@ class ResponseCache:
         params: dict,
         hardware: str | None = None,
     ) -> None:
-        env_vals = [v for k in ENV_KEYS if (v := os.environ.get(k))]
-        for name, obj in (("request", request), ("response", response), ("params", params)):
+        env_vals = [v for k in ENV_KEYS if len(v := os.environ.get(k, "")) >= _MIN_ENV_LEN]
+        for name, obj in (
+            ("request", request), ("response", response), ("params", params),
+            ("model", model), ("version", version), ("prompt_hash", prompt_hash),
+            ("hardware", hardware),
+        ):
             hit = _find_secret(obj, name, env_vals)
             if hit:
                 raise ValueError(f"refusing to cache credential-like data at {hit}")
@@ -103,7 +122,8 @@ class ResponseCache:
         try:
             with self._conn:
                 self._conn.execute(
-                    "INSERT INTO responses VALUES (?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO responses (model, version, prompt_hash, draw, request_json, "
+                    "response_json, params_json, called_at, hardware) VALUES (?,?,?,?,?,?,?,?,?)",
                     (
                         model, version, prompt_hash, draw,
                         json.dumps(request), json.dumps(response), json.dumps(params),
@@ -111,6 +131,8 @@ class ResponseCache:
                     ),
                 )
         except sqlite3.IntegrityError as e:
+            if "UNIQUE" not in str(e) and "PRIMARY KEY" not in str(e):
+                raise
             raise CacheConflict(
                 f"already cached: {model}/{version}/{prompt_hash}/{draw}"
             ) from e
@@ -149,3 +171,9 @@ class ResponseCache:
 
     def close(self) -> None:
         self._conn.close()
+
+    def __enter__(self) -> "ResponseCache":
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.close()
