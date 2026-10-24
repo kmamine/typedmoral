@@ -8,3 +8,4 @@ outputs/cache/*.sqlite
 .env
 __pycache__/
 *.egg-info/
+data/processed/*.jsonl
