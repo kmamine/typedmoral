@@ -35,7 +35,7 @@ MAX_LENGTH = int(os.environ.get("MAX_LENGTH", "16384"))
 DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 DTYPE = torch.bfloat16 if DEVICE != "cpu" else torch.float32
 
-SERVER = hashlib.sha256(open(__file__, "rb").read()).hexdigest()[:12]
+SERVER = hashlib.sha256(open(__file__, "rb").read().replace(b"\r\n", b"\n")).hexdigest()[:12]  # EOL-independent
 LOCAL_DIR = snapshot_download(MODEL_ID, revision=REVISION, allow_patterns=["*.json", "*.safetensors"])
 model = GLiClassModel.from_pretrained(LOCAL_DIR, torch_dtype=DTYPE).to(DEVICE).eval()
 pipe = ZeroShotClassificationPipeline(model, LOCAL_DIR, max_length=10**9, classification_type="single-label",

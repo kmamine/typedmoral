@@ -29,8 +29,9 @@ GLICLASS_SERVER = Path(__file__).resolve().parents[3] / "scripts" / "gliclass_sy
 
 
 def server_tag(path: Path = GLICLASS_SERVER) -> str:
-    """First 12 hex digits of the SHA-256 of a server script (the server reports the same)."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    """First 12 hex digits of the SHA-256 of a server script with CRLF read as LF, so a
+    checkout's line endings do not change it (the server reports the same value)."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
 
 
 def load_local_adapter(key: str, device: str = "cuda", gliclass_url: str | None = None):

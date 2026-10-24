@@ -453,3 +453,12 @@ def test_jev_sdk_connection_error_is_retried(monkeypatch):
     adapter = JevAdapter(http_transport=httpx2.MockTransport(handler))
     assert adapter.decide(make_prompt("F2"), 0).probs == pytest.approx({"yes": 0.62, "no": 0.38})
     assert sleeps == [1.0] and adapter.stats["transient_errors"] == 1
+
+
+def test_server_tag_ignores_line_endings(tmp_path):
+    from typedmoral.adapters import GLICLASS_SERVER, server_tag
+
+    lf = GLICLASS_SERVER.read_bytes().replace(b"\r\n", b"\n")
+    (tmp_path / "lf.py").write_bytes(lf)
+    (tmp_path / "crlf.py").write_bytes(lf.replace(b"\n", b"\r\n"))
+    assert server_tag(tmp_path / "lf.py") == server_tag(tmp_path / "crlf.py") == server_tag()
