@@ -68,3 +68,36 @@ def test_cell_ids_are_stable_and_distinct():
     b = aggregate_cells(paired, "exact", min_n=1)
     assert a["cell_id"].n_unique() == a.height
     assert a.sort("cell_id")["cell_id"].to_list() == b.sort("cell_id")["cell_id"].to_list()
+
+
+def test_exact_cells_carry_modal_scenario_type_not_in_key():
+    assert "ScenarioType" not in cell_key_columns("exact")
+    cells = aggregate_cells(_paired().lazy(), "exact", min_n=1)
+    assert "ScenarioType" in cells.columns
+    assert cells["ScenarioType"].null_count() == 0
+    two = cells.filter(pl.col("n") == 2).row(0, named=True)
+    assert two["ScenarioType"] == "Utilitarian"
+
+
+def test_exact_scenario_type_is_the_mode():
+    base = _paired().filter(pl.col("ResponseID") == "p2stay")
+    rand = pl.concat([base] * 3).with_columns(
+        pl.lit("Random").alias("ScenarioType"), pl.lit("Random").alias("ScenarioTypeStrict")
+    )
+    cells = aggregate_cells(pl.concat([_paired(), rand]).lazy(), "exact", min_n=5)
+    assert cells.height == 1
+    row = cells.row(0, named=True)
+    assert (row["n"], row["ScenarioType"]) == (5, "Random")
+
+
+def test_build_cells_end_to_end(tmp_path):
+    from typedmoral.ingest.moral_machine import build_cells
+    from typedmoral.schema import read_items
+
+    out = build_cells(FIXTURE, buckets=2, min_n=1, sample_n=3, out_dir=tmp_path)
+    assert out["cells_n_ge_min"] == 3 and out["items"] == 3
+    cells = pl.read_parquet(tmp_path / "mm_cells_exact.parquet")
+    assert cells.equals(aggregate_cells(_paired().lazy(), "exact", min_n=1))
+    items = read_items(tmp_path / "mm_items.jsonl")
+    assert {it.source_id for it in items} == set(cells["cell_id"])
+    assert sum(out["tag_confidence"].values()) == 3

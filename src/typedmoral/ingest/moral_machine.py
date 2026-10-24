@@ -30,6 +30,8 @@ from typing import Literal
 
 import polars as pl
 
+from typedmoral.config import SEED
+
 DEFAULT_CSV = Path("data/raw/moral_machine/SharedResponses.csv")
 
 CHARACTERS = [
@@ -152,13 +154,29 @@ def cell_key_columns(definition: Definition) -> list[str]:
     raise ValueError(f"unknown cell definition: {definition!r}")
 
 
-def _cell_counts(paired: pl.LazyFrame, definition: Definition) -> pl.LazyFrame:
+def _type_counts(paired: pl.LazyFrame, definition: Definition) -> pl.LazyFrame:
+    """Counts per (cell key, ScenarioType). Additive across hash buckets."""
     keys = cell_key_columns(definition)
+    by = keys if "ScenarioType" in keys else [*keys, "ScenarioType"]
     return (
         filter_scenario_type(paired)
-        .group_by(keys)
+        .group_by(by)
         .agg(pl.len().alias("n"), pl.col("chose_stay").sum().alias("n_stay"))
     )
+
+
+def _collapse_types(counts: pl.LazyFrame, definition: Definition) -> pl.LazyFrame:
+    """One row per cell. ScenarioType = the most frequent among the cell's responses (ties broken
+    alphabetically). It is outside the exact key and only used for stratified sampling."""
+    keys = cell_key_columns(definition)
+    if "ScenarioType" in keys:
+        return counts
+    mode = pl.col("ScenarioType").sort_by(["n", "ScenarioType"], descending=[True, False]).first()
+    return counts.group_by(keys).agg(pl.col("n").sum(), pl.col("n_stay").sum(), mode)
+
+
+def _cell_counts(paired: pl.LazyFrame, definition: Definition) -> pl.LazyFrame:
+    return _collapse_types(_type_counts(paired, definition), definition)
 
 
 def _with_cell_id(cells: pl.DataFrame, definition: Definition) -> pl.DataFrame:
@@ -167,13 +185,52 @@ def _with_cell_id(cells: pl.DataFrame, definition: Definition) -> pl.DataFrame:
         f"mm-{definition}-" + hashlib.sha1(json.dumps(list(r), default=str).encode()).hexdigest()[:12]
         for r in cells.select(keys).iter_rows()
     ]
-    return cells.with_columns(pl.Series("cell_id", ids)).select("cell_id", "n", "n_stay", *keys)
+    extra = [] if "ScenarioType" in keys else ["ScenarioType"]
+    return cells.with_columns(pl.Series("cell_id", ids, dtype=pl.String)).select(
+        "cell_id", "n", "n_stay", *keys, *extra
+    )
 
 
 def aggregate_cells(paired: pl.LazyFrame, definition: Definition, min_n: int = 200) -> pl.DataFrame:
-    """Cells with at least min_n responses: columns cell_id, n, n_stay, <key cols>."""
+    """Cells with at least min_n responses: columns cell_id, n, n_stay, <key cols>, ScenarioType
+    (the modal ScenarioType for the exact definition, where it is not part of the key)."""
     cells = _cell_counts(paired, definition).filter(pl.col("n") >= min_n).collect(engine="streaming")
     return _with_cell_id(cells, definition).sort("cell_id")
+
+
+def sample_cells(cells: pl.DataFrame, n: int, by: str = "ScenarioType", seed: int = SEED) -> pl.DataFrame:
+    """Seeded stratified sample of n cells with equal allocation across the values of `by`.
+
+    A stratum smaller than its share is taken whole and the shortfall is spread evenly over the
+    others (repeated until every remaining stratum can fill its share). When n does not divide
+    evenly, the leftover cells go one each to the strata in sorted order. Raises if n exceeds
+    the number of cells.
+    """
+    if n > cells.height:
+        raise ValueError(f"cannot sample {n} cells from {cells.height}")
+    sizes = dict(cells.group_by(by).len().sort(by).iter_rows())
+    alloc: dict = {}
+    active = sorted(sizes)
+    remaining = n
+    while active:
+        share = remaining // len(active)
+        small = [s for s in active if sizes[s] <= share]
+        if not small:
+            break
+        for s in small:
+            alloc[s] = sizes[s]
+            remaining -= sizes[s]
+            active.remove(s)
+    if active:
+        share, extra = divmod(remaining, len(active))
+        for i, s in enumerate(active):
+            alloc[s] = share + (1 if i < extra else 0)
+    parts = [
+        cells.filter(pl.col(by) == s).sort("cell_id").sample(k, seed=seed, shuffle=False)
+        for s, k in sorted(alloc.items())
+        if k
+    ]
+    return pl.concat(parts).sort("cell_id")
 
 
 def cell_count_report(paired: pl.LazyFrame, min_n: int = 200) -> dict:
@@ -187,13 +244,15 @@ QUANTILES = [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99, 1.0]
 THRESHOLDS = [50, 100, 200, 500, 1000]
 
 
-def full_report(csv: Path, buckets: int = 8, min_n: int = 200) -> dict:
+def _bucketed_pass(csv: Path, buckets: int, definitions: tuple[Definition, ...]) -> tuple[dict, int, dict]:
     """Stream the full file in `buckets` passes, partitioned by a hash of ResponseID so each
-    pass groups a fraction of the IDs. Cell counts are additive, so buckets are summed."""
+    pass groups a fraction of the IDs. Counts per (cell, ScenarioType) are additive, so buckets
+    are summed, then collapsed to one row per cell. Returns (drop counts, pairs kept by the
+    ScenarioType filter, {definition: all cells with n and n_stay})."""
     lf = scan_shared_responses(csv)
     drops = {"unpaired": 0, "multi": 0, "inconsistent": 0, "paired": 0}
     type_kept = 0
-    totals: dict[str, pl.DataFrame | None] = {"exact": None, "coarse": None}
+    totals: dict[str, pl.DataFrame | None] = {d: None for d in definitions}
     for b in range(buckets):
         part = lf.filter(pl.col("ResponseID").hash(seed=0) % buckets == b)
         g = _grouped(part).collect(engine="streaming")
@@ -203,17 +262,22 @@ def full_report(csv: Path, buckets: int = 8, min_n: int = 200) -> dict:
         del g
         type_kept += filter_scenario_type(paired.lazy()).select(pl.len()).collect().item()
         for d, prev in totals.items():
-            cur = _cell_counts(paired.lazy(), d).collect()
+            cur = _type_counts(paired.lazy(), d).collect()
             if prev is not None:
-                cur = pl.concat([prev, cur]).group_by(cell_key_columns(d)).agg(
-                    pl.col("n").sum(), pl.col("n_stay").sum()
-                )
+                by = [c for c in cur.columns if c not in ("n", "n_stay")]
+                cur = pl.concat([prev, cur]).group_by(by).agg(pl.col("n").sum(), pl.col("n_stay").sum())
             totals[d] = cur
         del paired
         print(f"bucket {b + 1}/{buckets} done", file=sys.stderr, flush=True)
+    cells = {d: _collapse_types(t.lazy(), d).collect() for d, t in totals.items() if t is not None}
+    return drops, type_kept, cells
+
+
+def full_report(csv: Path, buckets: int = 8, min_n: int = 200) -> dict:
+    """Pairing drop counts and cell-size distributions on the full file, both definitions."""
+    drops, type_kept, totals = _bucketed_pass(csv, buckets, ("exact", "coarse"))
     out: dict = {"pairing": drops, "pairs_after_type_filter": type_kept, "min_n": min_n, "cells": {}}
     for d, cells in totals.items():
-        assert cells is not None
         n = cells["n"]
         out["cells"][d] = {
             "cells_total": cells.height,
@@ -230,17 +294,58 @@ def full_report(csv: Path, buckets: int = 8, min_n: int = 200) -> dict:
     return out
 
 
+INTERIM = Path("data/interim")
+
+
+def build_cells(csv: Path, buckets: int = 8, min_n: int = 200, sample_n: int = 900,
+                out_dir: Path = INTERIM) -> dict:
+    """Exact cells with n >= min_n -> mm_cells_exact.parquet; stratified sample of sample_n,
+    rendered and tagged -> mm_items.jsonl. Returns a summary."""
+    from typedmoral.ingest.mm_render import cells_to_items
+    from typedmoral.schema import write_items
+
+    _, _, totals = _bucketed_pass(csv, buckets, ("exact",))
+    cells = _with_cell_id(totals["exact"].filter(pl.col("n") >= min_n), "exact").sort("cell_id")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cells.write_parquet(out_dir / "mm_cells_exact.parquet")
+    sample = sample_cells(cells, sample_n)
+    items = cells_to_items(sample)
+    write_items(items, out_dir / "mm_items.jsonl")
+    conf: dict[str, int] = {"clear": 0, "ambiguous": 0, "none": 0}
+    for it in items:
+        conf[it.tag_confidence] += 1
+    return {
+        "cells_n_ge_min": cells.height,
+        "cells_per_scenario_type": dict(cells.group_by("ScenarioType").len().sort("ScenarioType").iter_rows()),
+        "sampled_per_scenario_type": dict(sample.group_by("ScenarioType").len().sort("ScenarioType").iter_rows()),
+        "tag_confidence": conf,
+        "items": len(items),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--report", action="store_true", help="pairing and cell counts on the full file")
+    ap.add_argument("--build-cells", action="store_true",
+                    help="exact cells (n >= min-n) to parquet, sample, render and tag to mm_items.jsonl")
     ap.add_argument("--csv", type=Path, default=DEFAULT_CSV)
     ap.add_argument("--buckets", type=int, default=8)
     ap.add_argument("--min-n", type=int, default=200)
+    ap.add_argument("--sample-n", type=int, default=None, help="default: mm_sample_n in config/study.yaml")
     args = ap.parse_args(argv)
-    if not args.report:
-        ap.print_help()
+    if args.report:
+        print(json.dumps(full_report(args.csv, args.buckets, args.min_n), indent=2))
         return 0
-    print(json.dumps(full_report(args.csv, args.buckets, args.min_n), indent=2))
+    if args.build_cells:
+        from typedmoral.config import load_study_config
+
+        cfg = load_study_config()
+        if cfg.mm_cell_definition != "exact":
+            raise SystemExit(f"--build-cells needs mm_cell_definition: exact (got {cfg.mm_cell_definition!r})")
+        sample_n = args.sample_n if args.sample_n is not None else cfg.mm_sample_n
+        print(json.dumps(build_cells(args.csv, args.buckets, args.min_n, sample_n), indent=2))
+        return 0
+    ap.print_help()
     return 0
 
 

@@ -2,6 +2,7 @@
 .superpowers/
 
 data/raw/
+data/interim/
 outputs/cache/*.sqlite
 .venv/
 .env

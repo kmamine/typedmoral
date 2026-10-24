@@ -69,4 +69,5 @@ def test_seed_and_study_config():
     assert cfg.mixed_model == "fractional_logit"
     assert cfg.laya_checkpoints[-1] == "convaiinnovations/laya-typed-decisions"
     assert cfg.truncation_budget == "laya_multilingual"
-    assert cfg.mm_cell_definition is None
+    assert cfg.mm_cell_definition == "exact"
+    assert cfg.mm_sample_n == 900
