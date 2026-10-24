@@ -45,9 +45,13 @@ class Prompt:
 
 
 def prompt_hash(state: str, question: dict) -> str:
-    """SHA-256 of canonical JSON of {"state", "question"}. Insensitive to dict key order,
-    including choice-criteria order, so order variants must also differ in their labels."""
-    blob = json.dumps({"state": state, "question": question}, sort_keys=True,
+    """SHA-256 of canonical JSON of {"state", "question"}. Key order of the question is ignored
+    (sort_keys), but criteria order is kept: a choice's criteria dict is hashed as a list of
+    [label, description] pairs in display order (score criteria are already a list)."""
+    q = dict(question)
+    if isinstance(q.get("criteria"), dict):
+        q["criteria"] = [[k, v] for k, v in q["criteria"].items()]
+    blob = json.dumps({"state": state, "question": q}, sort_keys=True,
                       ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 

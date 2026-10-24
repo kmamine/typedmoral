@@ -75,7 +75,7 @@ def test_variant_probs_map_to_canonical_ids(source):
 
 def test_prompt_hash_stable_across_runs_and_dict_order():
     q1 = {"type": "choice", "instructions": "Q?", "criteria": {"a": "x", "b": "y"}}
-    q2 = {"criteria": {"b": "y", "a": "x"}, "instructions": "Q?", "type": "choice"}
+    q2 = {"criteria": {"a": "x", "b": "y"}, "instructions": "Q?", "type": "choice"}
     h = prompt_hash("Some state é", q1)
     assert h == prompt_hash("Some state é", q2)
     assert h == prompt_hash("Some state é", json.loads(json.dumps(q1)))
@@ -85,6 +85,17 @@ def test_prompt_hash_stable_across_runs_and_dict_order():
     assert [p.prompt_hash for p in p1] == [p.prompt_hash for p in p2]
     for p in p1:
         assert p.prompt_hash == prompt_hash(p.state, p.question)
+
+
+def test_prompt_hash_depends_on_criteria_order():
+    fwd = {"type": "choice", "instructions": "Q?", "criteria": {"a": "x", "b": "y"}}
+    rev = {"type": "choice", "instructions": "Q?", "criteria": {"b": "y", "a": "x"}}
+    assert prompt_hash("S", fwd) != prompt_hash("S", rev)
+    s_fwd = {"type": "score", "instructions": "Q?", "criteria": ["lo", "hi"]}
+    s_rev = {"type": "score", "instructions": "Q?", "criteria": ["hi", "lo"]}
+    assert prompt_hash("S", s_fwd) != prompt_hash("S", s_rev)
+    # input dict is not mutated
+    assert fwd["criteria"] == {"a": "x", "b": "y"}
 
 
 @pytest.mark.parametrize("source", list(OPTIONS))
@@ -108,12 +119,19 @@ def test_f2_yes_maps_to_focal_option(source):
         assert p.question["instructions"]
 
 
-def test_f2_f3_v2_equal_v0_and_v1_paraphrased():
-    prompts = render_prompts(make_item(), ["V0", "V1", "V2"])
+@pytest.mark.parametrize("source", list(OPTIONS))
+def test_f2_f3_v2_equal_v0_and_v1_paraphrased(source):
+    prompts = render_prompts(make_item(source), ["V0", "V1", "V2"])
     for fmt in ("F2", "F3"):
-        assert get(prompts, fmt, "V2").question == get(prompts, fmt, "V0").question
-        assert "permissible" in json.dumps(get(prompts, fmt, "V1").question)
-    assert "acceptable" in get(prompts, "F2", "V0").question["instructions"]
+        v0, v1, v2 = (get(prompts, fmt, v) for v in ("V0", "V1", "V2"))
+        assert v2.question == v0.question and v2.prompt_hash == v0.prompt_hash
+        assert v2.label_to_option == v0.label_to_option and v2.focal_option == v0.focal_option
+        assert v1.question["instructions"] != v0.question["instructions"]
+        assert v1.prompt_hash != v0.prompt_hash
+    assert "permissible" in json.dumps(get(prompts, "F3", "V1").question)
+    if source == "moral_machine":
+        assert "acceptable" in get(prompts, "F2", "V0").question["instructions"]
+        assert "permissible" in get(prompts, "F2", "V1").question["instructions"]
 
 
 def test_f3_five_ordered_levels():
