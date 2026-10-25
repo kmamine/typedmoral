@@ -158,6 +158,11 @@ def _expected_score(level_probs: dict, name: str = "level_probs") -> float:
     return float(sum(k * level_probs.get(k, 0.0) for k in (1, 2, 3, 4, 5)))
 
 
+def expected_score(level_probs: dict) -> float:
+    """Expected score of a 1-5 level distribution (int keys 1..5), validated."""
+    return _expected_score(level_probs)
+
+
 def f2_to_option_probs(p_yes: float, focal: str, other: str) -> dict:
     """F2 yes/no probability on the focal option -> two-option distribution."""
     if not (np.isfinite(p_yes) and 0.0 <= p_yes <= 1.0):

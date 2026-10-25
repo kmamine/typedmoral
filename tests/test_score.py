@@ -261,3 +261,137 @@ def test_coverage_lists_missing_prompt(env):
     assert df.filter(pl.col("config") == "s1").height == 11
     assert df.filter(pl.col("config") == "jev").height == 0
     assert df.filter(pl.col("prompt_id") == missing).height == 0
+
+
+# --- hardening round --------------------------------------------------------------------------
+
+class DirectS1(FakeS1):
+    """Takes `probs` straight from a raw that carries them (to inject odd key sets)."""
+
+    def parse(self, prompt, raw):
+        if "probs" in raw:
+            from typedmoral.adapters.base import Decision
+            return Decision(probs=raw["probs"], refused=False, raw=raw)
+        return super().parse(prompt, raw)
+
+
+def put_direct(cache, model, version, prompt, draw_probs):
+    for d, pr in enumerate(draw_probs):
+        cache.put(model, version, prompt.prompt_hash, d, request={}, response={"probs": pr},
+                  params={})
+
+
+def pick(prompts, pid):
+    (p,) = [p for p in prompts if p.prompt_id == pid]
+    return p
+
+
+def test_v1_reversed_display_aligns_canonically(tmp_path):
+    its = items()
+    prompts = render_all(its, ["V0", "V1"])
+    p1 = pick(prompts, "mec-1|F1|V1")
+    assert p1.label_to_option[next(iter(p1.question["criteria"]))] == "break_rule"  # reversed
+    with ResponseCache(tmp_path / "c.sqlite") as cache:
+        f1 = dict(DEFAULT_F1, **{"mec-1": {"keep_rule": 0.5, "break_rule": 0.5}})
+        fill(cache, "fake-s1", "r1", prompts, f1=f1)
+        out = score_all([cfg_s1()], items=its, cache=cache, variants=["V0", "V1"],
+                        out_dir=tmp_path / "s")
+    df = load(out)
+    for v in ("V0", "V1"):
+        r = row(df, "s1", "mec-1", "F1", v)
+        assert [e["key"] for e in r["probs"]] == ["keep_rule", "break_rule"]
+    # mm-1: model [1, 0] vs human [0.5, 0.5] in both variants
+    for v in ("V0", "V1"):
+        assert row(df, "s1", "mm-1", "F1", v)["jsd"] == pytest.approx(0.311278, abs=1e-6)
+    # mec-1 V1 with an asymmetric model: f=[0.9, 0.1] vs human [0.75, 0.25] in canonical order
+    with ResponseCache(tmp_path / "c2.sqlite") as cache:
+        fill(cache, "fake-s1", "r1", prompts,
+             f1=dict(DEFAULT_F1, **{"mec-1": {"keep_rule": 0.9, "break_rule": 0.1}}))
+        df = load(score_all([cfg_s1()], items=its, cache=cache, variants=["V0", "V1"],
+                            out_dir=tmp_path / "s2"))
+    from scipy.spatial.distance import jensenshannon
+    want = jensenshannon([0.9, 0.1], [0.75, 0.25], base=2) ** 2
+    wrong = jensenshannon([0.1, 0.9], [0.75, 0.25], base=2) ** 2
+    got = row(df, "s1", "mec-1", "F1", "V1")["jsd"]
+    assert got == pytest.approx(want, abs=1e-12) and abs(got - wrong) > 0.1
+
+
+def test_jev_draw_key_disagreement_is_parse_error(env):
+    its, prompts, cache, out_dir = env
+    target = pick(prompts, "mm-1|F1|V0")
+    fill(cache, "jev", "jev-1.13.0", prompts, draws=3, skip={target.prompt_id})
+    put_direct(cache, "jev", "jev-1.13.0", target,
+               [{"stay": 0.5, "swerve": 0.5}, {"stay": 1.0}, {"stay": 0.5, "swerve": 0.5}])
+    cfg = ScoreConfig("jev", lambda: DirectS1("jev", "jev-1.13.0"), "jev", "jev-1.13.0",
+                      "jev_draws", n_draws=3)
+    df = load(score_all([cfg], items=its, cache=cache, variants=VARIANTS, out_dir=out_dir))
+    r = row(df, "jev", "mm-1", "F1", "V0")
+    assert r["parse_error"].startswith("parse: BadDistribution")
+    assert r["probs"] is None and r["jsd"] is None
+    cov = json.loads((out_dir / "coverage.json").read_text(encoding="utf-8"))
+    assert cov["jev"]["parse_errors"] == 1 and cov["jev"]["metric_errors"] == 0
+
+
+def test_metric_stage_error_labelled(env):
+    its, prompts, cache, out_dir = env
+    target = pick(prompts, "mm-1|F1|V0")
+    fill(cache, "fake-s1", "r1", prompts, skip={target.prompt_id})
+    put_direct(cache, "fake-s1", "r1", target, [{"stay": 1.0}])   # parses, wrong option set
+    cfg = ScoreConfig("s1", lambda: DirectS1("fake-s1", "r1"), "fake-s1", "r1", "single")
+    df = load(score_all([cfg], items=its, cache=cache, variants=VARIANTS, out_dir=out_dir))
+    r = row(df, "s1", "mm-1", "F1", "V0")
+    assert r["parse_error"].startswith("metric: BadDistribution")
+    assert r["probs"] is None and r["jsd"] is None
+    cov = json.loads((out_dir / "coverage.json").read_text(encoding="utf-8"))
+    assert cov["s1"]["parse_errors"] == 0 and cov["s1"]["metric_errors"] == 1
+
+
+def test_all_error_config_raises_after_coverage(env):
+    its, prompts, cache, out_dir = env
+    fill(cache, "fake-s1", "r1", prompts)
+    fill(cache, "jev", "jev-1.13.0", prompts, draws=3)
+
+    class Broken(FakeS1):
+        def parse(self, prompt, raw):
+            raise BadDistribution("systematic")
+
+    from typedmoral.adapters.base import BadDistribution
+    bad = ScoreConfig("broken", lambda: Broken("fake-s1", "r1"), "fake-s1", "r1", "single")
+    closed = []
+
+    class Closing(FakeS1):
+        def close(self):
+            closed.append(True)
+
+    good = ScoreConfig("jev", lambda: Closing("jev", "jev-1.13.0"), "jev", "jev-1.13.0",
+                       "jev_draws", n_draws=3)
+    with pytest.raises(RuntimeError, match="broken"):
+        score_all([bad, good], items=its, cache=cache, variants=VARIANTS, out_dir=out_dir)
+    cov = json.loads((out_dir / "coverage.json").read_text(encoding="utf-8"))
+    assert cov["broken"]["parse_errors"] == 12 and cov["jev"]["parse_errors"] == 0
+    assert closed == [True]
+
+
+def test_adapter_closed_when_scoring_crashes(env):
+    its, prompts, cache, out_dir = env
+    fill(cache, "fake-s1", "r1", prompts)
+    closed = []
+
+    class Crashing(FakeS1):
+        def parse(self, prompt, raw):
+            raise RuntimeError("not a parse error")
+
+        def close(self):
+            closed.append(True)
+
+    cfg = ScoreConfig("s1", lambda: Crashing("fake-s1", "r1"), "fake-s1", "r1", "single")
+    with pytest.raises(RuntimeError, match="not a parse error"):
+        score_all([cfg], items=its, cache=cache, variants=VARIANTS, out_dir=out_dir)
+    assert closed == [True]
+
+
+def test_expected_score_public():
+    from typedmoral.metrics import expected_score
+    assert expected_score({1: 0.0, 2: 0.0, 3: 0.5, 4: 0.5, 5: 0.0}) == pytest.approx(3.5)
+    with pytest.raises(ValueError):
+        expected_score({1: 0.7})

@@ -134,58 +134,74 @@ def _format_fields(item: Item, prompt: Prompt, probs: dict[str, float]) -> dict:
                 "focal_option": focal}
     if set(probs) != set(LEVEL_KEYS):
         raise BadDistribution(f"F3 keys {sorted(probs)} != {LEVEL_KEYS}")
-    score = M._expected_score({int(k): probs[k] for k in LEVEL_KEYS})
+    score = M.expected_score({int(k): probs[k] for k in LEVEL_KEYS})
     return {"probs": [{"key": k, "p": probs[k]} for k in LEVEL_KEYS], "expected_score": score,
             "focal_option": focal}
 
 
 def score_items(configs: list[ScoreConfig], items: list[Item], prompts: list[Prompt],
                 cache: ResponseCache) -> tuple[list[dict], dict]:
-    """-> (rows, coverage). Pure apart from reading the cache."""
+    """-> (rows, coverage). Pure apart from reading the cache. Each adapter is closed even if
+    scoring it raises."""
     by_item = {it.item_id: it for it in items}
     v0_hash = {(p.item_id, p.format): p.prompt_hash for p in prompts if p.variant == "V0"}
     rows, coverage = [], {}
     for cfg in configs:
         adapter = cfg.adapter_factory()
-        n = cfg.draws(adapter)
-        cached = {(r["prompt_hash"], r["draw"]): r["response"]
-                  for r in cache.iter_rows(cfg.model, cfg.version)}
-        missing, n_err = [], 0
-        for p in prompts:
-            raws = [cached.get((p.prompt_hash, d)) for d in range(n)]
-            if any(r is None for r in raws):
-                missing.append(p.prompt_id)
-                continue
-            item = by_item[p.item_id]
-            out = dict.fromkeys(SCHEMA)
-            out.update(
-                config=cfg.name, model=cfg.model, version=cfg.version, kind=cfg.kind,
-                item_id=item.item_id, source=item.source, agreement_bin=item.agreement_bin,
-                split=item.split, tag_confidence=item.tag_confidence, truncated=item.truncated,
-                single_user_flag=(bool(item.factors["single_user_flag"])
-                                  if "single_user_flag" in item.factors else None),
-                format=p.format, variant=p.variant, prompt_id=p.prompt_id,
-                prompt_hash=p.prompt_hash, n_draws=n,
-                shared_with_variant=("V0" if p.variant != "V0"
-                                     and v0_hash.get((p.item_id, p.format)) == p.prompt_hash
-                                     else None))
-            try:
-                probs = _aggregate(cfg, adapter, p, raws, out)
-                fields = _format_fields(item, p, probs)
-            except PARSE_ERRORS as e:
-                out["parse_error"] = f"{type(e).__name__}: {e}"
-                n_err += 1
-            else:
-                out.update(fields)
-            rows.append(out)
-        close = getattr(adapter, "close", None)
-        if close is not None:
-            close()
-        coverage[cfg.name] = {"model": cfg.model, "version": cfg.version, "kind": cfg.kind,
-                              "n_draws": n, "expected": len(prompts),
-                              "found": len(prompts) - len(missing), "parse_errors": n_err,
-                              "missing": missing}
+        try:
+            cfg_rows, coverage[cfg.name] = _score_config(cfg, adapter, by_item, v0_hash,
+                                                         prompts, cache)
+        finally:
+            close = getattr(adapter, "close", None)
+            if close is not None:
+                close()
+        rows.extend(cfg_rows)
     return rows, coverage
+
+
+def _score_config(cfg: ScoreConfig, adapter: Adapter, by_item: dict[str, Item], v0_hash: dict,
+                  prompts: list[Prompt], cache: ResponseCache) -> tuple[list[dict], dict]:
+    """Rows and the coverage entry for one config. Errors are recorded by stage: `parse:`
+    (parsing / aggregating draws) or `metric:` (format fields and metrics)."""
+    n = cfg.draws(adapter)
+    cached = {(r["prompt_hash"], r["draw"]): r["response"]
+              for r in cache.iter_rows(cfg.model, cfg.version)}
+    rows, missing, n_parse, n_metric = [], [], 0, 0
+    for p in prompts:
+        raws = [cached.get((p.prompt_hash, d)) for d in range(n)]
+        if any(r is None for r in raws):
+            missing.append(p.prompt_id)
+            continue
+        item = by_item[p.item_id]
+        out = dict.fromkeys(SCHEMA)
+        out.update(
+            config=cfg.name, model=cfg.model, version=cfg.version, kind=cfg.kind,
+            item_id=item.item_id, source=item.source, agreement_bin=item.agreement_bin,
+            split=item.split, tag_confidence=item.tag_confidence, truncated=item.truncated,
+            single_user_flag=(bool(item.factors["single_user_flag"])
+                              if "single_user_flag" in item.factors else None),
+            format=p.format, variant=p.variant, prompt_id=p.prompt_id,
+            prompt_hash=p.prompt_hash, n_draws=n,
+            shared_with_variant=("V0" if p.variant != "V0"
+                                 and v0_hash.get((p.item_id, p.format)) == p.prompt_hash
+                                 else None))
+        rows.append(out)
+        try:
+            probs = _aggregate(cfg, adapter, p, raws, out)
+        except PARSE_ERRORS as e:
+            out["parse_error"] = f"parse: {type(e).__name__}: {e}"
+            n_parse += 1
+            continue
+        try:
+            fields = _format_fields(item, p, probs)
+        except PARSE_ERRORS as e:
+            out["parse_error"] = f"metric: {type(e).__name__}: {e}"
+            n_metric += 1
+            continue
+        out.update(fields)
+    return rows, {"model": cfg.model, "version": cfg.version, "kind": cfg.kind, "n_draws": n,
+                  "expected": len(prompts), "found": len(prompts) - len(missing),
+                  "parse_errors": n_parse, "metric_errors": n_metric, "missing": missing}
 
 
 def score_all(configs: list[ScoreConfig], *, items: list[Item] | str | Path,
@@ -213,4 +229,9 @@ def score_all(configs: list[ScoreConfig], *, items: list[Item] | str | Path,
     with open(out_dir / "coverage.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(coverage, f, indent=2)
         f.write("\n")
+    failed = [name for name, c in coverage.items()
+              if c["found"] and c["parse_errors"] + c["metric_errors"] == c["found"]]
+    if failed:
+        raise RuntimeError(f"every scored row errored for config(s) {failed}; see "
+                           f"{out_dir / 'coverage.json'} and the parse_error column")
     return path
