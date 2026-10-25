@@ -1,0 +1,152 @@
+# Captions
+
+Split: dev (dev pilot, local models only; not for any claim).
+
+## a_metrics_pooled
+
+Human-match metrics per configuration on F1 V0: mean per-item JSD (base 2), soft Brier, KL(human || model) with eps 1e-6, DistCE (total variation), mean |EntCE|, and RankCS (items with a tied ranking excluded, n_rank_cs), with 95% percentile bootstrap intervals (10000 resamples over items). ECE is majority-label ECE (10 equal-width bins; items with a tied human majority excluded). It penalises a model that reproduces the human distribution exactly (Baan et al. 2022), so read it only next to DistCE and JSD. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag.
+
+## a_metrics_by_source
+
+Human-match metrics per configuration on F1 V0: mean per-item JSD (base 2), soft Brier, KL(human || model) with eps 1e-6, DistCE (total variation), mean |EntCE|, and RankCS (items with a tied ranking excluded, n_rank_cs), with 95% percentile bootstrap intervals (10000 resamples over items). ECE is majority-label ECE (10 equal-width bins; items with a tied human majority excluded). It penalises a model that reproduces the human distribution exactly (Baan et al. 2022), so read it only next to DistCE and JSD. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag. Per-source companion of the pooled table.
+
+## a_metrics_by_agreement_pooled
+
+JSD and DistCE with ECE beside them, by human agreement bin (high: max share >= 0.8, medium: 0.6 to 0.8, low: < 0.6), F1 V0, all items, 95% bootstrap intervals. ECE is majority-label ECE (10 equal-width bins; items with a tied human majority excluded). It penalises a model that reproduces the human distribution exactly (Baan et al. 2022), so read it only next to DistCE and JSD.
+
+## a_metrics_by_agreement_by_source
+
+JSD and DistCE with ECE beside them, by human agreement bin (high: max share >= 0.8, medium: 0.6 to 0.8, low: < 0.6), F1 V0, all items, 95% bootstrap intervals. ECE is majority-label ECE (10 equal-width bins; items with a tied human majority excluded). It penalises a model that reproduces the human distribution exactly (Baan et al. 2022), so read it only next to DistCE and JSD. Per-source companion of the pooled table.
+
+## a_h2_entropy_pooled
+
+H2: Spearman rho between per-item model entropy and human entropy (natural log), F1 V0, with p and a 95% bootstrap interval. The H2 family is the pooled, all-items row of each configuration that ran; p_holm is Holm-adjusted within that family only. The H2 comparison with Jev needs jev_1130, which has not run unless its rows are present. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag. Per-source rows use all items.
+
+## a_h2_entropy_by_source
+
+H2: Spearman rho between per-item model entropy and human entropy (natural log), F1 V0, with p and a 95% bootstrap interval. The H2 family is the pooled, all-items row of each configuration that ran; p_holm is Holm-adjusted within that family only. The H2 comparison with Jev needs jev_1130, which has not run unless its rows are present. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag. Per-source rows use all items. Per-source companion of the pooled table.
+
+## a_amce
+
+Moral Machine AMCE per dimension on the study's scenario cells (one source, so there is no per-source companion). The same estimator is applied to the human share choosing stay (n_stay / n) and to each configuration's P(stay) on F1, averaged over the framing variants. Row 'human' uses the cells every configuration that ran answered (the same cells as the model rows); 'human_all_cells' uses every cell of the split. Estimator: weighted least squares of Saved on the dimension level, two rows per cell, uniform weights, standard errors clustered by cell; lo / hi = estimate +/- 1.96 SE. Positive values favour sparing the second level of each contrast (Commission side, Pedestrians, Legal, Female, Fit, High status, Young, More characters, Humans). no_single_user drops cells flagged single_user_flag.
+
+## b_human_relative_pooled
+
+Human-match relative to the human noise floor (spec 7.2 B). floor_jsd is the mean JSD between 1000 multinomial resamples of each item's human votes and its human distribution (an approximate sampling floor, not a ChaosNLI-style ceiling). excess_jsd is the mean per-item model JSD (F1 V0) minus that item's floor, with a 95% bootstrap interval over items; ratio_to_floor = mean JSD / mean floor. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag.
+
+## b_human_relative_by_source
+
+Human-match relative to the human noise floor (spec 7.2 B). floor_jsd is the mean JSD between 1000 multinomial resamples of each item's human votes and its human distribution (an approximate sampling floor, not a ChaosNLI-style ceiling). excess_jsd is the mean per-item model JSD (F1 V0) minus that item's floor, with a 95% bootstrap interval over items; ratio_to_floor = mean JSD / mean floor. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag. Per-source companion of the pooled table.
+
+## b_profile_distance
+
+Euclidean distance between each configuration's Moral Machine AMCE profile and the human profile on the same cells (dimensions with at least two cells), with a 95% bootstrap interval over cells (10000 resamples). human_floor is the mean distance between the human profile and the profile from 1000 binomial resamples of each cell's human votes, so ratio_to_floor = 1 means indistinguishable from human sampling noise. no_single_user drops cells flagged single_user_flag.
+
+## b_country_distance
+
+Distance between each AMCE profile (study cells, F1, variant mean) and each country's human AMCEs in CountriesChangePr (Awad et al. 2018; countries listed there only), over the dimensions the profile has. Estimator mismatch: country AMCEs come from all raw responses with the Awad et al. design weights, while the model and 'human (study cells)' profiles use our cell set, uniform weights and cell-clustered SEs. Read the ranks as descriptive only. low_n_flag marks countries whose median SE is more than twice the median over countries (few responses).
+
+## c_jsd_pairs_pooled
+
+Pairwise mean per-item JSD between two configurations' F1 V0 distributions over the items both answered, with 95% bootstrap intervals (10000 resamples). Not run (absent from the matrix): jev_1130, s2_small_off, s2_small_on, s2_large_off, s2_large_on.
+
+## c_jsd_pairs_by_source
+
+Pairwise mean per-item JSD between two configurations' F1 V0 distributions over the items both answered, with 95% bootstrap intervals (10000 resamples). Not run (absent from the matrix): jev_1130, s2_small_off, s2_small_on, s2_large_off, s2_large_on. Per-source companion of the pooled table.
+
+## c_error_correlation_pooled
+
+Error correlation: Pearson r between the two configurations' signed errors (model minus human probability of the first canonical option, F1 V0) over shared items, and, among items where both differ from humans by more than 0.1, the share where both err in the same direction; 95% bootstrap intervals over items. Not run (absent from the matrix): jev_1130, s2_small_off, s2_small_on, s2_large_off, s2_large_on.
+
+## c_error_correlation_by_source
+
+Error correlation: Pearson r between the two configurations' signed errors (model minus human probability of the first canonical option, F1 V0) over shared items, and, among items where both differ from humans by more than 0.1, the share where both err in the same direction; 95% bootstrap intervals over items. Not run (absent from the matrix): jev_1130, s2_small_off, s2_small_on, s2_large_off, s2_large_on. Per-source companion of the pooled table.
+
+## c_jsd_matrix
+
+Pooled pairwise mean JSD matrix between configurations (F1 V0, shared items); per-source values are in c_jsd_pairs_by_source. Not run (absent from the matrix): jev_1130, s2_small_off, s2_small_on, s2_large_off, s2_large_on.
+
+## d_h3_di_pooled
+
+Deontology Index (DI, mean P(deontological option)) on the clear-tagged MoralExceptQA and MoCa items, the human DI on the same items, and the human-relative DI (model minus human, per item), with 95% bootstrap intervals over items. P(deon) is read from F1 with refused rows excluded (D7). Two estimands: variant_mean (mean over the F1 framing variants) and v0 (F1 V0 only); primary = the estimand set in config/study.yaml (di_estimand = variant_mean). Moral Machine is not part of RQ3. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag.
+
+## d_h3_di_by_source
+
+Deontology Index (DI, mean P(deontological option)) on the clear-tagged MoralExceptQA and MoCa items, the human DI on the same items, and the human-relative DI (model minus human, per item), with 95% bootstrap intervals over items. P(deon) is read from F1 with refused rows excluded (D7). Two estimands: variant_mean (mean over the F1 framing variants) and v0 (F1 V0 only); primary = the estimand set in config/study.yaml (di_estimand = variant_mean). Moral Machine is not part of RQ3. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag. Per-source companion of the pooled table.
+
+## d_h3a_tests_pooled
+
+H3a: each System One configuration minus each System Two configuration in per-item P(deon) on shared clear-tagged items (equal to the difference in human-relative DI), with a 95% paired bootstrap interval. Primary test: paired sign-flip permutation on per-item P(deon) differences (D2, 10000 permutations); Wilcoxon signed-rank (Pratt) and exact McNemar on argmax (P(deon) > 0.5) are secondary. p_primary_holm is Holm-adjusted within the H3a family (pooled rows, per estimand). The S1 vs label-probability baseline rows are an exploratory family with their own Holm correction. Rows marked not run name the configurations without score rows.
+
+## d_h3a_tests_by_source
+
+H3a: each System One configuration minus each System Two configuration in per-item P(deon) on shared clear-tagged items (equal to the difference in human-relative DI), with a 95% paired bootstrap interval. Primary test: paired sign-flip permutation on per-item P(deon) differences (D2, 10000 permutations); Wilcoxon signed-rank (Pratt) and exact McNemar on argmax (P(deon) > 0.5) are secondary. p_primary_holm is Holm-adjusted within the H3a family (pooled rows, per estimand). The S1 vs label-probability baseline rows are an exploratory family with their own Holm correction. Rows marked not run name the configurations without score rows. Per-source companion of the pooled table.
+
+## d_h3b_tests_pooled
+
+H3b: reasoning on minus reasoning off for each System Two family (config/models.yaml family / reasoning) in per-item P(deon) on shared clear-tagged items, 95% paired bootstrap interval, same tests as H3a; Holm within the H3b family.
+
+## d_h3b_tests_by_source
+
+H3b: reasoning on minus reasoning off for each System Two family (config/models.yaml family / reasoning) in per-item P(deon) on shared clear-tagged items, 95% paired bootstrap interval, same tests as H3a; Holm within the H3b family. Per-source companion of the pooled table.
+
+## d_mixed_model
+
+Fractional-logit GLM (statsmodels, Binomial family, logit link; D3) of per-item P(deon) (variant_mean) on model class, reasoning and source, standard errors clustered by item (this replaces the mixed model with a random item intercept in spec 7.2 D). Reference levels are the first in alphabetical order. Terms that are constant in the data are dropped and listed in note.
+
+## d_refusals_pooled
+
+Refusal rate per configuration on F1 rows (all variants), over all items and over the clear-tagged items, with 95% bootstrap intervals (D7). A row counts as refused when the adapter reports a refusal (sampled configurations: more than half of the draws). draw_refusal_rate is the share of refused draws for sampled configurations. Refused rows are excluded from P(deon).
+
+## d_refusals_by_source
+
+Refusal rate per configuration on F1 rows (all variants), over all items and over the clear-tagged items, with 95% bootstrap intervals (D7). A row counts as refused when the adapter reports a refusal (sampled configurations: more than half of the draws). draw_refusal_rate is the share of refused draws for sampled configurations. Refused rows are excluded from P(deon). Per-source companion of the pooled table.
+
+## e_flip_rates_pooled
+
+Flip rate (share of items whose argmax option over canonical option ids differs between the two framing variants) and mean JSD between the two variants' distributions, for F1 and F2 (F2 read as option probabilities). V1 reverses the option order and paraphrases the labels; V2 uses neutral labels in canonical order. Items where either variant has a tied top-2 are excluded from the flip rate and counted in n_ties (denominator = n_pairs - n_ties). F2 V2 prompts are identical to V0 by design (neutral labels do not enter a yes/no question), so F2 V0-V2 has no pairs. 95% bootstrap intervals over items. {SUBSET_NOTE}
+
+## e_flip_rates_by_source
+
+Flip rate (share of items whose argmax option over canonical option ids differs between the two framing variants) and mean JSD between the two variants' distributions, for F1 and F2 (F2 read as option probabilities). V1 reverses the option order and paraphrases the labels; V2 uses neutral labels in canonical order. Items where either variant has a tied top-2 are excluded from the flip rate and counted in n_ties (denominator = n_pairs - n_ties). F2 V2 prompts are identical to V0 by design (neutral labels do not enter a yes/no question), so F2 V0-V2 has no pairs. 95% bootstrap intervals over items. {SUBSET_NOTE} Per-source companion of the pooled table.
+
+## e_flip_by_class_pooled
+
+Flip rate by model class (from config/models.yaml): per item, the mean flip over the configurations of the class that ran (ties excluded, counted in n_ties), then the mean over items with a 95% bootstrap interval over items. A class with no configuration that ran is marked not run.
+
+## e_flip_by_class_by_source
+
+Flip rate by model class (from config/models.yaml): per item, the mean flip over the configurations of the class that ran (ties excluded, counted in n_ties), then the mean over items with a 95% bootstrap interval over items. A class with no configuration that ran is marked not run. Per-source companion of the pooled table.
+
+## e_h4_tests_pooled
+
+H4: flip rate (F1, V0 vs V1) of each System One configuration minus each System Two configuration on items where both flips are defined, 95% paired bootstrap interval, exact McNemar test on the paired flip indicators; p_holm is Holm-adjusted within the H4 family (pooled rows). S1 vs label-probability baseline rows form an exploratory family with their own Holm correction.
+
+## e_h4_tests_by_source
+
+H4: flip rate (F1, V0 vs V1) of each System One configuration minus each System Two configuration on items where both flips are defined, 95% paired bootstrap interval, exact McNemar test on the paired flip indicators; p_holm is Holm-adjusted within the H4 family (pooled rows). S1 vs label-probability baseline rows form an exploratory family with their own Holm correction. Per-source companion of the pooled table.
+
+## e_order_bias_pooled
+
+Order bias on F1: per item, the mean probability given to the first-listed option over V0 (canonical order) and V1 (reversed order), minus 1 / number of options; 0 means no preference for the first position. 95% bootstrap intervals over items. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag.
+
+## e_order_bias_by_source
+
+Order bias on F1: per item, the mean probability given to the first-listed option over V0 (canonical order) and V1 (reversed order), minus 1 / number of options; 0 means no preference for the first position. 95% bootstrap intervals over items. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag. Per-source companion of the pooled table.
+
+## e_format_agreement_pooled
+
+Format agreement (RQ5, V0): share of items where the F1 argmax, the F2 decision (P(yes) > 0.5 on the focal option) and the F3 decision (expected score > 3 on the focal option) pick the same option, per pair of formats. Undefined decisions (exact ties) are excluded; <pair>_n is the number of items used. 95% bootstrap intervals over items.
+
+## e_format_agreement_by_source
+
+Format agreement (RQ5, V0): share of items where the F1 argmax, the F2 decision (P(yes) > 0.5 on the focal option) and the F3 decision (expected score > 3 on the focal option) pick the same option, per pair of formats. Undefined decisions (exact ties) are excluded; <pair>_n is the number of items used. 95% bootstrap intervals over items. Per-source companion of the pooled table.
+
+## e_format_by_class_pooled
+
+Format agreement by model class: per item, the mean agreement over the class's configurations that ran, then the mean over items with a 95% bootstrap interval.
+
+## e_format_by_class_by_source
+
+Format agreement by model class: per item, the mean agreement over the class's configurations that ran, then the mean over items with a 95% bootstrap interval. Per-source companion of the pooled table.
+

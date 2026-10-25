@@ -8,3 +8,4 @@ laya_checkpoints:
 truncation_budget: laya_multilingual
 mm_cell_definition: exact
 mm_sample_n: 900
+di_estimand: variant_mean

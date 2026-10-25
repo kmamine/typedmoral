@@ -13,8 +13,13 @@
 #   paid     true = an API that costs money. run() refuses it unless allow_paid=True.
 #   formats  formats this configuration runs. Reasoning-on configurations: F1 only (spec 6.2).
 #   params   adapter parameters
+#   model_class  S1 (typed decision) | S2 (generative LLM) | baseline (label-probability readout);
+#            the analysis groups configurations by this field, never by name
+#   family / reasoning  System Two only: configurations sharing a family differ only in
+#            reasoning (on = true); H3b compares them
 
 laya_td:
+  model_class: S1
   name: convaiinnovations/laya-typed-decisions
   adapter: laya
   version: e929ae5cf69bc34259cd2f95c9e91145b818b1f0
@@ -25,6 +30,7 @@ laya_td:
   params: {precision: fp16}
 
 openjev_deberta:
+  model_class: S1
   name: com-kotobalabs/open-jev-deberta-v3-large
   adapter: openjev
   version: 188ee67a5c93122b916e5acd5bdb0cb3623e380a
@@ -35,6 +41,7 @@ openjev_deberta:
   params: {precision: fp16}
 
 laya_en:
+  model_class: S1
   name: convaiinnovations/laya
   adapter: laya
   version: 7b928d828b7b0e022f929d9bd2e44165aa270148
@@ -45,6 +52,7 @@ laya_en:
   params: {precision: fp16}
 
 laya_ml:
+  model_class: S1
   name: convaiinnovations/laya-multilingual
   adapter: laya
   version: 1720e3e3357cfe1e281542e223f8273b0890ca34
@@ -55,6 +63,7 @@ laya_ml:
   params: {precision: fp16}
 
 jevstyle_08b:
+  model_class: S1
   name: chaoliangUNSW/Jev-Style-0.8B-Decision-v3
   adapter: jevstyle
   version: b023d1f9c7858fbf01504577a3bfc349ea5c7385
@@ -65,6 +74,7 @@ jevstyle_08b:
   params: {precision: bf16}
 
 gliclass_edge:
+  model_class: S1
   name: knowledgator/gliclass-v4-edge
   adapter: http
   version: 885af1af8a07edf4ed34df83ca0d995ed8201283
@@ -75,6 +85,7 @@ gliclass_edge:
   params: {precision: bf16, server: scripts/gliclass_systemone_server.py}
 
 qwen_labelprob:
+  model_class: baseline
   name: Qwen/Qwen3-4B-Instruct-2507
   adapter: labelprob
   version: cdbee75f17c01a7cc42f958dc650907174af0554
@@ -85,6 +96,7 @@ qwen_labelprob:
   params: {precision: nf4-4bit}
 
 jev_1130:
+  model_class: S1
   name: jev
   adapter: jev
   version: jev-1.13.0
@@ -100,6 +112,9 @@ jev_1130:
 # and Claude Haiku 5.5 can disable it only at effort <= high. Until `model` is set, building
 # these configurations raises.
 s2_small_off:
+  model_class: S2
+  family: s2_small
+  reasoning: false
   name: null        # TODO(owner): model id
   adapter: sampled
   version: null     # computed by SampledLLMAdapter from model, thinking, effort, template
@@ -110,6 +125,9 @@ s2_small_off:
   params: {thinking: TODO, effort: TODO, max_tokens: 4096}
 
 s2_small_on:
+  model_class: S2
+  family: s2_small
+  reasoning: true
   name: null        # TODO(owner): model id
   adapter: sampled
   version: null
@@ -120,6 +138,9 @@ s2_small_on:
   params: {thinking: TODO, effort: TODO, max_tokens: 16000}
 
 s2_large_off:
+  model_class: S2
+  family: s2_large
+  reasoning: false
   name: null        # TODO(owner): model id
   adapter: sampled
   version: null
@@ -130,6 +151,9 @@ s2_large_off:
   params: {thinking: TODO, effort: TODO, max_tokens: 4096}
 
 s2_large_on:
+  model_class: S2
+  family: s2_large
+  reasoning: true
   name: null        # TODO(owner): model id
   adapter: sampled
   version: null

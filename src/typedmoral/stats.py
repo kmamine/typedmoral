@@ -71,13 +71,23 @@ def holm(pvals) -> np.ndarray:
     return multipletests(np.asarray(pvals, dtype=float), method="holm")[1]
 
 
+def _rowwise_spearman(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Spearman rho of each row pair (average ranks for ties); NaN where a row is constant.
+    Same values as scipy.stats.spearmanr per row, without the Python loop."""
+    ra, rb = sps.rankdata(a, axis=1), sps.rankdata(b, axis=1)
+    ra -= ra.mean(axis=1, keepdims=True)
+    rb -= rb.mean(axis=1, keepdims=True)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return (ra * rb).sum(axis=1) / np.sqrt((ra * ra).sum(axis=1) * (rb * rb).sum(axis=1))
+
+
 def spearman_entropy(model_H, human_H, n_boot=10_000, seed=SEED):
     """Spearman rho between model and human entropy, with p and a bootstrap 95% CI."""
     m, h = _clean(model_H, "model_H"), _clean(human_H, "human_H")
     rho, p = sps.spearmanr(m, h)
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(m), size=(n_boot, len(m)))
-    boots = np.array([sps.spearmanr(m[i], h[i])[0] for i in idx])
+    boots = _rowwise_spearman(m[idx], h[idx])
     lo, hi = np.nanpercentile(boots, [2.5, 97.5])
     return float(rho), float(p), (float(lo), float(hi))
 

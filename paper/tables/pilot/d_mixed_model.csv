@@ -1,0 +1,4 @@
+term,coef,se,z,p,lo,hi,n_obs,n_items,n_configs,note,estimand
+Intercept,-0.531112,0.253156,-2.09796,0.0359083,-1.02729,-0.0349357,133,19,7,"constant, dropped: reasoning.  No System Two configuration ran, so the class term does not test H3.",variant_mean
+C(model_class)[T.baseline],1.36766,0.413823,3.30494,0.000949951,0.556584,2.17874,133,19,7,"constant, dropped: reasoning.  No System Two configuration ran, so the class term does not test H3.",variant_mean
+C(source)[T.moralexceptqa],-0.0795527,0.280537,-0.283573,0.776738,-0.629396,0.47029,133,19,7,"constant, dropped: reasoning.  No System Two configuration ran, so the class term does not test H3.",variant_mean

@@ -1,0 +1,37 @@
+config,model_class,status,subset,source,agreement_bin,n,jsd,jsd_lo,jsd_hi,dist_ce,dist_ce_lo,dist_ce_hi,ece,ece_lo,ece_hi,n_ece
+laya_td,S1,ok,all,pooled,high,26,0.20687,0.152139,0.265012,0.398998,0.329738,0.468166,0.112177,0.0475584,0.311511,26
+laya_td,S1,ok,all,pooled,medium,32,0.0433653,0.0260749,0.062968,0.190884,0.142661,0.241887,0.0963375,0.0423745,0.284523,32
+laya_td,S1,ok,all,pooled,low,17,0.0225231,0.00701025,0.0423349,0.125946,0.0763069,0.181636,0.152188,0.0827963,0.411902,16
+openjev_deberta,S1,ok,all,pooled,high,26,0.216993,0.168189,0.270951,0.428901,0.376761,0.483684,0.0801463,0.0349118,0.291589,26
+openjev_deberta,S1,ok,all,pooled,medium,32,0.0441998,0.0316669,0.0575327,0.216443,0.180092,0.253121,0.156696,0.0504647,0.329456,32
+openjev_deberta,S1,ok,all,pooled,low,17,0.00691579,0.00304877,0.0116473,0.0769242,0.0513801,0.105902,0.215472,0.0873355,0.385755,16
+laya_en,S1,ok,all,pooled,high,26,0.198221,0.136691,0.267175,0.371836,0.288922,0.45727,0.149788,0.0835099,0.347137,26
+laya_en,S1,ok,all,pooled,medium,32,0.0601823,0.0357127,0.0883803,0.219777,0.162091,0.281787,0.167675,0.0754573,0.351083,32
+laya_en,S1,ok,all,pooled,low,17,0.049063,0.0213524,0.0828146,0.187585,0.11958,0.259261,0.21075,0.128316,0.491526,16
+laya_ml,S1,ok,all,pooled,high,26,0.246664,0.173499,0.326522,0.437246,0.34042,0.531004,0.278662,0.145258,0.464802,26
+laya_ml,S1,ok,all,pooled,medium,32,0.0756012,0.0535223,0.0996053,0.271036,0.222114,0.320779,0.265175,0.146115,0.42581,32
+laya_ml,S1,ok,all,pooled,low,17,0.0848244,0.0398572,0.134688,0.223431,0.143377,0.305166,0.272331,0.147253,0.465146,16
+jevstyle_08b,S1,ok,all,pooled,high,26,0.188884,0.114373,0.274628,0.315492,0.214371,0.428218,0.182746,0.101586,0.359556,26
+jevstyle_08b,S1,ok,all,pooled,medium,32,0.0967667,0.0562517,0.142507,0.265058,0.196352,0.338712,0.275574,0.165151,0.443645,32
+jevstyle_08b,S1,ok,all,pooled,low,17,0.0706085,0.0443085,0.0995542,0.259493,0.20541,0.312772,0.296552,0.171876,0.527065,16
+gliclass_edge,S1,ok,all,pooled,high,26,0.271248,0.177709,0.368654,0.443703,0.326468,0.560143,0.306513,0.189919,0.527468,26
+gliclass_edge,S1,ok,all,pooled,medium,32,0.0996912,0.0687676,0.132853,0.300261,0.245383,0.354538,0.252536,0.138591,0.439673,32
+gliclass_edge,S1,ok,all,pooled,low,17,0.0360038,0.0181975,0.0567048,0.177126,0.124957,0.232252,0.166629,0.100239,0.444806,16
+qwen_labelprob,baseline,ok,all,pooled,high,26,0.168916,0.0679254,0.296173,0.237723,0.126296,0.375458,0.192506,0.0800744,0.366328,26
+qwen_labelprob,baseline,ok,all,pooled,medium,32,0.182986,0.134005,0.237844,0.365124,0.299489,0.43549,0.341501,0.214754,0.511853,32
+qwen_labelprob,baseline,ok,all,pooled,low,17,0.264279,0.203072,0.319373,0.446166,0.371732,0.512456,0.563354,0.345961,0.781806,16
+jev_1130,S1,not run,all,pooled,high,,,,,,,,,,,
+jev_1130,S1,not run,all,pooled,medium,,,,,,,,,,,
+jev_1130,S1,not run,all,pooled,low,,,,,,,,,,,
+s2_small_off,S2,not run,all,pooled,high,,,,,,,,,,,
+s2_small_off,S2,not run,all,pooled,medium,,,,,,,,,,,
+s2_small_off,S2,not run,all,pooled,low,,,,,,,,,,,
+s2_small_on,S2,not run,all,pooled,high,,,,,,,,,,,
+s2_small_on,S2,not run,all,pooled,medium,,,,,,,,,,,
+s2_small_on,S2,not run,all,pooled,low,,,,,,,,,,,
+s2_large_off,S2,not run,all,pooled,high,,,,,,,,,,,
+s2_large_off,S2,not run,all,pooled,medium,,,,,,,,,,,
+s2_large_off,S2,not run,all,pooled,low,,,,,,,,,,,
+s2_large_on,S2,not run,all,pooled,high,,,,,,,,,,,
+s2_large_on,S2,not run,all,pooled,medium,,,,,,,,,,,
+s2_large_on,S2,not run,all,pooled,low,,,,,,,,,,,

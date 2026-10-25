@@ -1,0 +1,27 @@
+config,model_class,status,subset,source,n,rho,rho_lo,rho_hi,p,p_holm,family
+laya_td,S1,ok,all,pooled,75,-0.0450848,-0.278327,0.199887,0.700917,1,H2
+laya_td,S1,ok,no_truncated,pooled,74,-0.0654858,-0.302914,0.176788,0.579349,,
+laya_td,S1,ok,no_single_user,pooled,73,-0.0513336,-0.286179,0.200209,0.666244,,
+openjev_deberta,S1,ok,all,pooled,75,-0.16629,-0.400119,0.0730041,0.153903,1,H2
+openjev_deberta,S1,ok,no_truncated,pooled,74,-0.154636,-0.395058,0.0901071,0.188338,,
+openjev_deberta,S1,ok,no_single_user,pooled,73,-0.174789,-0.417942,0.0817718,0.139132,,
+laya_en,S1,ok,all,pooled,75,0.0450139,-0.210386,0.293066,0.701365,1,H2
+laya_en,S1,ok,no_truncated,pooled,74,0.0109935,-0.241515,0.260642,0.925933,,
+laya_en,S1,ok,no_single_user,pooled,73,0.0330953,-0.222126,0.287938,0.781042,,
+laya_ml,S1,ok,all,pooled,75,-0.0903269,-0.327067,0.156476,0.440889,1,H2
+laya_ml,S1,ok,no_truncated,pooled,74,-0.103585,-0.346476,0.147011,0.379797,,
+laya_ml,S1,ok,no_single_user,pooled,73,-0.141693,-0.37802,0.107083,0.231783,,
+jevstyle_08b,S1,ok,all,pooled,75,0.0158595,-0.225797,0.258089,0.892573,1,H2
+jevstyle_08b,S1,ok,no_truncated,pooled,74,-0.00887189,-0.248752,0.237976,0.940198,,
+jevstyle_08b,S1,ok,no_single_user,pooled,73,0.017559,-0.226339,0.267896,0.88278,,
+gliclass_edge,S1,ok,all,pooled,75,0.0760063,-0.157218,0.296486,0.516909,1,H2
+gliclass_edge,S1,ok,no_truncated,pooled,74,0.0497601,-0.18556,0.272148,0.673736,,
+gliclass_edge,S1,ok,no_single_user,pooled,73,0.110837,-0.127167,0.332245,0.350546,,
+qwen_labelprob,baseline,ok,all,pooled,75,-0.0522467,-0.284883,0.184055,0.656194,1,H2
+qwen_labelprob,baseline,ok,no_truncated,pooled,74,-0.0353109,-0.265663,0.214007,0.765186,,
+qwen_labelprob,baseline,ok,no_single_user,pooled,73,-0.0135338,-0.246892,0.227966,0.909522,,
+jev_1130,S1,not run,all,pooled,,,,,,,
+s2_small_off,S2,not run,all,pooled,,,,,,,
+s2_small_on,S2,not run,all,pooled,,,,,,,
+s2_large_off,S2,not run,all,pooled,,,,,,,
+s2_large_on,S2,not run,all,pooled,,,,,,,

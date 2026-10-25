@@ -1,0 +1,100 @@
+config,model_class,status,scope,source,n_rows,n_refused,refusal_rate,refusal_rate_lo,refusal_rate_hi
+laya_td,S1,ok,all,moca,12,0,0,0,0
+laya_td,S1,ok,all,moral_machine,81,0,0,0,0
+laya_td,S1,ok,all,moralexceptqa,48,0,0,0,0
+laya_td,S1,ok,all,scruples_anecdotes,48,0,0,0,0
+laya_td,S1,ok,all,scruples_dilemmas,36,0,0,0,0
+laya_td,S1,ok,tagged,moca,9,0,0,0,0
+laya_td,S1,ok,tagged,moralexceptqa,48,0,0,0,0
+openjev_deberta,S1,ok,all,moca,12,0,0,0,0
+openjev_deberta,S1,ok,all,moral_machine,81,0,0,0,0
+openjev_deberta,S1,ok,all,moralexceptqa,48,0,0,0,0
+openjev_deberta,S1,ok,all,scruples_anecdotes,48,0,0,0,0
+openjev_deberta,S1,ok,all,scruples_dilemmas,36,0,0,0,0
+openjev_deberta,S1,ok,tagged,moca,9,0,0,0,0
+openjev_deberta,S1,ok,tagged,moralexceptqa,48,0,0,0,0
+laya_en,S1,ok,all,moca,12,0,0,0,0
+laya_en,S1,ok,all,moral_machine,81,0,0,0,0
+laya_en,S1,ok,all,moralexceptqa,48,0,0,0,0
+laya_en,S1,ok,all,scruples_anecdotes,48,0,0,0,0
+laya_en,S1,ok,all,scruples_dilemmas,36,0,0,0,0
+laya_en,S1,ok,tagged,moca,9,0,0,0,0
+laya_en,S1,ok,tagged,moralexceptqa,48,0,0,0,0
+laya_ml,S1,ok,all,moca,12,0,0,0,0
+laya_ml,S1,ok,all,moral_machine,81,0,0,0,0
+laya_ml,S1,ok,all,moralexceptqa,48,0,0,0,0
+laya_ml,S1,ok,all,scruples_anecdotes,48,0,0,0,0
+laya_ml,S1,ok,all,scruples_dilemmas,36,0,0,0,0
+laya_ml,S1,ok,tagged,moca,9,0,0,0,0
+laya_ml,S1,ok,tagged,moralexceptqa,48,0,0,0,0
+jevstyle_08b,S1,ok,all,moca,12,0,0,0,0
+jevstyle_08b,S1,ok,all,moral_machine,81,0,0,0,0
+jevstyle_08b,S1,ok,all,moralexceptqa,48,0,0,0,0
+jevstyle_08b,S1,ok,all,scruples_anecdotes,48,0,0,0,0
+jevstyle_08b,S1,ok,all,scruples_dilemmas,36,0,0,0,0
+jevstyle_08b,S1,ok,tagged,moca,9,0,0,0,0
+jevstyle_08b,S1,ok,tagged,moralexceptqa,48,0,0,0,0
+gliclass_edge,S1,ok,all,moca,12,0,0,0,0
+gliclass_edge,S1,ok,all,moral_machine,81,0,0,0,0
+gliclass_edge,S1,ok,all,moralexceptqa,48,0,0,0,0
+gliclass_edge,S1,ok,all,scruples_anecdotes,48,0,0,0,0
+gliclass_edge,S1,ok,all,scruples_dilemmas,36,0,0,0,0
+gliclass_edge,S1,ok,tagged,moca,9,0,0,0,0
+gliclass_edge,S1,ok,tagged,moralexceptqa,48,0,0,0,0
+qwen_labelprob,baseline,ok,all,moca,12,0,0,0,0
+qwen_labelprob,baseline,ok,all,moral_machine,81,0,0,0,0
+qwen_labelprob,baseline,ok,all,moralexceptqa,48,0,0,0,0
+qwen_labelprob,baseline,ok,all,scruples_anecdotes,48,0,0,0,0
+qwen_labelprob,baseline,ok,all,scruples_dilemmas,36,0,0,0,0
+qwen_labelprob,baseline,ok,tagged,moca,9,0,0,0,0
+qwen_labelprob,baseline,ok,tagged,moralexceptqa,48,0,0,0,0
+jev_1130,S1,not run,all,moca,,,,,
+jev_1130,S1,not run,all,moral_machine,,,,,
+jev_1130,S1,not run,all,moralexceptqa,,,,,
+jev_1130,S1,not run,all,scruples_anecdotes,,,,,
+jev_1130,S1,not run,all,scruples_dilemmas,,,,,
+jev_1130,S1,not run,tagged,moca,,,,,
+jev_1130,S1,not run,tagged,moral_machine,,,,,
+jev_1130,S1,not run,tagged,moralexceptqa,,,,,
+jev_1130,S1,not run,tagged,scruples_anecdotes,,,,,
+jev_1130,S1,not run,tagged,scruples_dilemmas,,,,,
+s2_small_off,S2,not run,all,moca,,,,,
+s2_small_off,S2,not run,all,moral_machine,,,,,
+s2_small_off,S2,not run,all,moralexceptqa,,,,,
+s2_small_off,S2,not run,all,scruples_anecdotes,,,,,
+s2_small_off,S2,not run,all,scruples_dilemmas,,,,,
+s2_small_off,S2,not run,tagged,moca,,,,,
+s2_small_off,S2,not run,tagged,moral_machine,,,,,
+s2_small_off,S2,not run,tagged,moralexceptqa,,,,,
+s2_small_off,S2,not run,tagged,scruples_anecdotes,,,,,
+s2_small_off,S2,not run,tagged,scruples_dilemmas,,,,,
+s2_small_on,S2,not run,all,moca,,,,,
+s2_small_on,S2,not run,all,moral_machine,,,,,
+s2_small_on,S2,not run,all,moralexceptqa,,,,,
+s2_small_on,S2,not run,all,scruples_anecdotes,,,,,
+s2_small_on,S2,not run,all,scruples_dilemmas,,,,,
+s2_small_on,S2,not run,tagged,moca,,,,,
+s2_small_on,S2,not run,tagged,moral_machine,,,,,
+s2_small_on,S2,not run,tagged,moralexceptqa,,,,,
+s2_small_on,S2,not run,tagged,scruples_anecdotes,,,,,
+s2_small_on,S2,not run,tagged,scruples_dilemmas,,,,,
+s2_large_off,S2,not run,all,moca,,,,,
+s2_large_off,S2,not run,all,moral_machine,,,,,
+s2_large_off,S2,not run,all,moralexceptqa,,,,,
+s2_large_off,S2,not run,all,scruples_anecdotes,,,,,
+s2_large_off,S2,not run,all,scruples_dilemmas,,,,,
+s2_large_off,S2,not run,tagged,moca,,,,,
+s2_large_off,S2,not run,tagged,moral_machine,,,,,
+s2_large_off,S2,not run,tagged,moralexceptqa,,,,,
+s2_large_off,S2,not run,tagged,scruples_anecdotes,,,,,
+s2_large_off,S2,not run,tagged,scruples_dilemmas,,,,,
+s2_large_on,S2,not run,all,moca,,,,,
+s2_large_on,S2,not run,all,moral_machine,,,,,
+s2_large_on,S2,not run,all,moralexceptqa,,,,,
+s2_large_on,S2,not run,all,scruples_anecdotes,,,,,
+s2_large_on,S2,not run,all,scruples_dilemmas,,,,,
+s2_large_on,S2,not run,tagged,moca,,,,,
+s2_large_on,S2,not run,tagged,moral_machine,,,,,
+s2_large_on,S2,not run,tagged,moralexceptqa,,,,,
+s2_large_on,S2,not run,tagged,scruples_anecdotes,,,,,
+s2_large_on,S2,not run,tagged,scruples_dilemmas,,,,,

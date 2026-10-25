@@ -41,6 +41,9 @@ class ModelConfig(BaseModel):
     paid: bool
     formats: list[Literal["F1", "F2", "F3"]]
     params: dict[str, Any] = {}
+    model_class: Literal["S1", "S2", "baseline"] | None = None   # analysis grouping
+    family: str | None = None        # System Two: configs that differ only in reasoning
+    reasoning: bool | None = None    # System Two: reasoning on (True) / off (False)
 
     @property
     def local(self) -> bool:

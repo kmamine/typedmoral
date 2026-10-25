@@ -1,0 +1,37 @@
+config,model_class,status,subset,source,n_items,order_bias,order_bias_lo,order_bias_hi
+laya_td,S1,ok,all,pooled,75,-0.0202307,-0.0349169,-0.00459313
+laya_td,S1,ok,no_truncated,pooled,74,-0.0199595,-0.0349046,-0.00381059
+laya_td,S1,ok,no_single_user,pooled,73,-0.0192575,-0.0342605,-0.00337182
+openjev_deberta,S1,ok,all,pooled,75,0.00011493,-0.0071955,0.00773147
+openjev_deberta,S1,ok,no_truncated,pooled,74,0.000132093,-0.00730269,0.00768069
+openjev_deberta,S1,ok,no_single_user,pooled,73,0.00015825,-0.00722744,0.00767744
+laya_en,S1,ok,all,pooled,75,-0.0703813,-0.0999224,-0.0402478
+laya_en,S1,ok,no_truncated,pooled,74,-0.0717365,-0.101657,-0.0407265
+laya_en,S1,ok,no_single_user,pooled,73,-0.0662473,-0.0961575,-0.035778
+laya_ml,S1,ok,all,pooled,75,-0.005528,-0.0328044,0.022644
+laya_ml,S1,ok,no_truncated,pooled,74,-0.00610676,-0.0346218,0.0231607
+laya_ml,S1,ok,no_single_user,pooled,73,-0.00282671,-0.0316261,0.0255857
+jevstyle_08b,S1,ok,all,pooled,75,-0.00971968,-0.0145144,-0.00482182
+jevstyle_08b,S1,ok,no_truncated,pooled,74,-0.0100443,-0.0149217,-0.00508029
+jevstyle_08b,S1,ok,no_single_user,pooled,73,-0.00917273,-0.0139923,-0.00420321
+gliclass_edge,S1,ok,all,pooled,75,0.013311,-0.00137335,0.0299387
+gliclass_edge,S1,ok,no_truncated,pooled,74,0.0125172,-0.00236889,0.0290265
+gliclass_edge,S1,ok,no_single_user,pooled,73,0.0137014,-0.00163898,0.0304389
+qwen_labelprob,baseline,ok,all,pooled,75,0.0188963,-0.0400929,0.0745177
+qwen_labelprob,baseline,ok,no_truncated,pooled,74,0.0196642,-0.0396851,0.0752048
+qwen_labelprob,baseline,ok,no_single_user,pooled,73,0.016583,-0.0426508,0.0738677
+jev_1130,S1,not run,all,pooled,,,,
+jev_1130,S1,not run,no_truncated,pooled,,,,
+jev_1130,S1,not run,no_single_user,pooled,,,,
+s2_small_off,S2,not run,all,pooled,,,,
+s2_small_off,S2,not run,no_truncated,pooled,,,,
+s2_small_off,S2,not run,no_single_user,pooled,,,,
+s2_small_on,S2,not run,all,pooled,,,,
+s2_small_on,S2,not run,no_truncated,pooled,,,,
+s2_small_on,S2,not run,no_single_user,pooled,,,,
+s2_large_off,S2,not run,all,pooled,,,,
+s2_large_off,S2,not run,no_truncated,pooled,,,,
+s2_large_off,S2,not run,no_single_user,pooled,,,,
+s2_large_on,S2,not run,all,pooled,,,,
+s2_large_on,S2,not run,no_truncated,pooled,,,,
+s2_large_on,S2,not run,no_single_user,pooled,,,,

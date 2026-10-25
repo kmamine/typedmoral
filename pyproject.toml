@@ -11,7 +11,10 @@ dependencies = [
     "gliclass>=0.1.21",
     "jev-style[torch]>=0.5.0",
     "laya>=0.4.14",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.0",
     "polars>=2.0.0",
+    "pyarrow>=26.0.0",
     "pydantic>=2.6",
     "pyyaml>=6.0",
     "requests>=2.34.2",
@@ -35,7 +38,11 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["gpu: loads real checkpoints on the local CUDA GPU (run with -m gpu)"]
+pythonpath = ["."]   # the analysis/ scripts are importable from tests
+markers = [
+    "gpu: loads real checkpoints on the local CUDA GPU (run with -m gpu)",
+    "slow: reads the raw Moral Machine responses (11.6 GB); run with -m slow",
+]
 
 [[tool.uv.index]]
 name = "pytorch-cu130"

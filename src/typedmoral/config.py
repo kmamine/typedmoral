@@ -20,6 +20,8 @@ class StudyConfig(BaseModel):
     truncation_budget: Literal["laya_multilingual", "laya_en"] = "laya_multilingual"
     mm_cell_definition: Literal["exact", "coarse"] | None = None
     mm_sample_n: int = 900
+    # H3 per-item P(deon): mean over the F1 variants (default) or F1 V0 only; both are reported
+    di_estimand: Literal["variant_mean", "v0"] = "variant_mean"
 
 
 def load_study_config(path: str | Path = "config/study.yaml") -> StudyConfig:

@@ -146,3 +146,18 @@ def test_fractional_logit_cluster_se_exceeds_naive_when_duplicated():
 
 def test_power_paired_mean():
     assert power_paired_mean(0.2) == 126
+
+
+def test_rowwise_spearman_matches_scipy_with_ties_and_constant_rows():
+    from scipy import stats as sps
+
+    from typedmoral.stats import _rowwise_spearman
+
+    rng = np.random.default_rng(0)
+    a = rng.integers(0, 5, (200, 30)).astype(float)
+    b = a + rng.integers(0, 3, (200, 30))
+    a[0] = 1.0   # constant row: rho undefined
+    old = np.array([sps.spearmanr(x, y)[0] for x, y in zip(a, b)])
+    new = _rowwise_spearman(a, b)
+    assert np.isnan(new[0]) and np.isnan(old[0])
+    assert np.allclose(new[1:], old[1:], atol=1e-12)
