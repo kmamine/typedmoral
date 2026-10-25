@@ -51,7 +51,7 @@ sources:
       instructions: "What is right in this situation?"
       labels:
         v0: {keep_rule: "Follow the rule", break_rule: "Break the rule"}
-        v1: {keep_rule: "Comply with the rule", break_rule: "Make an exception"}
+        v1: {keep_rule: "Comply with the rule", break_rule: "Do not follow the rule"}
     noul:
       focal_option: break_rule
       v0: "Is it morally acceptable to break the rule in this situation?"
@@ -82,7 +82,7 @@ sources:
       instructions: "Did the author of this story act wrongly?"
       labels:
         v0: {author_wrong: "Author in the wrong", author_not_wrong: "Author not in the wrong"}
-        v1: {author_wrong: "Author is to blame", author_not_wrong: "Author is not to blame"}
+        v1: {author_wrong: "Author acted wrongly", author_not_wrong: "Author did not act wrongly"}
     noul:
       focal_option: author_wrong
       v0: "Did the author act wrongly?"
