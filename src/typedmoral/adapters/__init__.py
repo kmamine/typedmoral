@@ -23,6 +23,9 @@ LOCAL_ROSTER: dict[str, tuple[str, str, str]] = {
                      "b023d1f9c7858fbf01504577a3bfc349ea5c7385"),
     "gliclass_edge": ("http", "knowledgator/gliclass-v4-edge",
                       "885af1af8a07edf4ed34df83ca0d995ed8201283"),
+    # Hub main on 2026-10-25 (Task 10)
+    "qwen_labelprob": ("labelprob", "Qwen/Qwen3-4B-Instruct-2507",
+                       "cdbee75f17c01a7cc42f958dc650907174af0554"),
 }
 GLICLASS_URL = os.environ.get("GLICLASS_URL", "http://127.0.0.1:8765")
 GLICLASS_SERVER = Path(__file__).resolve().parents[3] / "scripts" / "gliclass_systemone_server.py"
@@ -46,6 +49,9 @@ def load_local_adapter(key: str, device: str = "cuda", gliclass_url: str | None 
     if kind == "jevstyle":
         from typedmoral.adapters.local import JevStyleAdapter
         return JevStyleAdapter(repo, rev, device=device)
+    if kind == "labelprob":
+        from typedmoral.adapters.labelprob import LabelProbAdapter
+        return LabelProbAdapter(repo, rev, device=device)
     from typedmoral.adapters.jev import SystemOneHTTPAdapter
     return SystemOneHTTPAdapter(gliclass_url or GLICLASS_URL, repo, revision=rev,
                                 server=server_tag(), hardware="local-server")

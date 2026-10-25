@@ -4,6 +4,9 @@ version = "0.1.0"
 description = "Audit of moral judgments of typed-decision models against human vote distributions"
 requires-python = ">=3.12"
 dependencies = [
+    "accelerate>=1.15.0",
+    "anthropic>=2.3.0",
+    "bitsandbytes>=0.50.2",
     "fastapi>=0.162.0",
     "gliclass>=0.1.21",
     "jev-style[torch]>=0.5.0",

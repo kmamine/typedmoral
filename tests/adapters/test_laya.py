@@ -168,7 +168,8 @@ def test_real_item_f1_lands_on_canonical_ids(variant, model):
 
 # --- GPU smoke test -------------------------------------------------------------------------
 
-LOCAL_KEYS = ["laya_td", "laya_en", "laya_ml", "openjev_deberta", "jevstyle_08b", "gliclass_edge"]
+LOCAL_KEYS = ["laya_td", "laya_en", "laya_ml", "openjev_deberta", "jevstyle_08b", "gliclass_edge",
+              "qwen_labelprob"]
 
 
 def _smoke_prompts():
