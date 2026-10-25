@@ -10,3 +10,4 @@ __pycache__/
 *.egg-info/
 data/processed/*.jsonl
 prompts/rendered_*.jsonl
+outputs/scores/*.parquet
