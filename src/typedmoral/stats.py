@@ -46,6 +46,7 @@ def sign_flip_permutation(diffs, n=10_000, seed=SEED) -> float:
     rng = np.random.default_rng(seed)
     obs = abs(d.mean())
     signs = rng.choice([-1.0, 1.0], size=(n, len(d)))
+    # 1e-12 tolerance: float rounding must not turn a tie with obs into a miss
     perm = np.abs((signs * d).mean(axis=1))
     return float(((perm >= obs - 1e-12).sum() + 1) / (n + 1))
 
@@ -98,7 +99,10 @@ def human_ceiling(items, metric=jsd, n_rep=1000, seed=SEED) -> float:
 
 
 def fractional_logit(df, formula: str, cluster_col: str = "item_id"):
-    """Binomial GLM (logit) on a fractional outcome in [0,1], item-clustered SEs."""
+    """Binomial GLM (logit) on a fractional outcome in [0,1], item-clustered SEs.
+
+    No small-sample correction is applied to the cluster covariance.
+    """
     groups = df[cluster_col].astype("category").cat.codes.to_numpy()
     model = smf.glm(formula, data=df, family=sm.families.Binomial())
     return model.fit(cov_type="cluster", cov_kwds={"groups": groups})

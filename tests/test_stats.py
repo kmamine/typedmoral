@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
-from scipy.stats import kstest
+from scipy.stats import kstest, wilcoxon
 from statsmodels.stats.multitest import multipletests
 
 from typedmoral.stats import (
@@ -56,6 +56,7 @@ def test_sign_flip_detects_effect_and_null_uniform():
 def test_holm_matches_statsmodels():
     p = np.array([0.01, 0.04, 0.03, 0.2])
     np.testing.assert_allclose(holm(p), multipletests(p, method="holm")[1])
+    np.testing.assert_allclose(holm(p), [0.04, 0.09, 0.09, 0.2])
 
 
 def test_mcnemar_exact_known_table():
@@ -68,7 +69,18 @@ def test_mcnemar_exact_known_table():
 def test_wilcoxon_paired_pratt_handles_ties():
     a = np.array([0.5, 0.6, 0.7, 0.8, 0.9, 0.4])
     b = np.array([0.5, 0.5, 0.5, 0.5, 0.5, 0.4])
-    assert 0 <= wilcoxon_paired(a, b) <= 1
+    assert wilcoxon_paired(a, b) == pytest.approx(wilcoxon(a, b, zero_method="pratt").pvalue)
+
+
+def test_sign_flip_deterministic_per_seed():
+    d = np.random.default_rng(7).normal(0.1, 1, 30)
+    assert sign_flip_permutation(d, n=500, seed=1) == sign_flip_permutation(d, n=500, seed=1)
+
+
+def test_paired_bootstrap_resamples_jointly():
+    a = np.random.default_rng(8).uniform(size=50)
+    d, lo, hi = paired_bootstrap_diff(a, a - 0.1, n=500)
+    assert d == pytest.approx(0.1) and lo == pytest.approx(0.1) and hi == pytest.approx(0.1)
 
 
 def test_spearman_entropy():
@@ -88,14 +100,36 @@ def test_human_ceiling_zero_when_n_huge():
     assert human_ceiling([_item(10)], n_rep=50) > c
 
 
+def _beta_outcome(rng, mu, conc=20.0):
+    y = rng.beta(mu * conc, (1 - mu) * conc)
+    return np.clip(y, 1e-6, 1 - 1e-6)
+
+
 def test_fractional_logit_recovers_coefficient():
     rng = np.random.default_rng(4)
-    n = 600
+    n = 3000
     x = rng.normal(size=n)
-    y = 1 / (1 + np.exp(-(0.3 + 0.8 * x)))
+    y = _beta_outcome(rng, 1 / (1 + np.exp(-(0.3 + 0.8 * x))))
     df = pd.DataFrame({"y": y, "x": x, "item_id": np.arange(n)})
     res = fractional_logit(df, "y ~ x")
-    assert res.params["x"] == pytest.approx(0.8, abs=0.05)
+    assert res.params["x"] == pytest.approx(0.8, abs=0.08)
+
+
+def test_fractional_logit_matches_reference_cluster_fit_and_duplication_invariance():
+    rng = np.random.default_rng(6)
+    n = 300
+    x = rng.normal(size=n)
+    y = _beta_outcome(rng, 1 / (1 + np.exp(-(0.2 + 0.6 * x))))
+    df = pd.DataFrame({"y": y, "x": x, "item_id": [f"i{k}" for k in range(n)]})
+    res = fractional_logit(df, "y ~ x")
+    codes = df["item_id"].astype("category").cat.codes.to_numpy()
+    ref = smf.glm("y ~ x", df, family=sm.families.Binomial()).fit(
+        cov_type="cluster", cov_kwds={"groups": codes}
+    )
+    np.testing.assert_allclose(res.bse.to_numpy(), ref.bse.to_numpy())
+    dup = pd.concat([df] * 5, ignore_index=True)
+    res5 = fractional_logit(dup, "y ~ x")
+    assert res5.bse["x"] == pytest.approx(res.bse["x"], rel=0.05)
 
 
 def test_fractional_logit_cluster_se_exceeds_naive_when_duplicated():
