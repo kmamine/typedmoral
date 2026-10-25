@@ -122,3 +122,31 @@ def test_format_agreement_threshold_ties_are_none():
     r = m.format_agreement({"x": 0.9, "y": 0.1}, {"x": 0.5, "y": 0.5},
                            LEVELS_MID, "x", "x")
     assert r == {"F1-F2": None, "F1-F3": None, "F2-F3": None}
+
+
+def test_flip_tie_returns_none():
+    assert m.flip([.5, .5], [.3, .7]) is None
+    assert m.flip([.3, .7], [.5, .5]) is None
+
+
+def test_format_agreement_differing_foci():
+    f1, f2 = {"aw": .9, "anw": .1}, {"aw": .8, "anw": .2}
+    low = m.format_agreement(f1, f2, LEVELS_LOW, "aw", "anw")
+    assert low == {"F1-F2": True, "F1-F3": True, "F2-F3": True}
+    high = m.format_agreement(f1, f2, LEVELS_HIGH, "aw", "anw")
+    assert high == {"F1-F2": True, "F1-F3": False, "F2-F3": False}
+
+
+def test_format_agreement_validates_options():
+    f1 = {"x": .9, "y": .1}
+    with pytest.raises(ValueError):
+        m.format_agreement(f1, {"x": .8, "z": .2}, LEVELS_HIGH, "x", "x")
+    with pytest.raises(ValueError):
+        m.format_agreement(f1, {"x": .8, "y": .2}, LEVELS_HIGH, "x", "x", other_f3="q")
+    with pytest.raises(ValueError):
+        m.format_agreement(f1, {"x": .8, "y": .2}, LEVELS_HIGH, "x", "x", other_f3="x")
+
+
+def test_ece_label_range():
+    with pytest.raises(ValueError):
+        m.ece_majority(np.array([[.5, .5]]), [2])

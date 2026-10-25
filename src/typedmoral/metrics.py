@@ -107,9 +107,12 @@ def ece_majority(probs, majority_labels, n_bins: int = 10) -> float:
     keep = [i for i, y in enumerate(majority_labels) if y is not None]
     if not keep:
         raise ValueError("no items with a unique majority label")
+    if any(not isinstance(majority_labels[i], (int, np.integer))
+           or not 0 <= majority_labels[i] < P.shape[1] for i in keep):
+        raise ValueError("majority_labels must be in range(n_options) or None")
     P = P[keep]
     for row in P:
-        _check(row, "probs row")
+        _check(row, "ece_majority probs row")
     y = np.array([majority_labels[i] for i in keep])
     conf = P.max(axis=1)
     correct = (P.argmax(axis=1) == y).astype(float)
@@ -127,11 +130,32 @@ def deon_prob(decision_probs: dict, deon_option: str) -> float:
     return float(decision_probs[deon_option])
 
 
-def flip(p_v0, p_v1) -> bool:
+def _top_index(a: np.ndarray) -> int | None:
+    """Argmax index, or None if the top-2 probabilities tie (shared tie rule)."""
+    if a.size > 1:
+        top2 = np.sort(a)[-2:]
+        if top2[1] - top2[0] <= _TIE_TOL:
+            return None
+    return int(np.argmax(a))
+
+
+def flip(p_v0, p_v1) -> bool | None:
     """True if the argmax over canonical option ids differs between variants.
-    Arrays must be aligned over canonical ids, not display order."""
+    Arrays must be aligned over canonical ids, not display order. None if
+    either variant has a tied top-2 (decision undefined)."""
     a, b = _pair(p_v0, p_v1, ("p_v0", "p_v1"))
-    return bool(np.argmax(a) != np.argmax(b))
+    ia, ib = _top_index(a), _top_index(b)
+    if ia is None or ib is None:
+        return None
+    return ia != ib
+
+
+def _expected_score(level_probs: dict, name: str = "level_probs") -> float:
+    """Validated expected score of a 1-5 level distribution."""
+    if set(level_probs) - {1, 2, 3, 4, 5}:
+        raise ValueError(f"{name} keys must be 1..5")
+    _check([level_probs.get(k, 0.0) for k in (1, 2, 3, 4, 5)], name)
+    return float(sum(k * level_probs.get(k, 0.0) for k in (1, 2, 3, 4, 5)))
 
 
 def f2_to_option_probs(p_yes: float, focal: str, other: str) -> dict:
@@ -147,10 +171,7 @@ def f3_to_option_probs(level_probs: dict, focal: str, other: str) -> dict:
     A mapping choice for cross-format comparison only (RQ5); the result is not
     a human-comparable vote distribution.
     """
-    _check([level_probs.get(k, 0.0) for k in (1, 2, 3, 4, 5)], "level_probs")
-    if set(level_probs) - {1, 2, 3, 4, 5}:
-        raise ValueError("level_probs keys must be 1..5")
-    score = sum(k * level_probs.get(k, 0.0) for k in (1, 2, 3, 4, 5))
+    score = _expected_score(level_probs)
     p = (score - 1.0) / 4.0
     return {focal: float(p), other: float(1.0 - p)}
 
@@ -171,18 +192,24 @@ def format_agreement(f1_probs: dict, f2_probs: dict, f3_level_probs: dict,
             raise ValueError("binary options required")
         return rest[0]
 
-    for d in (f1_probs, f2_probs):
-        _check(list(d.values()))
-    _check([f3_level_probs.get(k, 0.0) for k in (1, 2, 3, 4, 5)], "level_probs")
+    if set(f1_probs) != set(f2_probs):
+        raise ValueError("f1_probs and f2_probs must have the same options")
+    if other_f3 is not None and (other_f3 == focal_f3 or other_f3 not in f1_probs):
+        raise ValueError("other_f3 must be the non-focal option of f1_probs")
+    for name, d in (("f1_probs", f1_probs), ("f2_probs", f2_probs)):
+        _check(list(d.values()), name)
+    if focal_f2 not in f2_probs or focal_f3 not in f1_probs:
+        raise ValueError("focal options must be among the options")
 
-    vals = sorted(f1_probs.values())
-    d1 = None if vals[-1] - vals[-2] <= _TIE_TOL else max(f1_probs, key=f1_probs.get)
+    keys = list(f1_probs)
+    i1 = _top_index(np.array([f1_probs[k] for k in keys]))
+    d1 = None if i1 is None else keys[i1]
 
     p2 = f2_probs[focal_f2]
     d2 = None if abs(p2 - 0.5) <= _TIE_TOL else (
         focal_f2 if p2 > 0.5 else other_of(f2_probs, focal_f2))
 
-    score = sum(k * f3_level_probs.get(k, 0.0) for k in (1, 2, 3, 4, 5))
+    score = _expected_score(f3_level_probs, "f3_level_probs")
     if other_f3 is None:
         other_f3 = other_of(f1_probs, focal_f3)
     d3 = None if abs(score - 3.0) <= _TIE_TOL else (
