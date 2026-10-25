@@ -238,7 +238,8 @@ def cached_decide(adapter: Adapter, prompt: Prompt, draw: int, cache: ResponseCa
     hit = cache.get(*key)
     if hit is not None:
         return adapter.parse(prompt, hit)
-    req = adapter.request(prompt)
+    req = (adapter.request(prompt, draw) if getattr(adapter, "wants_draw", False)
+           else adapter.request(prompt))
     raw = adapter.call(req)
     params = {"model": adapter.name, "version": adapter.version, "draw": draw, **adapter.params}
     try:

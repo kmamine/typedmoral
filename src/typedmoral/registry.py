@@ -21,7 +21,7 @@ from typedmoral.adapters.base import VersionDrift
 from typedmoral.score import ScoreConfig
 
 MODELS_PATH = Path(__file__).resolve().parents[2] / "config" / "models.yaml"
-LOCAL_ADAPTERS = ("laya", "openjev", "jevstyle", "http", "labelprob")
+LOCAL_ADAPTERS = ("laya", "openjev", "jevstyle", "http", "labelprob", "localsampled")
 PAID_ADAPTERS = ("jev", "sampled")   # paid whatever the YAML flag says
 LOCAL_KEYS = ["laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b",
               "gliclass_edge", "qwen_labelprob"]
@@ -34,7 +34,8 @@ class PaidConfigRefused(PermissionError):
 class ModelConfig(BaseModel):
     key: str
     name: str | None
-    adapter: Literal["laya", "openjev", "jevstyle", "http", "labelprob", "jev", "sampled"]
+    adapter: Literal["laya", "openjev", "jevstyle", "http", "labelprob", "localsampled", "jev",
+                     "sampled"]
     version: str | None
     kind: Literal["single", "jev_draws", "sampled"]
     draws: int
@@ -94,6 +95,9 @@ def identity(key: str | ModelConfig) -> tuple[str, str]:
     if cfg.adapter == "labelprob":
         from typedmoral.adapters.labelprob import TEMPLATE_TAG
         return cfg.name, f"{rev}+nf4+tmpl-{TEMPLATE_TAG}"
+    if cfg.adapter == "localsampled":
+        from typedmoral.adapters.localsampled import identity as ident
+        return ident(cfg.name, rev, bool(cfg.params["thinking"]), cfg.draws)
     if cfg.adapter == "jev":
         return cfg.name, cfg.version
     a = _sampled(cfg, client=object())
@@ -129,6 +133,10 @@ def _parse_only(cfg: ModelConfig):
     elif a == "labelprob":
         from typedmoral.adapters.labelprob import LabelProbAdapter
         adapter = LabelProbAdapter(cfg.name, cfg.version, model=object(), tokenizer=object())
+    elif a == "localsampled":
+        from typedmoral.adapters.localsampled import LocalSampledAdapter
+        adapter = LocalSampledAdapter(cfg.name, cfg.version, bool(cfg.params["thinking"]),
+                                      cfg.draws, model=object(), tokenizer=object())
     elif a == "jev":
         from typedmoral.adapters.jev import JevAdapter
         adapter = JevAdapter(version=cfg.version, transport=_no_call)
@@ -150,6 +158,10 @@ class _NoClient:
 
 def _load(cfg: ModelConfig, gliclass_url: str | None = None):
     """The real adapter: loads weights (local) or builds the API client (paid)."""
+    if cfg.adapter == "localsampled":
+        from typedmoral.adapters.localsampled import LocalSampledAdapter
+        return LocalSampledAdapter(cfg.name, cfg.version, bool(cfg.params["thinking"]),
+                                   cfg.draws)
     if cfg.local:
         from typedmoral.adapters import load_local_adapter
         return load_local_adapter(cfg.key, gliclass_url=gliclass_url)

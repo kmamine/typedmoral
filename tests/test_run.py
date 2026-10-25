@@ -148,12 +148,6 @@ def test_registry_local_pins_match_adapter_roster():
         assert (cfg.name, cfg.version) == LOCAL_ROSTER[key][1:]
         assert not cfg.paid and cfg.formats == ["F1", "F2", "F3"]
     assert model_config("jev_1130").paid and model_config("jev_1130").draws == 3
-    for key in ("s2_small_off", "s2_small_on", "s2_large_off", "s2_large_on"):
-        assert model_config(key).paid
-        assert model_config(key).formats == (["F1"] if key.endswith("_on") else
-                                             ["F1", "F2", "F3"])
-        with pytest.raises(ValueError, match="TODO"):
-            build(key, load=False)
 
 
 def test_select_items_deterministic_and_covers_every_source():

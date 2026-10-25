@@ -540,7 +540,7 @@ def pilot_report(summaries: list[RunSummary], rows: list[dict] | None = None,
     w("|---|---|---|---|")
     w("| jev_1130 (Jev `jev-1.13.0`, 3 draws) | not run (paid, deferred by owner) | not run "
       "(paid, deferred by owner) | not run (paid, deferred by owner) |")
-    for k in ("s2_small_off", "s2_small_on", "s2_large_off", "s2_large_on"):
+    for k in ():   # no paid System Two config remains; s2_qwen06_* run locally
         w(f"| {k} (System Two) | n/a | not run (paid, deferred by owner) | not run (paid, "
           f"deferred by owner) |")
     w("\nWhether Jev needs 5 draws (mean run-to-run difference > 0.05) cannot be decided until "

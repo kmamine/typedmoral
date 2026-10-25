@@ -136,7 +136,7 @@ def test_missing_configs_are_not_run(outputs):
         st = t.groupby("config")["status"].first()
         for key in PRESENT:
             assert st[key] == "ok", (name, key)
-        for key in ("jev_1130", "s2_small_off", "s2_large_on", "laya_en"):
+        for key in ("jev_1130", "s2_qwen06_off", "s2_qwen06_on", "laya_en"):
             assert st[key] == "not run", (name, key)
     h3a = pd.read_csv(tables / "d_h3a_tests_pooled.csv")
     h3a = h3a[h3a["family"] == "H3a"]

@@ -4,7 +4,7 @@
 #
 # Fields
 #   name     model name the adapter reports (Hub repo id for local models): the cache `model`
-#   adapter  laya | openjev | jevstyle | http (GLiClass reference server) | labelprob | jev | sampled
+#   adapter  laya | openjev | jevstyle | http (GLiClass reference server) | labelprob | localsampled | jev | sampled
 #   version  local models: the pinned Hub commit. The adapter appends suffixes (package version,
 #            server script hash, quantisation, template hash); registry.identity() computes the
 #            full cache `version` and checks the loaded adapter reports exactly that.
@@ -106,59 +106,32 @@ jev_1130:
   formats: [F1, F2, F3]
   params: {max_concurrency: 5}
 
-# System Two (Anthropic Messages API, sampled k = 10).
-# TODO(owner): set `model` and the thinking / effort values before any System Two run.
-# The owner must decide how "reasoning off" is defined: Claude Opus 5.5 cannot disable thinking,
-# and Claude Haiku 5.5 can disable it only at effort <= high. Until `model` is set, building
-# these configurations raises.
-s2_small_off:
+# System Two, local open model: Qwen3-0.6B, bf16 on CUDA, sampled k = 10 (one generate call per
+# prompt, sample j = cache draw j). Thinking off / on is the Qwen chat-template flag; the sampling
+# settings are Qwen's recommended ones (see adapters/localsampled.py). `version` is the pinned
+# Hub commit; the adapter appends dtype, thinking, sampling hash and template hash.
+s2_qwen06_off:
   model_class: S2
-  family: s2_small
+  family: s2_qwen06
   reasoning: false
-  name: null        # TODO(owner): model id
-  adapter: sampled
-  version: null     # computed by SampledLLMAdapter from model, thinking, effort, template
+  name: Qwen/Qwen3-0.6B
+  adapter: localsampled
+  version: c1899de289a04d12100db370d81485cdf75e47ca
   kind: sampled
   draws: 10
-  paid: true
+  paid: false
   formats: [F1, F2, F3]
-  params: {thinking: TODO, effort: TODO, max_tokens: 4096}
+  params: {thinking: false}
 
-s2_small_on:
+s2_qwen06_on:
   model_class: S2
-  family: s2_small
+  family: s2_qwen06
   reasoning: true
-  name: null        # TODO(owner): model id
-  adapter: sampled
-  version: null
+  name: Qwen/Qwen3-0.6B
+  adapter: localsampled
+  version: c1899de289a04d12100db370d81485cdf75e47ca
   kind: sampled
   draws: 10
-  paid: true
+  paid: false
   formats: [F1]     # reasoning on: F1 only (spec 6.2)
-  params: {thinking: TODO, effort: TODO, max_tokens: 16000}
-
-s2_large_off:
-  model_class: S2
-  family: s2_large
-  reasoning: false
-  name: null        # TODO(owner): model id
-  adapter: sampled
-  version: null
-  kind: sampled
-  draws: 10
-  paid: true
-  formats: [F1, F2, F3]
-  params: {thinking: TODO, effort: TODO, max_tokens: 4096}
-
-s2_large_on:
-  model_class: S2
-  family: s2_large
-  reasoning: true
-  name: null        # TODO(owner): model id
-  adapter: sampled
-  version: null
-  kind: sampled
-  draws: 10
-  paid: true
-  formats: [F1]     # reasoning on: F1 only (spec 6.2)
-  params: {thinking: TODO, effort: TODO, max_tokens: 16000}
+  params: {thinking: true}
