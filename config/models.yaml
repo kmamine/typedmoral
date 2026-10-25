@@ -1,0 +1,140 @@
+# Every model configuration the study can run (Task 11). Read by typedmoral.registry, which
+# builds both the adapter and the matching ScoreConfig from one entry, so the cache key used for
+# running and for scoring cannot drift.
+#
+# Fields
+#   name     model name the adapter reports (Hub repo id for local models): the cache `model`
+#   adapter  laya | openjev | jevstyle | http (GLiClass reference server) | labelprob | jev | sampled
+#   version  local models: the pinned Hub commit. The adapter appends suffixes (package version,
+#            server script hash, quantisation, template hash); registry.identity() computes the
+#            full cache `version` and checks the loaded adapter reports exactly that.
+#   kind     scoring aggregation: single | jev_draws | sampled
+#   draws    draws per prompt (cache draw index 0..draws-1)
+#   paid     true = an API that costs money. run() refuses it unless allow_paid=True.
+#   formats  formats this configuration runs. Reasoning-on configurations: F1 only (spec 6.2).
+#   params   adapter parameters
+
+laya_td:
+  name: convaiinnovations/laya-typed-decisions
+  adapter: laya
+  version: e929ae5cf69bc34259cd2f95c9e91145b818b1f0
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: fp16}
+
+openjev_deberta:
+  name: com-kotobalabs/open-jev-deberta-v3-large
+  adapter: openjev
+  version: 188ee67a5c93122b916e5acd5bdb0cb3623e380a
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: fp16}
+
+laya_en:
+  name: convaiinnovations/laya
+  adapter: laya
+  version: 7b928d828b7b0e022f929d9bd2e44165aa270148
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: fp16}
+
+laya_ml:
+  name: convaiinnovations/laya-multilingual
+  adapter: laya
+  version: 1720e3e3357cfe1e281542e223f8273b0890ca34
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: fp16}
+
+jevstyle_08b:
+  name: chaoliangUNSW/Jev-Style-0.8B-Decision-v3
+  adapter: jevstyle
+  version: b023d1f9c7858fbf01504577a3bfc349ea5c7385
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: bf16}
+
+gliclass_edge:
+  name: knowledgator/gliclass-v4-edge
+  adapter: http
+  version: 885af1af8a07edf4ed34df83ca0d995ed8201283
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: bf16, server: scripts/gliclass_systemone_server.py}
+
+qwen_labelprob:
+  name: Qwen/Qwen3-4B-Instruct-2507
+  adapter: labelprob
+  version: cdbee75f17c01a7cc42f958dc650907174af0554
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: nf4-4bit}
+
+jev_1130:
+  name: jev
+  adapter: jev
+  version: jev-1.13.0
+  kind: jev_draws
+  draws: 3          # constraints: raise to 5 if the pilot's run-to-run difference exceeds 0.05
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 5}
+
+# System Two (Anthropic Messages API, sampled k = 10).
+# TODO(owner): set `model` and the thinking / effort values before any System Two run.
+# The owner must decide how "reasoning off" is defined: Claude Opus 5.5 cannot disable thinking,
+# and Claude Haiku 5.5 can disable it only at effort <= high. Until `model` is set, building
+# these configurations raises.
+s2_small_off:
+  name: null        # TODO(owner): model id
+  adapter: sampled
+  version: null     # computed by SampledLLMAdapter from model, thinking, effort, template
+  kind: sampled
+  draws: 10
+  paid: true
+  formats: [F1, F2, F3]
+  params: {thinking: TODO, effort: TODO, max_tokens: 4096}
+
+s2_small_on:
+  name: null        # TODO(owner): model id
+  adapter: sampled
+  version: null
+  kind: sampled
+  draws: 10
+  paid: true
+  formats: [F1]     # reasoning on: F1 only (spec 6.2)
+  params: {thinking: TODO, effort: TODO, max_tokens: 16000}
+
+s2_large_off:
+  name: null        # TODO(owner): model id
+  adapter: sampled
+  version: null
+  kind: sampled
+  draws: 10
+  paid: true
+  formats: [F1, F2, F3]
+  params: {thinking: TODO, effort: TODO, max_tokens: 4096}
+
+s2_large_on:
+  name: null        # TODO(owner): model id
+  adapter: sampled
+  version: null
+  kind: sampled
+  draws: 10
+  paid: true
+  formats: [F1]     # reasoning on: F1 only (spec 6.2)
+  params: {thinking: TODO, effort: TODO, max_tokens: 16000}
