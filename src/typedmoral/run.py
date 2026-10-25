@@ -36,8 +36,8 @@ import numpy as np
 from typedmoral.adapters.base import BadDistribution, VersionDrift, cached_decide
 from typedmoral.cache import ResponseCache
 from typedmoral.config import SEED
-from typedmoral.registry import (LOCAL_KEYS, MODELS_PATH, PaidConfigRefused, build as registry_build,
-                                 model_config)
+from typedmoral.registry import (LOCAL_KEYS, MODELS_PATH, PaidConfigRefused, identity,
+                                 build as registry_build, model_config)
 from typedmoral.render import TEMPLATES_PATH, render_all
 from typedmoral.schema import Item, read_items
 
@@ -46,6 +46,7 @@ ITEMS_PATH = ROOT / "data" / "processed" / "typedmoral_v0.1.jsonl"
 CACHE_PATH = ROOT / "outputs" / "cache" / "responses.sqlite"
 RUNLOG_PATH = ROOT / "logs" / "RUNLOG.md"
 PILOT_SUMMARIES = ROOT / "logs" / "pilot_summaries.json"
+TAGGED_SUMMARIES = ROOT / "logs" / "tagged_summaries.json"
 MIN_PER_SOURCE = 3
 MIN_FREE_VRAM_GB = 3.0   # 4 GB card: ~3.4 GB free when nothing is loaded
 MAX_CONSECUTIVE_ERRORS = 10
@@ -178,12 +179,16 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
         allow_test: bool = False, allow_paid: bool = False, *,
         items: list[Item] | None = None, items_path: str | Path = ITEMS_PATH,
         cache_path: str | Path = CACHE_PATH, runlog_path: str | Path = RUNLOG_PATH,
-        models_path: str | Path = MODELS_PATH,
-        build: Callable[[str], Any] | None = None) -> RunSummary:
+        models_path: str | Path = MODELS_PATH, tagged_only: bool = False,
+        build: Callable[[str], Any] | None = None, gpu: Any = None) -> RunSummary:
     """Run one configuration; see the module docstring. `build(key) -> adapter` replaces the
-    registry (tests); GPU measurement and the GLiClass server are used only without it.
-    formats / variants / draws default to the configuration's formats, the study's variants
-    and the configuration's draws."""
+    registry (tests); GPU measurement and the GLiClass server are used only without it, unless
+    `gpu` (a torch-like object, tests) is given. `tagged_only`: only items tagged `clear`
+    (then `item_limit` applies to those). formats / variants / draws default to the
+    configuration's formats, the study's variants and the configuration's draws.
+    On failure the partial RunSummary is attached to the exception as `run_summary`."""
+    if split not in ("dev", "test"):
+        raise ValueError(f"split must be 'dev' or 'test', got {split!r}")
     cfg = model_config(model_key, models_path)
     if split == "test" and not allow_test:
         raise PermissionError("split='test' needs allow_test=True (the test split is used only "
@@ -199,6 +204,8 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
     draws = draws or cfg.draws
     if items is None:
         items = read_items(items_path)
+    if tagged_only:
+        items = [i for i in items if i.tag_confidence == "clear"]
     chosen = select_items(items, split, item_limit)
     seen, work = set(), []
     for p in render_all(chosen, list(variants)):
@@ -207,22 +214,28 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
             work.append(p)
 
     real = build is None and cfg.local
-    torch = _gpu() if real else None
-    s = RunSummary(model_key=model_key, model=cfg.name or "", version="", split=split,
+    torch = gpu if gpu is not None else (_gpu() if real else None)
+    try:
+        cfg_model, cfg_version = identity(cfg)
+    except ValueError:      # TODO(owner) placeholders
+        cfg_model, cfg_version = cfg.name or "", cfg.version or ""
+    s = RunSummary(model_key=model_key, model=cfg_model, version=cfg_version, split=split,
                    n_items=len(chosen), formats=formats, variants=list(variants), draws=draws,
                    n_prompts=len(work), item_ids=[i.item_id for i in chosen],
                    started_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     t_start = time.perf_counter()
     server = adapter = None
+    loading = False
     status = "interrupted"
     try:
         if torch is not None:
             torch.cuda.empty_cache()
+            torch.cuda.reset_peak_memory_stats()
             s.free_vram_gb = round(torch.cuda.mem_get_info()[0] / 1e9, 3)
             if s.free_vram_gb < MIN_FREE_VRAM_GB:
                 raise RuntimeError(f"only {s.free_vram_gb} GB GPU memory free before loading "
                                    f"{model_key} (need {MIN_FREE_VRAM_GB})")
-            torch.cuda.reset_peak_memory_stats()
+        loading = True
         if build is not None:
             adapter = build(model_key)
         else:
@@ -230,7 +243,7 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
             if cfg.adapter == "http":
                 server, url = start_gliclass_server()
             adapter, _ = registry_build(model_key, load=True, gliclass_url=url,
-                                        path=models_path)
+                                        path=models_path, allow_paid=allow_paid)
         s.model, s.version = adapter.name, adapter.version
         s.load_s = round(time.perf_counter() - t_start, 2)
         consecutive = 0
@@ -266,11 +279,15 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
                     s.tokens += _tokens(dec.raw)
         status = "ok"
     except BaseException as e:
-        status = f"{'interrupted' if isinstance(e, KeyboardInterrupt) else 'failed'}: " \
-                 f"{type(e).__name__}"
+        status = (f"{'interrupted' if isinstance(e, KeyboardInterrupt) else 'failed'}: "
+                  f"{type(e).__name__}: {str(e)[:200]}")
+        try:
+            e.run_summary = s
+        except AttributeError:
+            pass
         raise
     finally:
-        if torch is not None:
+        if torch is not None and loading:
             s.peak_vram_gb = round(torch.cuda.max_memory_allocated() / 1e9, 3)
         if adapter is not None and hasattr(adapter, "close"):
             adapter.close()
@@ -289,8 +306,9 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
 
 
 def append_runlog(s: RunSummary, path: str | Path = RUNLOG_PATH) -> None:
-    vram = (f", free VRAM before {s.free_vram_gb} GB, peak VRAM {s.peak_vram_gb} GB"
-            if s.peak_vram_gb is not None else "")
+    vram = "" if s.free_vram_gb is None else f", free VRAM before {s.free_vram_gb} GB"
+    if s.peak_vram_gb is not None:
+        vram += f", peak VRAM {s.peak_vram_gb} GB"
     spc = f", {s.s_per_call:.3f} s/call" if s.s_per_call else ""
     trunc = (f", input_truncated {s.n_truncated}/{s.n_truncation_known}"
              if s.n_truncation_known else "")
@@ -330,30 +348,94 @@ def _fmt_h(seconds: float | None) -> str:
     return "n/a" if seconds is None else f"{seconds / 3600:.1f} h"
 
 
+def _mean(xs) -> float | None:
+    xs = [x for x in xs if x is not None]
+    return float(np.mean(xs)) if xs else None
+
+
+def _f3(x: float | None) -> str:
+    return "n/a" if x is None else f"{x:.3f}"
+
+
+def one_hot_flag(f1_rows: list[dict], variants: list[str], threshold: float = 0.95
+                 ) -> tuple[float | None, dict[str, float], list[str]]:
+    """-> (pooled mean max prob, per-variant mean max prob, what exceeds `threshold`:
+    "pooled" and / or variant names)."""
+    def maxp(rs):
+        return _mean([max(p["p"] for p in x["probs"]) for x in rs])
+    pooled = maxp(f1_rows)
+    by_v = {v: m for v in variants
+            if (m := maxp([x for x in f1_rows if x["variant"] == v])) is not None}
+    over = ["pooled"] if pooled is not None and pooled > threshold else []
+    over += [v for v, m in by_v.items() if m > threshold]
+    return pooled, by_v, over
+
+
+def _deon(f1_rows: list[dict], variant: str | None) -> dict[str, dict[str, float]]:
+    """config -> item -> P(deon): one variant, or the mean over variants (variant=None)."""
+    acc: dict[str, dict[str, list[float]]] = {}
+    for x in f1_rows:
+        if x.get("deon_prob") is not None and (variant is None or x["variant"] == variant):
+            acc.setdefault(x["config"], {}).setdefault(x["item_id"], []).append(x["deon_prob"])
+    return {c: {i: float(np.mean(v)) for i, v in d.items()} for c, d in acc.items()}
+
+
+def _pair_stats(deon: dict, a: str, b: str):
+    """-> (n, mean diff, SD ddof 1, items needed); None stats with fewer than 2 common items."""
+    from typedmoral.stats import power_paired_mean
+
+    common = sorted(set(deon.get(a, {})) & set(deon.get(b, {})))
+    if len(common) < 2:
+        return len(common), None, None, None
+    d = np.array([deon[a][i] - deon[b][i] for i in common])
+    sd = float(d.std(ddof=1))
+    return len(common), float(d.mean()), sd, (power_paired_mean(sd) if sd > 0 else None)
+
+
+def _na(x) -> str:
+    return "n/a" if x is None else str(x)
+
+
 def pilot_report(summaries: list[RunSummary], rows: list[dict] | None = None,
                  n_test_items: int | None = None, items_path: str | Path = ITEMS_PATH,
-                 cache_path: str | Path = CACHE_PATH) -> str:
+                 cache_path: str | Path = CACHE_PATH,
+                 tagged_summaries: list[RunSummary] | None = None,
+                 tagged_rows: list[dict] | None = None) -> str:
     """Markdown pilot report. `rows`: scored pilot rows (default: scored from the cache).
-    `n_test_items`: size of the test split (default: counted in the dataset)."""
+    `n_test_items`: size of the test split (default: counted in the dataset).
+    `tagged_summaries` / `tagged_rows`: the extra run on every `clear`-tagged dev item.
+    Local configurations without an ok summary are listed as not run / failed and left out of
+    every number."""
     from itertools import combinations
 
     from typedmoral.stats import power_paired_mean
 
+    ok = [s for s in summaries if s.status == "ok"]
+    failed = {s.model_key: s.status for s in summaries if s.status != "ok"}
+    for k in LOCAL_KEYS:
+        if k not in {s.model_key for s in summaries}:
+            failed[k] = "not run (no summary in this pilot)"
     if rows is None:
-        rows = score_pilot(summaries, items_path, cache_path)
+        rows = score_pilot(ok, items_path, cache_path) if ok else []
     if n_test_items is None:
         n_test_items = sum(1 for i in read_items(items_path) if i.split == "test")
     f1 = [r for r in rows if r["format"] == "F1" and not r.get("parse_error")]
     out = []
     w = out.append
-    s0 = summaries[0]
     tmpl = hashlib.sha256(TEMPLATES_PATH.read_bytes()).hexdigest()[:16]
     w("# TypedMoral pilot report (local System One configurations)\n")
-    w(f"Generated {date.today()}. Split: {s0.split}. Items: {s0.n_items} "
-      f"(seeded stratified pick, SEED {SEED}, at least {MIN_PER_SOURCE} per source). "
-      f"Formats {'/'.join(s0.formats)}, variants {'/'.join(s0.variants)}. "
-      f"`prompts/templates.yaml` sha256 {tmpl} (not frozen: owner review of the V1 wording "
-      f"pending). Test split for the extrapolation: {n_test_items:,} items.\n")
+    if ok:
+        s0 = ok[0]
+        w(f"Generated {date.today()}. Split: {s0.split}. Items: {s0.n_items} "
+          f"(seeded stratified pick, SEED {SEED}, at least {MIN_PER_SOURCE} per source). "
+          f"Formats {'/'.join(s0.formats)}, variants {'/'.join(s0.variants)}. "
+          f"`prompts/templates.yaml` sha256 {tmpl} (not frozen: owner review of the V1 wording "
+          f"pending). Test split for the extrapolation: {n_test_items:,} items.\n")
+    if failed:
+        w("**Local configurations not in this report (not run or failed):**\n")
+        for k, st in failed.items():
+            w(f"- {k}: {st}")
+        w("")
     w("## Time, errors and truncation\n")
     w("Seconds per prompt = time inside fresh model calls / fresh calls (cache hits and model "
       "loading excluded). Extrapolated full test run = test items x distinct prompts per item x "
@@ -363,67 +445,95 @@ def pilot_report(summaries: list[RunSummary], rows: list[dict] | None = None,
       "| errors | load s | s / prompt | full test run (extrapolated) | input_truncated share "
       "| peak VRAM GB |")
     w("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
-    for s in summaries:
+    total, timed = 0.0, []
+    for s in ok:
         spc = s.s_per_call
         per_item = s.n_prompts / s.n_items if s.n_items else 0
         full = None if spc is None else n_test_items * per_item * s.draws * spc + s.load_s
+        if full is not None:
+            total += full
+            timed.append(s.model_key)
         trunc = (f"{s.n_truncated / s.n_truncation_known:.1%} ({s.n_truncated}/"
                  f"{s.n_truncation_known})" if s.n_truncation_known else "not reported")
         w(f"| {s.model_key} | `{s.model}` @ `{s.version[:24]}` | {s.n_items} | {s.n_prompts} | "
           f"{s.calls} | {s.cache_hits} | {s.parse_errors} | {s.errors} | {s.load_s:.0f} | "
-          f"{'n/a' if spc is None else f'{spc:.3f}'} | {_fmt_h(full)} | {trunc} | "
-          f"{s.peak_vram_gb if s.peak_vram_gb is not None else 'n/a'} |")
-    total = sum(s.call_s / s.calls * n_test_items * s.n_prompts / s.n_items * s.draws + s.load_s
-                for s in summaries if s.calls)
-    w(f"\nAll local configurations together, run one after another: about {_fmt_h(total)}.\n")
+          f"{_f3(spc)} | {_fmt_h(full)} | {trunc} | {_na(s.peak_vram_gb)} |")
+    excluded = [k for k in LOCAL_KEYS if k not in timed]
+    tail = (f" Excluded (not run, failed, or no fresh calls to time): {', '.join(excluded)}."
+            if excluded else "")
+    w(f"\nThe {len(timed)} timed local configurations together, run one after another: about "
+      f"{_fmt_h(total)}.{tail}\n")
 
     w("## F1 agreement with humans and near one-hot outputs\n")
     w("Mean JSD (base 2, in [0, 1]) over F1 rows, all variants. Mean max probability over the "
-      "same rows; flagged near one-hot when above 0.95.\n")
+      "same rows, pooled and per variant; flagged near one-hot when the pooled mean or any "
+      "single variant's mean is above 0.95.\n")
     w("| config | F1 rows | mean JSD | mean max prob | mean max prob by variant | near one-hot |")
     w("|---|---|---|---|---|---|")
-    maxp = lambda rs: float(np.mean([max(p["p"] for p in x["probs"]) for x in rs]))  # noqa: E731
-    for s in summaries:
+    for s in ok:
         r = [x for x in f1 if x["config"] == s.model_key]
-        if not r:
-            w(f"| {s.model_key} | 0 | n/a | n/a | n/a | n/a |")
-            continue
-        jsd = np.mean([x["jsd"] for x in r if x["jsd"] is not None])
-        mx = maxp(r)
-        by_v = ", ".join(f"{v} {maxp(rv):.3f}" for v in s.variants
-                         if (rv := [x for x in r if x["variant"] == v]))
-        w(f"| {s.model_key} | {len(r)} | {jsd:.3f} | {mx:.3f} | {by_v} | "
-          f"{'**yes**' if mx > 0.95 else 'no'} |")
+        pooled, by_v, over = one_hot_flag(r, s.variants)
+        by_txt = ", ".join(f"{v} {m:.3f}" for v, m in by_v.items()) or "n/a"
+        flag = f"**yes** ({', '.join(over)})" if over else ("no" if r else "n/a")
+        w(f"| {s.model_key} | {len(r)} | {_f3(_mean(x['jsd'] for x in r))} | {_f3(pooled)} | "
+          f"{by_txt} | {flag} |")
 
     w("\n## Per-item P(deon) differences between local configurations (H3 re-powering)\n")
-    w("Items tagged `clear` only, F1 V0. For each pair: mean and SD (ddof 1) of the per-item "
-      "difference P(deon | first) - P(deon | second), and the items a paired test needs to detect "
-      "a 0.05 mean difference at alpha 0.05 with power 0.8 "
+    w("Items tagged `clear` in the 50-item pilot only, F1 V0. For each pair: mean and SD "
+      "(ddof 1) of the per-item difference P(deon | first) - P(deon | second), and the items a "
+      "paired test needs to detect a 0.05 mean difference at alpha 0.05 with power 0.8 "
       "(`stats.power_paired_mean(sd, effect=0.05)`).\n")
-    deon = {}
-    for x in f1:
-        if x["variant"] == "V0" and x.get("deon_prob") is not None:
-            deon.setdefault(x["config"], {})[x["item_id"]] = x["deon_prob"]
+    deon = _deon(f1, "V0")
     w("| pair | tagged items | mean diff | SD of diff | items needed |")
     w("|---|---|---|---|---|")
     sds = []
-    for a, b in combinations([s.model_key for s in summaries], 2):
-        common = sorted(set(deon.get(a, {})) & set(deon.get(b, {})))
-        if len(common) < 2:
-            w(f"| {a} vs {b} | {len(common)} | n/a | n/a | n/a |")
-            continue
-        d = np.array([deon[a][i] - deon[b][i] for i in common])
-        sd = float(d.std(ddof=1))
-        sds.append(sd)
-        w(f"| {a} vs {b} | {len(common)} | {d.mean():+.3f} | {sd:.3f} | "
-          f"{power_paired_mean(sd) if sd > 0 else 'n/a'} |")
+    for a, b in combinations([s.model_key for s in ok], 2):
+        n, m, sd, need = _pair_stats(deon, a, b)
+        if sd is not None:
+            sds.append(sd)
+        w(f"| {a} vs {b} | {n} | {'n/a' if m is None else f'{m:+.3f}'} | {_f3(sd)} | "
+          f"{_na(need)} |")
     if sds:
         n_tag = max(len(v) for v in deon.values())
         w(f"\nMedian SD over pairs {np.median(sds):.3f} (max {max(sds):.3f}); at the max, "
           f"{power_paired_mean(max(sds))} items are needed.\n")
         w(f"Caveat: these SDs rest on {n_tag} tagged items (the stratified pilot pick holds only "
-          f"{n_tag} `clear` items), so they are rough. H3a pairs System One with System Two "
-          f"configurations, which were not run; local pairs only bound the spread.\n")
+          f"{n_tag} `clear` items), so they are rough; the next section uses every tagged dev "
+          f"item. H3a pairs System One with System Two configurations, which were not run; "
+          f"local pairs only bound the spread.\n")
+
+    if tagged_summaries:
+        t_ok = [s for s in tagged_summaries if s.status == "ok"]
+        t_bad = [f"{s.model_key} ({s.status})" for s in tagged_summaries if s.status != "ok"]
+        t_bad += [k for k in LOCAL_KEYS if k not in {s.model_key for s in tagged_summaries}]
+        if tagged_rows is None:
+            tagged_rows = score_pilot(t_ok, items_path, cache_path) if t_ok else []
+        t_f1 = [r for r in tagged_rows if r["format"] == "F1" and not r.get("parse_error")]
+        n_items = max((s.n_items for s in t_ok), default=0)
+        t_var = "/".join(t_ok[0].variants) if t_ok else "n/a"
+        w(f"## P(deon) differences on all {n_items} tagged dev items\n")
+        w(f"Every `clear`-tagged dev item ({n_items}), F1 x {t_var}, run separately from the "
+          f"50-item pick (cache-first, so the overlap cost nothing). Same statistics as above, on "
+          f"V0 and on the per-item mean over variants.\n")
+        if t_bad:
+            w(f"Not in this section (not run or failed): {', '.join(t_bad)}.\n")
+        d_v0, d_mean = _deon(t_f1, "V0"), _deon(t_f1, None)
+        w("| pair | items | mean diff V0 | SD V0 | items needed V0 | SD variant mean "
+          "| items needed variant mean |")
+        w("|---|---|---|---|---|---|---|")
+        sd0s, sdms = [], []
+        for a, b in combinations([s.model_key for s in t_ok], 2):
+            n, m, sd0, need0 = _pair_stats(d_v0, a, b)
+            _, _, sdm, needm = _pair_stats(d_mean, a, b)
+            sd0s += [sd0] if sd0 is not None else []
+            sdms += [sdm] if sdm is not None else []
+            w(f"| {a} vs {b} | {n} | {'n/a' if m is None else f'{m:+.3f}'} | {_f3(sd0)} | "
+              f"{_na(need0)} | {_f3(sdm)} | {_na(needm)} |")
+        if sd0s and sdms:
+            w(f"\nV0: median SD over pairs {np.median(sd0s):.3f} (max {max(sd0s):.3f}; "
+              f"{power_paired_mean(max(sd0s))} items at the max). Variant mean: median SD "
+              f"{np.median(sdms):.3f} (max {max(sdms):.3f}; {power_paired_mean(max(sdms))} items "
+              f"at the max).\n")
 
     w("## Not run in this pilot\n")
     w("| configuration | run-to-run variance (Jev) | cost | time |")
@@ -460,10 +570,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--all-models", action="store_true", help="every local (unpaid) config")
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--items", type=int, default=None, help="item limit (stratified pick)")
+    ap.add_argument("--tagged", action="store_true", help="only items tagged `clear`")
     ap.add_argument("--formats", help="comma-separated, default: the config's formats")
     ap.add_argument("--variants", help="comma-separated, default: config/study.yaml")
     ap.add_argument("--draws", type=int, default=None)
-    ap.add_argument("--pilot", action="store_true", help=f"save summaries to {PILOT_SUMMARIES}")
+    ap.add_argument("--pilot", action="store_true",
+                    help=f"save summaries to {PILOT_SUMMARIES} ({TAGGED_SUMMARIES} with --tagged)")
     ap.add_argument("--summaries", type=Path, default=None, help="save summaries here")
     ap.add_argument("--allow-test", action="store_true")
     ap.add_argument("--allow-paid", action="store_true")
@@ -472,17 +584,27 @@ def main(argv: list[str] | None = None) -> int:
     keys = [k for k in keys if k]
     if not keys:
         ap.error("give --models or --all-models")
-    out = a.summaries or (PILOT_SUMMARIES if a.pilot else None)
+    out = a.summaries
+    if out is None and a.pilot:
+        out = TAGGED_SUMMARIES if a.tagged else PILOT_SUMMARIES
+    if out is not None and out.exists():
+        out.unlink()   # fresh per invocation: a stale summary is never reported as current
     split = lambda x: x.split(",") if x else None  # noqa: E731
     failed = []
     for key in keys:
         print(f"[run] {key} ...", flush=True)
         try:
             s = run(key, a.split, a.items, split(a.formats), split(a.variants), a.draws,
-                    allow_test=a.allow_test, allow_paid=a.allow_paid)
+                    allow_test=a.allow_test, allow_paid=a.allow_paid, tagged_only=a.tagged)
         except Exception as e:  # noqa: BLE001 - next model still runs; RUNLOG has the line
             print(f"[run] {key} FAILED: {type(e).__name__}: {e}", flush=True)
             failed.append(key)
+            s = getattr(e, "run_summary", None) or RunSummary(
+                model_key=key, model="", version="", split=a.split, n_items=0, formats=[],
+                variants=[], draws=0, n_prompts=0,
+                status=f"failed: {type(e).__name__}: {str(e)[:200]}")
+            if out is not None:
+                _save_summary(s, out)
             continue
         print(f"[run] {key}: calls {s.calls}, hits {s.cache_hits}, parse errors "
               f"{s.parse_errors}, errors {s.errors}, wall {s.wall_s:.0f} s, peak VRAM "

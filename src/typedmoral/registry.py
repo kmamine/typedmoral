@@ -22,6 +22,7 @@ from typedmoral.score import ScoreConfig
 
 MODELS_PATH = Path(__file__).resolve().parents[2] / "config" / "models.yaml"
 LOCAL_ADAPTERS = ("laya", "openjev", "jevstyle", "http", "labelprob")
+PAID_ADAPTERS = ("jev", "sampled")   # paid whatever the YAML flag says
 LOCAL_KEYS = ["laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b",
               "gliclass_edge", "qwen_labelprob"]
 
@@ -156,11 +157,15 @@ def _load(cfg: ModelConfig, gliclass_url: str | None = None):
 
 
 def build(key: str, load: bool = True, gliclass_url: str | None = None,
-          path: str | Path = MODELS_PATH):
+          path: str | Path = MODELS_PATH, allow_paid: bool = False):
     """-> (adapter, ScoreConfig) for one configuration, with identical model / version.
-    `load=False`: parse-only adapter (scoring, tests). Raises VersionDrift if a loaded adapter
-    does not report the configuration's identity."""
+    `load=False`: parse-only adapter (scoring, tests; never calls anything). Loading a config
+    that is paid, or whose adapter is a paid API (jev, sampled), raises PaidConfigRefused
+    unless allow_paid. Raises VersionDrift if a loaded adapter does not report the
+    configuration's identity."""
     cfg = model_config(key, path)
+    if load and (cfg.paid or cfg.adapter in PAID_ADAPTERS) and not allow_paid:
+        raise PaidConfigRefused(f"{key} calls a paid API ({cfg.adapter}); pass allow_paid=True")
     name, version = identity(cfg)
     adapter = _load(cfg, gliclass_url) if load else _parse_only(cfg)
     if (adapter.name, adapter.version) != (name, version):

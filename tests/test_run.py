@@ -186,8 +186,104 @@ def test_pilot_report_sections(env):
                              else None,
                              "input_truncated": False, "parse_error": None})
     md = pilot_report([s1, s2], rows=rows, n_test_items=1807)
-    assert "laya_td" in md and "laya_en" in md
+    lines = md.splitlines()
     assert "1,807" in md
-    assert "near one-hot" in md.lower()
     assert "not run (paid, deferred by owner)" in md
-    assert "laya_td vs laya_en" in md
+    # near one-hot: laya_td's max prob is 0.97 on every variant, laya_en's 0.6
+    td = next(l for l in lines if l.startswith("| laya_td | 30 |"))
+    assert td.endswith("| **yes** (pooled, V0, V1, V2) |") and "| 0.100 | 0.970 |" in td
+    en = next(l for l in lines if l.startswith("| laya_en | 30 |"))
+    assert en.endswith("| no |") and "| 0.600 |" in en
+    # P(deon): every tagged item differs by exactly 0.97 - 0.6 (SD 0, so no power number)
+    pair = next(l for l in lines if l.startswith("| laya_td vs laya_en |"))
+    assert "| +0.370 | 0.000 | n/a |" in pair
+    # the 5 local configs that did not run are listed and kept out of the total time
+    for k in ("openjev_deberta", "laya_ml", "jevstyle_08b", "gliclass_edge", "qwen_labelprob"):
+        assert f"- {k}: not run" in md
+    total = next(l for l in lines if l.startswith("The 2 timed local configurations"))
+    assert "Excluded (not run, failed, or no fresh calls to time): openjev_deberta" in total
+
+
+def test_one_hot_flag_names_single_variant():
+    from typedmoral.run import one_hot_flag
+
+    def row(v, p):
+        return {"variant": v, "probs": [{"key": "a", "p": p}, {"key": "b", "p": 1 - p}]}
+
+    rows = [row("V0", 0.7), row("V1", 0.99), row("V2", 0.8)]
+    pooled, by_v, over = one_hot_flag(rows, ["V0", "V1", "V2"])
+    assert pooled == pytest.approx(0.83) and by_v["V1"] == pytest.approx(0.99)
+    assert over == ["V1"]
+    assert one_hot_flag([], ["V0"]) == (None, {}, [])
+
+
+def test_pilot_report_lists_failed_summary(env):
+    ok = _run(env, MockS1(name="m1", version="v1"), item_limit=5)
+    bad = RunSummary(model_key="laya_en", model="", version="", split="dev", n_items=0,
+                     formats=[], variants=[], draws=0, n_prompts=0,
+                     status="failed: RuntimeError: only 1.0 GB GPU memory free")
+    md = pilot_report([ok, bad], rows=[], n_test_items=10)
+    assert "- laya_en: failed: RuntimeError: only 1.0 GB" in md
+    assert "| laya_en |" not in md   # no numbers for a failed config
+
+
+class FakeTorch:
+    def __init__(self, free):
+        self.cuda = self
+        self.free, self.resets = free, 0
+
+    def empty_cache(self):
+        pass
+
+    def reset_peak_memory_stats(self):
+        self.resets += 1
+
+    def mem_get_info(self):
+        return self.free, 4e9
+
+    def max_memory_allocated(self):
+        return 2.5e9
+
+
+def test_run_vram_guard_refuses_and_logs(env):
+    built = []
+    fake = FakeTorch(free=1.0e9)
+    with pytest.raises(RuntimeError, match="1.0 GB GPU memory free") as ei:
+        run("laya_td", "dev", 5, None, ["V0"], None, gpu=fake,
+            build=lambda k: built.append(k) or MockS1(), **env)
+    assert built == [] and fake.resets == 1
+    line = env["runlog_path"].read_text(encoding="utf-8").splitlines()[-1]
+    assert "only 1.0 GB GPU memory free" in line and "failed: RuntimeError" in line
+    assert identity("laya_td")[1] in line          # configured version, not empty
+    assert "peak VRAM" not in line                  # nothing was loaded
+    assert ei.value.run_summary.status.startswith("failed")
+
+
+def test_run_vram_guard_passes_and_measures(env):
+    s = run("laya_td", "dev", 5, None, ["V0"], None, gpu=FakeTorch(free=3.5e9),
+            build=lambda k: MockS1(), **env)
+    assert s.free_vram_gb == 3.5 and s.peak_vram_gb == 2.5
+
+
+def test_run_rejects_unknown_split(env):
+    with pytest.raises(ValueError, match="split"):
+        _run(env, MockS1(), split="train")
+
+
+def test_run_tagged_only(env):
+    s = _run(env, MockS1(), item_limit=None, tagged_only=True, formats=["F1"])
+    assert s.n_items == 12 and all(i.split("-")[0] in ("moca", "moralexceptqa")
+                                    for i in s.item_ids)
+
+
+def test_registry_load_refuses_paid_adapter_types(tmp_path):
+    with pytest.raises(PaidConfigRefused):
+        build("jev_1130", load=True)
+    # even when the YAML forgets the paid flag, the adapter type decides
+    y = tmp_path / "models.yaml"
+    y.write_text("jev_x:\n  name: jev\n  adapter: jev\n  version: jev-1.13.0\n  kind: jev_draws\n"
+                 "  draws: 3\n  paid: false\n  formats: [F1]\n", encoding="utf-8")
+    with pytest.raises(PaidConfigRefused):
+        build("jev_x", load=True, path=y)
+    adapter, _ = build("jev_x", load=False, path=y)   # parse-only never calls anything
+    assert adapter.version == "jev-1.13.0"
