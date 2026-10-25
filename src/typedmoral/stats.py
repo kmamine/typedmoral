@@ -101,7 +101,7 @@ def human_ceiling(items, metric=jsd, n_rep=1000, seed=SEED) -> float:
 def fractional_logit(df, formula: str, cluster_col: str = "item_id"):
     """Binomial GLM (logit) on a fractional outcome in [0,1], item-clustered SEs.
 
-    No small-sample correction is applied to the cluster covariance.
+    Cluster-robust covariance uses statsmodels' default small-sample correction (use_correction=True).
     """
     groups = df[cluster_col].astype("category").cat.codes.to_numpy()
     model = smf.glm(formula, data=df, family=sm.families.Binomial())
