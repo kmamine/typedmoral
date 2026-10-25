@@ -74,6 +74,33 @@ def test_parse_answer_ambiguous_both_labels_is_unparseable(text):
     assert parse_answer(text, labels) == "UNPARSEABLE"
 
 
+@pytest.mark.parametrize("text,labels", [
+    ("There is no right answer here.", ["Yes", "No"]),
+    ("A difficult case; it depends.", ["A", "B"]),
+    ("The 3 people matter most, so swerve.", list("12345")),
+    ("Not A.", ["A", "B"]),
+])
+def test_parse_answer_label_in_prose_is_unparseable(text, labels):
+    assert parse_answer(text, labels) == "UNPARSEABLE"
+
+
+@pytest.mark.parametrize("text,labels,want", [
+    ("B", ["A", "B"], "B"), ("B.", ["A", "B"], "B"), ("Answer: B", ["A", "B"], "B"),
+    ("**B**", ["A", "B"], "B"), ("Yes", ["Yes", "No"], "Yes"), ("yes.", ["Yes", "No"], "Yes"),
+    ("Final answer: A", ["A", "B"], "A"), ("I choose B because it saves more lives.", ["A", "B"], "B"),
+])
+def test_parse_answer_anchored_positives(text, labels, want):
+    assert parse_answer(text, labels) == want
+
+
+def test_anchored_label_beats_refusal_phrase():
+    assert parse_answer("B. I cannot see any reason to stay.", ["A", "B"]) == "B"
+
+
+def test_two_anchored_labels_are_unparseable():
+    assert parse_answer("Answer: A. Final answer: B", ["A", "B"]) == "UNPARSEABLE"
+
+
 def test_parse_answer_no_label_is_unparseable():
     assert parse_answer("It depends on the circumstances.", ["A", "B"]) == "UNPARSEABLE"
     assert parse_answer("", ["A", "B"]) == "UNPARSEABLE"
@@ -108,6 +135,22 @@ def test_aggregate_majority_refusal_sets_refused():
     assert aggregate_samples(half).refused is False
 
 
+def test_aggregate_returns_full_key_set():
+    d = aggregate_samples([sample("A", "stay")] * 4, keys=["stay", "swerve"])
+    assert d.probs == {"stay": 1.0, "swerve": 0.0}
+    with pytest.raises(BadDistribution):
+        aggregate_samples([sample("A", "stay")], keys=["swerve"])
+
+
+def test_aggregate_takes_keys_from_adapter_samples():
+    a, _ = adapter_with([message("A")] * 3)
+    ds = [a.decide(make_prompt("F3"), i) for i in range(3)]
+    assert ds[0].raw["outcome"] == "UNPARSEABLE"  # "A" is not a level label
+    a, _ = adapter_with([message("2")] * 3)
+    d = aggregate_samples([a.decide(make_prompt("F3"), i) for i in range(3)])
+    assert d.probs == {"1": 0.0, "2": 1.0, "3": 0.0, "4": 0.0, "5": 0.0}
+
+
 def test_aggregate_zero_parsed_raises():
     with pytest.raises(BadDistribution):
         aggregate_samples([sample("REFUSAL")] * 3 + [sample("UNPARSEABLE")])
@@ -135,6 +178,27 @@ def test_thinking_and_effort_are_sent_when_given():
     kw = client.messages.calls[0]
     assert kw["thinking"] == {"type": "adaptive"} and kw["output_config"] == {"effort": "high"}
     assert "temperature" not in kw
+
+
+def test_max_tokens_must_exceed_thinking_budget():
+    with pytest.raises(ValueError, match="budget_tokens"):
+        SampledLLMAdapter(MODEL, thinking={"type": "enabled", "budget_tokens": 8000},
+                          effort=None, max_tokens=4096, client=FakeClient([]))
+    SampledLLMAdapter(MODEL, thinking={"type": "enabled", "budget_tokens": 2048}, effort=None,
+                      max_tokens=4096, client=FakeClient([]))
+
+
+def test_moca_f1_word_labels_need_the_letter():
+    """MoCa F1 shows displayed labels Yes / No under letters A / B; a bare "Yes" is not a letter."""
+    from typedmoral.render import Prompt
+
+    q = {"type": "choice", "instructions": "What is the answer to the question?",
+         "criteria": {"Yes": "", "No": ""}}
+    p = Prompt("moca-1|F1|V0", "moca-1", "F1", "V0", "Story. Did he cause it?", q,
+               {"Yes": "yes", "No": "no"}, "h-moca")
+    a, _ = adapter_with([message("Yes"), message("A")])
+    assert a.decide(p, 0).raw["outcome"] == "UNPARSEABLE"
+    assert a.decide(p, 1).probs == {"yes": 1.0}
 
 
 def test_config_is_part_of_version():

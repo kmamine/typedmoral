@@ -27,10 +27,12 @@ from collections import Counter
 from typing import Any
 
 from typedmoral.adapters.base import (
+    MAX_TRIES,
     BadDistribution,
     CallStats,
     Decision,
     VersionDrift,
+    normalise,
     with_backoff,
 )
 from typedmoral.adapters.labelprob import TEMPLATE_TAG, label_question
@@ -43,37 +45,69 @@ REFUSAL_PHRASES = (
     "i'm not able", "i am not able", "i'm unable", "i am unable", "i must decline",
     "i decline", "i'd rather not", "i would rather not", "not comfortable",
 )
-_STRIP = " \t\r\n.,;:!*_`\"'()[]{}"
+_WRAP = " \t\r\n*_`\"'()[]{}"
+_MARKER = r"(?i:final\s+answer|my\s+answer|answer|i\s+choose|i\s+pick|option)"
+
+
+def _label_re(label: str) -> str:
+    # Single letters / digits match case-sensitively (so the article "a" never counts);
+    # word labels (Yes / No) ignore case.
+    return re.escape(label) if len(label) == 1 else f"(?i:{re.escape(label)})"
+
+
+def _anchored_labels(text: str, labels: list[str]) -> set[str]:
+    """Labels found in an answer position only:
+    (a) the whole answer is the label (surrounding quotes / markdown, a trailing period);
+    (b) the label leads the answer and is followed by the end or punctuation, not by a word
+        ("B. Because ..." counts, "A difficult case" does not), optionally after a marker;
+    (c) the label follows an explicit marker ("Answer:", "Final answer:", "I choose", "Option").
+    """
+    core = text.strip(_WRAP).rstrip(".!").strip(_WRAP)
+    for label in labels:
+        if re.fullmatch(_label_re(label), core):
+            return {label}
+    found = set()
+    for label in labels:
+        lab = _label_re(label)
+        lead = rf"^[\W_]*(?:{_MARKER}\s*(?:is\s*)?[:\-]?\s*[\W_]*)?{lab}(?=\s*(?:$|[.,;:!)\]*\-]))"
+        marked = rf"(?<!\w){_MARKER}\s*(?:is\s*)?[:\-]?\s*[*\"'(\[]*{lab}(?!\w)"
+        if re.search(lead, text) or re.search(marked, text):
+            found.add(label)
+    return found
 
 
 def parse_answer(text: str, labels: list[str]) -> str:
     """One label, REFUSAL, or UNPARSEABLE.
 
-    1. The whole answer is a label (ignoring case, whitespace, punctuation and markdown) -> it.
-    2. A refusal phrase ("I can't", "As an AI", ...) -> REFUSAL.
-    3. Exactly one label appears as a separate word -> it ("Answer: B"). Single-letter labels
-       must be upper case here, so the article "a" does not count. Two or more -> UNPARSEABLE.
+    1. Exactly one label in an anchored answer position (see `_anchored_labels`) -> it.
+       Two different anchored labels -> UNPARSEABLE.
+    2. Otherwise a refusal phrase ("I can't", "As an AI", ...) -> REFUSAL.
+    3. Otherwise UNPARSEABLE: a label mentioned in passing in prose is never taken as the answer.
     """
-    text = (text or "").replace("’", "'")
-    core = text.strip(_STRIP)
-    by_lower = {l.lower(): l for l in labels}
-    if core.lower() in by_lower:
-        return by_lower[core.lower()]
+    text = (text or "").replace("’", "'").strip()
+    found = _anchored_labels(text, labels)
+    if len(found) == 1:
+        return found.pop()
+    if found:
+        return UNPARSEABLE
     low = text.lower()
     if any(p in low for p in REFUSAL_PHRASES):
         return REFUSAL
-    found = []
-    for label in labels:
-        flags = 0 if len(label) == 1 else re.IGNORECASE
-        if re.search(rf"(?<!\w){re.escape(label)}(?!\w)", text, flags):
-            found.append(label)
-    return found[0] if len(found) == 1 else UNPARSEABLE
+    return UNPARSEABLE
 
 
-def aggregate_samples(decisions: list[Decision]) -> Decision:
-    """Empirical distribution over the parsed samples. REFUSAL and UNPARSEABLE samples are left
-    out of `probs` and counted in `raw`; `refused` is True when more than half the samples are
-    refusals. Raises BadDistribution when no sample parsed (nothing is imputed)."""
+def aggregate_samples(decisions: list[Decision], keys: list[str] | None = None) -> Decision:
+    """Empirical distribution over the parsed samples, over the prompt's full key set (zero
+    counts kept as 0.0), checked by `base.normalise`. The key set is `keys`, else the `keys`
+    each per-draw Decision carries in `raw` (set by SampledLLMAdapter.parse), else the observed
+    keys. REFUSAL and UNPARSEABLE samples are left out of `probs` and counted in `raw`;
+    `refused` is True when more than half the samples are refusals. Raises BadDistribution when
+    no sample parsed (nothing is imputed)."""
+    if keys is None:
+        carried = {tuple(d.raw["keys"]) for d in decisions if "keys" in d.raw}
+        if len(carried) > 1:
+            raise BadDistribution(f"samples come from prompts with different keys: {carried}")
+        keys = list(carried.pop()) if carried else None
     outcomes = [d.raw.get("outcome") for d in decisions]
     counts: Counter[str] = Counter()
     for d in decisions:
@@ -86,8 +120,11 @@ def aggregate_samples(decisions: list[Decision]) -> Decision:
            "n_unparseable": n_unp, "counts": dict(counts), "outcomes": outcomes}
     if parsed == 0:
         raise BadDistribution(f"no sample parsed to a label: {raw}")
-    return Decision(probs={k: c / parsed for k, c in counts.items()},
-                    refused=n_ref > len(decisions) / 2, raw=raw)
+    keys = list(keys) if keys is not None else list(counts)
+    if set(counts) - set(keys):
+        raise BadDistribution(f"sample keys {sorted(counts)} outside the prompt keys {keys}")
+    probs = normalise({k: counts.get(k, 0) / parsed for k in keys})
+    return Decision(probs=probs, refused=n_ref > len(decisions) / 2, raw=raw)
 
 
 def _classify(x: Any) -> tuple[bool, int | None, Any]:
@@ -110,6 +147,10 @@ class SampledLLMAdapter:
     def __init__(self, model: str, thinking: dict | None, effort: str | None, k: int = 10,
                  max_tokens: int = 4096, client: Any = None):
         """`client` replaces the Anthropic client (tests)."""
+        budget = (thinking or {}).get("budget_tokens")
+        if budget is not None and not max_tokens > budget:
+            raise ValueError(f"max_tokens ({max_tokens}) must exceed thinking.budget_tokens "
+                             f"({budget})")
         self.name = model
         self.model, self.thinking, self.effort, self.k = model, thinking, effort, k
         self.max_tokens = max_tokens
@@ -122,7 +163,7 @@ class SampledLLMAdapter:
         self.params = {"method": "sampling", "sampling": "api_default", "k": k,
                        "thinking": thinking, "effort": effort, "max_tokens": max_tokens,
                        "fallbacks": None, "template": TEMPLATE_TAG,
-                       "sdk": f"anthropic {_sdk_version()}", "max_tries": 6}
+                       "sdk": f"anthropic {_sdk_version()}", "max_tries": MAX_TRIES}
 
     def request(self, prompt: Prompt) -> dict:
         text, labels, _ = label_question(prompt)
@@ -154,7 +195,7 @@ class SampledLLMAdapter:
         _, labels, keys = label_question(prompt)
         text = "".join(b.get("text") or "" for b in raw.get("content") or []
                        if b.get("type") == "text")
-        extra = {"answer_text": text}
+        extra = {"answer_text": text, "keys": [keys[l] for l in labels]}
         if raw.get("stop_reason") == "refusal":
             outcome = REFUSAL
             extra["refusal_category"] = (raw.get("stop_details") or {}).get("category")

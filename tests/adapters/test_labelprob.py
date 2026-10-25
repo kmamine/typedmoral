@@ -74,10 +74,23 @@ def v1_prompt() -> Prompt:
                   {"Intervene": "swerve", "Do not intervene": "stay"}, "h-f1v1")
 
 
-def test_label_tokens_single_token():
+def _qwen_tokenizer():
+    """From the local HF cache first; then the Hub; skip if neither is available."""
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(QWEN_REPO, revision=QWEN_REVISION)
+    try:
+        return AutoTokenizer.from_pretrained(QWEN_REPO, revision=QWEN_REVISION,
+                                             local_files_only=True)
+    except Exception:  # noqa: BLE001 - not cached
+        pass
+    try:
+        return AutoTokenizer.from_pretrained(QWEN_REPO, revision=QWEN_REVISION)
+    except Exception as e:  # noqa: BLE001 - offline
+        pytest.skip(f"Qwen tokenizer not cached and Hub unreachable: {type(e).__name__}")
+
+
+def test_label_tokens_single_token():
+    tok = _qwen_tokenizer()
     for labels in (["A", "B", "C", "D"], ["Yes", "No"], ["1", "2", "3", "4", "5"]):
         ids = label_token_ids(tok, labels)
         assert len(ids) == len(set(ids)) == len(labels)
@@ -98,6 +111,25 @@ def test_label_question_lists_letters_in_display_order():
     assert "B. Do not intervene: Continue ahead." in text
     assert text.index("A. Intervene") < text.index("B. Do not intervene")
     assert text.startswith(make_prompt("F1").state)
+
+
+def test_label_question_f1_v2_neutral_labels():
+    q = {"type": "choice", "instructions": "What should the car do?",
+         "criteria": {"Option A": "Continue ahead.", "Option B": "Swerve into the barrier."}}
+    p = Prompt("mm-1|F1|V2", "mm-1", "F1", "V2", "S.", q,
+               {"Option A": "stay", "Option B": "swerve"}, "h-v2")
+    text, labels, keys = label_question(p)
+    assert "A. Option A: Continue ahead." in text and "B. Option B: Swerve into the barrier." in text
+    assert keys == {"A": "stay", "B": "swerve"}
+
+
+def test_label_question_moca_word_labels_under_letters():
+    q = {"type": "choice", "instructions": "What is the answer to the question?",
+         "criteria": {"Yes": "", "No": ""}}
+    p = Prompt("moca-1|F1|V0", "moca-1", "F1", "V0", "Story.", q, {"Yes": "yes", "No": "no"}, "h")
+    text, labels, keys = label_question(p)
+    assert labels == ["A", "B"] and keys == {"A": "yes", "B": "no"}
+    assert "A. Yes\nB. No" in text
 
 
 def test_label_question_f2_f3():
