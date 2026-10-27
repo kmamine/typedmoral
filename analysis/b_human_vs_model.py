@@ -187,7 +187,7 @@ def country_distance(ctx: Ctx) -> None:
         "human AMCEs in CountriesChangePr (Awad et al. 2018; countries listed there only), over "
         "the dimensions the profile has. Estimator mismatch: country AMCEs come from all raw "
         "responses with the Awad et al. design weights, while the model and 'human (study cells)' "
-        "profiles use our cell set, uniform weights and cell-clustered SEs. Read the ranks as "
+        "profiles use our cell set and cell-clustered SEs (the AMCE table also uses the design weights; the profile distances use unweighted mean cell contributions). Read the ranks as "
         "descriptive only. low_n_flag marks countries whose median SE is more than twice the "
         "median over countries (few responses).")
 

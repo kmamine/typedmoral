@@ -223,7 +223,8 @@ def amce_table(ctx: Ctx) -> pd.DataFrame:
         "variants. Row 'human' uses the cells every configuration that ran answered (the same "
         "cells as the model rows); 'human_all_cells' uses every cell of the split. Estimator: "
         "weighted least squares of Saved on the dimension level, two rows per cell, "
-        "uniform weights, standard errors clustered by cell; lo / hi = estimate +/- 1.96 SE. "
+        "weighted by 1 / P(generator draws the row's intervention, barrier, signal, PedPed "
+        "combination) as in the Awad et al. code, standard errors clustered by cell; lo / hi = estimate +/- 1.96 SE. "
         "Positive values favour sparing the second level of each contrast (Commission side, "
         "Pedestrians, Legal, Female, Fit, High status, Young, More characters, Humans). "
         "no_single_user drops cells flagged single_user_flag.")
