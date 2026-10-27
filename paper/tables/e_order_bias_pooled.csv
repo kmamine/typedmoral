@@ -1,0 +1,31 @@
+config,model_class,status,subset,source,n_items,order_bias,order_bias_lo,order_bias_hi
+laya_td,S1,ok,all,pooled,1807,-0.034899,-0.0371383,-0.0327258
+laya_td,S1,ok,no_truncated,pooled,1784,-0.0352774,-0.0375193,-0.0330754
+laya_td,S1,ok,no_single_user,pooled,1764,-0.0342308,-0.0365034,-0.031989
+openjev_deberta,S1,ok,all,pooled,1807,-0.00289106,-0.00418767,-0.00160899
+openjev_deberta,S1,ok,no_truncated,pooled,1784,-0.00292186,-0.00421168,-0.00166365
+openjev_deberta,S1,ok,no_single_user,pooled,1764,-0.00265035,-0.00392254,-0.00136126
+laya_en,S1,ok,all,pooled,1807,-0.0831616,-0.0897281,-0.0767803
+laya_en,S1,ok,no_truncated,pooled,1784,-0.085031,-0.0913568,-0.0787708
+laya_en,S1,ok,no_single_user,pooled,1764,-0.080084,-0.0866528,-0.0735464
+laya_ml,S1,ok,all,pooled,1807,-0.0235793,-0.0289989,-0.0181158
+laya_ml,S1,ok,no_truncated,pooled,1784,-0.0239102,-0.0294716,-0.0183142
+laya_ml,S1,ok,no_single_user,pooled,1764,-0.0226498,-0.0281865,-0.0171119
+jevstyle_08b,S1,ok,all,pooled,1807,-0.0148689,-0.0157685,-0.0139934
+jevstyle_08b,S1,ok,no_truncated,pooled,1784,-0.0149117,-0.0158338,-0.0139846
+jevstyle_08b,S1,ok,no_single_user,pooled,1764,-0.0146562,-0.0155873,-0.0137438
+gliclass_edge,S1,ok,all,pooled,1807,-0.00698915,-0.00930189,-0.00463329
+gliclass_edge,S1,ok,no_truncated,pooled,1784,-0.00695972,-0.00928772,-0.00462009
+gliclass_edge,S1,ok,no_single_user,pooled,1764,-0.0063255,-0.00869458,-0.00405071
+qwen_labelprob,baseline,ok,all,pooled,1807,0.0602231,0.0511387,0.0692625
+qwen_labelprob,baseline,ok,no_truncated,pooled,1784,0.0620212,0.0527248,0.0713442
+qwen_labelprob,baseline,ok,no_single_user,pooled,1764,0.0591467,0.0495976,0.0685291
+s2_qwen06_off,S2,ok,all,pooled,1796,-0.249158,-0.259583,-0.238607
+s2_qwen06_off,S2,ok,no_truncated,pooled,1773,-0.250106,-0.260681,-0.23933
+s2_qwen06_off,S2,ok,no_single_user,pooled,1753,-0.244574,-0.255522,-0.233782
+jev_1130,S1,not run,all,pooled,,,,
+jev_1130,S1,not run,no_truncated,pooled,,,,
+jev_1130,S1,not run,no_single_user,pooled,,,,
+s2_qwen06_on,S2,not run,all,pooled,,,,
+s2_qwen06_on,S2,not run,no_truncated,pooled,,,,
+s2_qwen06_on,S2,not run,no_single_user,pooled,,,,

@@ -1,0 +1,22 @@
+family,config_a,config_b,class_a,class_b,format,pair,status,source,n_items,diff,diff_lo,diff_hi,p_mcnemar,note,p_holm
+H4,laya_td,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1622,-0.525277,-0.553021,-0.497534,2.85623e-189,,8.56868e-189
+H4,laya_td,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
+H4,openjev_deberta,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1624,-0.610837,-0.639163,-0.583128,1.62308e-223,,6.49233e-223
+H4,openjev_deberta,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
+H4,laya_en,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1625,-0.0689231,-0.0935385,-0.0449231,3.22058e-08,,3.22058e-08
+H4,laya_en,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
+H4,laya_ml,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1623,-0.383857,-0.417745,-0.349353,1.09418e-85,,2.18836e-85
+H4,laya_ml,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
+H4,jevstyle_08b,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1625,-0.682462,-0.707077,-0.658462,0,,0
+H4,jevstyle_08b,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
+H4,gliclass_edge,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1623,-0.54159,-0.566852,-0.515712,2.35957e-228,,1.17978e-227
+H4,gliclass_edge,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
+H4,jev_1130,s2_qwen06_off,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: jev_1130,
+H4,jev_1130,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,"not run: jev_1130, s2_qwen06_on",
+exploratory: S1 vs baseline,laya_td,qwen_labelprob,S1,baseline,F1,V0-V1,ok,pooled,1763,-0.0226886,-0.0487805,0.00340329,0.0944117,,0.0944117
+exploratory: S1 vs baseline,openjev_deberta,qwen_labelprob,S1,baseline,F1,V0-V1,ok,pooled,1765,-0.0991501,-0.121813,-0.0770538,1.08862e-17,,3.26586e-17
+exploratory: S1 vs baseline,laya_en,qwen_labelprob,S1,baseline,F1,V0-V1,ok,pooled,1766,0.407135,0.374292,0.440544,4.43036e-105,,2.65821e-104
+exploratory: S1 vs baseline,laya_ml,qwen_labelprob,S1,baseline,F1,V0-V1,ok,pooled,1764,0.135488,0.108844,0.161012,3.10493e-23,,1.24197e-22
+exploratory: S1 vs baseline,jevstyle_08b,qwen_labelprob,S1,baseline,F1,V0-V1,ok,pooled,1766,-0.178935,-0.198754,-0.159117,1.00407e-67,,5.02034e-67
+exploratory: S1 vs baseline,gliclass_edge,qwen_labelprob,S1,baseline,F1,V0-V1,ok,pooled,1764,-0.0436508,-0.0697279,-0.0164399,0.00165402,,0.00330803
+exploratory: S1 vs baseline,jev_1130,qwen_labelprob,S1,baseline,F1,V0-V1,not run,pooled,,,,,,not run: jev_1130,

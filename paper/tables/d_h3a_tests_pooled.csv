@@ -1,0 +1,43 @@
+family,config_a,config_b,class_a,class_b,estimand,primary_estimand,status,source,n_items,diff,diff_lo,diff_hi,p_sign_flip,p_wilcoxon,p_mcnemar,note,primary_test,p_primary_holm
+H3a,laya_td,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.0250819,-0.0560346,0.00613481,0.121188,0.0251683,0.0018681,,p_sign_flip,0.242376
+H3a,laya_td,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,openjev_deberta,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,0.0590363,0.0336231,0.0842367,9.999e-05,2.79193e-05,2.11987e-13,,p_sign_flip,0.00059994
+H3a,openjev_deberta,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,laya_en,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.00827383,-0.0447309,0.0286055,0.669133,0.125777,0.809949,,p_sign_flip,0.669133
+H3a,laya_en,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,laya_ml,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.0691116,-0.101439,-0.0354425,9.999e-05,3.20768e-08,6.26943e-08,,p_sign_flip,0.00059994
+H3a,laya_ml,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,jevstyle_08b,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.244577,-0.295889,-0.193031,9.999e-05,3.65209e-13,2.32365e-08,,p_sign_flip,0.00059994
+H3a,jevstyle_08b,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,gliclass_edge,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.0726852,-0.127933,-0.0182336,0.0107989,0.000503776,0.069346,,p_sign_flip,0.0323968
+H3a,gliclass_edge,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,jev_1130,s2_qwen06_off,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: jev_1130,p_sign_flip,
+H3a,jev_1130,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,"not run: jev_1130, s2_qwen06_on",p_sign_flip,
+exploratory: S1 vs baseline,laya_td,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.354139,-0.404908,-0.301514,9.999e-05,1.88167e-20,1.35528e-25,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,openjev_deberta,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.270021,-0.317635,-0.21985,9.999e-05,5.01433e-16,0.211609,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,laya_en,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.337331,-0.391737,-0.282517,9.999e-05,1.5844e-18,2.28899e-14,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,laya_ml,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.398169,-0.447308,-0.347438,9.999e-05,2.62383e-23,2.22206e-31,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,jevstyle_08b,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.573634,-0.629313,-0.517932,9.999e-05,3.57524e-26,2.82269e-33,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,gliclass_edge,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.401742,-0.451863,-0.35122,9.999e-05,6.68368e-23,2.00596e-21,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,jev_1130,qwen_labelprob,S1,baseline,variant_mean,True,not run,pooled,,,,,,,,not run: jev_1130,p_sign_flip,
+H3a,laya_td,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.101337,0.0534609,0.147786,9.999e-05,3.03987e-05,0.104789,,p_sign_flip,0.00059994
+H3a,laya_td,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,openjev_deberta,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.124829,0.0805091,0.167556,9.999e-05,2.50613e-07,0.449963,,p_sign_flip,0.00059994
+H3a,openjev_deberta,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,laya_en,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.134273,0.0806691,0.186054,9.999e-05,2.51908e-06,0.0018681,,p_sign_flip,0.00059994
+H3a,laya_en,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,laya_ml,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.0738608,0.025189,0.121373,0.00229977,0.000942938,0.00037134,,p_sign_flip,0.00459954
+H3a,laya_ml,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,jevstyle_08b,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,-0.148454,-0.214127,-0.0839387,9.999e-05,1.11814e-05,0.000861782,,p_sign_flip,0.00059994
+H3a,jevstyle_08b,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,gliclass_edge,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.0602124,-0.0143043,0.13232,0.106489,0.120872,0.00734341,,p_sign_flip,0.106489
+H3a,gliclass_edge,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,jev_1130,s2_qwen06_off,S1,S2,v0,False,not run,pooled,,,,,,,,not run: jev_1130,p_sign_flip,
+H3a,jev_1130,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,"not run: jev_1130, s2_qwen06_on",p_sign_flip,
+exploratory: S1 vs baseline,laya_td,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.320768,-0.384798,-0.254362,9.999e-05,2.75483e-15,5.91208e-13,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,openjev_deberta,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.297276,-0.356023,-0.23498,9.999e-05,2.23897e-15,1.4016e-15,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,laya_en,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.287832,-0.357394,-0.216573,9.999e-05,4.01399e-11,7.12739e-10,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,laya_ml,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.348244,-0.413219,-0.281363,9.999e-05,2.54895e-15,6.41514e-10,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,jevstyle_08b,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.570559,-0.636931,-0.503739,9.999e-05,5.08606e-23,3.2143e-30,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,gliclass_edge,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.361892,-0.425121,-0.298159,9.999e-05,4.11966e-17,1.00986e-12,,p_sign_flip,0.00059994
+exploratory: S1 vs baseline,jev_1130,qwen_labelprob,S1,baseline,v0,False,not run,pooled,,,,,,,,not run: jev_1130,p_sign_flip,

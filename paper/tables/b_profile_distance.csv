@@ -1,0 +1,19 @@
+config,model_class,status,subset,n_cells,n_dimensions,distance,distance_lo,distance_hi,human_floor,ratio_to_floor
+laya_td,S1,ok,all,810,9,1.24679,1.05793,1.47517,0.00829891,150.236
+laya_td,S1,ok,no_single_user,767,8,0.99478,0.921559,1.07666,0.00837236,118.817
+openjev_deberta,S1,ok,all,810,9,1.23815,1.06667,1.43722,0.00824917,150.094
+openjev_deberta,S1,ok,no_single_user,767,8,0.995671,0.932798,1.0651,0.00843781,118.001
+laya_en,S1,ok,all,810,9,1.24988,1.06735,1.46782,0.00838312,149.094
+laya_en,S1,ok,no_single_user,767,8,1.00351,0.931691,1.08303,0.00848466,118.273
+laya_ml,S1,ok,all,810,9,1.34137,1.13968,1.60037,0.00836453,160.364
+laya_ml,S1,ok,no_single_user,767,8,1.07844,0.993669,1.17824,0.00838845,128.562
+jevstyle_08b,S1,ok,all,810,9,1.43177,1.21101,1.73034,0.00834884,171.493
+jevstyle_08b,S1,ok,no_single_user,767,8,1.15685,1.05771,1.27737,0.00845565,136.814
+gliclass_edge,S1,ok,all,810,9,1.34462,1.18439,1.5949,0.00823535,163.274
+gliclass_edge,S1,ok,no_single_user,767,8,1.18282,1.10674,1.26451,0.00850587,139.06
+qwen_labelprob,baseline,ok,all,810,9,1.56971,1.37324,1.86122,0.00824813,190.311
+qwen_labelprob,baseline,ok,no_single_user,767,8,1.36753,1.24843,1.51916,0.00834187,163.935
+s2_qwen06_off,S2,ok,all,810,9,1.32262,1.12109,1.57243,0.00837584,157.909
+s2_qwen06_off,S2,ok,no_single_user,767,8,1.05796,0.97007,1.16038,0.00834273,126.812
+jev_1130,S1,not run,all,,,,,,,
+s2_qwen06_on,S2,not run,all,,,,,,,

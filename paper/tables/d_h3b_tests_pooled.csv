@@ -1,0 +1,3 @@
+family,config_a,config_b,class_a,class_b,estimand,primary_estimand,status,source,note,p_sign_flip,p_wilcoxon,p_mcnemar,primary_test,p_primary_holm
+H3b,s2_qwen06_on,s2_qwen06_off,S2,S2,variant_mean,True,not run,pooled,not run: s2_qwen06_on,,,,p_sign_flip,
+H3b,s2_qwen06_on,s2_qwen06_off,S2,S2,v0,False,not run,pooled,not run: s2_qwen06_on,,,,p_sign_flip,

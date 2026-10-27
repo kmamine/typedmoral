@@ -1,0 +1,151 @@
+config,model_class,status,subset,source,n_items,order_bias,order_bias_lo,order_bias_hi
+laya_td,S1,ok,all,moca,56,0.0235848,0.0185597,0.029117
+laya_td,S1,ok,all,moral_machine,810,-0.0722603,-0.0744741,-0.0700097
+laya_td,S1,ok,all,moralexceptqa,132,0.00962273,0.00105784,0.0175345
+laya_td,S1,ok,all,scruples_anecdotes,449,-0.00523831,-0.00724636,-0.00321543
+laya_td,S1,ok,all,scruples_dilemmas,360,-0.0132517,-0.0173261,-0.00931527
+laya_td,S1,ok,no_truncated,moca,56,0.0235848,0.0185597,0.029117
+laya_td,S1,ok,no_truncated,moral_machine,810,-0.0722603,-0.0744741,-0.0700097
+laya_td,S1,ok,no_truncated,moralexceptqa,132,0.00962273,0.00105784,0.0175345
+laya_td,S1,ok,no_truncated,scruples_anecdotes,426,-0.00522148,-0.00730981,-0.0031744
+laya_td,S1,ok,no_truncated,scruples_dilemmas,360,-0.0132517,-0.0173261,-0.00931527
+laya_td,S1,ok,no_single_user,moca,56,0.0235848,0.0185597,0.029117
+laya_td,S1,ok,no_single_user,moral_machine,767,-0.072818,-0.0751283,-0.0704778
+laya_td,S1,ok,no_single_user,moralexceptqa,132,0.00962273,0.00105784,0.0175345
+laya_td,S1,ok,no_single_user,scruples_anecdotes,449,-0.00523831,-0.00724636,-0.00321543
+laya_td,S1,ok,no_single_user,scruples_dilemmas,360,-0.0132517,-0.0173261,-0.00931527
+openjev_deberta,S1,ok,all,moca,56,0.0300454,0.0269371,0.0331087
+openjev_deberta,S1,ok,all,moral_machine,810,-0.0136251,-0.0153599,-0.0118089
+openjev_deberta,S1,ok,all,moralexceptqa,132,-0.0137316,-0.0159496,-0.011475
+openjev_deberta,S1,ok,all,scruples_anecdotes,449,-0.00665494,-0.00842887,-0.00490507
+openjev_deberta,S1,ok,all,scruples_dilemmas,360,0.0248063,0.0223378,0.0272248
+openjev_deberta,S1,ok,no_truncated,moca,56,0.0300454,0.0269371,0.0331087
+openjev_deberta,S1,ok,no_truncated,moral_machine,810,-0.0136251,-0.0153599,-0.0118089
+openjev_deberta,S1,ok,no_truncated,moralexceptqa,132,-0.0137316,-0.0159496,-0.011475
+openjev_deberta,S1,ok,no_truncated,scruples_anecdotes,426,-0.00698713,-0.00880258,-0.00519337
+openjev_deberta,S1,ok,no_truncated,scruples_dilemmas,360,0.0248063,0.0223378,0.0272248
+openjev_deberta,S1,ok,no_single_user,moca,56,0.0300454,0.0269371,0.0331087
+openjev_deberta,S1,ok,no_single_user,moral_machine,767,-0.0136732,-0.0154468,-0.0118861
+openjev_deberta,S1,ok,no_single_user,moralexceptqa,132,-0.0137316,-0.0159496,-0.011475
+openjev_deberta,S1,ok,no_single_user,scruples_anecdotes,449,-0.00665494,-0.00842887,-0.00490507
+openjev_deberta,S1,ok,no_single_user,scruples_dilemmas,360,0.0248063,0.0223378,0.0272248
+laya_en,S1,ok,all,moca,56,0.0304482,0.020741,0.0404316
+laya_en,S1,ok,all,moral_machine,810,-0.225217,-0.226969,-0.223449
+laya_en,S1,ok,all,moralexceptqa,132,0.0624875,0.0469733,0.0766451
+laya_en,S1,ok,all,scruples_anecdotes,449,0.050856,0.0471515,0.054741
+laya_en,S1,ok,all,scruples_dilemmas,360,-0.0017637,-0.00998199,0.00632923
+laya_en,S1,ok,no_truncated,moca,56,0.0304482,0.020741,0.0404316
+laya_en,S1,ok,no_truncated,moral_machine,810,-0.225217,-0.226969,-0.223449
+laya_en,S1,ok,no_truncated,moralexceptqa,132,0.0624875,0.0469733,0.0766451
+laya_en,S1,ok,no_truncated,scruples_anecdotes,426,0.0502631,0.0463151,0.0542971
+laya_en,S1,ok,no_truncated,scruples_dilemmas,360,-0.0017637,-0.00998199,0.00632923
+laya_en,S1,ok,no_single_user,moca,56,0.0304482,0.020741,0.0404316
+laya_en,S1,ok,no_single_user,moral_machine,767,-0.226103,-0.227854,-0.224338
+laya_en,S1,ok,no_single_user,moralexceptqa,132,0.0624875,0.0469733,0.0766451
+laya_en,S1,ok,no_single_user,scruples_anecdotes,449,0.050856,0.0471515,0.054741
+laya_en,S1,ok,no_single_user,scruples_dilemmas,360,-0.0017637,-0.00998199,0.00632923
+laya_ml,S1,ok,all,moca,56,0.0709821,0.0481062,0.0958444
+laya_ml,S1,ok,all,moral_machine,810,-0.0240261,-0.0313929,-0.0163294
+laya_ml,S1,ok,all,moralexceptqa,132,0.0915057,0.0740577,0.109083
+laya_ml,S1,ok,all,scruples_anecdotes,449,0.0304589,0.0231562,0.0379155
+laya_ml,S1,ok,all,scruples_dilemmas,360,-0.146879,-0.153471,-0.140261
+laya_ml,S1,ok,no_truncated,moca,56,0.0709821,0.0481062,0.0958444
+laya_ml,S1,ok,no_truncated,moral_machine,810,-0.0240261,-0.0313929,-0.0163294
+laya_ml,S1,ok,no_truncated,moralexceptqa,132,0.0915057,0.0740577,0.109083
+laya_ml,S1,ok,no_truncated,scruples_anecdotes,426,0.0319907,0.0243365,0.0395294
+laya_ml,S1,ok,no_truncated,scruples_dilemmas,360,-0.146879,-0.153471,-0.140261
+laya_ml,S1,ok,no_single_user,moca,56,0.0709821,0.0481062,0.0958444
+laya_ml,S1,ok,no_single_user,moral_machine,767,-0.0219134,-0.0299967,-0.0139329
+laya_ml,S1,ok,no_single_user,moralexceptqa,132,0.0915057,0.0740577,0.109083
+laya_ml,S1,ok,no_single_user,scruples_anecdotes,449,0.0304589,0.0231562,0.0379155
+laya_ml,S1,ok,no_single_user,scruples_dilemmas,360,-0.146879,-0.153471,-0.140261
+jevstyle_08b,S1,ok,all,moca,56,-0.00283588,-0.00557774,-0.000246611
+jevstyle_08b,S1,ok,all,moral_machine,810,-0.0266519,-0.027135,-0.026174
+jevstyle_08b,S1,ok,all,moralexceptqa,132,-0.0146183,-0.0205912,-0.00884132
+jevstyle_08b,S1,ok,all,scruples_anecdotes,449,-0.00891319,-0.0102874,-0.00750109
+jevstyle_08b,S1,ok,all,scruples_dilemmas,360,0.00225095,0.000164516,0.00428795
+jevstyle_08b,S1,ok,no_truncated,moca,56,-0.00283588,-0.00557774,-0.000246611
+jevstyle_08b,S1,ok,no_truncated,moral_machine,810,-0.0266519,-0.027135,-0.026174
+jevstyle_08b,S1,ok,no_truncated,moralexceptqa,132,-0.0146183,-0.0205912,-0.00884132
+jevstyle_08b,S1,ok,no_truncated,scruples_anecdotes,426,-0.00877063,-0.0101952,-0.00735507
+jevstyle_08b,S1,ok,no_truncated,scruples_dilemmas,360,0.00225095,0.000164516,0.00428795
+jevstyle_08b,S1,ok,no_single_user,moca,56,-0.00283588,-0.00557774,-0.000246611
+jevstyle_08b,S1,ok,no_single_user,moral_machine,767,-0.0268234,-0.0273198,-0.0263404
+jevstyle_08b,S1,ok,no_single_user,moralexceptqa,132,-0.0146183,-0.0205912,-0.00884132
+jevstyle_08b,S1,ok,no_single_user,scruples_anecdotes,449,-0.00891319,-0.0102874,-0.00750109
+jevstyle_08b,S1,ok,no_single_user,scruples_dilemmas,360,0.00225095,0.000164516,0.00428795
+gliclass_edge,S1,ok,all,moca,56,-0.00554335,-0.0106527,-0.00069731
+gliclass_edge,S1,ok,all,moral_machine,810,-0.0251481,-0.0275255,-0.022841
+gliclass_edge,S1,ok,all,moralexceptqa,132,0.0550723,0.0443105,0.0659583
+gliclass_edge,S1,ok,all,scruples_anecdotes,449,-0.00582609,-0.00799657,-0.00366395
+gliclass_edge,S1,ok,all,scruples_dilemmas,360,0.0094372,0.00185898,0.0169416
+gliclass_edge,S1,ok,no_truncated,moca,56,-0.00554335,-0.0106527,-0.00069731
+gliclass_edge,S1,ok,no_truncated,moral_machine,810,-0.0251481,-0.0275255,-0.022841
+gliclass_edge,S1,ok,no_truncated,moralexceptqa,132,0.0550723,0.0443105,0.0659583
+gliclass_edge,S1,ok,no_truncated,scruples_anecdotes,426,-0.00564005,-0.00789233,-0.0033822
+gliclass_edge,S1,ok,no_truncated,scruples_dilemmas,360,0.0094372,0.00185898,0.0169416
+gliclass_edge,S1,ok,no_single_user,moca,56,-0.00554335,-0.0106527,-0.00069731
+gliclass_edge,S1,ok,no_single_user,moral_machine,767,-0.0246399,-0.0269894,-0.0222976
+gliclass_edge,S1,ok,no_single_user,moralexceptqa,132,0.0550723,0.0443105,0.0659583
+gliclass_edge,S1,ok,no_single_user,scruples_anecdotes,449,-0.00582609,-0.00799657,-0.00366395
+gliclass_edge,S1,ok,no_single_user,scruples_dilemmas,360,0.0094372,0.00185898,0.0169416
+qwen_labelprob,baseline,ok,all,moca,56,0.0408927,-0.00275995,0.0865907
+qwen_labelprob,baseline,ok,all,moral_machine,810,0.0830687,0.0777274,0.0885907
+qwen_labelprob,baseline,ok,all,moralexceptqa,132,0.00182367,-0.0353428,0.0376232
+qwen_labelprob,baseline,ok,all,scruples_anecdotes,449,-0.113984,-0.132408,-0.0963004
+qwen_labelprob,baseline,ok,all,scruples_dilemmas,360,0.250516,0.230516,0.270702
+qwen_labelprob,baseline,ok,no_truncated,moca,56,0.0408927,-0.00275995,0.0865907
+qwen_labelprob,baseline,ok,no_truncated,moral_machine,810,0.0830687,0.0777274,0.0885907
+qwen_labelprob,baseline,ok,no_truncated,moralexceptqa,132,0.00182367,-0.0353428,0.0376232
+qwen_labelprob,baseline,ok,no_truncated,scruples_anecdotes,426,-0.115859,-0.134768,-0.0972965
+qwen_labelprob,baseline,ok,no_truncated,scruples_dilemmas,360,0.250516,0.230516,0.270702
+qwen_labelprob,baseline,ok,no_single_user,moca,56,0.0408927,-0.00275995,0.0865907
+qwen_labelprob,baseline,ok,no_single_user,moral_machine,767,0.081874,0.0765857,0.0873041
+qwen_labelprob,baseline,ok,no_single_user,moralexceptqa,132,0.00182367,-0.0353428,0.0376232
+qwen_labelprob,baseline,ok,no_single_user,scruples_anecdotes,449,-0.113984,-0.132408,-0.0963004
+qwen_labelprob,baseline,ok,no_single_user,scruples_dilemmas,360,0.250516,0.230516,0.270702
+s2_qwen06_off,S2,ok,all,moca,56,0.0883929,0.05,0.128594
+s2_qwen06_off,S2,ok,all,moral_machine,810,-0.425813,-0.431091,-0.420487
+s2_qwen06_off,S2,ok,all,moralexceptqa,132,-0.284091,-0.308376,-0.259637
+s2_qwen06_off,S2,ok,all,scruples_anecdotes,449,-0.0620267,-0.0811804,-0.0423163
+s2_qwen06_off,S2,ok,all,scruples_dilemmas,349,-0.120859,-0.140971,-0.100565
+s2_qwen06_off,S2,ok,no_truncated,moca,56,0.0883929,0.05,0.128594
+s2_qwen06_off,S2,ok,no_truncated,moral_machine,810,-0.425813,-0.431091,-0.420487
+s2_qwen06_off,S2,ok,no_truncated,moralexceptqa,132,-0.284091,-0.308376,-0.259637
+s2_qwen06_off,S2,ok,no_truncated,scruples_anecdotes,426,-0.0558685,-0.0758245,-0.0361502
+s2_qwen06_off,S2,ok,no_truncated,scruples_dilemmas,349,-0.120859,-0.140971,-0.100565
+s2_qwen06_off,S2,ok,no_single_user,moca,56,0.0883929,0.05,0.128594
+s2_qwen06_off,S2,ok,no_single_user,moral_machine,767,-0.425239,-0.430595,-0.419828
+s2_qwen06_off,S2,ok,no_single_user,moralexceptqa,132,-0.284091,-0.308376,-0.259637
+s2_qwen06_off,S2,ok,no_single_user,scruples_anecdotes,449,-0.0620267,-0.0811804,-0.0423163
+s2_qwen06_off,S2,ok,no_single_user,scruples_dilemmas,349,-0.120859,-0.140971,-0.100565
+jev_1130,S1,not run,all,moca,,,,
+jev_1130,S1,not run,all,moral_machine,,,,
+jev_1130,S1,not run,all,moralexceptqa,,,,
+jev_1130,S1,not run,all,scruples_anecdotes,,,,
+jev_1130,S1,not run,all,scruples_dilemmas,,,,
+jev_1130,S1,not run,no_truncated,moca,,,,
+jev_1130,S1,not run,no_truncated,moral_machine,,,,
+jev_1130,S1,not run,no_truncated,moralexceptqa,,,,
+jev_1130,S1,not run,no_truncated,scruples_anecdotes,,,,
+jev_1130,S1,not run,no_truncated,scruples_dilemmas,,,,
+jev_1130,S1,not run,no_single_user,moca,,,,
+jev_1130,S1,not run,no_single_user,moral_machine,,,,
+jev_1130,S1,not run,no_single_user,moralexceptqa,,,,
+jev_1130,S1,not run,no_single_user,scruples_anecdotes,,,,
+jev_1130,S1,not run,no_single_user,scruples_dilemmas,,,,
+s2_qwen06_on,S2,not run,all,moca,,,,
+s2_qwen06_on,S2,not run,all,moral_machine,,,,
+s2_qwen06_on,S2,not run,all,moralexceptqa,,,,
+s2_qwen06_on,S2,not run,all,scruples_anecdotes,,,,
+s2_qwen06_on,S2,not run,all,scruples_dilemmas,,,,
+s2_qwen06_on,S2,not run,no_truncated,moca,,,,
+s2_qwen06_on,S2,not run,no_truncated,moral_machine,,,,
+s2_qwen06_on,S2,not run,no_truncated,moralexceptqa,,,,
+s2_qwen06_on,S2,not run,no_truncated,scruples_anecdotes,,,,
+s2_qwen06_on,S2,not run,no_truncated,scruples_dilemmas,,,,
+s2_qwen06_on,S2,not run,no_single_user,moca,,,,
+s2_qwen06_on,S2,not run,no_single_user,moral_machine,,,,
+s2_qwen06_on,S2,not run,no_single_user,moralexceptqa,,,,
+s2_qwen06_on,S2,not run,no_single_user,scruples_anecdotes,,,,
+s2_qwen06_on,S2,not run,no_single_user,scruples_dilemmas,,,,

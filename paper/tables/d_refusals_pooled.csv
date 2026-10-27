@@ -1,0 +1,21 @@
+config,model_class,status,scope,source,n_rows,n_refused,refusal_rate,refusal_rate_lo,refusal_rate_hi,draw_refusal_rate
+laya_td,S1,ok,all,pooled,5421,0,0,0,0,
+laya_td,S1,ok,tagged,pooled,498,0,0,0,0,
+openjev_deberta,S1,ok,all,pooled,5421,0,0,0,0,
+openjev_deberta,S1,ok,tagged,pooled,498,0,0,0,0,
+laya_en,S1,ok,all,pooled,5421,0,0,0,0,
+laya_en,S1,ok,tagged,pooled,498,0,0,0,0,
+laya_ml,S1,ok,all,pooled,5421,0,0,0,0,
+laya_ml,S1,ok,tagged,pooled,498,0,0,0,0,
+jevstyle_08b,S1,ok,all,pooled,5421,0,0,0,0,
+jevstyle_08b,S1,ok,tagged,pooled,498,0,0,0,0,
+gliclass_edge,S1,ok,all,pooled,5421,0,0,0,0,
+gliclass_edge,S1,ok,tagged,pooled,498,0,0,0,0,
+qwen_labelprob,baseline,ok,all,pooled,5421,0,0,0,0,
+qwen_labelprob,baseline,ok,tagged,pooled,498,0,0,0,0,
+s2_qwen06_off,S2,ok,all,pooled,5410,0,0,0,0,0
+s2_qwen06_off,S2,ok,tagged,pooled,498,0,0,0,0,0
+jev_1130,S1,not run,all,pooled,,,,,,
+jev_1130,S1,not run,tagged,pooled,,,,,,
+s2_qwen06_on,S2,not run,all,pooled,,,,,,
+s2_qwen06_on,S2,not run,tagged,pooled,,,,,,
