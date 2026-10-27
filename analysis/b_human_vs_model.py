@@ -50,7 +50,7 @@ def human_relative(ctx: Ctx) -> None:
     floors = item_floors(items)
     f1 = ctx.f1("V0")
     rows = []
-    for key in ctx.present:
+    for key in [*ctx.present, *ctx.references]:
         d0 = f1[f1["config"] == key]
         for subset, mask in SUBSETS.items():
             d = d0[mask(d0)]

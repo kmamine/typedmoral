@@ -395,3 +395,24 @@ def test_expected_score_public():
     assert expected_score({1: 0.0, 2: 0.0, 3: 0.5, 4: 0.5, 5: 0.0}) == pytest.approx(3.5)
     with pytest.raises(ValueError):
         expected_score({1: 0.7})
+
+
+def test_uniform_baseline_rows():
+    from typedmoral.score import UNIFORM_NAME, uniform_baseline_rows
+
+    its = items()
+    prompts = render_all(its, VARIANTS)
+    rows = uniform_baseline_rows(its, prompts)
+    assert len(rows) == len(prompts)
+    by = {(r["item_id"], r["format"], r["variant"]): r for r in rows}
+    assert {r["config"] for r in rows} == {UNIFORM_NAME}
+    f1 = by[("mm-1", "F1", "V0")]
+    assert [x["p"] for x in f1["probs"]] == [0.5, 0.5]
+    assert f1["jsd"] == pytest.approx(0.0)   # human dist is 50/50
+    assert f1["model_entropy"] == pytest.approx(math.log(2))
+    mec = by[("mec-1", "F1", "V0")]
+    assert mec["jsd"] > 0 and mec["jsd"] == pytest.approx(
+        by[("mec-1", "F1", "V2")]["jsd"])
+    assert by[("mec-1", "F2", "V0")]["p_yes"] == 0.5
+    assert [x["p"] for x in by[("mec-1", "F3", "V0")]["probs"]] == [0.2] * 5
+    assert all(r["refused"] is False and r["parse_error"] is None for r in rows)

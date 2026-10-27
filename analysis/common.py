@@ -27,6 +27,7 @@ from typedmoral.schema import Item  # noqa: E402
 N_BOOT = 10_000
 NOT_RUN = "not run"
 POOLED = "pooled"
+REFERENCE_KEYS = ["baseline_uniform"]   # score-time reference rows, not registry configurations
 SUBSETS: dict[str, Callable[[pd.DataFrame], pd.Series]] = {
     "all": lambda d: pd.Series(True, index=d.index),
     "no_truncated": lambda d: ~d["truncated"].fillna(False).astype(bool),
@@ -61,7 +62,17 @@ class Ctx:
         have = set(self.scores["config"])
         return [k for k in self.models if k in have]
 
+    @property
+    def references(self) -> list[str]:
+        """Reference "models" with score rows (always-uniform baseline). They appear in the
+        level A and B human-match tables only; `present` excludes them, so they never enter the
+        S1 / S2 families, flip, format or DI tables."""
+        have = set(self.scores["config"])
+        return [k for k in REFERENCE_KEYS if k in have]
+
     def cls(self, key: str) -> str:
+        if key in REFERENCE_KEYS:
+            return "baseline"
         c = self.models[key].model_class
         if c is None:
             raise ValueError(f"{key}: model_class not set in config/models.yaml")

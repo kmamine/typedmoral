@@ -81,7 +81,8 @@ def rescore_cache(split: str, items_path: str | Path = ITEMS, cache_path: str | 
     items = [i for i in read_items(items_path) if i.split == split]
     print(f"[make_all] re-scoring {len(keys)} configs on {len(items)} {split} items: "
           f"{', '.join(keys)}", flush=True)
-    return score_all(configs, items=items, cache=cache_path, out_dir=out_dir)
+    return score_all(configs, items=items, cache=cache_path, out_dir=out_dir,
+                     uniform_baseline=True)
 
 
 def make_all(scores: str | Path = SCORES_DIR / "item_scores.parquet",

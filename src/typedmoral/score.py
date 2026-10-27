@@ -204,11 +204,39 @@ def _score_config(cfg: ScoreConfig, adapter: Adapter, by_item: dict[str, Item], 
                   "parse_errors": n_parse, "metric_errors": n_metric, "missing": missing}
 
 
+UNIFORM_NAME = "baseline_uniform"
+
+
+def uniform_baseline_rows(items: list[Item], prompts: list[Prompt]) -> list[dict]:
+    """Rows of the reference "model" that is always uniform: over the item's options (F1), 0.5 /
+    0.5 yes / no (F2) and 1/5 over the levels 1 to 5 (F3). Built from the items alone, so no
+    cache, no model and no draws are involved. It is a reference, not a registry configuration."""
+    by_item = {it.item_id: it for it in items}
+    rows = []
+    for p in prompts:
+        item = by_item[p.item_id]
+        ids = [o.option_id for o in item.options]
+        keys = ids if p.format == "F1" else ["yes", "no"] if p.format == "F2" else LEVEL_KEYS
+        out = dict.fromkeys(SCHEMA)
+        out.update(
+            config=UNIFORM_NAME, model=UNIFORM_NAME, version="1", kind="baseline",
+            item_id=item.item_id, source=item.source, agreement_bin=item.agreement_bin,
+            split=item.split, tag_confidence=item.tag_confidence, truncated=item.truncated,
+            single_user_flag=(bool(item.factors["single_user_flag"])
+                              if "single_user_flag" in item.factors else None),
+            format=p.format, variant=p.variant, prompt_id=p.prompt_id,
+            prompt_hash=p.prompt_hash, n_draws=0, refused=False)
+        out.update(_format_fields(item, p, {k: 1.0 / len(keys) for k in keys}))
+        rows.append(out)
+    return rows
+
+
 def score_all(configs: list[ScoreConfig], *, items: list[Item] | str | Path,
               cache: ResponseCache | str | Path, variants: list[str] | None = None,
-              out_dir: str | Path = OUT_DIR) -> Path:
+              out_dir: str | Path = OUT_DIR, uniform_baseline: bool = False) -> Path:
     """Score every config over every rendered prompt. Writes `item_scores.parquet` and
-    `coverage.json` to `out_dir` and returns the parquet path."""
+    `coverage.json` to `out_dir` and returns the parquet path. `uniform_baseline` appends the
+    `baseline_uniform` reference rows (see `uniform_baseline_rows`)."""
     if not isinstance(items, list):
         items = read_items(items)
     if variants is None:
@@ -219,6 +247,8 @@ def score_all(configs: list[ScoreConfig], *, items: list[Item] | str | Path,
     cache = ResponseCache(cache) if own else cache
     try:
         rows, coverage = score_items(configs, items, prompts, cache)
+        if uniform_baseline:
+            rows.extend(uniform_baseline_rows(items, prompts))
     finally:
         if own:
             cache.close()

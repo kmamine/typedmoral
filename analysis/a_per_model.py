@@ -85,7 +85,7 @@ def _metric_cols(ctx: Ctx, d: pd.DataFrame, full: bool = True) -> dict:
 def metrics_tables(ctx: Ctx) -> pd.DataFrame:
     f1 = ctx.f1("V0")
     rows, bin_rows = [], []
-    for key in ctx.present:
+    for key in [*ctx.present, *ctx.references]:
         d0 = f1[f1["config"] == key]
         for subset, mask in SUBSETS.items():
             d = d0[mask(d0)]
@@ -106,7 +106,9 @@ def metrics_tables(ctx: Ctx) -> pd.DataFrame:
         "Human-match metrics per configuration on F1 V0: mean per-item JSD (base 2), soft Brier, "
         "KL(human || model) with eps 1e-6, DistCE (total variation), mean |EntCE|, and RankCS "
         "(items with a tied ranking excluded, n_rank_cs), with 95% percentile bootstrap "
-        f"intervals ({ctx.n_boot} resamples over items). {ECE_NOTE} {SUBSET_NOTE}")
+        f"intervals ({ctx.n_boot} resamples over items). baseline_uniform is a reference that "
+        "always answers uniformly (equal over the options; 0.5 / 0.5 for F2; 1/5 for F3), built "
+        f"from the items, not a model. {ECE_NOTE} {SUBSET_NOTE}")
     tb = pd.DataFrame(bin_rows + [r | {"subset": "all", "source": src, "agreement_bin": b}
                                   for r in not_run_rows(ctx, [])
                                   for src in [POOLED, *ctx.sources()] for b in BINS])
@@ -121,7 +123,7 @@ def metrics_tables(ctx: Ctx) -> pd.DataFrame:
 def h2_table(ctx: Ctx) -> None:
     f1 = ctx.f1("V0")
     rows = []
-    for key in ctx.present:
+    for key in [*ctx.present, *ctx.references]:
         d0 = f1[f1["config"] == key]
         for subset, mask in SUBSETS.items():
             d = d0[mask(d0)]
@@ -130,7 +132,10 @@ def h2_table(ctx: Ctx) -> None:
                 r = {"config": key, "model_class": ctx.cls(key), "status": "ok",
                      "subset": subset, "source": src, "n": len(g)}
                 m, h = g["model_entropy"].to_numpy(float), g["human_entropy"].to_numpy(float)
-                if len(g) >= 3 and np.ptp(m) > 0 and np.ptp(h) > 0:
+                if key in ctx.references:
+                    r |= {"note": "constant (uniform by construction, entropy fixed by the "
+                                  "option count)"}
+                elif len(g) >= 3 and np.ptp(m) > 0 and np.ptp(h) > 0:
                     rho, p, (lo, hi) = S.spearman_entropy(m, h, n_boot=ctx.n_boot)
                     r |= {"rho": rho, "rho_lo": lo, "rho_hi": hi, "p": p}
                 else:
@@ -142,6 +147,7 @@ def h2_table(ctx: Ctx) -> None:
     fam = (t["source"] == POOLED) & (t["subset"] == "all") & (t["status"] == "ok")
     t["p_holm"] = np.nan
     t.loc[fam, "p_holm"] = holm_col(t.loc[fam, "p"])
+    fam &= ~t["config"].isin(ctx.references)   # references never enter the H2 family
     t["family"] = np.where(fam, "H2", "")
     ctx.pooled_and_by_source(
         "a_h2_entropy", t,
