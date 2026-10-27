@@ -1,3 +1,9 @@
 \section{Discussion}
 \label{sec:discussion}
-\todo{}
+\paragraph{Probabilities are not human-like splits.} The typed models return confident probabilities on items where people divide. A guardrail that thresholds such a probability will enforce one side of a contested question and report it as confidence. This concerns the readout, not the question: our results say nothing about which answer is right. The uniform reference is a yardstick, not a recommendation. It shows that on this benchmark the models carry no more information about the human split than a constant does.
+
+\paragraph{The System One label names an interface.} We found no consistent deontological lean tied to the class. Lean ranges from 0.20 to 0.50 across System One models, flips sign between MoCa and MoralExceptQA, and moves for the System Two model between V0 and the variant mean. The label-probability baseline is the most deontological, so a typed readout is not required for the lean. The comparator is a single 0.6B model, and a larger System Two model could change the contrast.
+
+\paragraph{Order, wording and format.} Decisions depend on how the question is posed, in line with reports on label and order effects \citep{azizi2026labels,huang2026yesno}. The strongest case here is position: Qwen3-0.6B mostly picks the second-listed option, and Laya-TD answers the choice and yes/no formats in opposite directions on all Moral Machine items. For deployed layers, the schema wording is part of the decision.
+
+\paragraph{What would change these conclusions.} Running Jev, a larger System Two model with and without reasoning, a second MoCa annotator, and an order-only variant would each test a limit of this audit.

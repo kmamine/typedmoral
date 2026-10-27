@@ -59,3 +59,7 @@ A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/ap
 - The ICML running head shows `Title Suppressed Due to Excessive Size` because the running title in main.tex is too long for the style check; shorten `\icmltitlerunning` in phase 3.
 - Dev split has 203 items (90+16+6+51+40), not 201 as the prereg draft and outline state; floats use the data (203).
 - The b_profile_distance (all subset) uses nine dimensions including Social Status; Fig 8b says so in its caption.
+
+## Phase 3 placement (final)
+
+To keep the main text within 8 pages, Fig 2 (`fig:prompts`), Tab 2 (`tab:models`), Tab 4 (`tab:rq3`) and Fig 8 (`fig:mm_amce`) were moved to the appendix; text cites them by label. Main floats: Fig 1, Tab 1, Tab 3, Fig 3 to Fig 7. Results floats are input at the start of each subsection so that full-width figures land on the next page. The running title is `TypedMoral: Moral Priors` (longer titles trip the ICML style check).

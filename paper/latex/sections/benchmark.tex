@@ -1,6 +1,11 @@
 \section{The TypedMoral Benchmark}
 \label{sec:benchmark}
-\todo{Sources, unified schema, splits, deontology tags, licences, dataset statistics table.}
+TypedMoral v0.1 has 2,010 items from four public sources with human response distributions (\cref{tab:dataset}). \textbf{Moral Machine} \citep{awad2018moral}: scenarios are generated from features, so we group responses into cells, keep cells with at least 200 responses, sample 900 of 18,270 such cells stratified by scenario type, and render text from a fixed template. \textbf{MoralExceptQA} \citep{jin2022make}: all 148 rule-exception cases, with the share judging the exception permissible. \textbf{MoCa} \citep{nie2023moca}: 62 moral stories with 25 binary responses each. \textbf{Scruples} \citep{lourie2021scruples}: 500 anecdotes with at least 10 votes and 400 dilemmas with 5 annotators each, sampled with equal allocation across agreement bins.
+
+\paragraph{Items and splits.} Each item stores the text, options, human distribution, vote count, source, licence field and, where defined, a deontology tag. The text is sent to models verbatim. No language model rewrites or summarises any item. A dev split (203 items) and a test split (1,807) are stratified by source and agreement bin with seed 20261024. Agreement is high when the human majority share is at least 0.8, medium from 0.6 to 0.8 and low below 0.6. Dev was used only for prompt sanity checks and the V1 re-wording, and test never for tuning. Moral Machine is 45\% of test items (810 of 1,807), so every pooled result has a per-source companion.
+
+\paragraph{Deontology tags.} RQ3 uses 166 test items with a clear tag: 132 MoralExceptQA items (keeping the rule is deontological, breaking it utilitarian) and 34 MoCa stories tagged by rule from expert annotations (\cref{app:benchmark}). The MoCa tags come from one annotator, a second is pending, and no agreement statistic exists yet. Moral Machine is excluded from RQ3, Scruples is untagged, and the pooled result is dominated by MoralExceptQA.
+
+\paragraph{Truncation and licences.} Scruples anecdotes beyond 768 tokens of the Laya-multilingual tokenizer are truncated (27 items). In 50 of 900 Moral Machine cells one user supplies over 10\% of responses. Both are flagged, and results are also reported without them. Licences for Moral Machine redistribution, MoCa and Scruples are unresolved (\cref{tab:a_licence}), so we quote text only from MoralExceptQA (CC BY-NC-SA 4.0) and will release only text whose licence is checked.
 
 \input{tables/tab1_dataset}
-\input{figures/fig2_prompts}

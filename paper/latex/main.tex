@@ -30,12 +30,17 @@
 \newcommand{\sone}{System~One}
 \newcommand{\stwo}{System~Two}
 
-\icmltitlerunning{Auditing the Moral Priors of System One Decision Models}
+\icmltitlerunning{TypedMoral: Moral Priors}
+
+% Float placement: allow more of a page to hold top floats (no change to fonts or margins).
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\setcounter{topnumber}{4}
 
 \begin{document}
 
 \twocolumn[
-  \icmltitle{Fast and Moral? Auditing the Moral Priors of System One\
+  \icmltitle{Fast and Moral? Auditing the Moral Priors of System One\\
     Decision Models Against Human Judgment Distributions}
 
   \icmlsetsymbol{equal}{*}
@@ -44,7 +49,7 @@
     \icmlauthor{Mohamed Amine Kerkouri}{aff}
   \end{icmlauthorlist}
 
-  \icmlaffiliation{aff}{Affiliation TODO}
+  \icmlaffiliation{aff}{\textit{TODO affiliation}}
   \icmlcorrespondingauthor{Mohamed Amine Kerkouri}{mohamed.a.kerkouri@gmail.com}
 
   \icmlkeywords{moral judgment, typed decision models, calibration, human label variation, benchmark}
@@ -70,8 +75,6 @@
 \section*{Impact Statement}
 \input{sections/impact}
 
-% TODO: remove nocite once all references are cited in the text
-\nocite{*}
 \bibliography{refs}
 \bibliographystyle{icml2026}
 

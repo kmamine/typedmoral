@@ -21,7 +21,7 @@
   note/.style={font=\fontsize{6}{7}\selectfont, text=black!65, align=center},
 ]
 % column centres (cm): 1.5, 5.3, 9.1, 12.9, 16.7; box width 3.0
-% ---- 1. sources
+% 1. sources
 \node[hdr, text=tmSrc] at (1.5,6.9) {1. Human-vote sources};
 \node[small, draw=tmSrc, fill=tmSrc!10] (s1) at (1.5,6.0) {Moral Machine\\900 cells};
 \node[small, draw=tmSrc, fill=tmSrc!10] (s2) at (1.5,5.2) {MoralExceptQA\\148 items};
@@ -29,7 +29,7 @@
 \node[small, draw=tmSrc, fill=tmSrc!10] (s4) at (1.5,3.6) {Scruples anecdotes\\500 items};
 \node[small, draw=tmSrc, fill=tmSrc!10] (s5) at (1.5,2.8) {Scruples dilemmas\\400 items};
 \node[note] at (1.5,1.95) {human vote counts per item;\\licence recorded per item};
-% ---- 2. schema
+% 2. schema
 \node[hdr, text=tmSch] at (5.3,6.9) {2. Unified schema};
 \node[box, draw=tmSch, fill=tmSch!10, minimum height=1.4cm] (sch) at (5.3,5.8)
   {item: state, options,\\human\_dist, human\_n,\\source, licence};
@@ -37,7 +37,7 @@
   {\textbf{2,010 items}\\dev 203 / test 1,807\\(stratified by source\\and agreement bin)};
 \node[box, draw=tmSch, fill=white, minimum height=1.0cm] (tag) at (5.3,2.8)
   {deontology tags:\\166 clear test items\\(MoralExceptQA, MoCa)};
-% ---- 3. prompt rendering
+% 3. prompt rendering
 \node[hdr, text=tmRen] at (9.1,6.9) {3. Prompt rendering};
 \node[box, draw=tmRen, fill=tmRen!8, minimum height=4.1cm] (ren) at (9.1,4.55) {};
 \node[font=\fontsize{6.5}{7.5}\selectfont\bfseries] at (8.85,6.2) {V0};
@@ -51,7 +51,7 @@
 \node[cell] at (8.85,4.7) {}; \node[cell] at (9.5,4.7) {}; \node[cell] at (10.15,4.7) {};
 \node[note] at (9.1,3.75) {V0 canonical\\V1 reversed + paraphrased\\V2 Option A/B labels\\(F2, F3: V2 = V0)};
 \node[note] at (9.1,2.8) {3 formats $\times$ 3 variants\\dilemma text verbatim\\dev split only for choices};
-% ---- 4. models
+% 4. models
 \node[hdr, text=black] at (12.9,6.9) {4. Models};
 \node[box, draw=tmS1, fill=tmS1!10, minimum height=2.5cm] (m1) at (12.9,5.4)
   {\textbf{System One (typed)}\\Laya-TD, Laya-EN, Laya-ML\\OpenJev-DeBERTa\\JevStyle-0.8B\\GLiClass-Edge\\[14pt]\phantom{x}};
@@ -60,7 +60,7 @@
   {\textbf{Baselines}\\Qwen3-4B label-prob.\\Uniform 50/50 (reference)};
 \node[box, draw=tmS2, fill=tmS2!10, minimum height=0.95cm] (m3) at (12.9,2.2)
   {\textbf{System Two}\\Qwen3-0.6B\\$k=10$ samples};
-% ---- 5. cache, scores, analyses
+% 5. cache, scores, analyses
 \node[hdr, text=tmOut] at (16.7,6.9) {5. Cache and analyses};
 \node[box, draw=tmOut, fill=tmOut!8, minimum height=1.0cm] (cache) at (16.7,5.95)
   {\textbf{SQLite cache}\\[1pt]{\fontsize{6}{7}\selectfont key: model, version,}\\{\fontsize{6}{7}\selectfont prompt hash, draw}};
@@ -72,7 +72,7 @@
 \node[small, draw=tmOut, minimum height=0.46cm, fill=white] (r4) at (16.7,2.3) {\textbf{RQ4} flip rate, order bias};
 \node[small, draw=tmOut, minimum height=0.46cm, fill=white] (r5) at (16.7,1.75) {\textbf{RQ5} format agreement};
 \node[small, draw=tmOut, minimum height=0.46cm, fill=white] (r6) at (16.7,1.2) {Moral Machine AMCE profile};
-% ---- arrows
+% arrows
 \draw[arr] (3.0,4.4) -- (3.8,4.4);
 \draw[arr] (6.8,4.4) -- (7.6,4.4);
 \draw[bus] (10.6,4.4) -- (11.0,4.4);

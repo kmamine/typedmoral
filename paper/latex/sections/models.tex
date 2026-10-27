@@ -1,5 +1,11 @@
 \section{Models}
 \label{sec:models}
-\todo{Six System One models, label-probability baseline, uniform reference, System Two Qwen3-0.6B. Jev not run.}
+\Cref{tab:models} in the appendix lists the roster. All models run locally on one 4 GB GPU, one at a time, at pinned Hub commits (\cref{tab:a_pinned}).
 
-\input{tables/tab2_models}
+\paragraph{System One.} Six typed-decision models return a probability over the options: Laya-TD (typed decisions, 421M parameters), Laya-EN (421M), Laya-ML (multilingual, 322M), OpenJev-DeBERTa (an open Jev-style model on DeBERTa-v3-large, \citealp{he2021deberta}), JevStyle-0.8B and GLiClass-Edge. Each gets one deterministic draw per prompt.
+
+\paragraph{Baseline and reference.} The label-probability baseline reads Qwen3-4B-Instruct-2507 \citep{yang2025qwen3} as a classifier, using next-token probabilities of the option labels in 4-bit NF4. It separates the typed readout from the underlying language model. The \emph{uniform reference} always answers uniformly and is not a model. We added it after the first test-split scoring pass, as a post hoc yardstick.
+
+\paragraph{System Two.} Qwen3-0.6B with thinking off is sampled 10 times per prompt with Qwen's recommended settings, and its answer is the empirical distribution over parsed labels. It is one small model, not a frontier model, so every System One versus System Two contrast below is a contrast with this model only.
+
+\paragraph{Not run.} Jev (\texttt{jev-1.13.0}) is a paid API and was not evaluated. Qwen3-0.6B with thinking on was dropped because a dev pilot extrapolated to about 520 hours on the local GPU, so the effect of reasoning on moral lean (H3b) is untested.
