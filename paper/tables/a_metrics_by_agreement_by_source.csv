@@ -119,6 +119,21 @@ s2_qwen06_off,S2,ok,all,scruples_anecdotes,low,149,0.147145,0.124832,0.169494,0.
 s2_qwen06_off,S2,ok,all,scruples_dilemmas,high,180,0.300313,0.259025,0.343396,0.448964,0.406902,0.492053,0.295754,0.22841,0.374824,180
 s2_qwen06_off,S2,ok,all,scruples_dilemmas,medium,180,0.13236,0.111889,0.154444,0.290212,0.262327,0.31915,0.285855,0.227802,0.373052,180
 s2_qwen06_off,S2,ok,all,scruples_dilemmas,low,0,,,,,,,,,,0
+baseline_uniform,baseline,ok,all,moca,high,10,0.089957,0.0755708,0.108863,0.324,0.304,0.348,0.1,0,0.4,10
+baseline_uniform,baseline,ok,all,moca,medium,31,0.02125,0.0165768,0.0262796,0.159355,0.14129,0.177419,0.209677,0.0483871,0.370968,31
+baseline_uniform,baseline,ok,all,moca,low,15,0.00168017,0.00106173,0.00229861,0.044,0.0333333,0.0546667,0.233333,0.0333333,0.433333,15
+baseline_uniform,baseline,ok,all,moral_machine,high,238,0.140221,0.130774,0.150024,0.375699,0.368051,0.383574,0.151261,0.092437,0.210084,238
+baseline_uniform,baseline,ok,all,moral_machine,medium,396,0.0336436,0.0316825,0.0355727,0.199087,0.193075,0.204918,0.0227273,0.00252525,0.0732323,396
+baseline_uniform,baseline,ok,all,moral_machine,low,176,0.00243639,0.00212493,0.0027599,0.0501866,0.0459673,0.0544906,0.0885714,0.0142857,0.162857,175
+baseline_uniform,baseline,ok,all,moralexceptqa,high,60,0.14325,0.131711,0.155323,0.389038,0.377333,0.401014,0.116667,0.0166667,0.233333,60
+baseline_uniform,baseline,ok,all,moralexceptqa,medium,49,0.0356147,0.0310278,0.0404719,0.208709,0.195243,0.222626,0.0918367,0.0102041,0.234694,49
+baseline_uniform,baseline,ok,all,moralexceptqa,low,23,0.00276499,0.00191159,0.00363876,0.0545914,0.0426962,0.0659182,0.272727,0.0909091,0.409091,22
+baseline_uniform,baseline,ok,all,scruples_anecdotes,high,150,0.218042,0.204294,0.231982,0.439834,0.429484,0.450034,0.273333,0.206667,0.34,150
+baseline_uniform,baseline,ok,all,scruples_anecdotes,medium,150,0.0332001,0.0300881,0.0363054,0.197837,0.188046,0.207591,0.08,0.00666667,0.16,150
+baseline_uniform,baseline,ok,all,scruples_anecdotes,low,149,0.00188379,0.00159597,0.00217731,0.0422709,0.0376685,0.0468339,0.0932203,0.00847458,0.186441,118
+baseline_uniform,baseline,ok,all,scruples_dilemmas,high,180,0.193514,0.176313,0.210716,0.401111,0.386667,0.415556,0.0555556,0.00555556,0.127778,180
+baseline_uniform,baseline,ok,all,scruples_dilemmas,medium,180,0.00729916,0.00729916,0.00729916,0.1,0.1,0.1,0.0222222,0,0.0944444,180
+baseline_uniform,baseline,ok,all,scruples_dilemmas,low,0,,,,,,,,,,0
 jev_1130,S1,not run,all,moca,high,,,,,,,,,,,
 jev_1130,S1,not run,all,moca,medium,,,,,,,,,,,
 jev_1130,S1,not run,all,moca,low,,,,,,,,,,,

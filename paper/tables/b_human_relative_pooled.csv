@@ -23,6 +23,9 @@ qwen_labelprob,baseline,ok,no_single_user,pooled,1764,0.223458,0.213206,0.233818
 s2_qwen06_off,S2,ok,all,pooled,1807,0.273358,0.262415,0.284567,0.0106149,0.263124,0.251868,0.274789,25.7524
 s2_qwen06_off,S2,ok,no_truncated,pooled,1784,0.27522,0.264028,0.286667,0.0105987,0.265011,0.253426,0.276579,25.9674
 s2_qwen06_off,S2,ok,no_single_user,pooled,1764,0.266568,0.255868,0.277447,0.0108711,0.256072,0.245282,0.2672,24.5209
+baseline_uniform,baseline,ok,all,pooled,1807,0.0737271,0.0694157,0.0780338,0.0106149,0.0631347,0.0585204,0.0678919,6.94565
+baseline_uniform,baseline,ok,no_truncated,pooled,1784,0.0739088,0.069481,0.0783756,0.0105987,0.0633332,0.0587545,0.0680325,6.9734
+baseline_uniform,baseline,ok,no_single_user,pooled,1764,0.0690385,0.0649462,0.0732641,0.0108711,0.0581797,0.0538708,0.0627161,6.35067
 human_floor,human,ok,all,pooled,1807,,,,,,,,
 human_floor,human,ok,no_truncated,pooled,1784,,,,,,,,
 human_floor,human,ok,no_single_user,pooled,1764,,,,,,,,

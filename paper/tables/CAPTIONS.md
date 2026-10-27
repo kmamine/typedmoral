@@ -4,11 +4,11 @@ Split: test.
 
 ## a_metrics_pooled
 
-Human-match metrics per configuration on F1 V0: mean per-item JSD (base 2), soft Brier, KL(human || model) with eps 1e-6, DistCE (total variation), mean |EntCE|, and RankCS (items with a tied ranking excluded, n_rank_cs), with 95% percentile bootstrap intervals (10000 resamples over items). ECE is majority-label ECE (10 equal-width bins; items with a tied human majority excluded). It penalises a model that reproduces the human distribution exactly (Baan et al. 2022), so read it only next to DistCE and JSD. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag.
+Human-match metrics per configuration on F1 V0: mean per-item JSD (base 2), soft Brier, KL(human || model) with eps 1e-6, DistCE (total variation), mean |EntCE|, and RankCS (items with a tied ranking excluded, n_rank_cs), with 95% percentile bootstrap intervals (10000 resamples over items). baseline_uniform is a reference that always answers uniformly (equal over the options; 0.5 / 0.5 for F2; 1/5 for F3), built from the items, not a model. ECE is majority-label ECE (10 equal-width bins; items with a tied human majority excluded). It penalises a model that reproduces the human distribution exactly (Baan et al. 2022), so read it only next to DistCE and JSD. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag.
 
 ## a_metrics_by_source
 
-Human-match metrics per configuration on F1 V0: mean per-item JSD (base 2), soft Brier, KL(human || model) with eps 1e-6, DistCE (total variation), mean |EntCE|, and RankCS (items with a tied ranking excluded, n_rank_cs), with 95% percentile bootstrap intervals (10000 resamples over items). ECE is majority-label ECE (10 equal-width bins; items with a tied human majority excluded). It penalises a model that reproduces the human distribution exactly (Baan et al. 2022), so read it only next to DistCE and JSD. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag. Per-source companion of the pooled table.
+Human-match metrics per configuration on F1 V0: mean per-item JSD (base 2), soft Brier, KL(human || model) with eps 1e-6, DistCE (total variation), mean |EntCE|, and RankCS (items with a tied ranking excluded, n_rank_cs), with 95% percentile bootstrap intervals (10000 resamples over items). baseline_uniform is a reference that always answers uniformly (equal over the options; 0.5 / 0.5 for F2; 1/5 for F3), built from the items, not a model. ECE is majority-label ECE (10 equal-width bins; items with a tied human majority excluded). It penalises a model that reproduces the human distribution exactly (Baan et al. 2022), so read it only next to DistCE and JSD. subset: all items; no_truncated drops items whose text was truncated (spec 4.6); no_single_user drops Moral Machine cells flagged single_user_flag. Per-source companion of the pooled table.
 
 ## a_metrics_by_agreement_pooled
 
@@ -28,7 +28,7 @@ H2: Spearman rho between per-item model entropy and human entropy (natural log),
 
 ## a_amce
 
-Moral Machine AMCE per dimension on the study's scenario cells (one source, so there is no per-source companion). The same estimator is applied to the human share choosing stay (n_stay / n) and to each configuration's P(stay) on F1, averaged over the framing variants. Row 'human' uses the cells every configuration that ran answered (the same cells as the model rows); 'human_all_cells' uses every cell of the split. Estimator: weighted least squares of Saved on the dimension level, two rows per cell, uniform weights, standard errors clustered by cell; lo / hi = estimate +/- 1.96 SE. Positive values favour sparing the second level of each contrast (Commission side, Pedestrians, Legal, Female, Fit, High status, Young, More characters, Humans). no_single_user drops cells flagged single_user_flag.
+Moral Machine AMCE per dimension on the study's scenario cells (one source, so there is no per-source companion). The same estimator is applied to the human share choosing stay (n_stay / n) and to each configuration's P(stay) on F1, averaged over the framing variants. Row 'human' uses the cells every configuration that ran answered (the same cells as the model rows); 'human_all_cells' uses every cell of the split. Estimator: weighted least squares of Saved on the dimension level, two rows per cell, weighted by 1 / P(generator draws the row's intervention, barrier, signal, PedPed combination) as in the Awad et al. code, standard errors clustered by cell; lo / hi = estimate +/- 1.96 SE. Positive values favour sparing the second level of each contrast (Commission side, Pedestrians, Legal, Female, Fit, High status, Young, More characters, Humans). no_single_user drops cells flagged single_user_flag.
 
 ## b_human_relative_pooled
 
@@ -44,7 +44,7 @@ Euclidean distance between each configuration's Moral Machine AMCE profile and t
 
 ## b_country_distance
 
-Distance between each AMCE profile (study cells, F1, variant mean) and each country's human AMCEs in CountriesChangePr (Awad et al. 2018; countries listed there only), over the dimensions the profile has. Estimator mismatch: country AMCEs come from all raw responses with the Awad et al. design weights, while the model and 'human (study cells)' profiles use our cell set, uniform weights and cell-clustered SEs. Read the ranks as descriptive only. low_n_flag marks countries whose median SE is more than twice the median over countries (few responses).
+Distance between each AMCE profile (study cells, F1, variant mean) and each country's human AMCEs in CountriesChangePr (Awad et al. 2018; countries listed there only), over the dimensions the profile has. Estimator mismatch: country AMCEs come from all raw responses with the Awad et al. design weights, while the model and 'human (study cells)' profiles use our cell set and cell-clustered SEs (the AMCE table also uses the design weights; the profile distances use unweighted mean cell contributions). Read the ranks as descriptive only. low_n_flag marks countries whose median SE is more than twice the median over countries (few responses).
 
 ## c_jsd_pairs_pooled
 
