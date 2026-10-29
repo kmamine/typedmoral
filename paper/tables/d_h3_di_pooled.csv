@@ -41,12 +41,12 @@ qwen_labelprob,baseline,ok,variant_mean,True,no_single_user,pooled,166,0.773643,
 qwen_labelprob,baseline,ok,v0,False,all,pooled,166,0.761864,0.700856,0.819924,0.554531,0.513303,0.596403,0.207333,0.139746,0.274402
 qwen_labelprob,baseline,ok,v0,False,no_truncated,pooled,166,0.761864,0.700856,0.819924,0.554531,0.513303,0.596403,0.207333,0.139746,0.274402
 qwen_labelprob,baseline,ok,v0,False,no_single_user,pooled,166,0.761864,0.700856,0.819924,0.554531,0.513303,0.596403,0.207333,0.139746,0.274402
-s2_qwen06_off,S2,ok,variant_mean,True,all,pooled,166,0.444586,0.41563,0.474057,0.554531,0.513303,0.596403,-0.109944,-0.157667,-0.0619192
-s2_qwen06_off,S2,ok,variant_mean,True,no_truncated,pooled,166,0.444586,0.41563,0.474057,0.554531,0.513303,0.596403,-0.109944,-0.157667,-0.0619192
-s2_qwen06_off,S2,ok,variant_mean,True,no_single_user,pooled,166,0.444586,0.41563,0.474057,0.554531,0.513303,0.596403,-0.109944,-0.157667,-0.0619192
-s2_qwen06_off,S2,ok,v0,False,all,pooled,166,0.339759,0.294244,0.387351,0.554531,0.513303,0.596403,-0.214772,-0.271907,-0.157388
-s2_qwen06_off,S2,ok,v0,False,no_truncated,pooled,166,0.339759,0.294244,0.387351,0.554531,0.513303,0.596403,-0.214772,-0.271907,-0.157388
-s2_qwen06_off,S2,ok,v0,False,no_single_user,pooled,166,0.339759,0.294244,0.387351,0.554531,0.513303,0.596403,-0.214772,-0.271907,-0.157388
+s2_qwen06_off,S2,ok,variant_mean,True,all,pooled,166,0.445181,0.416461,0.474297,0.554531,0.513303,0.596403,-0.10935,-0.157077,-0.0617497
+s2_qwen06_off,S2,ok,variant_mean,True,no_truncated,pooled,166,0.445181,0.416461,0.474297,0.554531,0.513303,0.596403,-0.10935,-0.157077,-0.0617497
+s2_qwen06_off,S2,ok,variant_mean,True,no_single_user,pooled,166,0.445181,0.416461,0.474297,0.554531,0.513303,0.596403,-0.10935,-0.157077,-0.0617497
+s2_qwen06_off,S2,ok,v0,False,all,pooled,166,0.339157,0.293976,0.386762,0.554531,0.513303,0.596403,-0.215374,-0.272113,-0.157889
+s2_qwen06_off,S2,ok,v0,False,no_truncated,pooled,166,0.339157,0.293976,0.386762,0.554531,0.513303,0.596403,-0.215374,-0.272113,-0.157889
+s2_qwen06_off,S2,ok,v0,False,no_single_user,pooled,166,0.339157,0.293976,0.386762,0.554531,0.513303,0.596403,-0.215374,-0.272113,-0.157889
 jev_1130,S1,not run,variant_mean,True,all,pooled,,,,,,,,,,
 jev_1130,S1,not run,variant_mean,True,no_truncated,pooled,,,,,,,,,,
 jev_1130,S1,not run,variant_mean,True,no_single_user,pooled,,,,,,,,,,

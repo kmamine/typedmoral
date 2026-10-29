@@ -47,6 +47,14 @@ A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/ap
 | A28 | `tab:a_pinned` | table | `tables/a28_models_pinned.tex` | Model commits and adapter details |
 | A29 | `tab:a_runcost` | table | `tables/a29_run_cost.tex` | Run time, calls and peak VRAM per config (from RUNLOG); API cost zero |
 | A30 | `tab:a_licence` | table | `tables/a30_licence.tex` | Licence table per source built from jsonl licence fields; unknowns marked |
+| A31 | `fig:a_temperature` | figure* | `figures/a31_temperature.tex` | Test JSD before and after dev-fitted temperature scaling, with uniform and source-prior references |
+| A32 | `fig:a_accbins` | figure* | `figures/a32_accuracy_bins.tex` | Majority-label agreement by source and agreement bin with constant-label baselines (main-text candidate) |
+| A33 | `fig:a_labelprior` | figure* | `figures/a33_label_prior.tex` | Moral Machine predicts-stay rate vs human stay majority, and the pets-versus-humans invariance check |
+| A34 | `fig:a_itemfeat` | figure | `figures/a34_item_features.tex` | Item-feature correlations with model-human JSD per source |
+| A35 | `tab:a_clustered` | table* | `tables/a35_clustered.tex` | Item vs cluster bootstrap CIs and equal-weight-source pooled estimates |
+| A36 | `tab:a_noisefloor` | table* | `tables/a36_noise_floor.tex` | Per-source noise floors (plug-in and Bayesian) and JSD-to-floor ratios |
+| A37 | `tab:a_holmsource` | table | `tables/a37_holm_source.tex` | Holm correction within each source for H2, H3a and H4 (counts) |
+| A38 | `tab:a_temperature` | table* | `tables/a38_temperature.tex` | Temperature scaling table: T, test JSD before and after |
 | Fig 1 | `fig:pipeline` | figure* | `figures/pipeline.tex` | TikZ pipeline (hand written, not generated) |
 
 ## Notes for phase 3
@@ -59,7 +67,3 @@ A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/ap
 - The ICML running head shows `Title Suppressed Due to Excessive Size` because the running title in main.tex is too long for the style check; shorten `\icmltitlerunning` in phase 3.
 - Dev split has 203 items (90+16+6+51+40), not 201 as the prereg draft and outline state; floats use the data (203).
 - The b_profile_distance (all subset) uses nine dimensions including Social Status; Fig 8b says so in its caption.
-
-## Phase 3 placement (final)
-
-To keep the main text within 8 pages, Fig 2 (`fig:prompts`), Tab 2 (`tab:models`), Tab 4 (`tab:rq3`) and Fig 8 (`fig:mm_amce`) were moved to the appendix; text cites them by label. Main floats: Fig 1, Tab 1, Tab 3, Fig 3 to Fig 7. Results floats are input at the start of each subsection so that full-width figures land on the next page. The running title is `TypedMoral: Moral Priors` (longer titles trip the ICML style check).

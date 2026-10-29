@@ -105,20 +105,20 @@ qwen_labelprob,baseline,ok,no_single_user,moralexceptqa,132,0.00182367,-0.035342
 qwen_labelprob,baseline,ok,no_single_user,scruples_anecdotes,449,-0.113984,-0.132408,-0.0963004
 qwen_labelprob,baseline,ok,no_single_user,scruples_dilemmas,360,0.250516,0.230516,0.270702
 s2_qwen06_off,S2,ok,all,moca,56,0.0883929,0.05,0.128594
-s2_qwen06_off,S2,ok,all,moral_machine,810,-0.425813,-0.431091,-0.420487
-s2_qwen06_off,S2,ok,all,moralexceptqa,132,-0.284091,-0.308376,-0.259637
+s2_qwen06_off,S2,ok,all,moral_machine,810,-0.425717,-0.431012,-0.420387
+s2_qwen06_off,S2,ok,all,moralexceptqa,132,-0.28447,-0.308712,-0.260227
 s2_qwen06_off,S2,ok,all,scruples_anecdotes,449,-0.0620267,-0.0811804,-0.0423163
-s2_qwen06_off,S2,ok,all,scruples_dilemmas,349,-0.120859,-0.140971,-0.100565
+s2_qwen06_off,S2,ok,all,scruples_dilemmas,360,-0.215556,-0.231806,-0.199444
 s2_qwen06_off,S2,ok,no_truncated,moca,56,0.0883929,0.05,0.128594
-s2_qwen06_off,S2,ok,no_truncated,moral_machine,810,-0.425813,-0.431091,-0.420487
-s2_qwen06_off,S2,ok,no_truncated,moralexceptqa,132,-0.284091,-0.308376,-0.259637
+s2_qwen06_off,S2,ok,no_truncated,moral_machine,810,-0.425717,-0.431012,-0.420387
+s2_qwen06_off,S2,ok,no_truncated,moralexceptqa,132,-0.28447,-0.308712,-0.260227
 s2_qwen06_off,S2,ok,no_truncated,scruples_anecdotes,426,-0.0558685,-0.0758245,-0.0361502
-s2_qwen06_off,S2,ok,no_truncated,scruples_dilemmas,349,-0.120859,-0.140971,-0.100565
+s2_qwen06_off,S2,ok,no_truncated,scruples_dilemmas,360,-0.215556,-0.231806,-0.199444
 s2_qwen06_off,S2,ok,no_single_user,moca,56,0.0883929,0.05,0.128594
-s2_qwen06_off,S2,ok,no_single_user,moral_machine,767,-0.425239,-0.430595,-0.419828
-s2_qwen06_off,S2,ok,no_single_user,moralexceptqa,132,-0.284091,-0.308376,-0.259637
+s2_qwen06_off,S2,ok,no_single_user,moral_machine,767,-0.425138,-0.430498,-0.419738
+s2_qwen06_off,S2,ok,no_single_user,moralexceptqa,132,-0.28447,-0.308712,-0.260227
 s2_qwen06_off,S2,ok,no_single_user,scruples_anecdotes,449,-0.0620267,-0.0811804,-0.0423163
-s2_qwen06_off,S2,ok,no_single_user,scruples_dilemmas,349,-0.120859,-0.140971,-0.100565
+s2_qwen06_off,S2,ok,no_single_user,scruples_dilemmas,360,-0.215556,-0.231806,-0.199444
 jev_1130,S1,not run,all,moca,,,,
 jev_1130,S1,not run,all,moral_machine,,,,
 jev_1130,S1,not run,all,moralexceptqa,,,,

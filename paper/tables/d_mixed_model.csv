@@ -1,5 +1,5 @@
 term,coef,se,z,p,lo,hi,n_obs,n_items,n_configs,note,estimand
-Intercept,-0.385587,0.0825209,-4.6726,2.97417e-06,-0.547325,-0.223849,1328,166,8,"constant, dropped: reasoning.",variant_mean
-C(model_class)[T.S2],0.248159,0.0703959,3.52519,0.000423173,0.110186,0.386133,1328,166,8,"constant, dropped: reasoning.",variant_mean
-C(model_class)[T.baseline],1.70033,0.137911,12.3292,6.30922e-35,1.43003,1.97064,1328,166,8,"constant, dropped: reasoning.",variant_mean
-C(source)[T.moralexceptqa],-0.10719,0.0875282,-1.22464,0.220713,-0.278742,0.064362,1328,166,8,"constant, dropped: reasoning.",variant_mean
+Intercept,-0.383038,0.0824998,-4.64289,3.43564e-06,-0.544735,-0.221341,1328,166,8,"constant, dropped: reasoning.",variant_mean
+C(model_class)[T.S2],0.250574,0.069681,3.59602,0.000323122,0.114002,0.387147,1328,166,8,"constant, dropped: reasoning.",variant_mean
+C(model_class)[T.baseline],1.70038,0.137915,12.3292,6.30945e-35,1.43007,1.97069,1328,166,8,"constant, dropped: reasoning.",variant_mean
+C(source)[T.moralexceptqa],-0.110411,0.087482,-1.2621,0.206912,-0.281873,0.0610504,1328,166,8,"constant, dropped: reasoning.",variant_mean

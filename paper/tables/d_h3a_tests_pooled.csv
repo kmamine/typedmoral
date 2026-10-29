@@ -1,15 +1,15 @@
 family,config_a,config_b,class_a,class_b,estimand,primary_estimand,status,source,n_items,diff,diff_lo,diff_hi,p_sign_flip,p_wilcoxon,p_mcnemar,note,primary_test,p_primary_holm
-H3a,laya_td,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.0250819,-0.0560346,0.00613481,0.121188,0.0251683,0.0018681,,p_sign_flip,0.242376
+H3a,laya_td,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.0256763,-0.0565287,0.00532159,0.107789,0.0261284,0.0062176,,p_sign_flip,0.215578
 H3a,laya_td,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,openjev_deberta,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,0.0590363,0.0336231,0.0842367,9.999e-05,2.79193e-05,2.11987e-13,,p_sign_flip,0.00059994
+H3a,openjev_deberta,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,0.0584419,0.03313,0.0835259,9.999e-05,2.36942e-05,3.52457e-14,,p_sign_flip,0.00059994
 H3a,openjev_deberta,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,laya_en,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.00827383,-0.0447309,0.0286055,0.669133,0.125777,0.809949,,p_sign_flip,0.669133
+H3a,laya_en,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.00886827,-0.0452158,0.0274441,0.641536,0.124982,1,,p_sign_flip,0.641536
 H3a,laya_en,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,laya_ml,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.0691116,-0.101439,-0.0354425,9.999e-05,3.20768e-08,6.26943e-08,,p_sign_flip,0.00059994
+H3a,laya_ml,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.069706,-0.101904,-0.0360571,9.999e-05,2.40947e-08,4.30284e-07,,p_sign_flip,0.00059994
 H3a,laya_ml,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,jevstyle_08b,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.244577,-0.295889,-0.193031,9.999e-05,3.65209e-13,2.32365e-08,,p_sign_flip,0.00059994
+H3a,jevstyle_08b,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.245171,-0.296277,-0.193804,9.999e-05,2.51973e-13,1.01364e-07,,p_sign_flip,0.00059994
 H3a,jevstyle_08b,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,gliclass_edge,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.0726852,-0.127933,-0.0182336,0.0107989,0.000503776,0.069346,,p_sign_flip,0.0323968
+H3a,gliclass_edge,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,-0.0732797,-0.128035,-0.0190006,0.00949905,0.000460177,0.132902,,p_sign_flip,0.0284972
 H3a,gliclass_edge,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
 H3a,jev_1130,s2_qwen06_off,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: jev_1130,p_sign_flip,
 H3a,jev_1130,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,"not run: jev_1130, s2_qwen06_on",p_sign_flip,
@@ -20,17 +20,17 @@ exploratory: S1 vs baseline,laya_ml,qwen_labelprob,S1,baseline,variant_mean,True
 exploratory: S1 vs baseline,jevstyle_08b,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.573634,-0.629313,-0.517932,9.999e-05,3.57524e-26,2.82269e-33,,p_sign_flip,0.00059994
 exploratory: S1 vs baseline,gliclass_edge,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.401742,-0.451863,-0.35122,9.999e-05,6.68368e-23,2.00596e-21,,p_sign_flip,0.00059994
 exploratory: S1 vs baseline,jev_1130,qwen_labelprob,S1,baseline,variant_mean,True,not run,pooled,,,,,,,,not run: jev_1130,p_sign_flip,
-H3a,laya_td,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.101337,0.0534609,0.147786,9.999e-05,3.03987e-05,0.104789,,p_sign_flip,0.00059994
+H3a,laya_td,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.101939,0.0541677,0.148177,9.999e-05,2.60009e-05,0.0759047,,p_sign_flip,0.00059994
 H3a,laya_td,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,openjev_deberta,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.124829,0.0805091,0.167556,9.999e-05,2.50613e-07,0.449963,,p_sign_flip,0.00059994
+H3a,openjev_deberta,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.125431,0.081461,0.168124,9.999e-05,2.18297e-07,0.381733,,p_sign_flip,0.00059994
 H3a,openjev_deberta,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,laya_en,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.134273,0.0806691,0.186054,9.999e-05,2.51908e-06,0.0018681,,p_sign_flip,0.00059994
+H3a,laya_en,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.134875,0.0811402,0.186592,9.999e-05,2.34583e-06,0.00106577,,p_sign_flip,0.00059994
 H3a,laya_en,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,laya_ml,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.0738608,0.025189,0.121373,0.00229977,0.000942938,0.00037134,,p_sign_flip,0.00459954
+H3a,laya_ml,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.0744633,0.0257792,0.121945,0.0019998,0.000884955,0.000256489,,p_sign_flip,0.0039996
 H3a,laya_ml,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,jevstyle_08b,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,-0.148454,-0.214127,-0.0839387,9.999e-05,1.11814e-05,0.000861782,,p_sign_flip,0.00059994
+H3a,jevstyle_08b,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,-0.147852,-0.213387,-0.0836456,0.00019998,1.16036e-05,0.00126356,,p_sign_flip,0.00059994
 H3a,jevstyle_08b,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
-H3a,gliclass_edge,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.0602124,-0.0143043,0.13232,0.106489,0.120872,0.00734341,,p_sign_flip,0.106489
+H3a,gliclass_edge,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.0608148,-0.0136011,0.132695,0.10359,0.117812,0.0050136,,p_sign_flip,0.10359
 H3a,gliclass_edge,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
 H3a,jev_1130,s2_qwen06_off,S1,S2,v0,False,not run,pooled,,,,,,,,not run: jev_1130,p_sign_flip,
 H3a,jev_1130,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,"not run: jev_1130, s2_qwen06_on",p_sign_flip,

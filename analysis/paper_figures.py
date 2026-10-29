@@ -1540,6 +1540,267 @@ def a23_error_corr() -> None:
     fig_wrapper("a23_error_corr", cap, "fig:a_errcorr", wide=True, fid="A23", desc="Error correlation and same-direction heatmaps")
 
 
+# ============================================================================= control floats (level F)
+NAME |= {"baseline_source_prior": "Dev source prior", "always_option0": "Always option 0",
+         "always_dev_majority": "Always dev majority"}
+COL |= {"baseline_source_prior": "#555555", "always_option0": "#999999",
+        "always_dev_majority": "#BBBBBB"}
+BIN_ORDER = ["<65", "65-80", ">=80"]
+REFS_F = ["baseline_uniform", "always_option0", "always_dev_majority"]
+
+
+def a31_temperature() -> None:
+    t = sel(rd("f_temperature_pooled"), source="pooled")
+    fig, ax = plt.subplots(figsize=(FULL_W, 2.4))
+    series = [("Before", "global_jsd", "jsd_before", "#D9D9D9", None),
+              ("Global T (JSD)", "global_jsd", "jsd_after", "#7F7F7F", None),
+              ("Global T (NLL)", "global_nll", "jsd_after", "#BDBDBD", "////"),
+              ("Per-source T", "per_source_jsd", "jsd_after", "#000000", None)]
+    w = 0.2
+    for j, (lab, fit, col, c, h) in enumerate(series):
+        xs, ys, lo, hi = [], [], [], []
+        for i, k in enumerate(ORDER):
+            r = one(t, config=k, fit=fit)
+            if r is None:
+                continue
+            xs.append(i + (j - 1.5) * w)
+            ys.append(r[col])
+            lo.append(r[col] - r[col + "_lo"])
+            hi.append(r[col + "_hi"] - r[col])
+        ax.bar(xs, ys, w * 0.92, color=c, hatch=h, edgecolor="k" if h else c, lw=0.3, label=lab)
+        ax.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor="k", lw=0.4, capsize=0)
+    for k, ls, lab in (("baseline_uniform", "--", "Uniform"), ("baseline_source_prior", ":", "Dev source prior")):
+        r = one(t, config=k, fit="reference")
+        if r is not None:
+            ax.axhline(r.jsd_before, color="k", ls=ls, lw=0.7, label=lab)
+    ax.set_xticks(range(len(ORDER)))
+    ax.set_xticklabels([NAME[k] for k in ORDER], rotation=25, ha="right")
+    ax.set_ylabel("Test mean JSD (F1 V0)")
+    ax.legend(ncol=3, loc="upper right")
+    fig.tight_layout()
+    save_fig(fig, "a31_temperature")
+    cap = ("Test mean JSD (F1 V0) before and after temperature scaling, pooled over sources, with 95\\% item bootstrap intervals. "
+           "The temperature is fitted on the dev split only (global, minimising JSD or NLL of the soft labels, or one per source) and "
+           "applied unchanged to test. The cached dev rows cover only part of the dev split (about 75 items for System One, 50 for Qwen3-0.6B), "
+           "so the fitted temperatures are noisy. Scaling pulls every model towards uniform, and the best scaled value is close to the always-uniform "
+           "and the dev source-prior references (dashed, dotted).")
+    fig_wrapper("a31_temperature", cap, "fig:a_temperature", wide=True, fid="A31",
+                desc="Test JSD before and after dev-fitted temperature scaling, with uniform and source-prior references")
+
+
+def a32_accuracy_bins() -> None:
+    t = pd.concat([rd("f_accuracy_pooled"), rd("f_accuracy_by_source")], ignore_index=True)
+    srcs = ["pooled"] + SRC_ORDER
+    fig, axes = plt.subplots(2, 3, figsize=(FULL_W, 4.0), sharey=True)
+    for ax, s in zip(axes.flat, srcs):
+        for k in [*ORDER, *REFS_F]:
+            g = t[(t.config == k) & (t.source == s)].set_index("human_agreement_bin").reindex(BIN_ORDER)
+            if g["accuracy"].isna().all():
+                continue
+            base = k in REFS_F
+            ax.plot(range(3), g["accuracy"], color="k" if base else COL[k], lw=0.7 if base else 0.9,
+                    ls={"baseline_uniform": "-", "always_option0": "--", "always_dev_majority": ":"}.get(k, "-"),
+                    marker=None if base else "o", ms=2.6, alpha=0.9)
+        ax.axhline(0.5, color="#BBBBBB", lw=0.4)
+        ax.set_xticks(range(3))
+        ax.set_xticklabels(BIN_ORDER)
+        ax.set_title("Pooled" if s == "pooled" else SRC_NAME[s], loc="left")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Agreement with human majority")
+    for ax in axes[-1]:
+        ax.set_xlabel("Human agreement bin (%)")
+    hs = model_handles(ORDER, marker=True) + [
+        Line2D([0], [0], color="k", lw=0.7, ls="-", label="Uniform (ties to option 0)"),
+        Line2D([0], [0], color="k", lw=0.7, ls="--", label="Always option 0"),
+        Line2D([0], [0], color="k", lw=0.7, ls=":", label="Always dev majority")]
+    fig.legend(handles=hs, ncol=4, loc="lower center", bbox_to_anchor=(0.5, -0.1), columnspacing=1.0)
+    fig.tight_layout()
+    save_fig(fig, "a32_accuracy_bins")
+    cap = ("Share of test items where the model's argmax option equals the human majority option, by source and by human agreement bin "
+           "(maximum human share below 65, 65 to 80, 80 percent or more), F1 V0. Items with a tied human majority are excluded. "
+           "Black lines are constant-label baselines. Cell sizes are small in the low-agreement bins and the bins are imbalanced in the "
+           "majority option, so compare each model with the baselines in the same panel; intervals are in the accompanying table "
+           "\\texttt{f\\_accuracy}.")
+    fig_wrapper("a32_accuracy_bins", cap, "fig:a_accbins", wide=True, fid="A32",
+                desc="Majority-label agreement by source and agreement bin with constant-label baselines (main-text candidate)")
+
+
+def a33_label_prior() -> None:
+    st = rd("f_mm_stay_rate")
+    pv = rd("f_pets_vs_humans")
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 2.4))
+    ax = axes[0]
+    g = st[st.subset == "all"]
+    hum = float(g[(g.config == "human") & (g.variant == "V0")].stay_majority_or_pred_rate.iloc[0])
+    keys = ORDER
+    y = np.arange(len(keys))[::-1]
+    for variant, mk, filled in (("V0", "o", True), ("V1", "s", False)):
+        v = [one(g, config=k, variant=variant).stay_majority_or_pred_rate for k in keys]
+        cols = [COL[k] for k in keys]
+        ax.scatter(v, y, marker=mk, s=14, c=cols if filled else "white", edgecolors=cols,
+                   linewidths=0.9, zorder=3)
+    ax.axvline(hum, color=COL["human"], ls="--", lw=0.9)
+    ax.text(hum + 0.01, y[0] + 0.45, "human stay-majority", color=dark(COL["human"]), fontsize=5.8)
+    ax.set_yticks(y)
+    ax.set_yticklabels([NAME[k] for k in keys])
+    ax.set_xlim(-0.03, 1.03)
+    ax.set_xlabel("Share of items with stay as argmax")
+    ax.set_title("(a) Predicts stay", loc="left")
+    ax.legend(handles=[Line2D([0], [0], marker="o", color="k", lw=0, ms=3.5, label="V0"),
+                       Line2D([0], [0], marker="s", mfc="white", color="k", lw=0, ms=3.5, label="V1 (reversed)")],
+              loc="lower right", fontsize=5.8)
+    ax = axes[1]
+    p0 = pv[pv.variant == "V0"]
+    keys2 = ["human", *ORDER]
+    y2 = np.arange(len(keys2))[::-1]
+    for yy, k in zip(y2, keys2):
+        r = one(p0, config=k)
+        if r is None:
+            continue
+        ax.errorbar(r["shift"], yy, xerr=[[r["shift"] - r.shift_lo], [r.shift_hi - r["shift"]]], fmt="o",
+                    ms=3.4, color=COL[k], lw=0.9, capsize=0)
+    ax.axvline(0, color="#888888", lw=0.5)
+    ax.set_yticks(y2)
+    ax.set_yticklabels([NAME[k] for k in keys2])
+    ax.set_xlabel("P(stay | stay kills pets) $-$ P(stay | swerve kills pets)")
+    ax.set_title("(b) Pets versus humans", loc="left")
+    fig.tight_layout()
+    save_fig(fig, "a33_label_prior")
+    cap = ("Moral Machine label prior, test cells. (a) Share of items on which each model's argmax is stay, under V0 and under V1 "
+           "(reversed option order, paraphrased labels), against the human stay-majority rate. (b) Shift in mean P(stay) between cells where "
+           "staying kills only pets and cells where swerving kills only pets (F1 V0), with 95\\% bootstrap intervals. Humans move by 0.60; "
+           "most models move by about zero, so their stay probability does not depend on who is killed.")
+    fig_wrapper("a33_label_prior", cap, "fig:a_labelprior", wide=True, fid="A33",
+                desc="Moral Machine predicts-stay rate vs human stay majority, and the pets-versus-humans invariance check")
+
+
+def a34_item_features() -> None:
+    t = sel(rd("f_item_features"), target="mean_all_models")
+    feats = ["human_entropy", "log_human_n", "text_len", "truncated"]
+    lab = {"human_entropy": "Human entropy", "log_human_n": "log(human votes)", "text_len": "Text length",
+           "truncated": "Truncated"}
+    M = np.full((len(SRC_ORDER), len(feats)), np.nan)
+    for i, s in enumerate(SRC_ORDER):
+        for j, ft in enumerate(feats):
+            r = one(t, source=s, feature=ft)
+            if r is not None:
+                M[i, j] = r.rho
+    fig, ax = plt.subplots(figsize=(COL_W, 2.0))
+    im = ax.imshow(M, cmap="RdBu_r", vmin=-0.8, vmax=0.8, aspect="auto")
+    ax.set_xticks(range(len(feats)))
+    ax.set_xticklabels([lab[x] for x in feats], rotation=25, ha="right")
+    ax.set_yticks(range(len(SRC_ORDER)))
+    ax.set_yticklabels([SRC_NAME[s] for s in SRC_ORDER])
+    for i in range(M.shape[0]):
+        for j in range(M.shape[1]):
+            if not np.isnan(M[i, j]):
+                ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=6)
+    ax.spines[:].set_visible(False)
+    fig.colorbar(im, ax=ax, shrink=0.85, pad=0.02, label="Spearman $\\rho$")
+    fig.tight_layout()
+    save_fig(fig, "a34_item_features")
+    cap = ("Spearman correlation between item features and the per-item JSD to the human distribution, averaged over the eight configurations "
+           "(F1 V0, test), per source. Blank cells: the feature is constant within the source (for example all Scruples dilemmas have five "
+           "votes). The error is larger where human entropy is low, that is where humans agree and a constant or hedged model is far "
+           "from them. Moral Machine character features are in the table \\texttt{f\\_item\\_features}.")
+    fig_wrapper("a34_item_features", cap, "fig:a_itemfeat", fid="A34",
+                desc="Item-feature correlations with model-human JSD per source")
+
+
+def a35_clustered() -> None:
+    t = rd("f_clustered_ci_pooled")
+    rows = []
+    for k in [*ORDER, "baseline_uniform"]:
+        cells = []
+        for m in ("jsd_F1_V0", "di_variant_mean", "flip_F1_V0_V1"):
+            r = one(t, config=k, metric=m)
+            if r is None:
+                cells += ["--", "--", "--"]
+                continue
+            cells += [f"{r.estimate:.3f} [{r.item_lo:.3f}, {r.item_hi:.3f}]",
+                      f"[{r.cluster_lo:.3f}, {r.cluster_hi:.3f}]",
+                      f"{r.equal_weight_estimate:.3f} [{r.equal_weight_lo:.3f}, {r.equal_weight_hi:.3f}]"]
+        rows.append(f"{NAME[k]} & " + " & ".join(cells) + " \\\\")
+    hdr = ["Model & \\multicolumn{3}{c}{JSD (F1 V0)} & \\multicolumn{3}{c}{DI (variant mean)} & \\multicolumn{3}{c}{Flip rate (V0 vs V1)}",
+           " & Item CI & Cluster CI & Equal-weight & Item CI & Cluster CI & Equal-weight & Item CI & Cluster CI & Equal-weight"]
+    tb = tabular("l" + "lll" * 3, hdr, rows)
+    cap = ("Pooled headline estimates with the item bootstrap interval, a cluster bootstrap interval, and the equal-weight-source pooled "
+           "estimate with its interval. Clusters: Moral Machine cells with the same pair of character sets within a scenario type, "
+           "MoralExceptQA items of the same study and context, MoCa items with the same question; other items are their own cluster. "
+           "Equal weight averages the per-source means, so Moral Machine (810 of 1,807 test items) does not dominate. DI uses the clear-tagged "
+           "MoralExceptQA and MoCa items only. Intervals are 95\\% percentile bootstraps (10,000 resamples).")
+    table_wrapper("a35_clustered", cap, "tab:a_clustered", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A35",
+                  desc="Item vs cluster bootstrap CIs and equal-weight-source pooled estimates")
+
+
+def a36_noise_floor() -> None:
+    nf = rd("f_noise_floor")
+    rt = rd("f_noise_floor_ratio")
+    rows = []
+    for s in ["pooled"] + SRC_ORDER:
+        r = one(nf, source=s)
+        if r is None:
+            continue
+        cells = []
+        for k in ["baseline_uniform", "baseline_source_prior", "openjev_deberta", "gliclass_edge", "laya_td",
+                  "qwen_labelprob", "s2_qwen06_off"]:
+            q = one(rt, config=k, source=s)
+            cells.append("--" if q is None else f"{q.ratio_bayes:.1f}")
+        nm = "Pooled" if s == "pooled" else SRC_NAME[s]
+        rows.append(f"{nm} & {int(r.n_items)} & {r.median_human_n:.0f} & {f(r.floor_plugin, 4)} & {f(r.floor_bayes, 4)} & "
+                    + " & ".join(cells) + " \\\\")
+    hdr = ("Source & Items & Median votes & Floor (plug-in) & Floor (Bayes) & Uniform & Src prior & OpenJev & "
+           "GLiClass & Laya-TD & Qwen-LP & Qwen3-0.6B")
+    tb = tabular("lrrrrrrrrrrr", hdr, rows)
+    cap = ("Human noise floor per source and the ratio of mean JSD (F1 V0, test) to the Bayesian floor for selected configurations. "
+           "The plug-in floor resamples votes from the observed shares; the Bayesian floor draws the true share from the Jeffreys posterior of "
+           "each item's counts, which raises the floor when votes are few (5 annotators for Scruples dilemmas, 15 median for anecdotes). "
+           "Moral Machine ratios are large because 500 or more votes per cell make the floor almost zero. The floor is a sampling-noise "
+           "approximation, not an upper bound on achievable performance. MoralExceptQA vote counts are approximate.")
+    table_wrapper("a36_noise_floor", cap, "tab:a_noisefloor", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A36",
+                  desc="Per-source noise floors (plug-in and Bayesian) and JSD-to-floor ratios")
+
+
+def a37_holm_source() -> None:
+    h = rd("f_holm_by_source")
+    rows = []
+    for fam in ("H2", "H3a", "H4"):
+        for s in SRC_ORDER:
+            g = h[(h.family == fam) & (h.source == s)]
+            if g.empty:
+                continue
+            rows.append(f"{fam} & {SRC_NAME[s]} & {len(g)} & {int((g.p < SIG).sum())} & "
+                        f"{int((g.p_holm_within_source < SIG).sum())} \\\\")
+    tb = tabular("llrrr", "Family & Source & Tests & $p<0.05$ (raw) & $p<0.05$ (Holm within source)", rows)
+    cap = ("Holm correction applied within each source separately, for the H2 entropy correlations (one per configuration), the H3a "
+           "System One versus System Two sign-flip tests (primary DI estimand) and the H4 flip-rate McNemar tests. Counts of tests "
+           "below 0.05 before and after correction. Per-test values are in the table \\texttt{f\\_holm\\_by\\_source}.")
+    table_wrapper("a37_holm_source", cap, "tab:a_holmsource", [tb], size=r"\footnotesize", fid="A37",
+                  desc="Holm correction within each source for H2, H3a and H4 (counts)")
+
+
+def a38_temperature_table() -> None:
+    t = sel(rd("f_temperature_pooled"), source="pooled")
+    rows = []
+    for k in ORDER:
+        g, n, p = (one(t, config=k, fit=x) for x in ("global_jsd", "global_nll", "per_source_jsd"))
+        if g is None:
+            continue
+        rows.append(f"{NAME[k]} & {int(g.n_dev_fit)} & {fci(g.jsd_before, g.jsd_before_lo, g.jsd_before_hi)} & {g['T']:.1f} & "
+                    f"{fci(g.jsd_after, g.jsd_after_lo, g.jsd_after_hi)} & {n['T']:.1f} & {f(n.jsd_after)} & {f(p.jsd_after)} \\\\")
+    for k in ("baseline_uniform", "baseline_source_prior"):
+        r = one(t, config=k, fit="reference")
+        if r is not None:
+            rows.append(f"{NAME[k]} & -- & {fci(r.jsd_before, r.jsd_before_lo, r.jsd_before_hi)} & -- & -- & -- & -- & -- \\\\")
+    hdr = ("Model & Dev items & JSD before [95\\% CI] & $T$ (JSD) & JSD after (JSD fit) [95\\% CI] & $T$ (NLL) & "
+           "JSD after (NLL fit) & JSD after (per-source $T$)")
+    tb = tabular("lrlrlrrr", hdr, rows)
+    cap = ("Temperature scaling fitted on dev only and applied to test, F1 V0, pooled test JSD. Dev items is the number of cached dev F1 V0 rows used in "
+           "the fit. Per-source temperatures fall back to the global temperature when a source has fewer than 10 dev items.")
+    table_wrapper("a38_temperature", cap, "tab:a_temperature", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A38",
+                  desc="Temperature scaling table: T, test JSD before and after")
+
+
 # ============================================================================= FLOATS.md
 def write_floats_md() -> None:
     lines = ["# Floats (generated by analysis/paper_figures.py)", "",
@@ -1583,6 +1844,8 @@ ALL = {
     "a20": a20_format_tables, "a21": a21_jsd_matrix, "a22": a22_dendrogram, "a23": a23_error_corr,
     "a24": a24_amce_tables, "a25": a25_country, "a26": a26_amce_validation, "a27a": a27_templates,
     "a27b": a27_examples, "a28": a28_a29_runs, "a30": a30_licence,
+    "a31": a31_temperature, "a32": a32_accuracy_bins, "a33": a33_label_prior, "a34": a34_item_features,
+    "a35": a35_clustered, "a36": a36_noise_floor, "a37": a37_holm_source, "a38": a38_temperature_table,
 }
 
 

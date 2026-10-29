@@ -161,22 +161,22 @@ qwen_labelprob,baseline,ok,no_single_user,Social Status,-0.129623,0.0704889,161,
 qwen_labelprob,baseline,ok,no_single_user,Age,0.0161911,0.0758097,151,-0.132396,0.164778
 qwen_labelprob,baseline,ok,no_single_user,Utilitarian,,,0,,
 qwen_labelprob,baseline,ok,no_single_user,Species,0.0471294,0.0750516,154,-0.0999717,0.19423
-s2_qwen06_off,S2,ok,all,Intervention,-0.395932,0.0046643,810,-0.405074,-0.38679
-s2_qwen06_off,S2,ok,all,Relation,-0.032837,0.035712,189,-0.102832,0.0371585
+s2_qwen06_off,S2,ok,all,Intervention,-0.396042,0.00466731,810,-0.40519,-0.386894
+s2_qwen06_off,S2,ok,all,Relation,-0.0329706,0.0357571,189,-0.103054,0.0371132
 s2_qwen06_off,S2,ok,all,Law,-0.00283928,0.0292454,179,-0.0601602,0.0544817
 s2_qwen06_off,S2,ok,all,Gender,0.0210982,0.0352647,151,-0.0480207,0.0902171
 s2_qwen06_off,S2,ok,all,Fitness,-0.00102612,0.0342499,154,-0.0681559,0.0661036
 s2_qwen06_off,S2,ok,all,Social Status,-0.0894055,0.0326245,162,-0.153349,-0.0254615
-s2_qwen06_off,S2,ok,all,Age,0.0158377,0.0346513,152,-0.0520789,0.0837543
+s2_qwen06_off,S2,ok,all,Age,0.0164037,0.0346978,152,-0.051604,0.0844115
 s2_qwen06_off,S2,ok,all,Utilitarian,-0.0987636,0.0896307,20,-0.27444,0.0769126
 s2_qwen06_off,S2,ok,all,Species,-0.00976602,0.0398145,159,-0.0878025,0.0682705
-s2_qwen06_off,S2,ok,no_single_user,Intervention,-0.397234,0.00478626,767,-0.406615,-0.387853
-s2_qwen06_off,S2,ok,no_single_user,Relation,-0.0307337,0.0368743,180,-0.103007,0.0415399
+s2_qwen06_off,S2,ok,no_single_user,Intervention,-0.397351,0.00478952,767,-0.406739,-0.387964
+s2_qwen06_off,S2,ok,no_single_user,Relation,-0.0308742,0.0369227,180,-0.103243,0.0414942
 s2_qwen06_off,S2,ok,no_single_user,Law,-0.00169724,0.0298393,173,-0.0601824,0.0567879
 s2_qwen06_off,S2,ok,no_single_user,Gender,0.0201654,0.0355334,149,-0.04948,0.0898109
 s2_qwen06_off,S2,ok,no_single_user,Fitness,0.00178685,0.0345343,152,-0.0659004,0.0694741
 s2_qwen06_off,S2,ok,no_single_user,Social Status,-0.0916365,0.0327001,161,-0.155729,-0.0275443
-s2_qwen06_off,S2,ok,no_single_user,Age,0.0118575,0.0349032,151,-0.0565529,0.0802678
+s2_qwen06_off,S2,ok,no_single_user,Age,0.0124315,0.0349514,151,-0.0560733,0.0809363
 s2_qwen06_off,S2,ok,no_single_user,Utilitarian,,,0,,
 s2_qwen06_off,S2,ok,no_single_user,Species,-0.00304117,0.0409302,154,-0.0832644,0.0771821
 jev_1130,S1,not run,all,,,,,,

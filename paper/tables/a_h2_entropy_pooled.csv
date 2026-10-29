@@ -20,11 +20,14 @@ gliclass_edge,S1,ok,no_single_user,pooled,1764,0.0961874,0.049624,0.142948,5.201
 qwen_labelprob,baseline,ok,all,pooled,1807,0.0365439,-0.0110143,0.0853509,0.120451,,0.722709,H2
 qwen_labelprob,baseline,ok,no_truncated,pooled,1784,0.0405201,-0.00790601,0.0878492,0.087087,,,
 qwen_labelprob,baseline,ok,no_single_user,pooled,1764,0.0627111,0.0136859,0.111993,0.00842388,,,
-s2_qwen06_off,S2,ok,all,pooled,1807,-0.0560077,-0.10359,-0.00975074,0.0172638,,0.120846,H2
-s2_qwen06_off,S2,ok,no_truncated,pooled,1784,-0.0634137,-0.109858,-0.0177942,0.00737874,,,
-s2_qwen06_off,S2,ok,no_single_user,pooled,1764,-0.0755913,-0.123149,-0.0280605,0.00148741,,,
+s2_qwen06_off,S2,ok,all,pooled,1807,-0.056707,-0.104783,-0.0103502,0.0159167,,0.111417,H2
+s2_qwen06_off,S2,ok,no_truncated,pooled,1784,-0.0641642,-0.110894,-0.0180514,0.00670752,,,
+s2_qwen06_off,S2,ok,no_single_user,pooled,1764,-0.0764387,-0.124093,-0.028904,0.00131424,,,
 baseline_uniform,baseline,ok,all,pooled,1807,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_uniform,baseline,ok,no_truncated,pooled,1784,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_uniform,baseline,ok,no_single_user,pooled,1764,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+baseline_source_prior,baseline,ok,all,pooled,1807,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+baseline_source_prior,baseline,ok,no_truncated,pooled,1784,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+baseline_source_prior,baseline,ok,no_single_user,pooled,1764,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 jev_1130,S1,not run,all,pooled,,,,,,,,
 s2_qwen06_on,S2,not run,all,pooled,,,,,,,,

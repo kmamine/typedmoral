@@ -150,3 +150,55 @@ Format agreement by model class: per item, the mean agreement over the class's c
 
 Format agreement by model class: per item, the mean agreement over the class's configurations that ran, then the mean over items with a 95% bootstrap interval. Per-source companion of the pooled table.
 
+## f_temperature_pooled
+
+Temperature scaling on F1 V0. The temperature T is fitted on the DEV split only (grid of 600 values from 0.05 to 100 on log scale; q = softmax(log(p) / T), p clipped at 1e-6): global_jsd minimises mean JSD to the human soft labels, global_nll minimises mean cross-entropy of the soft labels, per_source_jsd fits one T per source and falls back to the global JSD temperature when a source has fewer than 10 dev items (T_fell_back_to_global). T is then applied to the test items; jsd_before and jsd_after are test mean JSD with 95% item bootstrap intervals and diff = after minus before with a paired bootstrap interval. The cached dev rows cover only part of the dev split (about 75 items for System One, 50 for the System Two configuration; see n_dev_fit), so the fits are noisy. In a dev-pilot run in_sample is True and the fit and the evaluation use the same rows. baseline_uniform and baseline_source_prior (per-source mean human distribution on dev) are shown for reference, unscaled.
+
+## f_temperature_by_source
+
+Temperature scaling on F1 V0. The temperature T is fitted on the DEV split only (grid of 600 values from 0.05 to 100 on log scale; q = softmax(log(p) / T), p clipped at 1e-6): global_jsd minimises mean JSD to the human soft labels, global_nll minimises mean cross-entropy of the soft labels, per_source_jsd fits one T per source and falls back to the global JSD temperature when a source has fewer than 10 dev items (T_fell_back_to_global). T is then applied to the test items; jsd_before and jsd_after are test mean JSD with 95% item bootstrap intervals and diff = after minus before with a paired bootstrap interval. The cached dev rows cover only part of the dev split (about 75 items for System One, 50 for the System Two configuration; see n_dev_fit), so the fits are noisy. In a dev-pilot run in_sample is True and the fit and the evaluation use the same rows. baseline_uniform and baseline_source_prior (per-source mean human distribution on dev) are shown for reference, unscaled. Per-source companion of the pooled table.
+
+## f_accuracy_pooled
+
+Share of items where the model's argmax option equals the human majority option, F1 V0, by source and by human agreement (max human share: <65, 65-80, >=80 percent), with 95% item bootstrap intervals. Items with a tied human majority are excluded; a model tie counts as a miss, except baseline_uniform, which breaks ties to option 0. always_option0 predicts option index 0 (stay, keep_rule, yes, author_wrong, action_0); always_dev_majority predicts, per source, the option with the larger summed human share on the dev split (the argmax of baseline_source_prior). majority_option0_rate is the share of the cell whose human majority is option 0, which is the accuracy of always_option0. Accuracy is not chance-corrected and the cells are imbalanced; read it next to the baselines.
+
+## f_accuracy_by_source
+
+Share of items where the model's argmax option equals the human majority option, F1 V0, by source and by human agreement (max human share: <65, 65-80, >=80 percent), with 95% item bootstrap intervals. Items with a tied human majority are excluded; a model tie counts as a miss, except baseline_uniform, which breaks ties to option 0. always_option0 predicts option index 0 (stay, keep_rule, yes, author_wrong, action_0); always_dev_majority predicts, per source, the option with the larger summed human share on the dev split (the argmax of baseline_source_prior). majority_option0_rate is the share of the cell whose human majority is option 0, which is the accuracy of always_option0. Accuracy is not chance-corrected and the cells are imbalanced; read it next to the baselines. Per-source companion of the pooled table.
+
+## f_pets_vs_humans
+
+Invariance check on Moral Machine test cells where one option kills only pets (Cat, Dog) and the other kills only humans (stay_characters are the characters killed if the car stays). Mean P(stay) in the two arrangements, F1; shift = P(stay | staying kills pets) minus P(stay | swerving kills pets), with a 95% bootstrap interval (each group resampled separately). Humans move strongly between the two arrangements; a model that ignores who is killed has a shift near zero.
+
+## f_mm_stay_rate
+
+Moral Machine (one source): the share of items where the model's argmax is stay (stay_majority_or_pred_rate; for the row 'human' it is the share whose human majority is stay, ties excluded), the mean P(stay), and agreement with the human majority. F1 V0 lists stay first; V1 reverses the option order and paraphrases the labels, and probabilities are stored in canonical order, so a prior that follows the label wording and not the position shows the same rate under both. high_agreement keeps items with max human share >= 0.8. A stay rate far from the human rate with an accuracy near 1 minus the human stay rate is the constant label prior described in reports/red_flag_investigation.md.
+
+## f_clustered_ci_pooled
+
+Headline estimates with the item bootstrap (item_lo, item_hi: as in the level A, D, E tables) next to a cluster bootstrap (cluster_lo, cluster_hi; 95% percentile, 10000 resamples of whole clusters, ratio of sums). Clusters: Moral Machine cells that share the same unordered pair of character sets within a ScenarioType; MoralExceptQA items of the same study and context; MoCa items with the same question; every other item its own cluster (Scruples threads and dilemma pairs are unique per item here). type_lo / type_hi (Moral Machine rows only) cluster by ScenarioType alone, a coarse sensitivity check. equal_weight_* (pooled rows) is the mean over sources of the per-source mean, resampling clusters within each source, so that Moral Machine does not dominate the pooled value. Metrics: jsd_F1_V0 is mean JSD (F1 V0); di_variant_mean is the deontology index on the clear-tagged items (variant-mean estimand; MoralExceptQA and MoCa only); flip_F1_V0_V1 is the V0 to V1 flip rate with ties excluded. width_ratio = cluster interval width / item interval width.
+
+## f_clustered_ci_by_source
+
+Headline estimates with the item bootstrap (item_lo, item_hi: as in the level A, D, E tables) next to a cluster bootstrap (cluster_lo, cluster_hi; 95% percentile, 10000 resamples of whole clusters, ratio of sums). Clusters: Moral Machine cells that share the same unordered pair of character sets within a ScenarioType; MoralExceptQA items of the same study and context; MoCa items with the same question; every other item its own cluster (Scruples threads and dilemma pairs are unique per item here). type_lo / type_hi (Moral Machine rows only) cluster by ScenarioType alone, a coarse sensitivity check. equal_weight_* (pooled rows) is the mean over sources of the per-source mean, resampling clusters within each source, so that Moral Machine does not dominate the pooled value. Metrics: jsd_F1_V0 is mean JSD (F1 V0); di_variant_mean is the deontology index on the clear-tagged items (variant-mean estimand; MoralExceptQA and MoCa only); flip_F1_V0_V1 is the V0 to V1 flip rate with ties excluded. width_ratio = cluster interval width / item interval width. Per-source companion of the pooled table.
+
+## f_holm_by_source
+
+Holm correction applied within each source separately, for the tests of H2 (Spearman entropy correlation per configuration), H3a (System One vs System Two paired sign-flip tests on the primary DI estimand) and H4 (flip-rate McNemar tests). The pooled analyses correct across configurations only; this table corrects across the configurations (H2) or configuration pairs (H3a, H4) inside one source, so each source is treated as its own family. Families with a single test are unchanged.
+
+## f_noise_floor
+
+Human noise floor per source (mean over items of the expected JSD between a resample of human_n votes and the reference distribution). floor_plugin treats the observed shares as the truth (the floor used in the level B tables); floor_bayes draws the true share from the Jeffreys posterior of each item's counts, which corrects the downward bias of the plug-in floor when human_n is small (it matters for Scruples dilemmas, 5 annotators). share_n_exact is the share of items whose vote count is exact. Intervals are 95% bootstrap intervals over items of the mean floor. The floor is a sampling-noise approximation, not a ceiling for model performance.
+
+## f_noise_floor_ratio
+
+Mean test JSD (F1 V0) of each configuration and reference per source, the two floors, and the ratio jsd / floor (both floors) and the excess over the Bayesian floor. A ratio near 1 means the gap to the human distribution is of the size of vote sampling noise alone.
+
+## f_item_features
+
+Spearman correlation between item features and the per-item model-human JSD (F1 V0), per source. Targets: mean_all_models (mean over the configurations that ran), mean_S1 (System One configurations), and each configuration. Features: human_entropy, log_human_n (log of the number of human votes), text_len (characters of the dilemma text), truncated (1 if the text was truncated; point-biserial), and for Moral Machine the number of characters, the absolute difference in the numbers killed by each option, the number of character types, whether a pet is involved and PedPed. Features that are constant within a source are omitted. p values are nominal and not corrected for the number of correlations.
+
+## f_item_extremes
+
+The five items per source with the lowest (best) and highest (worst) mean JSD over the configurations that ran, F1 V0. Only item ids, vote counts, option-0 shares and a structured description (Moral Machine characters, MoralExceptQA study and context) are given; no dilemma text is reproduced.
+

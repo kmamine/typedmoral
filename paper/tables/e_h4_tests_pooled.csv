@@ -1,15 +1,15 @@
 family,config_a,config_b,class_a,class_b,format,pair,status,source,n_items,diff,diff_lo,diff_hi,p_mcnemar,note,p_holm
-H4,laya_td,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1622,-0.525277,-0.553021,-0.497534,2.85623e-189,,8.56868e-189
+H4,laya_td,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1613,-0.564166,-0.590825,-0.536888,4.11222e-217,,1.23367e-216
 H4,laya_td,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
-H4,openjev_deberta,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1624,-0.610837,-0.639163,-0.583128,1.62308e-223,,6.49233e-223
+H4,openjev_deberta,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1615,-0.650155,-0.67678,-0.62291,1.22403e-247,,6.12014e-247
 H4,openjev_deberta,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
-H4,laya_en,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1625,-0.0689231,-0.0935385,-0.0449231,3.22058e-08,,3.22058e-08
+H4,laya_en,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1616,-0.104579,-0.129332,-0.0798267,4.66049e-16,,4.66049e-16
 H4,laya_en,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
-H4,laya_ml,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1623,-0.383857,-0.417745,-0.349353,1.09418e-85,,2.18836e-85
+H4,laya_ml,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1614,-0.429988,-0.462825,-0.39653,2.38686e-110,,4.77372e-110
 H4,laya_ml,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
-H4,jevstyle_08b,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1625,-0.682462,-0.707077,-0.658462,0,,0
+H4,jevstyle_08b,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1616,-0.724629,-0.747525,-0.701114,0,,0
 H4,jevstyle_08b,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
-H4,gliclass_edge,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1623,-0.54159,-0.566852,-0.515712,2.35957e-228,,1.17978e-227
+H4,gliclass_edge,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1614,-0.579926,-0.605344,-0.553903,8.77396e-245,,3.50959e-244
 H4,gliclass_edge,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
 H4,jev_1130,s2_qwen06_off,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: jev_1130,
 H4,jev_1130,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,"not run: jev_1130, s2_qwen06_on",

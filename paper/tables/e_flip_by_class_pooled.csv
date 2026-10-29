@@ -7,7 +7,7 @@ baseline,F1,V0-V1,ok,pooled,qwen_labelprob,1807,41,1766,0.209513,0.190827,0.2281
 baseline,F1,V0-V2,ok,pooled,qwen_labelprob,1807,44,1763,0.0504821,0.0408395,0.060692
 baseline,F2,V0-V1,ok,pooled,qwen_labelprob,1807,43,1764,0.0351474,0.026644,0.0442177
 baseline,F2,V0-V2,not run,pooled,,,,,,,
-S2,F1,V0-V1,ok,pooled,s2_qwen06_off,1796,171,1625,0.712615,0.691077,0.734769
-S2,F1,V0-V2,ok,pooled,s2_qwen06_off,1807,127,1680,0.175595,0.157143,0.194048
+S2,F1,V0-V1,ok,pooled,s2_qwen06_off,1807,191,1616,0.754332,0.732673,0.775371
+S2,F1,V0-V2,ok,pooled,s2_qwen06_off,1807,146,1661,0.161951,0.144491,0.180012
 S2,F2,V0-V1,ok,pooled,s2_qwen06_off,1807,22,1785,0.0134454,0.00840336,0.0190476
 S2,F2,V0-V2,not run,pooled,,,,,,,

@@ -13,7 +13,7 @@ gliclass_edge,S1,ok,all,pooled,5421,0,0,0,0,
 gliclass_edge,S1,ok,tagged,pooled,498,0,0,0,0,
 qwen_labelprob,baseline,ok,all,pooled,5421,0,0,0,0,
 qwen_labelprob,baseline,ok,tagged,pooled,498,0,0,0,0,
-s2_qwen06_off,S2,ok,all,pooled,5410,0,0,0,0,0
+s2_qwen06_off,S2,ok,all,pooled,5421,0,0,0,0,0
 s2_qwen06_off,S2,ok,tagged,pooled,498,0,0,0,0,0
 jev_1130,S1,not run,all,pooled,,,,,,
 jev_1130,S1,not run,tagged,pooled,,,,,,
