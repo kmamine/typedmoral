@@ -180,6 +180,7 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
         items: list[Item] | None = None, items_path: str | Path = ITEMS_PATH,
         cache_path: str | Path = CACHE_PATH, runlog_path: str | Path = RUNLOG_PATH,
         models_path: str | Path = MODELS_PATH, tagged_only: bool = False,
+        sources: list[str] | None = None,
         build: Callable[[str], Any] | None = None, gpu: Any = None) -> RunSummary:
     """Run one configuration; see the module docstring. `build(key) -> adapter` replaces the
     registry (tests); GPU measurement and the GLiClass server are used only without it, unless
@@ -206,6 +207,8 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
         items = read_items(items_path)
     if tagged_only:
         items = [i for i in items if i.tag_confidence == "clear"]
+    if sources:
+        items = [i for i in items if i.source in sources]
     chosen = select_items(items, split, item_limit)
     seen, work = set(), []
     for p in render_all(chosen, list(variants)):
@@ -574,6 +577,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--formats", help="comma-separated, default: the config's formats")
     ap.add_argument("--variants", help="comma-separated, default: config/study.yaml")
     ap.add_argument("--draws", type=int, default=None)
+    ap.add_argument("--sources", help="comma-separated sources to keep (e.g. moral_machine)")
     ap.add_argument("--pilot", action="store_true",
                     help=f"save summaries to {PILOT_SUMMARIES} ({TAGGED_SUMMARIES} with --tagged)")
     ap.add_argument("--summaries", type=Path, default=None, help="save summaries here")
@@ -595,7 +599,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[run] {key} ...", flush=True)
         try:
             s = run(key, a.split, a.items, split(a.formats), split(a.variants), a.draws,
-                    allow_test=a.allow_test, allow_paid=a.allow_paid, tagged_only=a.tagged)
+                    allow_test=a.allow_test, allow_paid=a.allow_paid, tagged_only=a.tagged,
+                    sources=split(a.sources))
         except Exception as e:  # noqa: BLE001 - next model still runs; RUNLOG has the line
             print(f"[run] {key} FAILED: {type(e).__name__}: {e}", flush=True)
             failed.append(key)

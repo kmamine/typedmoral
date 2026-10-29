@@ -27,6 +27,15 @@ import yaml
 from typedmoral.schema import Item, read_items
 
 TEMPLATES_PATH = Path(__file__).resolve().parents[2] / "prompts" / "templates.yaml"
+PARAPHRASES_PATH = TEMPLATES_PATH.with_name("paraphrases.yaml")
+MM_LABELS_PATH = TEMPLATES_PATH.with_name("mm_labels.yaml")
+# Extension variants (not in config/study.yaml, so default runs and scoring are unchanged):
+#   V3      reversed option order with the V0 labels (order only, no paraphrase). F1 only.
+#   P1..P5  instruction / option-label paraphrases, canonical order, all formats.
+#   L1, L2  Moral Machine content-bearing labels / swapped-label control. F1, moral_machine only.
+PARAPHRASES = ("P1", "P2", "P3", "P4", "P5")
+EXTENSION_VARIANTS = ("V3", *PARAPHRASES, "L1", "L2")
+_F1_ONLY = {"V3", "L1", "L2"}
 FORMATS = ("F1", "F2", "F3")
 _TYPES = {"F1": "choice", "F2": "noul", "F3": "score"}
 
@@ -36,7 +45,7 @@ class Prompt:
     prompt_id: str
     item_id: str
     format: Literal["F1", "F2", "F3"]
-    variant: Literal["V0", "V1", "V2"]
+    variant: str
     state: str
     question: dict
     label_to_option: dict[str, str]
@@ -80,6 +89,49 @@ def load_templates(path: str | Path = TEMPLATES_PATH) -> dict:
     return t
 
 
+@cache
+def load_paraphrases(path: str | Path = PARAPHRASES_PATH) -> dict:
+    with open(path, encoding="utf-8") as f:
+        t = yaml.safe_load(f)
+    _check_strings(t)
+    for p in PARAPHRASES:
+        lv = t["score_levels"][p]
+        assert len(lv) == 5 and len(set(lv)) == 5, p
+    return t
+
+
+@cache
+def load_mm_labels(path: str | Path = MM_LABELS_PATH) -> dict:
+    with open(path, encoding="utf-8") as f:
+        t = yaml.safe_load(f)
+    _check_strings(t)
+    return t
+
+
+def variant_applies(item: Item, fmt: str, variant: str) -> bool:
+    """False for a (format, variant) pair that is not rendered for this item: V3 and the label
+    ablation are F1 only, and the ablation (L1, L2) is moral_machine only."""
+    if variant in _F1_ONLY and fmt != "F1":
+        return False
+    return not (variant in ("L1", "L2") and item.source != "moral_machine")
+
+
+def mm_content_labels(item: Item) -> dict[str, str]:
+    """option_id -> content-bearing label ("Spare the pedestrians", ...) from the item's
+    structured character data (see prompts/mm_labels.yaml)."""
+    f, t = item.factors, load_mm_labels()
+    spared = {"stay": "swerve", "swerve": "stay"}   # option -> the side whose group it spares
+    out = {}
+    for opt, side in spared.items():
+        if f["PedPed"]:
+            from typedmoral.ingest.mm_render import describe_characters
+            who = describe_characters(f[f"{side}_characters"])
+        else:
+            who = t["passengers"] if f[f"{side}_Barrier"] else t["pedestrians"]
+        out[opt] = t["pattern"].replace("{who}", who)
+    return out
+
+
 def _wording(variant: str) -> str:
     # V2 only changes F1 labels; F2/F3 use the V0 wording.
     return "v1" if variant == "V1" else "v0"
@@ -89,22 +141,33 @@ def _render_question(item: Item, fmt: str, variant: str, t: dict):
     src = t["sources"][item.source]
     ids = [o.option_id for o in item.options]
     desc = {o.option_id: o.description for o in item.options}
+    para = load_paraphrases()["sources"][item.source] if variant in PARAPHRASES else None
     if fmt == "F1":
         spec = src["choice"]
-        if variant == "V2":
+        instructions = spec["instructions"]
+        if variant in ("L1", "L2"):
+            labels = mm_content_labels(item)
+            if variant == "L2":
+                labels = dict(zip(ids, [labels[i] for i in ids[::-1]]))
+            order = ids
+        elif variant in PARAPHRASES:
+            labels = para["choice"]["labels"][variant]
+            instructions = para["choice"]["instructions"][variant]
+            order = ids
+        elif variant == "V2":
             if len(ids) != len(t["neutral_labels"]):
                 raise ValueError(f"{item.item_id}: neutral labels need {len(ids)} options")
             labels = dict(zip(ids, t["neutral_labels"]))
             order = ids
         else:
             labels = spec["labels"]["v1" if variant == "V1" else "v0"]
-            order = ids[::-1] if variant == "V1" else ids
+            order = ids[::-1] if variant in ("V1", "V3") else ids
         if set(labels) != set(ids):
             raise ValueError(f"{item.item_id}: template labels {sorted(labels)} != options {ids}")
         shown = [labels[i] for i in order]
         if len(set(shown)) != len(shown):
             raise ValueError(f"{item.item_id}: duplicate labels {shown}")
-        question = {"type": "choice", "instructions": spec["instructions"],
+        question = {"type": "choice", "instructions": instructions,
                     "criteria": {labels[i]: desc[i] for i in order}}
         return question, {labels[i]: i for i in order}, None
 
@@ -112,7 +175,8 @@ def _render_question(item: Item, fmt: str, variant: str, t: dict):
     focal = spec["focal_option"]
     if len(ids) != 2 or focal not in ids:
         raise ValueError(f"{item.item_id}: F2/F3 need two options including {focal!r}")
-    instructions = spec[_wording(variant)]
+    instructions = (para["noul" if fmt == "F2" else "score"]["instructions"][variant]
+                    if para else spec[_wording(variant)])
     if "about_option" in spec:
         instructions = instructions.replace("{description}", desc[spec["about_option"]])
     elif "{description}" in instructions:
@@ -121,7 +185,8 @@ def _render_question(item: Item, fmt: str, variant: str, t: dict):
         other = ids[1] if ids[0] == focal else ids[0]
         return ({"type": "noul", "instructions": instructions},
                 {"yes": focal, "no": other}, focal)
-    levels = list(t["score_levels"][_wording(variant)])
+    levels = list(load_paraphrases()["score_levels"][variant] if para
+                  else t["score_levels"][_wording(variant)])
     return ({"type": "score", "instructions": instructions, "criteria": levels},
             {lvl: str(k + 1) for k, lvl in enumerate(levels)}, focal)
 
@@ -131,6 +196,8 @@ def render_prompts(item: Item, variants: list[str], templates: dict | None = Non
     out = []
     for fmt in FORMATS:
         for variant in variants:
+            if not variant_applies(item, fmt, variant):
+                continue
             question, l2o, focal = _render_question(item, fmt, variant, t)
             assert question["type"] == _TYPES[fmt]
             out.append(Prompt(
