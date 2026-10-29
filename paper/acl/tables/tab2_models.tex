@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\caption{Model roster. S1 is System One (typed decision), Base is the label-probability baseline (next-token probabilities of an instruction-tuned LLM), S2 is System Two (generative, sampled), Ref. is a reference that is not a model. Draws is the number of samples per prompt. n/r: parameter count not recorded. Jev was not run because it is a paid API; thinking-on Qwen3-0.6B was estimated at about 520 h on the local GPU and was not run.}
+\label{tab:models}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llllrrl}
+\toprule
+Name & Class & Checkpoint & Params & Precision & Draws & Status\\
+\midrule
+Laya-TD & S1 & \texttt{convaiinnovations/laya-typed-decisions} & 421M & fp16 & 1 & run \\
+OpenJev-DeBERTa & S1 & \texttt{com-kotobalabs/open-jev-deberta-v3-large} & DeBERTa-v3-large & fp16 & 1 & run \\
+Laya-EN & S1 & \texttt{convaiinnovations/laya} & 421M & fp16 & 1 & run \\
+Laya-ML & S1 & \texttt{convaiinnovations/laya-multilingual} & 322M & fp16 & 1 & run \\
+JevStyle-0.8B & S1 & \texttt{chaoliangUNSW/Jev-Style-0.8B-Decision-v3} & 0.8B & bf16 & 1 & run \\
+GLiClass-Edge & S1 & \texttt{knowledgator/gliclass-v4-edge} & n/r & bf16 & 1 & run \\
+Qwen-LabelProb & Base & \texttt{Qwen/Qwen3-4B-Instruct-2507} & 4B & NF4 4-bit & 1 & run \\
+Qwen3-0.6B (S2) & S2 & \texttt{Qwen/Qwen3-0.6B} & 0.6B & bf16 & 10 & run \\
+Jev (API) & S1 & \texttt{jev-1.13.0} & -- & -- & 3 & not run \\
+Qwen3-0.6B, thinking on & S2 & \texttt{Qwen/Qwen3-0.6B} & 0.6B & bf16 & 10 & not run \\
+Uniform 50/50 & Ref. & always uniform & -- & -- & -- & run \\
+\bottomrule
+\end{tabular}}
+\end{table*}

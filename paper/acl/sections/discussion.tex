@@ -1,0 +1,7 @@
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{Probabilities are not human-like splits.} The typed models return confident probabilities on items where people divide. A guardrail that thresholds such a probability will enforce one side of a contested question and report it as confidence. This concerns the readout, not the question: our results say nothing about which answer is right. The uniform reference and the source prior are yardsticks, not recommendations. Training on soft labels is the usual remedy in the label variation literature \citep{uma2021learning,davani2022dealing}. We did not test it, so we cannot say whether the failure lies in the readout or in the task.
+
+\paragraph{Content versus wording.} A model that gives the same probability whether pets or humans are at risk responds to the surface form of the options. On long natural text (Scruples anecdotes) two models carry some signal, which fits reports that label wording dominates when item text is short and templated \citep{azizi2026labels,huang2026yesno}. We varied wording only through two variants, so we cannot say which cues drive the priors.
+
+\paragraph{What the class comparison supports.} The typed models differ more from each other than from the baselines, and the sign of the contrast with Qwen3-0.6B depends on the source and the estimand. With open stand-ins for the class and one small generative model, we draw no class-level conclusion about System One or System Two, and nothing about Jev itself.

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{Fractional-logit model of the per-item probability of the deontological option (variant mean), 1328 observations from 166 items and 8 configurations, with the model class and source as predictors. The reference level is System One on MoCa. The reasoning term was dropped because it is constant (H3b was not run). Standard errors are as produced by the analysis code. The System Two coefficient is positive: after adjustment for source, Qwen3-0.6B is more deontological than the average System One model on this estimand, while the baseline coefficient is large.}
+\label{tab:a_glm}
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrl}
+\toprule
+Term & Coef. (logit) & SE & $z$ & $p$ & 95\% CI\\
+\midrule
+Intercept (System One, MoCa) & -0.383 & 0.082 & -4.64 & $<$0.001 & [-0.545, -0.221] \\
+System Two (vs System One) & 0.251 & 0.070 & 3.60 & $<$0.001 & [0.114, 0.387] \\
+Label-prob. baseline (vs System One) & 1.700 & 0.138 & 12.33 & $<$0.001 & [1.430, 1.971] \\
+MoralExceptQA (vs MoCa) & -0.110 & 0.087 & -1.26 & 0.207 & [-0.282, 0.061] \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\caption{Temperature scaling fitted on dev only and applied to test, F1 V0, pooled test JSD. Dev items is the number of cached dev F1 V0 rows used in the fit. Per-source temperatures fall back to the global temperature when a source has fewer than 10 dev items.}
+\label{tab:a_temperature}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrlrlrrr}
+\toprule
+Model & Dev items & JSD before [95\% CI] & $T$ (JSD) & JSD after (JSD fit) [95\% CI] & $T$ (NLL) & JSD after (NLL fit) & JSD after (per-source $T$)\\
+\midrule
+Laya-TD & 75 & 0.096 [0.090, 0.101] & 4.6 & 0.075 [0.071, 0.080] & 5.2 & 0.075 & 0.082 \\
+OpenJev-DeBERTa & 75 & 0.083 [0.079, 0.088] & 36.2 & 0.074 [0.069, 0.078] & 34.0 & 0.074 & 0.074 \\
+Laya-EN & 75 & 0.114 [0.108, 0.120] & 5.4 & 0.076 [0.072, 0.081] & 6.3 & 0.076 & 0.081 \\
+Laya-ML & 75 & 0.137 [0.130, 0.144] & 17.4 & 0.075 [0.070, 0.079] & 19.5 & 0.075 & 0.082 \\
+JevStyle-0.8B & 75 & 0.141 [0.134, 0.149] & 4.9 & 0.079 [0.075, 0.084] & 5.8 & 0.078 & 0.082 \\
+GLiClass-Edge & 75 & 0.121 [0.114, 0.128] & 10.2 & 0.072 [0.068, 0.076] & 13.0 & 0.072 & 0.070 \\
+Qwen-LabelProb & 75 & 0.227 [0.216, 0.237] & 15.5 & 0.074 [0.069, 0.078] & 18.3 & 0.072 & 0.074 \\
+Qwen3-0.6B (S2) & 50 & 0.274 [0.263, 0.285] & 49.1 & 0.077 [0.073, 0.082] & 55.1 & 0.077 & 0.080 \\
+Uniform 50/50 & -- & 0.074 [0.069, 0.078] & -- & -- & -- & -- & -- \\
+Dev source prior & -- & 0.074 [0.069, 0.078] & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}}}
+\end{table*}

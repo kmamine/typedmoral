@@ -1,0 +1,18 @@
+\section{Introduction}
+\label{sec:intro}
+Typed decision models return a probability over a fixed set of options in one forward pass, with no reasoning text. Products in this class, such as Jev and Laya, are described by their makers as fast and calibrated, and the intended uses include guardrails, moderation gates and scoring of other models' outputs. We call the class \emph{System One}, following the vendors' naming. The label describes an interface, a single typed readout, and is not a claim about cognition \citep{kahneman2011thinking,evans2013dual}. Generative models that write text before answering are \emph{System Two}.
+
+Moral questions are a hard test for such a readout, because people often disagree on them and a single probability hides that split. Human label variation is a well-studied property of NLP data \citep{plank2022problem,uma2021learning,pavlick2019inherent,davani2022dealing}, and calibration against a majority label is a poor yardstick when annotators differ \citep{baan2022stop}. Earlier evaluations of typed models ask about accuracy, calibration against labels, or sensitivity to wording \citep{deusser2026jev,sharma2026typedbench,tang2026typed,azizi2026labels}. We found none that scores them on moral items against full human vote distributions.
+
+This paper is an exploratory audit. It does not claim that classifiers should resolve moral dilemmas. We did not evaluate Jev (\texttt{jev-1.13.0} is a paid API), so we audit open typed models: three Laya checkpoints, an open Jev-style DeBERTa model, a 0.8B Jev-style model and GLiClass-Edge. They stand in for the class without being the vendors' product. The generative comparison is one Qwen3-0.6B model, so it is a comparison with that model and not a test of dual-process claims. We ask five questions (\cref{fig:pipeline} in the appendix).
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{RQ1} Do model probabilities match human vote distributions?
+\item \textbf{RQ2} Are models uncertain where humans disagree?
+\item \textbf{RQ3} Do typed models lean more towards rule-following (deontological answers) than the generative model?
+\item \textbf{RQ4} How much do wording and option order change decisions?
+\item \textbf{RQ5} Are answers consistent across Choice, yes/no and Score formats?
+\end{itemize}
+
+\paragraph{Findings.} In order of importance: (a) no audited model beats trivial baselines at matching human vote distributions, and a constant dev-majority label beats every model on high-agreement items; (b) model entropy does not track human disagreement; (c) on Moral Machine the classifiers respond to the wording of the options and not to the victims, while on Scruples anecdotes they do modestly better than a constant, so performance depends on the source; (d) option order and wording change decisions often, and Qwen3-0.6B mostly picks the second-listed option; (e) the same model often gives opposite answers in different formats; (f) on rule-exception items, which are mostly from MoralExceptQA, typed models are less rule-following than humans.
+
+\paragraph{Contributions.} We contribute TypedMoral (2,010 items, human vote distributions, licence records, fixed dev/test split); an audit of eight configurations with distribution-aware metrics, a noise floor, trivial baselines and dev-fitted temperature scaling; source-level diagnostics, including a controlled Moral Machine check of content sensitivity; order, wording and format sensitivity measurements; and code and cached outputs that regenerate every number without new model calls (\cref{app:repro}). The analysis was not pre-registered, so all results are exploratory; deviations are listed in \cref{sec:setup} and \cref{app:prereg}.

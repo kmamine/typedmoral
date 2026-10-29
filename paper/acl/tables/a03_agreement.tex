@@ -1,0 +1,44 @@
+\begin{table}[t]
+\caption{(a) JSD, DistCE and majority-label ECE$^\dagger$ by human agreement bin, pooled over sources, F1 V0. (b) Mean JSD by source and bin. High: human majority share at least 0.8; medium: 0.6 to 0.8; low: below 0.6. Uniform is best or tied in the high and low bins pooled. $^\dagger$ECE is not comparable across bins for the reasons given in Table~\ref{tab:a_rq1_full}.}
+\label{tab:a_agreement}
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrrrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{High agreement} & \multicolumn{3}{c}{Medium} & \multicolumn{3}{c}{Low}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & JSD & DistCE & ECE$^\dagger$ & JSD & DistCE & ECE$^\dagger$ & JSD & DistCE & ECE$^\dagger$\\
+\midrule
+Laya-TD & 0.201 & 0.418 & 0.178 & 0.047 & 0.197 & 0.128 & 0.019 & 0.136 & 0.127 \\
+OpenJev-DeBERTa & 0.181 & 0.403 & 0.126 & 0.039 & 0.192 & 0.117 & 0.010 & 0.089 & 0.034 \\
+Laya-EN & 0.216 & 0.421 & 0.229 & 0.067 & 0.235 & 0.169 & 0.038 & 0.191 & 0.173 \\
+Laya-ML & 0.250 & 0.460 & 0.315 & 0.085 & 0.267 & 0.219 & 0.054 & 0.197 & 0.138 \\
+JevStyle-0.8B & 0.246 & 0.442 & 0.268 & 0.093 & 0.268 & 0.221 & 0.065 & 0.241 & 0.222 \\
+GLiClass-Edge & 0.196 & 0.373 & 0.190 & 0.097 & 0.278 & 0.222 & 0.043 & 0.195 & 0.289 \\
+Qwen-LabelProb & 0.272 & 0.391 & 0.340 & 0.201 & 0.386 & 0.346 & 0.205 & 0.397 & 0.381 \\
+Qwen3-0.6B (S2) & 0.366 & 0.508 & 0.431 & 0.225 & 0.394 & 0.367 & 0.220 & 0.398 & 0.395 \\
+Uniform 50/50 & 0.173 & 0.398 & 0.017 & 0.027 & 0.176 & 0.007 & 0.002 & 0.047 & 0.015 \\
+\bottomrule
+\end{tabular}}
+\vspace{4pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llrrrrrrrrrr}
+\toprule
+Source & Bin & $n$ & \rotatebox{60}{Laya-TD} & \rotatebox{60}{OpenJev-DeBERTa} & \rotatebox{60}{Laya-EN} & \rotatebox{60}{Laya-ML} & \rotatebox{60}{JevStyle-0.8B} & \rotatebox{60}{GLiClass-Edge} & \rotatebox{60}{Qwen-LabelProb} & \rotatebox{60}{Qwen3-0.6B (S2)} & \rotatebox{60}{Uniform 50/50}\\
+\midrule
+Moral Machine & high & 238 & 0.200 & 0.171 & 0.238 & 0.278 & 0.284 & 0.200 & 0.357 & 0.507 & 0.140 \\
+Moral Machine & medium & 396 & 0.062 & 0.049 & 0.091 & 0.111 & 0.133 & 0.073 & 0.146 & 0.313 & 0.034 \\
+Moral Machine & low & 176 & 0.026 & 0.010 & 0.047 & 0.073 & 0.096 & 0.039 & 0.100 & 0.291 & 0.002 \\
+MoralExceptQA & high & 60 & 0.151 & 0.149 & 0.146 & 0.170 & 0.342 & 0.273 & 0.244 & 0.181 & 0.143 \\
+MoralExceptQA & medium & 49 & 0.054 & 0.038 & 0.063 & 0.063 & 0.202 & 0.136 & 0.259 & 0.121 & 0.036 \\
+MoralExceptQA & low & 23 & 0.012 & 0.004 & 0.028 & 0.050 & 0.141 & 0.061 & 0.273 & 0.100 & 0.003 \\
+MoCa & high & 10 & 0.155 & 0.141 & 0.221 & 0.294 & 0.155 & 0.129 & 0.334 & 0.444 & 0.090 \\
+MoCa & medium & 31 & 0.051 & 0.031 & 0.089 & 0.125 & 0.045 & 0.103 & 0.278 & 0.262 & 0.021 \\
+MoCa & low & 15 & 0.054 & 0.017 & 0.125 & 0.211 & 0.051 & 0.051 & 0.294 & 0.294 & 0.002 \\
+Scruples anecdotes & high & 150 & 0.210 & 0.213 & 0.207 & 0.261 & 0.203 & 0.136 & 0.201 & 0.287 & 0.218 \\
+Scruples anecdotes & medium & 150 & 0.036 & 0.040 & 0.041 & 0.055 & 0.042 & 0.056 & 0.295 & 0.129 & 0.033 \\
+Scruples anecdotes & low & 149 & 0.009 & 0.009 & 0.019 & 0.015 & 0.019 & 0.044 & 0.311 & 0.147 & 0.002 \\
+Scruples dilemmas & high & 180 & 0.212 & 0.181 & 0.217 & 0.228 & 0.204 & 0.221 & 0.224 & 0.304 & 0.194 \\
+Scruples dilemmas & medium & 180 & 0.020 & 0.016 & 0.036 & 0.053 & 0.024 & 0.171 & 0.212 & 0.133 & 0.007 \\
+\bottomrule
+\end{tabular}}}
+\end{table}

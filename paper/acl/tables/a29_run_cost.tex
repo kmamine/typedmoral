@@ -1,0 +1,22 @@
+\begin{table}[t]
+\caption{Time and cost of the test-split runs on one RTX 2050 (4 GB), taken from the run log; times sum the separate runs of each configuration (V0 and V2 together, then V1). API cost was zero because no paid model was called (Jev was not run). System Two sampled 10 draws per prompt, which accounts for most of the time. The dev pilot extrapolated 12.3 h for Qwen3-0.6B without thinking; the actual run took about 25 h. Thinking-on Qwen3-0.6B was extrapolated at about 520 h and was not run.}
+\label{tab:a_runcost}
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Configuration & Distinct prompts & Model calls & Wall time (h) & s per call & Peak VRAM (GB)\\
+\midrule
+Laya-TD & 12,649 & 12,645 & 0.37 & 0.105 & 2.46 \\
+OpenJev-DeBERTa & 12,649 & 12,645 & 0.41 & 0.117 & 2.02 \\
+Laya-EN & 12,649 & 12,645 & 0.33 & 0.095 & 2.44 \\
+Laya-ML & 12,649 & 12,645 & 0.28 & 0.080 & 1.59 \\
+JevStyle-0.8B & 12,649 & 12,645 & 0.78 & 0.223 & 1.65 \\
+GLiClass-Edge & 12,649 & 12,645 & 0.47 & 0.135 & 1.07 \\
+Qwen-LabelProb & 12,649 & 12,645 & 1.73 & 0.492 & 3.27 \\
+Qwen3-0.6B (S2) & 12,649 & 126,450 & 25.06 & 0.713 & 2.38 \\
+\midrule
+Total & -- & 214,965 & 29.4 & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
