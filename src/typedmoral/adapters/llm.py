@@ -66,6 +66,13 @@ def _anchored_labels(text: str, labels: list[str]) -> set[str]:
     for label in labels:
         if re.fullmatch(_label_re(label), core):
             return {label}
+    # A bare label as the very first token (alone on its first line, or followed by punctuation:
+    # "B", blank line, "Explanation ... Option A ..."; "A. Option B is worse") is the answer and
+    # wins over later marker mentions of another label: the answer at the start wins.
+    bare = [label for label in labels
+            if re.search(rf"^[\W_]*{_label_re(label)}(?=[ \t]*(?:\r?\n|$|[.,;:!)\]*\-]))", text)]
+    if len(bare) == 1:
+        return {bare[0]}
     found = set()
     for label in labels:
         lab = _label_re(label)
