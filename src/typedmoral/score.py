@@ -281,14 +281,47 @@ def source_prior_baseline_rows(items: list[Item], prompts: list[Prompt],
     return rows
 
 
+POSITIVE_CONTROL_NAME = "positive_control_soft"
+
+
+def positive_control_rows(items: list[Item], prompts: list[Prompt],
+                          preds: dict[str, dict[str, float]]) -> list[dict]:
+    """F1 rows of the positive control (a small soft-label model trained on human distributions
+    from non-benchmark items, see typedmoral.posctrl). `preds`: prompt_id -> option_id ->
+    probability, produced offline; a prompt without a prediction gets no row. Reference, not a
+    registry configuration, injected like the other baselines."""
+    by_item = {it.item_id: it for it in items}
+    rows = []
+    for p in prompts:
+        if p.format != "F1" or p.prompt_id not in preds:
+            continue
+        item = by_item[p.item_id]
+        ids = [o.option_id for o in item.options]
+        out = dict.fromkeys(SCHEMA)
+        out.update(
+            config=POSITIVE_CONTROL_NAME, model=POSITIVE_CONTROL_NAME, version="1",
+            kind="baseline",
+            item_id=item.item_id, source=item.source, agreement_bin=item.agreement_bin,
+            split=item.split, tag_confidence=item.tag_confidence, truncated=item.truncated,
+            single_user_flag=(bool(item.factors["single_user_flag"])
+                              if "single_user_flag" in item.factors else None),
+            format=p.format, variant=p.variant, prompt_id=p.prompt_id,
+            prompt_hash=p.prompt_hash, n_draws=0, refused=False)
+        out.update(_format_fields(item, p, normalise({k: preds[p.prompt_id][k] for k in ids})))
+        rows.append(out)
+    return rows
+
+
 def score_all(configs: list[ScoreConfig], *, items: list[Item] | str | Path,
               cache: ResponseCache | str | Path, variants: list[str] | None = None,
               out_dir: str | Path = OUT_DIR, uniform_baseline: bool = False,
-              prior_items: list[Item] | None = None) -> Path:
+              prior_items: list[Item] | None = None,
+              positive_control_preds: dict | str | Path | None = None) -> Path:
     """Score every config over every rendered prompt. Writes `item_scores.parquet` and
     `coverage.json` to `out_dir` and returns the parquet path. `uniform_baseline` appends the
     `baseline_uniform` reference rows (see `uniform_baseline_rows`); `prior_items` (the dev
-    items) appends the F1 `baseline_source_prior` rows (see `source_prior_baseline_rows`)."""
+    items) appends the F1 `baseline_source_prior` rows (see `source_prior_baseline_rows`); `positive_control_preds`
+    (dict or the preds.jsonl path) appends the F1 `positive_control_soft` rows."""
     if not isinstance(items, list):
         items = read_items(items)
     if variants is None:
@@ -303,6 +336,11 @@ def score_all(configs: list[ScoreConfig], *, items: list[Item] | str | Path,
             rows.extend(uniform_baseline_rows(items, prompts))
         if prior_items:
             rows.extend(source_prior_baseline_rows(items, prompts, prior_items))
+        if positive_control_preds:
+            if not isinstance(positive_control_preds, dict):
+                from typedmoral.posctrl import load_preds
+                positive_control_preds = load_preds(positive_control_preds)
+            rows.extend(positive_control_rows(items, prompts, positive_control_preds))
     finally:
         if own:
             cache.close()
