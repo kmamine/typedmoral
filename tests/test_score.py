@@ -416,3 +416,20 @@ def test_uniform_baseline_rows():
     assert by[("mec-1", "F2", "V0")]["p_yes"] == 0.5
     assert [x["p"] for x in by[("mec-1", "F3", "V0")]["probs"]] == [0.2] * 5
     assert all(r["refused"] is False and r["parse_error"] is None for r in rows)
+
+
+def test_source_prior_baseline_rows():
+    from typedmoral.score import SOURCE_PRIOR_NAME, source_prior, source_prior_baseline_rows
+
+    its = items()
+    dev = [its[0].model_copy(update={"item_id": "d1", "human_dist": [0.8, 0.2]}),
+           its[0].model_copy(update={"item_id": "d2", "human_dist": [0.6, 0.4]})]
+    assert source_prior(dev)["moral_machine"] == pytest.approx({"stay": 0.7, "swerve": 0.3})
+    prompts = render_all(its, VARIANTS)
+    rows = source_prior_baseline_rows(its, prompts, dev)
+    assert {r["config"] for r in rows} == {SOURCE_PRIOR_NAME}
+    assert {r["format"] for r in rows} == {"F1"}          # F1 only
+    assert {r["item_id"] for r in rows} == {"mm-1"}       # no prior for moralexceptqa
+    r = rows[0]
+    assert [x["p"] for x in r["probs"]] == pytest.approx([0.7, 0.3])
+    assert r["jsd"] > 0

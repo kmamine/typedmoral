@@ -175,3 +175,11 @@ def test_test_split_refused_without_final(fixture_paths, tmp_path):
                     out_root=tmp_path, rescore=False, split="test")
     with pytest.raises(SystemExit):
         MA.main(["--split", "test", "--no-rescore"])
+
+
+def test_level_f_controls_run_on_fixture(outputs):
+    tables, figures = outputs
+    for name in MA.F_TABLES:
+        assert (tables / f"{name}.csv").exists(), name
+    for name in MA.F_FIGURES:
+        assert (figures / f"{name}.pdf").exists(), name

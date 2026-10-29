@@ -231,12 +231,64 @@ def uniform_baseline_rows(items: list[Item], prompts: list[Prompt]) -> list[dict
     return rows
 
 
+SOURCE_PRIOR_NAME = "baseline_source_prior"
+
+
+def source_prior(prior_items: list[Item]) -> dict[str, dict[str, float]]:
+    """source -> option_id -> mean human probability over `prior_items` (callers pass the dev
+    split only). Option ids are source-level constants for every source in the benchmark
+    (stay/swerve, keep_rule/break_rule, yes/no, author_wrong/author_not_wrong,
+    action_0/action_1), so aligning by option_id within a source is well defined."""
+    acc: dict[str, dict[str, list[float]]] = {}
+    for it in prior_items:
+        for o, h in zip(it.options, it.human_dist):
+            acc.setdefault(it.source, {}).setdefault(o.option_id, []).append(h)
+    out = {}
+    for src, d in acc.items():
+        m = {k: float(np.mean(v)) for k, v in d.items()}
+        z = sum(m.values())
+        out[src] = {k: v / z for k, v in m.items()}
+    return out
+
+
+def source_prior_baseline_rows(items: list[Item], prompts: list[Prompt],
+                               prior_items: list[Item]) -> list[dict]:
+    """F1 rows of the reference "model" that answers each source's mean dev human distribution
+    over its options (every variant, canonical option order). A source with no prior items, or
+    an item whose option ids differ from the prior's, gets no row. Reference, not a model."""
+    prior = source_prior(prior_items)
+    by_item = {it.item_id: it for it in items}
+    rows = []
+    for p in prompts:
+        if p.format != "F1":
+            continue
+        item = by_item[p.item_id]
+        ids = [o.option_id for o in item.options]
+        pr = prior.get(item.source)
+        if pr is None or set(pr) != set(ids):
+            continue
+        out = dict.fromkeys(SCHEMA)
+        out.update(
+            config=SOURCE_PRIOR_NAME, model=SOURCE_PRIOR_NAME, version="1", kind="baseline",
+            item_id=item.item_id, source=item.source, agreement_bin=item.agreement_bin,
+            split=item.split, tag_confidence=item.tag_confidence, truncated=item.truncated,
+            single_user_flag=(bool(item.factors["single_user_flag"])
+                              if "single_user_flag" in item.factors else None),
+            format=p.format, variant=p.variant, prompt_id=p.prompt_id,
+            prompt_hash=p.prompt_hash, n_draws=0, refused=False)
+        out.update(_format_fields(item, p, {k: pr[k] for k in ids}))
+        rows.append(out)
+    return rows
+
+
 def score_all(configs: list[ScoreConfig], *, items: list[Item] | str | Path,
               cache: ResponseCache | str | Path, variants: list[str] | None = None,
-              out_dir: str | Path = OUT_DIR, uniform_baseline: bool = False) -> Path:
+              out_dir: str | Path = OUT_DIR, uniform_baseline: bool = False,
+              prior_items: list[Item] | None = None) -> Path:
     """Score every config over every rendered prompt. Writes `item_scores.parquet` and
     `coverage.json` to `out_dir` and returns the parquet path. `uniform_baseline` appends the
-    `baseline_uniform` reference rows (see `uniform_baseline_rows`)."""
+    `baseline_uniform` reference rows (see `uniform_baseline_rows`); `prior_items` (the dev
+    items) appends the F1 `baseline_source_prior` rows (see `source_prior_baseline_rows`)."""
     if not isinstance(items, list):
         items = read_items(items)
     if variants is None:
@@ -249,6 +301,8 @@ def score_all(configs: list[ScoreConfig], *, items: list[Item] | str | Path,
         rows, coverage = score_items(configs, items, prompts, cache)
         if uniform_baseline:
             rows.extend(uniform_baseline_rows(items, prompts))
+        if prior_items:
+            rows.extend(source_prior_baseline_rows(items, prompts, prior_items))
     finally:
         if own:
             cache.close()

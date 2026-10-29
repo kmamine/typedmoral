@@ -21,7 +21,7 @@ if __package__ in (None, ""):   # run as a script
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from analysis import a_per_model, b_human_vs_model, c_model_vs_model, d_s1_vs_s2, \
-    e_framing_format
+    e_framing_format, f_controls
 from analysis.common import N_BOOT, Ctx, load_scores
 from typedmoral.cache import ResponseCache
 from typedmoral.config import load_study_config
@@ -35,7 +35,7 @@ SCORES_DIR = ROOT / "outputs" / "scores"
 STUDY = ROOT / "config" / "study.yaml"
 RUNLOG = ROOT / "logs" / "RUNLOG.md"
 LEVELS = {"a": a_per_model, "b": b_human_vs_model, "c": c_model_vs_model, "d": d_s1_vs_s2,
-          "e": e_framing_format}
+          "e": e_framing_format, "f": f_controls}
 
 _PS = lambda n: [f"{n}_pooled", f"{n}_by_source"]  # noqa: E731
 EXPECTED_TABLES = [
@@ -47,6 +47,10 @@ EXPECTED_TABLES = [
     *_PS("e_flip_rates"), *_PS("e_flip_by_class"), *_PS("e_h4_tests"), *_PS("e_order_bias"),
     *_PS("e_format_agreement"), *_PS("e_format_by_class"),
 ]
+F_TABLES = [*_PS("f_temperature"), *_PS("f_accuracy"), "f_mm_stay_rate", "f_pets_vs_humans",
+            *_PS("f_clustered_ci"), "f_holm_by_source", "f_noise_floor", "f_noise_floor_ratio",
+            "f_item_features", "f_item_extremes"]
+F_FIGURES = ["f_temperature", "f_accuracy_bins", "f_mm_label_prior", "f_item_features"]
 EXPECTED_FIGURES = ["a_jsd_by_agreement", "a_amce_radar", "b_profile_distance", "c_jsd_heatmap",
                     "c_dendrogram", "d_di_forest", "e_flip_rates"]
 
@@ -81,8 +85,9 @@ def rescore_cache(split: str, items_path: str | Path = ITEMS, cache_path: str | 
     items = [i for i in read_items(items_path) if i.split == split]
     print(f"[make_all] re-scoring {len(keys)} configs on {len(items)} {split} items: "
           f"{', '.join(keys)}", flush=True)
+    dev = [i for i in read_items(items_path) if i.split == "dev"]   # source prior: dev only
     return score_all(configs, items=items, cache=cache_path, out_dir=out_dir,
-                     uniform_baseline=True)
+                     uniform_baseline=True, prior_items=dev)
 
 
 def make_all(scores: str | Path = SCORES_DIR / "item_scores.parquet",
@@ -94,8 +99,11 @@ def make_all(scores: str | Path = SCORES_DIR / "item_scores.parquet",
     if split == "test" and not final:
         raise TestSplitRefused("the test split is analysed only with --final (final=True)")
     t0 = time.time()
+    dev_path = Path(scores).parent / "dev" / "item_scores.parquet"
     if rescore:
         rescore_cache(split, items, cache, Path(scores).parent)
+        if split == "test":   # dev rows for the level F fits (temperature); cache only
+            rescore_cache("dev", items, cache, dev_path.parent)
     study = load_study_config(study_path)
     if di_estimand is not None:
         study = study.model_copy(update={"di_estimand": di_estimand})
@@ -104,7 +112,9 @@ def make_all(scores: str | Path = SCORES_DIR / "item_scores.parquet",
     ctx = Ctx(scores=load_scores(scores, split),
               items={i.item_id: i for i in read_items(items)},
               models=load_models(), study=study, tables=out_root / "tables" / sub,
-              figures=out_root / "figures" / sub, split=split, n_boot=n_boot)
+              figures=out_root / "figures" / sub, split=split, n_boot=n_boot,
+              dev_scores=(load_scores(dev_path, "dev")
+                          if split == "test" and dev_path.exists() else None))
     for name in only or list(LEVELS):
         print(f"[make_all] level {name.upper()} ...", flush=True)
         LEVELS[name].run(ctx)
