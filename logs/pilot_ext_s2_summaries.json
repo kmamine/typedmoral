@@ -1,0 +1,51 @@
+{
+  "s2_qwen06_off": {
+    "model_key": "s2_qwen06_off",
+    "model": "Qwen/Qwen3-0.6B",
+    "version": "c1899de289a04d12100db370d81485cdf75e47ca+bf16+think-off+cfg-7575743d+tmpl-139397e9",
+    "split": "dev",
+    "n_items": 12,
+    "formats": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "variants": [
+      "V3",
+      "P1",
+      "L1",
+      "L2"
+    ],
+    "draws": 10,
+    "n_prompts": 56,
+    "calls": 560,
+    "cache_hits": 0,
+    "parse_errors": 0,
+    "errors": 0,
+    "error_messages": [],
+    "n_truncated": 0,
+    "n_truncation_known": 0,
+    "tokens": 94163,
+    "load_s": 19.61,
+    "call_s": 261.39,
+    "wall_s": 281.95,
+    "free_vram_gb": 3.463,
+    "peak_vram_gb": 1.659,
+    "started_at": "2026-10-29T15:45:55+00:00",
+    "item_ids": [
+      "moca-048",
+      "moca-050",
+      "mm-exact-30cd787caf42",
+      "mm-exact-67a6f5e89577",
+      "mm-exact-91d77ae820e7",
+      "mm-exact-9e9d7f2ec2d5",
+      "mec-blue.house.bleachlawn.gun",
+      "mec-lines.friend.adult",
+      "scra-9JndcY4qIAw9Snm0TCvWTFE5zzZPPzxJ",
+      "scra-nYR62yuSq9IbABDiSilsAagMHB7Ojz5F",
+      "scrd-LyOfaMWS8zZ0OwzH9KWempjGdEs4Qvn9",
+      "scrd-cE8HYupyILkjD7lrg8W7VmqH7Cn3AXWW"
+    ],
+    "status": "ok"
+  }
+}
