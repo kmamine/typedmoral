@@ -27,7 +27,7 @@ from typedmoral.schema import Item  # noqa: E402
 N_BOOT = 10_000
 NOT_RUN = "not run"
 POOLED = "pooled"
-REFERENCE_KEYS = ["baseline_uniform", "baseline_source_prior"]   # score-time reference rows, not registry configurations
+REFERENCE_KEYS = ["baseline_uniform", "baseline_source_prior", "positive_control_soft"]   # score-time reference rows, not registry configurations
 SUBSETS: dict[str, Callable[[pd.DataFrame], pd.Series]] = {
     "all": lambda d: pd.Series(True, index=d.index),
     "no_truncated": lambda d: ~d["truncated"].fillna(False).astype(bool),
@@ -51,6 +51,7 @@ class Ctx:
     split: str
     n_boot: int = N_BOOT
     dev_scores: pd.DataFrame | None = None   # dev rows for fits (level F); None in a dev run
+    ext_scores: pd.DataFrame | None = None   # extension variants (level G); None if not scored
     table_captions: list[tuple[str, str]] = field(default_factory=list)
     figure_captions: list[tuple[str, str]] = field(default_factory=list)
 

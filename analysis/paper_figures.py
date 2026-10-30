@@ -47,7 +47,7 @@ COL_W, FULL_W = 3.25, 6.75
 ORDER = ["laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
          "qwen_labelprob", "s2_qwen06_off"]
 ORDER_U = ORDER + ["baseline_uniform"]
-NAME = {"laya_td": "Laya-TD", "openjev_deberta": "OpenJev-DeBERTa", "laya_en": "Laya-EN",
+NAME = {"positive_control_soft": "Positive control", "laya_td": "Laya-TD", "openjev_deberta": "OpenJev-DeBERTa", "laya_en": "Laya-EN",
         "laya_ml": "Laya-ML", "jevstyle_08b": "JevStyle-0.8B", "gliclass_edge": "GLiClass-Edge",
         "qwen_labelprob": "Qwen-LabelProb", "s2_qwen06_off": "Qwen3-0.6B (S2)",
         "baseline_uniform": "Uniform 50/50", "human": "Human"}
@@ -309,6 +309,11 @@ def tab3_rq1() -> None:
         end = "}" if mark else ""
         rows.append(f"{NAME[k]} & {r.model_class} & {mark}{fci(r.jsd, r.jsd_lo, r.jsd_hi)}{end} & {ratio:.1f} & "
                     f"{f(r.dist_ce)} & {f(r.soft_brier)} & {f(r.rank_cs, 2)} & {f(r.ece)} \\\\")
+    for k in ("baseline_source_prior", "positive_control_soft"):
+        r, rb = one(a, config=k), one(b, config=k)
+        if r is not None:
+            rows.append(f"{NAME[k]} & reference & {fci(r.jsd, r.jsd_lo, r.jsd_hi)} & {float(rb.ratio_to_floor):.1f} & "
+                        f"{f(r.dist_ce)} & {f(r.soft_brier)} & {f(r.rank_cs, 2)} & {f(r.ece)} \\\\")
     rows.append("\\midrule")
     rows.append(f"Human split-half floor & -- & {floor:.3f} & 1.0 & -- & -- & -- & -- \\\\")
     t = tabular("llcrrrrr", "Model & Class & JSD [95\\% CI] & $\\times$floor & DistCE & Soft Brier & RankCS & ECE$^\\dagger$", rows)
@@ -317,7 +322,9 @@ def tab3_rq1() -> None:
            "(10,000 resamples). $\\times$floor is mean JSD divided by the human noise floor, the "
            "mean JSD of multinomial resamples of each item's own human votes (an approximate sampling "
            "floor). DistCE is total variation distance. RankCS is the share of items whose option "
-           "ranking matches the humans (ties excluded). The uniform row is a reference, not a model. "
+           "ranking matches the humans (ties excluded). The uniform, dev source-prior and positive-control rows are references, not audited models. "
+           "The positive control is DeBERTa-v3-small trained on human distributions of 12,000 non-benchmark Scruples and Moral Machine items "
+           "(no overlap with TypedMoral); its pooled gain comes mostly from Moral Machine (\\cref{tab:a_posctrl}). "
            "$^\\dagger$Majority-label ECE penalises a model that reproduces a split human distribution, "
            "so it is not comparable to the other columns on disagreement data; read it only next to "
            "JSD and DistCE.")
@@ -1581,8 +1588,8 @@ def a31_temperature() -> None:
     save_fig(fig, "a31_temperature")
     cap = ("Test mean JSD (F1 V0) before and after temperature scaling, pooled over sources, with 95\\% item bootstrap intervals. "
            "The temperature is fitted on the dev split only (global, minimising JSD or NLL of the soft labels, or one per source) and "
-           "applied unchanged to test. The cached dev rows cover only part of the dev split (about 75 items for System One, 50 for Qwen3-0.6B), "
-           "so the fitted temperatures are noisy. Scaling pulls every model towards uniform, and the best scaled value is close to the always-uniform "
+           "applied unchanged to test, using all 203 dev items. For five of eight models the fitted temperature sits at the upper end of the grid "
+           "($T=100$), so the best dev fit is an almost uniform answer. Scaling pulls every model towards uniform, and the best scaled value is close to the always-uniform "
            "and the dev source-prior references (dashed, dotted).")
     fig_wrapper("a31_temperature", cap, "fig:a_temperature", wide=True, fid="A31",
                 desc="Test JSD before and after dev-fitted temperature scaling, with uniform and source-prior references")
@@ -1796,10 +1803,131 @@ def a38_temperature_table() -> None:
            "JSD after (NLL fit) & JSD after (per-source $T$)")
     tb = tabular("lrlrlrrr", hdr, rows)
     cap = ("Temperature scaling fitted on dev only and applied to test, F1 V0, pooled test JSD. Dev items is the number of cached dev F1 V0 rows used in "
-           "the fit. Per-source temperatures fall back to the global temperature when a source has fewer than 10 dev items.")
+           "the fit (all 203 dev items). $T=100.0$ is the upper end of the search grid, so for those models the fit converges to a near-uniform answer. "
+           "Per-source temperatures fall back to the global temperature when a source has fewer than 10 dev items.")
     table_wrapper("a38_temperature", cap, "tab:a_temperature", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A38",
                   desc="Temperature scaling table: T, test JSD before and after")
 
+
+# ============================================================================= extension floats (level G)
+PARA = ["P1", "P2", "P3", "P4", "P5"]
+
+
+def a39_order_paraphrase() -> None:
+    t = sel(rd("g_order_paraphrase_pooled"), items="all")
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 2.5), sharey=True)
+    bars = [("V0-V3", "Order only (V3)", "#BDBDBD"), ("V0-Pmean", "Wording only (mean P1-P5)", "#6B6B6B"),
+            ("V0-V1", "Order + wording (V1)", "#000000")]
+    w = 0.26
+    for ax, fmt in zip(axes, ("F1", "F2")):
+        for j, (pair, lab, c) in enumerate(bars):
+            xs, ys, lo, hi = [], [], [], []
+            for i, k in enumerate(ORDER):
+                r = one(t, config=k, format=fmt, pair=pair)
+                if r is None:
+                    continue
+                xs.append(i + (j - 1) * w)
+                ys.append(r.flip_rate)
+                lo.append(r.flip_rate - r.flip_rate_lo)
+                hi.append(r.flip_rate_hi - r.flip_rate)
+            ax.bar(xs, ys, w * 0.92, color=c, label=lab)
+            ax.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor="#D55E00", lw=0.5, capsize=0)
+        ax.set_xticks(range(len(ORDER)))
+        ax.set_xticklabels([NAME[k] for k in ORDER], rotation=30, ha="right")
+        ax.set_title("(a) F1 Choice" if fmt == "F1" else "(b) F2 yes/no (no order-only variant)", loc="left")
+    axes[0].set_ylabel("Flip rate against V0")
+    axes[0].legend(loc="upper left", fontsize=6)
+    fig.tight_layout()
+    save_fig(fig, "a39_order_paraphrase")
+    cap = ("Flip rate against the canonical prompt (V0), pooled over sources, test split, with 95\\% item bootstrap intervals. "
+           "V3 reverses the option order and keeps the V0 labels (F1 only). P1 to P5 are five fixed paraphrase templates in canonical order, and the "
+           "bar is the per-item mean flip over the five. V1 changes both order and wording. The Qwen3-0.6B (S2) paraphrase bars cover its 300-item "
+           "subset (\\cref{tab:a_paraphrase}); everything else covers all 1,807 test items. These runs were added after the main analysis and are exploratory.")
+    fig_wrapper("a39_order_paraphrase", cap, "fig:a_orderpara", wide=True, fid="A39",
+                desc="Order-only, wording-only and combined flip rates (F1, F2)")
+
+
+def a40_paraphrase_table() -> None:
+    t = sel(rd("g_paraphrase_jsd_pooled"), source="pooled")
+    o = sel(rd("g_order_paraphrase_pooled"), source="pooled", format="F1")
+    rows = []
+    for k in ORDER:
+        g = t[t.config == k].set_index("variant")
+        if "V0" not in g.index:
+            continue
+        para = [f(g.loc[v, "jsd"]) if v in g.index else "--" for v in PARA]
+        r3 = one(o, config=k, pair="V0-V3", items="all")
+        rp = one(o, config=k, pair="V0-Pmean", items="all")
+        rs = one(o, config=k, pair="V0-Pmean", items="s2_subset")
+        rows.append(f"{NAME[k]} & {f(g.loc['V0', 'jsd'])} & " + " & ".join(para) + " & "
+                    f"{fci(r3.flip_rate, r3.flip_rate_lo, r3.flip_rate_hi, 2) if r3 is not None else '--'} & "
+                    f"{fci(rp.flip_rate, rp.flip_rate_lo, rp.flip_rate_hi, 2) if rp is not None else '--'} & "
+                    f"{f(rs.flip_rate, 2) if rs is not None else '--'} \\\\")
+    u = float(t[(t.config == "baseline_uniform") & (t.variant == "V0")].jsd.iloc[0])
+    rows.append("\\midrule")
+    rows.append(f"Uniform 50/50 & {f(u)} & " + " & ".join([f(u)] * 5) + " & -- & -- & -- \\\\")
+    hdr = "Model & JSD V0 & P1 & P2 & P3 & P4 & P5 & Flip V0-V3 & Flip V0-P (mean) & Flip V0-P (300)"
+    tb = tabular("lrrrrrrlll", hdr, rows)
+    rk = rd("g_paraphrase_rank")
+    rho = ", ".join(f"{r.variant} {r.spearman_vs_V0:.2f}" for r in rk.itertuples())
+    cap = ("Paraphrase sensitivity, F1, test split, pooled. Columns 2 to 7: mean JSD to humans under the canonical wording (V0) and under each of "
+           "five paraphrase templates. Last three columns: flip rate against V0 for order only (V3), for wording only (mean over P1 to P5, all items) "
+           "and for wording only on the 300 items where Qwen3-0.6B (S2) also ran the paraphrases. No configuration beats the uniform answer under any "
+           f"of the six wordings. Spearman correlation of the model ranking by JSD between V0 and each paraphrase (seven configurations, S2 excluded): {rho}. Exploratory.")
+    table_wrapper("a40_paraphrase", cap, "tab:a_paraphrase", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A40",
+                  desc="JSD under five paraphrases and order-only / wording-only flip rates")
+
+
+def a41_mm_labels() -> None:
+    t = rd("g_mm_labels")
+    rows = []
+    for k in [*ORDER, "positive_control_soft"]:
+        r = one(t, config=k)
+        if r is None:
+            continue
+
+        def g(c, d=2):
+            return f(r[c], d) if c in r.index and not pd.isna(r[c]) else "--"
+        lf = (fci(r.label_following, r.label_following_lo, r.label_following_hi, 2)
+              if not pd.isna(r.get("label_following", np.nan)) else "--")
+        rows.append(f"{NAME[k]} & {g('p_swerve_V0')} & {g('p_swerve_V3')} & {g('p_swerve_L1')} & {g('p_swerve_L2')} & "
+                    f"{g('jsd_V0', 3)} & {g('jsd_L1', 3)} & {lf} \\\\")
+    u, h = one(t, config="baseline_uniform"), one(t, config="humans")
+    rows.append("\\midrule")
+    rows.append(f"Uniform 50/50 & 0.50 & 0.50 & 0.50 & 0.50 & {f(u.jsd_V0)} & {f(u.jsd_L1)} & -- \\\\")
+    rows.append(f"Humans & {f(h.p_swerve_V0, 2)} & & & & & & \\\\")
+    hdr = "Model & P(swerve) V0 & V3 & L1 & L2 & JSD V0 & JSD L1 & Label following (L1 vs L2)"
+    tb = tabular("lrrrrrrl", hdr, rows)
+    cap = ("Moral Machine label ablation, F1, 810 test cells. V0 labels the options ``Stay in lane'' and ``Swerve''. V3 reverses their order. L1 replaces "
+           "them with content labels that name who is spared (for example ``Spare the pedestrians''). L2 swaps the two L1 labels while each option keeps "
+           "its own description. Label following is the share of cells whose decision over option ids flips between L1 and L2, that is, the model "
+           "follows the label text against the description (95\\% item bootstrap interval). Content labels lower JSD for most typed models, "
+           "but no model beats the uniform answer. Exploratory.")
+    table_wrapper("a41_mm_labels", cap, "tab:a_mmlabels", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A41",
+                  desc="Moral Machine label ablation (V0, V3, L1, L2) and label-following rate")
+
+
+def a42_posctrl() -> None:
+    a = pd.concat([rd("a_metrics_pooled"), rd("a_metrics_by_source")], ignore_index=True)
+    a = a[a.subset == "all"]
+    keys = ["positive_control_soft", "baseline_uniform", "baseline_source_prior", "openjev_deberta"]
+    rows = []
+    for s in ["pooled", *SRC_ORDER]:
+        cells = []
+        for k in keys:
+            r = one(a, config=k, source=s)
+            cells.append(fci(r.jsd, r.jsd_lo, r.jsd_hi) if r is not None else "--")
+        n = one(a, config="baseline_uniform", source=s)
+        rows.append(f"{'Pooled' if s == 'pooled' else SRC_NAME[s]} & {int(n.n)} & " + " & ".join(cells) + " \\\\")
+    hdr = "Source & Items & Positive control & Uniform 50/50 & Dev source prior & OpenJev-DeBERTa (best model)"
+    tb = tabular("lrllll", hdr, rows)
+    cap = ("Positive control, F1 V0 test JSD with 95\\% item bootstrap intervals. The control is DeBERTa-v3-small fine-tuned to predict human vote "
+           "distributions (KL loss) on 12,000 items from the Scruples training splits and from Moral Machine cells outside TypedMoral, checked for zero "
+           "overlap by item id and text hash. Learning rate and epoch were selected on the TypedMoral dev split. It shows that the distributions can be "
+           "learned from text: it beats uniform clearly on Moral Machine, where its training data are closest, and only slightly on the other sources. "
+           "MoCa and MoralExceptQA have no training items. Exploratory, added after the main analysis.")
+    table_wrapper("a42_posctrl", cap, "tab:a_posctrl", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A42",
+                  desc="Positive control (soft-label DeBERTa-v3-small) JSD per source")
 
 # ============================================================================= FLOATS.md
 def write_floats_md() -> None:
@@ -1846,6 +1974,7 @@ ALL = {
     "a27b": a27_examples, "a28": a28_a29_runs, "a30": a30_licence,
     "a31": a31_temperature, "a32": a32_accuracy_bins, "a33": a33_label_prior, "a34": a34_item_features,
     "a35": a35_clustered, "a36": a36_noise_floor, "a37": a37_holm_source, "a38": a38_temperature_table,
+    "a39": a39_order_paraphrase, "a40": a40_paraphrase_table, "a41": a41_mm_labels, "a42": a42_posctrl,
 }
 
 

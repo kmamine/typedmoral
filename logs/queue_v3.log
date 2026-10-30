@@ -1,0 +1,90 @@
+=== 2026-10-29 18:51:24 v3_laya_td_dev: uv run python -m typedmoral.run --models laya_td --split dev --formats F1 --variants V3 --allow-test
+[run] laya_td ...
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\laya\agent.py:2149: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return Agent(model_id_or_path, device=device, token=token, subfolder=subfolder, fast=fast,
+[run] laya_td: calls 183, hits 20, parse errors 0, errors 0, wall 40 s, peak VRAM 2.456 GB
+=== exit 0 (v3_laya_td_dev)
+=== 2026-10-29 18:52:20 v3_laya_td_test: uv run python -m typedmoral.run --models laya_td --split test --formats F1 --variants V3 --allow-test
+[run] laya_td ...
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\laya\agent.py:2149: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return Agent(model_id_or_path, device=device, token=token, subfolder=subfolder, fast=fast,
+[run] laya_td: calls 1807, hits 0, parse errors 0, errors 0, wall 207 s, peak VRAM 2.457 GB
+=== exit 0 (v3_laya_td_test)
+=== 2026-10-29 18:56:02 v3_openjev_deberta_dev: uv run python -m typedmoral.run --models openjev_deberta --split dev --formats F1 --variants V3 --allow-test
+[run] openjev_deberta ...
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[run] openjev_deberta: calls 183, hits 20, parse errors 0, errors 0, wall 49 s, peak VRAM 2.011 GB
+=== exit 0 (v3_openjev_deberta_dev)
+=== 2026-10-29 18:57:07 v3_openjev_deberta_test: uv run python -m typedmoral.run --models openjev_deberta --split test --formats F1 --variants V3 --allow-test
+[run] openjev_deberta ...
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[run] openjev_deberta: calls 1807, hits 0, parse errors 0, errors 0, wall 256 s, peak VRAM 2.011 GB
+=== exit 0 (v3_openjev_deberta_test)
+=== 2026-10-29 19:01:40 v3_laya_en_dev: uv run python -m typedmoral.run --models laya_en --split dev --formats F1 --variants V3 --allow-test
+[run] laya_en ...
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\laya\agent.py:2149: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return Agent(model_id_or_path, device=device, token=token, subfolder=subfolder, fast=fast,
+[run] laya_en: calls 183, hits 20, parse errors 0, errors 0, wall 35 s, peak VRAM 2.436 GB
+=== exit 0 (v3_laya_en_dev)
+=== 2026-10-29 19:02:30 v3_laya_en_test: uv run python -m typedmoral.run --models laya_en --split test --formats F1 --variants V3 --allow-test
+[run] laya_en ...
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\laya\agent.py:2149: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return Agent(model_id_or_path, device=device, token=token, subfolder=subfolder, fast=fast,
+[run] laya_en: calls 1807, hits 0, parse errors 0, errors 0, wall 208 s, peak VRAM 2.437 GB
+=== exit 0 (v3_laya_en_test)
+=== 2026-10-29 19:06:13 v3_laya_ml_dev: uv run python -m typedmoral.run --models laya_ml --split dev --formats F1 --variants V3 --allow-test
+[run] laya_ml ...
+[run] laya_ml: calls 183, hits 20, parse errors 0, errors 0, wall 38 s, peak VRAM 1.586 GB
+=== exit 0 (v3_laya_ml_dev)
+=== 2026-10-29 19:07:07 v3_laya_ml_test: uv run python -m typedmoral.run --models laya_ml --split test --formats F1 --variants V3 --allow-test
+[run] laya_ml ...
+[run] laya_ml: calls 1807, hits 0, parse errors 0, errors 0, wall 169 s, peak VRAM 1.588 GB
+=== exit 0 (v3_laya_ml_test)
+=== 2026-10-29 19:10:10 v3_jevstyle_08b_dev: uv run python -m typedmoral.run --models jevstyle_08b --split dev --formats F1 --variants V3 --allow-test
+[run] jevstyle_08b ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[run] jevstyle_08b: calls 183, hits 20, parse errors 0, errors 0, wall 83 s, peak VRAM 1.645 GB
+=== exit 0 (v3_jevstyle_08b_dev)
+=== 2026-10-29 19:11:47 v3_jevstyle_08b_test: uv run python -m typedmoral.run --models jevstyle_08b --split test --formats F1 --variants V3 --allow-test
+[run] jevstyle_08b ...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[run] jevstyle_08b: calls 1807, hits 0, parse errors 0, errors 0, wall 573 s, peak VRAM 1.645 GB
+=== exit 0 (v3_jevstyle_08b_test)
+=== 2026-10-29 19:21:36 v3_gliclass_edge_dev: uv run python -m typedmoral.run --models gliclass_edge --split dev --formats F1 --variants V3 --allow-test
+[run] gliclass_edge ...
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[transformers] You are using a model of type `GLiClass` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[run] gliclass_edge: calls 183, hits 20, parse errors 0, errors 0, wall 47 s, peak VRAM 1.063 GB
+=== exit 0 (v3_gliclass_edge_dev)
+=== 2026-10-29 19:22:37 v3_gliclass_edge_test: uv run python -m typedmoral.run --models gliclass_edge --split test --formats F1 --variants V3 --allow-test
+[run] gliclass_edge ...
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[transformers] You are using a model of type `GLiClass` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[run] gliclass_edge: calls 1807, hits 0, parse errors 0, errors 0, wall 306 s, peak VRAM 1.065 GB
+=== exit 0 (v3_gliclass_edge_test)
+=== 2026-10-29 19:27:57 v3_qwen_labelprob_dev: uv run python -m typedmoral.run --models qwen_labelprob --split dev --formats F1 --variants V3 --allow-test
+[run] qwen_labelprob ...
+W1029 19:28:23.245000 30856 .venv\Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+[run] qwen_labelprob: calls 183, hits 20, parse errors 0, errors 0, wall 129 s, peak VRAM 3.251 GB
+=== exit 0 (v3_qwen_labelprob_dev)
+=== 2026-10-29 19:30:22 v3_qwen_labelprob_test: uv run python -m typedmoral.run --models qwen_labelprob --split test --formats F1 --variants V3 --allow-test
+[run] qwen_labelprob ...
+W1029 19:30:48.898000 20984 .venv\Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+[run] qwen_labelprob: calls 1807, hits 0, parse errors 0, errors 0, wall 1008 s, peak VRAM 3.25 GB
+=== exit 0 (v3_qwen_labelprob_test)
+=== 2026-10-29 19:47:31 v3_s2_qwen06_off_dev: uv run python -m typedmoral.run --models s2_qwen06_off --split dev --formats F1 --variants V3 --allow-test
+[run] s2_qwen06_off ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[run] s2_qwen06_off: calls 1910, hits 120, parse errors 0, errors 0, wall 1962 s, peak VRAM 2.361 GB
+=== exit 0 (v3_s2_qwen06_off_dev)
+=== 2026-10-29 20:20:49 v3_s2_qwen06_off_test: uv run python -m typedmoral.run --models s2_qwen06_off --split test --formats F1 --variants V3 --allow-test
+[run] s2_qwen06_off ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[run] s2_qwen06_off: calls 18070, hits 0, parse errors 0, errors 0, wall 11339 s, peak VRAM 2.384 GB
+=== exit 0 (v3_s2_qwen06_off_test)

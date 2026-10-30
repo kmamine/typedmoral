@@ -55,6 +55,10 @@ A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/ap
 | A36 | `tab:a_noisefloor` | table* | `tables/a36_noise_floor.tex` | Per-source noise floors (plug-in and Bayesian) and JSD-to-floor ratios |
 | A37 | `tab:a_holmsource` | table | `tables/a37_holm_source.tex` | Holm correction within each source for H2, H3a and H4 (counts) |
 | A38 | `tab:a_temperature` | table* | `tables/a38_temperature.tex` | Temperature scaling table: T, test JSD before and after |
+| A39 | `fig:a_orderpara` | figure* | `figures/a39_order_paraphrase.tex` | Order-only, wording-only and combined flip rates (F1, F2) |
+| A40 | `tab:a_paraphrase` | table* | `tables/a40_paraphrase.tex` | JSD under five paraphrases and order-only / wording-only flip rates |
+| A41 | `tab:a_mmlabels` | table* | `tables/a41_mm_labels.tex` | Moral Machine label ablation (V0, V3, L1, L2) and label-following rate |
+| A42 | `tab:a_posctrl` | table* | `tables/a42_posctrl.tex` | Positive control (soft-label DeBERTa-v3-small) JSD per source |
 | Fig 1 | `fig:pipeline` | figure* | `figures/pipeline.tex` | TikZ pipeline (hand written, not generated) |
 
 ## Notes for phase 3

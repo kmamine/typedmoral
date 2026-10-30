@@ -1,0 +1,6 @@
+variant,n_configs,spearman_vs_V0,best_config,best_config_V0
+P1,7,0.857143,laya_td,openjev_deberta
+P2,7,0.964286,openjev_deberta,openjev_deberta
+P3,7,0.75,laya_td,openjev_deberta
+P4,7,1,openjev_deberta,openjev_deberta
+P5,7,0.75,laya_td,openjev_deberta

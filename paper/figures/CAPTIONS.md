@@ -46,3 +46,15 @@ Moral Machine label prior. Left: share of test items on which each model's argma
 
 Spearman correlation of item features with the per-item JSD averaged over configurations (F1 V0), per source. Blank cells: feature constant or fewer than 8 items.
 
+## g_order_paraphrase
+
+Exploratory. F1 flip rate against V0 for order only (V3), paraphrase only (mean over P1-P5) and both (V1), pooled over sources, 95% item bootstrap intervals. The System Two paraphrase bar covers its 300-item subset.
+
+## g_paraphrase_jsd
+
+Exploratory. Pooled F1 mean JSD to humans under V0 (large dot) and each of the five paraphrases (small dots), with reference lines for the always-uniform, source-prior and positive-control baselines.
+
+## g_mm_labels
+
+Exploratory. Moral Machine, F1: mean probability of swerving under the default labels (V0), reversed order (V3), content labels (L1) and swapped content labels (L2), against the mean human share (dashed).
+

@@ -1,0 +1,5 @@
+=== 2026-10-30 15:46:50 para_s2_qwen06_off_test300: uv run python -m typedmoral.run --models s2_qwen06_off --split test --items 300 --variants P1,P2,P3,P4,P5 --allow-test
+[run] s2_qwen06_off ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[run] s2_qwen06_off: calls 45000, hits 0, parse errors 0, errors 0, wall 16173 s, peak VRAM 2.373 GB
+=== exit 0 (para_s2_qwen06_off_test300)

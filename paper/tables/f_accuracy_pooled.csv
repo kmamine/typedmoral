@@ -27,6 +27,10 @@ openjev_deberta,S1,pooled,<65,690,0.482609,0.54058,0.504348,0.578261
 openjev_deberta,S1,pooled,65-80,446,0.524664,0.450673,0.403587,0.495516
 openjev_deberta,S1,pooled,>=80,638,0.517241,0.462382,0.42163,0.501567
 openjev_deberta,S1,pooled,all,1774,0.505637,0.489853,0.466178,0.512965
+positive_control_soft,baseline,pooled,<65,690,0.482609,0.653623,0.617391,0.689855
+positive_control_soft,baseline,pooled,65-80,446,0.524664,0.863229,0.831839,0.894619
+positive_control_soft,baseline,pooled,>=80,638,0.517241,0.785266,0.752351,0.816614
+positive_control_soft,baseline,pooled,all,1774,0.505637,0.753664,0.733371,0.773393
 qwen_labelprob,baseline,pooled,<65,690,0.482609,0.528986,0.491304,0.566667
 qwen_labelprob,baseline,pooled,65-80,446,0.524664,0.511211,0.464126,0.558296
 qwen_labelprob,baseline,pooled,>=80,638,0.517241,0.570533,0.531348,0.60815

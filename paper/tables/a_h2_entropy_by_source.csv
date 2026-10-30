@@ -49,3 +49,8 @@ baseline_source_prior,baseline,ok,all,moral_machine,810,,,,,"constant (uniform b
 baseline_source_prior,baseline,ok,all,moralexceptqa,132,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_source_prior,baseline,ok,all,scruples_anecdotes,449,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_source_prior,baseline,ok,all,scruples_dilemmas,360,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+positive_control_soft,baseline,ok,all,moca,56,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+positive_control_soft,baseline,ok,all,moral_machine,810,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+positive_control_soft,baseline,ok,all,moralexceptqa,132,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+positive_control_soft,baseline,ok,all,scruples_anecdotes,449,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+positive_control_soft,baseline,ok,all,scruples_dilemmas,360,,,,,"constant (uniform by construction, entropy fixed by the option count)",,

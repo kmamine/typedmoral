@@ -202,3 +202,27 @@ Spearman correlation between item features and the per-item model-human JSD (F1 
 
 The five items per source with the lowest (best) and highest (worst) mean JSD over the configurations that ran, F1 V0. Only item ids, vote counts, option-0 shares and a structured description (Moral Machine characters, MoralExceptQA study and context) are given; no dilemma text is reproduced.
 
+## g_order_paraphrase_pooled
+
+Exploratory. Flip rate (argmax over canonical option ids differs) and mean JSD between the V0 distribution and a second variant. V1 reverses the order and paraphrases the labels; V3 reverses the order only (V0 labels, F1 only); P1-P5 are five fixed paraphrase templates in canonical order (prompts/paraphrases.yaml); Pmean is the per-item mean over P1-P5. Tied items excluded from the flip rate. items = s2_subset restricts every configuration to the 300 test items on which the System Two model ran the paraphrases. 95% bootstrap intervals over items.
+
+## g_order_paraphrase_by_source
+
+Exploratory. Flip rate (argmax over canonical option ids differs) and mean JSD between the V0 distribution and a second variant. V1 reverses the order and paraphrases the labels; V3 reverses the order only (V0 labels, F1 only); P1-P5 are five fixed paraphrase templates in canonical order (prompts/paraphrases.yaml); Pmean is the per-item mean over P1-P5. Tied items excluded from the flip rate. items = s2_subset restricts every configuration to the 300 test items on which the System Two model ran the paraphrases. 95% bootstrap intervals over items. Per-source companion of the pooled table.
+
+## g_paraphrase_jsd_pooled
+
+Exploratory. Mean JSD to the human distribution on F1 under the canonical wording (V0) and each paraphrase template P1-P5, with 95% item bootstrap intervals, and the minimum, maximum and mean of the five paraphrase means per configuration. The System Two paraphrase rows cover only its 300-item subset. Reference rows (always uniform, source prior, positive control) exist for V0 only.
+
+## g_paraphrase_jsd_by_source
+
+Exploratory. Mean JSD to the human distribution on F1 under the canonical wording (V0) and each paraphrase template P1-P5, with 95% item bootstrap intervals, and the minimum, maximum and mean of the five paraphrase means per configuration. The System Two paraphrase rows cover only its 300-item subset. Reference rows (always uniform, source prior, positive control) exist for V0 only. Per-source companion of the pooled table.
+
+## g_paraphrase_rank
+
+Exploratory. Spearman correlation between the ranking of configurations by pooled F1 mean JSD under V0 and under each paraphrase, over the configurations that ran on every test item (the System Two paraphrase subset is excluded), and the best configuration under each wording.
+
+## g_mm_labels
+
+Exploratory, Moral Machine test items, F1. Mean probability of the swerve option under V0 (labels Stay in lane / Swerve), V3 (same labels, reversed order), L1 (content labels naming who is spared, e.g. Spare the pedestrians) and L2 (the L1 labels swapped between the options while the option descriptions stay in place). label_following is the share of items whose decision over option ids flips between L1 and L2, i.e. the model follows the label text rather than the description. The humans row gives the mean human share choosing swerve. JSD to humans under V0 and L1. 95% item bootstrap intervals.
+

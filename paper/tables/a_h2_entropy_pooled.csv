@@ -29,5 +29,8 @@ baseline_uniform,baseline,ok,no_single_user,pooled,1764,,,,,"constant (uniform b
 baseline_source_prior,baseline,ok,all,pooled,1807,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_source_prior,baseline,ok,no_truncated,pooled,1784,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_source_prior,baseline,ok,no_single_user,pooled,1764,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+positive_control_soft,baseline,ok,all,pooled,1807,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+positive_control_soft,baseline,ok,no_truncated,pooled,1784,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
+positive_control_soft,baseline,ok,no_single_user,pooled,1764,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 jev_1130,S1,not run,all,pooled,,,,,,,,
 s2_qwen06_on,S2,not run,all,pooled,,,,,,,,

@@ -1,0 +1,101 @@
+=== 2026-10-30 02:33:18 posctrl_data: uv run python -m typedmoral.posctrl data
+{
+  "seed": 20261024,
+  "caps": {
+    "scruples_anecdotes": 4000,
+    "scruples_dilemmas": 5000,
+    "moral_machine": 3000
+  },
+  "sources": {
+    "scruples_anecdotes": {
+      "pool": 12844,
+      "excluded_by_benchmark_id": 500,
+      "excluded_by_text_hash": 0,
+      "excluded_internal_duplicate": 1,
+      "eligible": 12343,
+      "used": 4000
+    },
+    "scruples_dilemmas": {
+      "pool": 23596,
+      "excluded_by_benchmark_id": 321,
+      "excluded_by_text_hash": 0,
+      "excluded_internal_duplicate": 1,
+      "eligible": 23274,
+      "used": 5000
+    },
+    "moral_machine": {
+      "pool": 18270,
+      "excluded_by_benchmark_id": 900,
+      "excluded_by_text_hash": 0,
+      "excluded_internal_duplicate": 0,
+      "eligible": 17370,
+      "used": 3000
+    }
+  },
+  "overlap": {
+    "n_train": 12000,
+    "n_benchmark": 2010,
+    "overlap_item_id": 0,
+    "overlap_text_hash_full": 0,
+    "overlap_text_hash_head": 0
+  }
+}
+=== exit 0 (posctrl_data)
+=== 2026-10-30 02:34:04 posctrl_train: uv run python -m typedmoral.posctrl train
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-small
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{"lr": 2e-05, "epoch": 1, "dev_kl": 0.20995938740814185, "train_s": 927.9, "dev_eval_s": 2.2, "examples_per_s": 12.93, "peak_vram_gb": 2.888}
+{"lr": 2e-05, "epoch": 2, "dev_kl": 0.16192103161473917, "train_s": 1867.4, "dev_eval_s": 2.3, "examples_per_s": 12.85, "peak_vram_gb": 2.888}
+{"lr": 2e-05, "epoch": 3, "dev_kl": 0.16683004330015258, "train_s": 2849.4, "dev_eval_s": 2.4, "examples_per_s": 12.63, "peak_vram_gb": 2.888}
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-small
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{"lr": 5e-05, "epoch": 1, "dev_kl": 0.21323010071991136, "train_s": 1054.4, "dev_eval_s": 2.5, "examples_per_s": 11.38, "peak_vram_gb": 2.885}
+{"lr": 5e-05, "epoch": 2, "dev_kl": 0.17571809572899302, "train_s": 1990.4, "dev_eval_s": 2.3, "examples_per_s": 12.06, "peak_vram_gb": 2.885}
+{"lr": 5e-05, "epoch": 3, "dev_kl": 0.1686546127731423, "train_s": 2936.2, "dev_eval_s": 2.3, "examples_per_s": 12.26, "peak_vram_gb": 2.885}
+=== exit 0 (posctrl_train)
+=== 2026-10-30 04:11:23 posctrl_predict: uv run python -m typedmoral.posctrl predict
+C:\Users\kerko\Documents\Research\sys1bench\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+=== exit 0 (posctrl_predict)
