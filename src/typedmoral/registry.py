@@ -22,7 +22,7 @@ from typedmoral.score import ScoreConfig
 
 MODELS_PATH = Path(__file__).resolve().parents[2] / "config" / "models.yaml"
 LOCAL_ADAPTERS = ("laya", "openjev", "jevstyle", "http", "labelprob", "localsampled")
-PAID_ADAPTERS = ("jev", "sampled")   # paid whatever the YAML flag says
+PAID_ADAPTERS = ("jev", "sampled", "baseten")   # paid whatever the YAML flag says
 LOCAL_KEYS = ["laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b",
               "gliclass_edge", "qwen_labelprob"]
 
@@ -35,7 +35,7 @@ class ModelConfig(BaseModel):
     key: str
     name: str | None
     adapter: Literal["laya", "openjev", "jevstyle", "http", "labelprob", "localsampled", "jev",
-                     "sampled"]
+                     "sampled", "baseten"]
     version: str | None
     kind: Literal["single", "jev_draws", "sampled"]
     draws: int
@@ -98,7 +98,7 @@ def identity(key: str | ModelConfig) -> tuple[str, str]:
     if cfg.adapter == "localsampled":
         from typedmoral.adapters.localsampled import identity as ident
         return ident(cfg.name, rev, bool(cfg.params["thinking"]), cfg.draws)
-    if cfg.adapter == "jev":
+    if cfg.adapter in ("jev", "baseten"):
         return cfg.name, cfg.version
     a = _sampled(cfg, client=object())
     return a.name, a.version
@@ -140,6 +140,9 @@ def _parse_only(cfg: ModelConfig):
     elif a == "jev":
         from typedmoral.adapters.jev import JevAdapter
         adapter = JevAdapter(version=cfg.version, transport=_no_call)
+    elif a == "baseten":
+        from typedmoral.adapters.jev import BasetenAdapter
+        adapter = BasetenAdapter(cfg.name, cfg.version)
     else:
         adapter = _sampled(cfg, client=_NoClient())
     adapter.version = version   # test-hook constructors tag the version "+...-test"
@@ -168,6 +171,9 @@ def _load(cfg: ModelConfig, gliclass_url: str | None = None):
     if cfg.adapter == "jev":
         from typedmoral.adapters.jev import JevAdapter
         return JevAdapter(version=cfg.version)
+    if cfg.adapter == "baseten":
+        from typedmoral.adapters.jev import BasetenAdapter
+        return BasetenAdapter(cfg.name, cfg.version)
     return _sampled(cfg)
 
 

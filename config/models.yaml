@@ -106,6 +106,20 @@ jev_1130:
   formats: [F1, F2, F3]
   params: {max_concurrency: 5}
 
+# Hosted on Baseten. The name ends in -latest, so `version` pins the deployment id from the
+# X-Baseten-Model-Version-Id response header (seen 2026-11-01). Marked paid because Baseten is
+# expected to start charging, so a run needs --allow-paid.
+mammoth_27b:
+  model_class: S1
+  name: decision-models/baseten-mammoth-27b-latest
+  adapter: baseten
+  version: w55k2yr
+  kind: single
+  draws: 1          # 50-item pilot, 3 draws: 96% of prompts identical, largest difference 0.025
+  paid: true
+  formats: [F1, F2, F3]
+  params: {}
+
 # System Two, local open model: Qwen3-0.6B, bf16 on CUDA, sampled k = 10 (one generate call per
 # prompt, sample j = cache draw j). Thinking off / on is the Qwen chat-template flag; the sampling
 # settings are Qwen's recommended ones (see adapters/localsampled.py). `version` is the pinned

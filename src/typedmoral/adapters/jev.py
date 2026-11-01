@@ -16,6 +16,11 @@ GLiClass server in `scripts/gliclass_systemone_server.py` (start it with
 reports its checkpoint `revision` and `server` (the first 12 hex digits of the SHA-256 of its own
 source file); the adapter checks both and puts both in `version`, so editing the server script
 changes the cache key.
+
+BasetenAdapter: Baseten's hosted `/v1/systemone`. The key is read from BASETEN_API_KEY at call
+time and never stored. The model name ends in `-latest`, so `version` pins the deployment from the
+`X-Baseten-Model-Version-Id` response header: another deployment raises VersionDrift and nothing
+is cached. That header and the request id are kept in the raw response under `baseten_meta`.
 """
 from __future__ import annotations
 
@@ -149,6 +154,44 @@ class SystemOneHTTPAdapter(SystemOneAdapter):
         if self.server is not None and raw.get("server") != self.server:
             raise VersionDrift(f"pinned server script {self.server!r}, server reports "
                                f"{raw.get('server')!r}")
+        return raw
+
+    def close(self) -> None:
+        self._session.close()
+
+
+class BasetenAdapter(SystemOneAdapter):
+    hardware = "api"
+    URL = "https://inference.baseten.co/v1/systemone"
+
+    def __init__(self, model: str, version: str, timeout: float = 120.0, session: Any = None):
+        """`session` replaces the requests session (tests)."""
+        self.name, self.version, self.timeout = model, version, timeout
+        self.stats = CallStats()
+        self.params = {"endpoint": self.URL, "max_tries": 6, "backoff_start_s": 1.0}
+        self._session = session or requests.Session()
+
+    def request(self, prompt) -> dict:
+        return {"model": self.name, **super().request(prompt)}
+
+    def call(self, req: dict) -> dict:
+        key = os.environ.get("BASETEN_API_KEY", "").strip()
+        if not key:
+            raise RuntimeError("BASETEN_API_KEY is not set")
+        auth = {"Authorization": f"Api-Key {key}"}
+        resp = with_backoff(
+            lambda: self._session.post(self.URL, json=req, headers=auth, timeout=self.timeout),
+            _classify_requests, self.stats)
+        if resp.status_code != 200:
+            raise RuntimeError(f"HTTP {resp.status_code} from {self.URL}: {resp.text[:500]}")
+        got = resp.headers.get("X-Baseten-Model-Version-Id")
+        if got != self.version:
+            raise VersionDrift(f"pinned deployment {self.version!r}, response came from {got!r}")
+        raw = resp.json()
+        _check_model(raw, self.name)
+        raw["baseten_meta"] = {"model_version_id": got,
+                               "model_id": resp.headers.get("X-Baseten-Model-Id"),
+                               "request_id": resp.headers.get("X-Baseten-Request-Id")}
         return raw
 
     def close(self) -> None:

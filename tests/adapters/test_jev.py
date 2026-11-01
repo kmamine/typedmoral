@@ -462,3 +462,54 @@ def test_server_tag_ignores_line_endings(tmp_path):
     (tmp_path / "lf.py").write_bytes(lf)
     (tmp_path / "crlf.py").write_bytes(lf.replace(b"\n", b"\r\n"))
     assert server_tag(tmp_path / "lf.py") == server_tag(tmp_path / "crlf.py") == server_tag()
+
+
+class _BasetenResp:
+    status_code = 200
+    text = ""
+
+    def __init__(self, version="w55k2yr"):
+        self.headers = {"X-Baseten-Model-Version-Id": version}
+
+    def json(self):
+        return {"model": "m", "answers": {}}
+
+
+class _BasetenSession:
+    def __init__(self, version="w55k2yr"):
+        self.version, self.sent = version, None
+
+    def post(self, url, json, headers, timeout):
+        self.sent = headers
+        return _BasetenResp(self.version)
+
+    def close(self):
+        pass
+
+
+def test_baseten_reads_key_from_env_and_keeps_it_out_of_raw(monkeypatch):
+    from typedmoral.adapters.jev import BasetenAdapter
+
+    monkeypatch.setenv("BASETEN_API_KEY", "secret")
+    session = _BasetenSession()
+    raw = BasetenAdapter("m", "w55k2yr", session=session).call({"model": "m"})
+    assert session.sent == {"Authorization": "Api-Key secret"}
+    assert raw["baseten_meta"]["model_version_id"] == "w55k2yr"
+    assert "secret" not in str(raw)
+
+
+def test_baseten_other_deployment_is_version_drift(monkeypatch):
+    from typedmoral.adapters.base import VersionDrift
+    from typedmoral.adapters.jev import BasetenAdapter
+
+    monkeypatch.setenv("BASETEN_API_KEY", "secret")
+    with pytest.raises(VersionDrift):
+        BasetenAdapter("m", "w55k2yr", session=_BasetenSession("other")).call({"model": "m"})
+
+
+def test_baseten_without_key_fails(monkeypatch):
+    from typedmoral.adapters.jev import BasetenAdapter
+
+    monkeypatch.delenv("BASETEN_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="BASETEN_API_KEY"):
+        BasetenAdapter("m", "w55k2yr", session=_BasetenSession()).call({"model": "m"})
