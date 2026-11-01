@@ -24,7 +24,7 @@ ENV_KEYS = (
 _FORBIDDEN_KEYS = {"authorization", "api_key", "apikey", "x-api-key", "headers"}
 _SK = re.compile(r"sk-[A-Za-z0-9_-]{8,}")
 _BEARER = re.compile(r"\bbearer\s+[A-Za-z0-9\-._~+/]{20,}=*", re.I)
-_API_KEY_HEADER = re.compile(r"api-key\s+\S{8,}", re.I)
+_API_KEY_HEADER = re.compile(r"\bapi-key\s+\S{8,}", re.I)  # Baseten's auth header
 _MIN_ENV_LEN = 8
 
 _SCHEMA = """
