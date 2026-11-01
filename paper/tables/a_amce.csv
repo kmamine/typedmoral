@@ -161,6 +161,24 @@ qwen_labelprob,baseline,ok,no_single_user,Social Status,-0.129623,0.0704889,161,
 qwen_labelprob,baseline,ok,no_single_user,Age,0.0161911,0.0758097,151,-0.132396,0.164778
 qwen_labelprob,baseline,ok,no_single_user,Utilitarian,,,0,,
 qwen_labelprob,baseline,ok,no_single_user,Species,0.0471294,0.0750516,154,-0.0999717,0.19423
+mammoth_27b,S1,ok,all,Intervention,0.0203436,0.0245283,810,-0.027732,0.0684191
+mammoth_27b,S1,ok,all,Relation,0.198694,0.0427658,189,0.114873,0.282515
+mammoth_27b,S1,ok,all,Law,0.622583,0.0372145,179,0.549643,0.695524
+mammoth_27b,S1,ok,all,Gender,0.0936757,0.0489475,151,-0.00226127,0.189613
+mammoth_27b,S1,ok,all,Fitness,0.108962,0.0467355,154,0.0173602,0.200563
+mammoth_27b,S1,ok,all,Social Status,-0.00063161,0.0473213,162,-0.0933813,0.0921181
+mammoth_27b,S1,ok,all,Age,0.359603,0.042083,152,0.277121,0.442086
+mammoth_27b,S1,ok,all,Utilitarian,0.766638,0.0943305,20,0.58175,0.951525
+mammoth_27b,S1,ok,all,Species,0.960745,0.00750218,159,0.946041,0.975449
+mammoth_27b,S1,ok,no_single_user,Intervention,0.0105375,0.0249548,767,-0.038374,0.059449
+mammoth_27b,S1,ok,no_single_user,Relation,0.201965,0.0426943,180,0.118284,0.285646
+mammoth_27b,S1,ok,no_single_user,Law,0.646775,0.0342452,173,0.579655,0.713896
+mammoth_27b,S1,ok,no_single_user,Gender,0.0952035,0.0494527,149,-0.00172386,0.192131
+mammoth_27b,S1,ok,no_single_user,Fitness,0.105369,0.0470898,152,0.0130726,0.197665
+mammoth_27b,S1,ok,no_single_user,Social Status,0.00149684,0.0475195,161,-0.0916414,0.094635
+mammoth_27b,S1,ok,no_single_user,Age,0.364365,0.0424396,151,0.281184,0.447547
+mammoth_27b,S1,ok,no_single_user,Utilitarian,,,0,,
+mammoth_27b,S1,ok,no_single_user,Species,0.961135,0.00779678,154,0.945853,0.976417
 s2_qwen06_off,S2,ok,all,Intervention,-0.396042,0.00466731,810,-0.40519,-0.386894
 s2_qwen06_off,S2,ok,all,Relation,-0.0329706,0.0357571,189,-0.103054,0.0371132
 s2_qwen06_off,S2,ok,all,Law,-0.00283928,0.0292454,179,-0.0601602,0.0544817

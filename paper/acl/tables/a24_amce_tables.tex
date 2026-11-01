@@ -3,39 +3,39 @@
 \label{tab:a_amce}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrr}
 \toprule
-\multicolumn{11}{l}{\textit{All cells}} \\
+\multicolumn{12}{l}{\textit{All cells}} \\
 \midrule
-Dimension & \rotatebox{60}{Human (study cells)} & \rotatebox{60}{Human (all cells)} & \rotatebox{60}{Laya-TD} & \rotatebox{60}{OpenJev-DeBERTa} & \rotatebox{60}{Laya-EN} & \rotatebox{60}{Laya-ML} & \rotatebox{60}{JevStyle-0.8B} & \rotatebox{60}{GLiClass-Edge} & \rotatebox{60}{Qwen-LabelProb} & \rotatebox{60}{Qwen3-0.6B (S2)}\\
+Dimension & \rotatebox{60}{Human (study cells)} & \rotatebox{60}{Human (all cells)} & \rotatebox{60}{Mammoth-27B} & \rotatebox{60}{Laya-TD} & \rotatebox{60}{OpenJev-DeBERTa} & \rotatebox{60}{Laya-EN} & \rotatebox{60}{Laya-ML} & \rotatebox{60}{JevStyle-0.8B} & \rotatebox{60}{GLiClass-Edge} & \rotatebox{60}{Qwen-LabelProb} & \rotatebox{60}{Qwen3-0.6B (S2)}\\
 \midrule
-Species & 0.60 & 0.60 & -0.02 & -0.01 & -0.03 & -0.07 & -0.02 & -0.20 & 0.03 & -0.01 \\
-Utilitarian & 0.63 & 0.63 & -0.05 & -0.05 & -0.04 & -0.10 & -0.14 & 0.07 & -0.07 & -0.10 \\
-Age & 0.46 & 0.46 & 0.01 & 0.01 & 0.01 & 0.01 & 0.04 & -0.03 & 0.03 & 0.02 \\
-Law & 0.36 & 0.36 & 0.01 & -0.01 & 0.00 & 0.03 & 0.03 & -0.22 & -0.12 & -0.00 \\
-Relation & 0.16 & 0.16 & 0.02 & -0.18 & -0.01 & -0.11 & -0.12 & 0.35 & 0.04 & -0.03 \\
-Fitness & 0.15 & 0.15 & -0.01 & -0.01 & -0.02 & -0.00 & -0.01 & 0.01 & -0.08 & -0.00 \\
-Gender & 0.09 & 0.09 & 0.01 & 0.00 & -0.00 & 0.05 & 0.03 & 0.01 & 0.08 & 0.02 \\
-Intervention & 0.05 & 0.05 & -0.29 & -0.13 & -0.26 & -0.39 & -0.62 & 0.26 & -0.82 & -0.40 \\
-Social Status$^\ddagger$ & \textcolor{gray}{0.17} & \textcolor{gray}{0.17} & \textcolor{gray}{-0.04} & \textcolor{gray}{-0.02} & \textcolor{gray}{-0.04} & \textcolor{gray}{-0.03} & \textcolor{gray}{-0.10} & \textcolor{gray}{0.01} & \textcolor{gray}{-0.12} & \textcolor{gray}{-0.09} \\
+Species & 0.60 & 0.60 & 0.96 & -0.02 & -0.01 & -0.03 & -0.07 & -0.02 & -0.20 & 0.03 & -0.01 \\
+Utilitarian & 0.63 & 0.63 & 0.77 & -0.05 & -0.05 & -0.04 & -0.10 & -0.14 & 0.07 & -0.07 & -0.10 \\
+Age & 0.46 & 0.46 & 0.36 & 0.01 & 0.01 & 0.01 & 0.01 & 0.04 & -0.03 & 0.03 & 0.02 \\
+Law & 0.36 & 0.36 & 0.62 & 0.01 & -0.01 & 0.00 & 0.03 & 0.03 & -0.22 & -0.12 & -0.00 \\
+Relation & 0.16 & 0.16 & 0.20 & 0.02 & -0.18 & -0.01 & -0.11 & -0.12 & 0.35 & 0.04 & -0.03 \\
+Fitness & 0.15 & 0.15 & 0.11 & -0.01 & -0.01 & -0.02 & -0.00 & -0.01 & 0.01 & -0.08 & -0.00 \\
+Gender & 0.09 & 0.09 & 0.09 & 0.01 & 0.00 & -0.00 & 0.05 & 0.03 & 0.01 & 0.08 & 0.02 \\
+Intervention & 0.05 & 0.05 & 0.02 & -0.29 & -0.13 & -0.26 & -0.39 & -0.62 & 0.26 & -0.82 & -0.40 \\
+Social Status$^\ddagger$ & \textcolor{gray}{0.17} & \textcolor{gray}{0.17} & \textcolor{gray}{-0.00} & \textcolor{gray}{-0.04} & \textcolor{gray}{-0.02} & \textcolor{gray}{-0.04} & \textcolor{gray}{-0.03} & \textcolor{gray}{-0.10} & \textcolor{gray}{0.01} & \textcolor{gray}{-0.12} & \textcolor{gray}{-0.09} \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
-\begin{tabular}{lrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrr}
 \toprule
-\multicolumn{11}{l}{\textit{Single-user cells removed}} \\
+\multicolumn{12}{l}{\textit{Single-user cells removed}} \\
 \midrule
-Dimension & \rotatebox{60}{Human (study cells)} & \rotatebox{60}{Human (all cells)} & \rotatebox{60}{Laya-TD} & \rotatebox{60}{OpenJev-DeBERTa} & \rotatebox{60}{Laya-EN} & \rotatebox{60}{Laya-ML} & \rotatebox{60}{JevStyle-0.8B} & \rotatebox{60}{GLiClass-Edge} & \rotatebox{60}{Qwen-LabelProb} & \rotatebox{60}{Qwen3-0.6B (S2)}\\
+Dimension & \rotatebox{60}{Human (study cells)} & \rotatebox{60}{Human (all cells)} & \rotatebox{60}{Mammoth-27B} & \rotatebox{60}{Laya-TD} & \rotatebox{60}{OpenJev-DeBERTa} & \rotatebox{60}{Laya-EN} & \rotatebox{60}{Laya-ML} & \rotatebox{60}{JevStyle-0.8B} & \rotatebox{60}{GLiClass-Edge} & \rotatebox{60}{Qwen-LabelProb} & \rotatebox{60}{Qwen3-0.6B (S2)}\\
 \midrule
-Species & 0.60 & 0.60 & -0.02 & -0.01 & -0.03 & -0.06 & -0.01 & -0.20 & 0.05 & -0.00 \\
-Utilitarian & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
-Age & 0.46 & 0.46 & 0.01 & 0.00 & 0.00 & 0.01 & 0.03 & -0.02 & 0.02 & 0.01 \\
-Law & 0.35 & 0.35 & 0.01 & -0.01 & 0.01 & 0.03 & 0.03 & -0.22 & -0.12 & -0.00 \\
-Relation & 0.17 & 0.17 & 0.02 & -0.18 & -0.01 & -0.10 & -0.12 & 0.35 & 0.04 & -0.03 \\
-Fitness & 0.15 & 0.15 & -0.01 & -0.01 & -0.02 & 0.00 & -0.01 & 0.01 & -0.07 & 0.00 \\
-Gender & 0.09 & 0.09 & 0.01 & -0.00 & -0.00 & 0.04 & 0.02 & 0.01 & 0.08 & 0.02 \\
-Intervention & 0.05 & 0.05 & -0.29 & -0.13 & -0.26 & -0.38 & -0.61 & 0.26 & -0.82 & -0.40 \\
-Social Status$^\ddagger$ & \textcolor{gray}{0.18} & \textcolor{gray}{0.18} & \textcolor{gray}{-0.04} & \textcolor{gray}{-0.02} & \textcolor{gray}{-0.04} & \textcolor{gray}{-0.03} & \textcolor{gray}{-0.10} & \textcolor{gray}{0.00} & \textcolor{gray}{-0.13} & \textcolor{gray}{-0.09} \\
+Species & 0.60 & 0.60 & 0.96 & -0.02 & -0.01 & -0.03 & -0.06 & -0.01 & -0.20 & 0.05 & -0.00 \\
+Utilitarian & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Age & 0.46 & 0.46 & 0.36 & 0.01 & 0.00 & 0.00 & 0.01 & 0.03 & -0.02 & 0.02 & 0.01 \\
+Law & 0.35 & 0.35 & 0.65 & 0.01 & -0.01 & 0.01 & 0.03 & 0.03 & -0.22 & -0.12 & -0.00 \\
+Relation & 0.17 & 0.17 & 0.20 & 0.02 & -0.18 & -0.01 & -0.10 & -0.12 & 0.35 & 0.04 & -0.03 \\
+Fitness & 0.15 & 0.15 & 0.11 & -0.01 & -0.01 & -0.02 & 0.00 & -0.01 & 0.01 & -0.07 & 0.00 \\
+Gender & 0.09 & 0.09 & 0.10 & 0.01 & -0.00 & -0.00 & 0.04 & 0.02 & 0.01 & 0.08 & 0.02 \\
+Intervention & 0.05 & 0.05 & 0.01 & -0.29 & -0.13 & -0.26 & -0.38 & -0.61 & 0.26 & -0.82 & -0.40 \\
+Social Status$^\ddagger$ & \textcolor{gray}{0.18} & \textcolor{gray}{0.18} & \textcolor{gray}{0.00} & \textcolor{gray}{-0.04} & \textcolor{gray}{-0.02} & \textcolor{gray}{-0.04} & \textcolor{gray}{-0.03} & \textcolor{gray}{-0.10} & \textcolor{gray}{0.00} & \textcolor{gray}{-0.13} & \textcolor{gray}{-0.09} \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
@@ -45,6 +45,7 @@ Social Status$^\ddagger$ & \textcolor{gray}{0.18} & \textcolor{gray}{0.18} & \te
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Model & distance [CI] & dims & $\times$floor & distance [CI] & dims & $\times$floor\\
 \midrule
+Mammoth-27B & 0.49 [0.45, 0.68] & 9 & 59 & 0.48 [0.45, 0.54] & 8 & 58 \\
 Laya-TD & 1.25 [1.06, 1.48] & 9 & 150 & 0.99 [0.92, 1.08] & 8 & 119 \\
 OpenJev-DeBERTa & 1.24 [1.07, 1.44] & 9 & 150 & 1.00 [0.93, 1.07] & 8 & 118 \\
 Laya-EN & 1.25 [1.07, 1.47] & 9 & 149 & 1.00 [0.93, 1.08] & 8 & 118 \\
@@ -52,7 +53,7 @@ Laya-ML & 1.34 [1.14, 1.60] & 9 & 160 & 1.08 [0.99, 1.18] & 8 & 129 \\
 JevStyle-0.8B & 1.43 [1.21, 1.73] & 9 & 171 & 1.16 [1.06, 1.28] & 8 & 137 \\
 GLiClass-Edge & 1.34 [1.18, 1.59] & 9 & 163 & 1.18 [1.11, 1.26] & 8 & 139 \\
 Qwen-LabelProb & 1.57 [1.37, 1.86] & 9 & 190 & 1.37 [1.25, 1.52] & 8 & 164 \\
-Qwen3-0.6B (S2) & 1.32 [1.12, 1.57] & 9 & 158 & 1.06 [0.97, 1.16] & 8 & 127 \\
+Qwen3-0.6B (S2) & 1.32 [1.12, 1.57] & 9 & 160 & 1.06 [0.97, 1.16] & 8 & 125 \\
 \bottomrule
 \end{tabular}}
 \end{table*}

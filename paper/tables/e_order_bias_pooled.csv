@@ -20,6 +20,9 @@ gliclass_edge,S1,ok,no_single_user,pooled,1764,-0.0063255,-0.00869458,-0.0040507
 qwen_labelprob,baseline,ok,all,pooled,1807,0.0602231,0.0511387,0.0692625
 qwen_labelprob,baseline,ok,no_truncated,pooled,1784,0.0620212,0.0527248,0.0713442
 qwen_labelprob,baseline,ok,no_single_user,pooled,1764,0.0591467,0.0495976,0.0685291
+mammoth_27b,S1,ok,all,pooled,1807,0.00227264,0.000779787,0.00372332
+mammoth_27b,S1,ok,no_truncated,pooled,1784,0.00239972,0.000924052,0.00384498
+mammoth_27b,S1,ok,no_single_user,pooled,1764,0.00210005,0.000606587,0.00355236
 s2_qwen06_off,S2,ok,all,pooled,1807,-0.267228,-0.277103,-0.257222
 s2_qwen06_off,S2,ok,no_truncated,pooled,1784,-0.268403,-0.278416,-0.258534
 s2_qwen06_off,S2,ok,no_single_user,pooled,1764,-0.263113,-0.273161,-0.252968

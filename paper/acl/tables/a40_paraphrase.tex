@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\caption{Paraphrase sensitivity, F1, test split, pooled. Columns 2 to 7: mean JSD to humans under the canonical wording (V0) and under each of five paraphrase templates. Last three columns: flip rate against V0 for order only (V3), for wording only (mean over P1 to P5, all items) and for wording only on the 300 items where Qwen3-0.6B (S2) also ran the paraphrases. No configuration beats the uniform answer under any of the six wordings. Spearman correlation of the model ranking by JSD between V0 and each paraphrase (seven configurations, S2 excluded): P1 0.86, P2 0.96, P3 0.75, P4 1.00, P5 0.75. Exploratory.}
+\caption{Paraphrase sensitivity, F1, test split, pooled. Columns 2 to 7: mean JSD to humans under the canonical wording (V0) and under each of five paraphrase templates. Last three columns: flip rate against V0 for order only (V3), for wording only (mean over P1 to P5, all items) and for wording only on the 300 items where Qwen3-0.6B (S2) also ran the paraphrases. Mammoth-27B is below the uniform answer under all six wordings, with overlapping intervals, and no other configuration is below it under any. Spearman correlation of the model ranking by JSD between V0 and each paraphrase (eight configurations, S2 excluded): P1 0.90, P2 0.98, P3 0.83, P4 1.00, P5 0.83. Exploratory.}
 \label{tab:a_paraphrase}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -7,6 +7,7 @@
 \toprule
 Model & JSD V0 & P1 & P2 & P3 & P4 & P5 & Flip V0-V3 & Flip V0-P (mean) & Flip V0-P (300)\\
 \midrule
+Mammoth-27B & 0.071 & 0.070 & 0.068 & 0.073 & 0.070 & 0.071 & 0.04 [0.03, 0.05] & 0.03 [0.03, 0.04] & 0.03 \\
 Laya-TD & 0.096 & 0.084 & 0.103 & 0.088 & 0.088 & 0.083 & 0.11 [0.10, 0.13] & 0.15 [0.14, 0.16] & 0.14 \\
 OpenJev-DeBERTa & 0.083 & 0.085 & 0.082 & 0.093 & 0.083 & 0.099 & 0.18 [0.16, 0.19] & 0.18 [0.17, 0.19] & 0.16 \\
 Laya-EN & 0.114 & 0.087 & 0.126 & 0.092 & 0.116 & 0.084 & 0.11 [0.09, 0.12] & 0.26 [0.25, 0.27] & 0.25 \\

@@ -45,7 +45,7 @@ A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/ap
 | A27b | `fig:a_examples` | figure* | `figures/a27b_examples.tex` | Rendered example prompts per source (unverified-licence text withheld) |
 | A27c | `fig:a_examples2` | figure* | `figures/a27c_examples.tex` | Rendered example prompts per source (unverified-licence text withheld) |
 | A28 | `tab:a_pinned` | table | `tables/a28_models_pinned.tex` | Model commits and adapter details |
-| A29 | `tab:a_runcost` | table | `tables/a29_run_cost.tex` | Run time, calls and peak VRAM per config (from RUNLOG); API cost zero |
+| A29 | `tab:a_runcost` | table | `tables/a29_run_cost.tex` | Run time, calls and peak VRAM per config (from RUNLOG) |
 | A30 | `tab:a_licence` | table | `tables/a30_licence.tex` | Licence table per source built from jsonl licence fields; unknowns marked |
 | A31 | `fig:a_temperature` | figure* | `figures/a31_temperature.tex` | Test JSD before and after dev-fitted temperature scaling, with uniform and source-prior references |
 | A32 | `fig:a_accbins` | figure* | `figures/a32_accuracy_bins.tex` | Majority-label agreement by source and agreement bin with constant-label baselines (main-text candidate) |
@@ -59,6 +59,7 @@ A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/ap
 | A40 | `tab:a_paraphrase` | table* | `tables/a40_paraphrase.tex` | JSD under five paraphrases and order-only / wording-only flip rates |
 | A41 | `tab:a_mmlabels` | table* | `tables/a41_mm_labels.tex` | Moral Machine label ablation (V0, V3, L1, L2) and label-following rate |
 | A42 | `tab:a_posctrl` | table* | `tables/a42_posctrl.tex` | Positive control (soft-label DeBERTa-v3-small) JSD per source |
+| A43 | `tab:a_mammoth` | table* | `tables/a43_mammoth.tex` | Mammoth-27B against uniform per source, raw and temperature scaled |
 | Fig 1 | `fig:pipeline` | figure* | `figures/pipeline.tex` | TikZ pipeline (hand written, not generated) |
 
 ## Notes for phase 3

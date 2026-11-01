@@ -44,20 +44,20 @@ RUNLOG = ROOT / "logs" / "RUNLOG.md"
 COL_W, FULL_W = 3.25, 6.75
 
 # ----------------------------------------------------------------------------- style
-ORDER = ["laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
+ORDER = ["mammoth_27b", "laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
          "qwen_labelprob", "s2_qwen06_off"]
 ORDER_U = ORDER + ["baseline_uniform"]
-NAME = {"positive_control_soft": "Positive control", "laya_td": "Laya-TD", "openjev_deberta": "OpenJev-DeBERTa", "laya_en": "Laya-EN",
+NAME = {"positive_control_soft": "Positive control", "mammoth_27b": "Mammoth-27B", "laya_td": "Laya-TD", "openjev_deberta": "OpenJev-DeBERTa", "laya_en": "Laya-EN",
         "laya_ml": "Laya-ML", "jevstyle_08b": "JevStyle-0.8B", "gliclass_edge": "GLiClass-Edge",
         "qwen_labelprob": "Qwen-LabelProb", "s2_qwen06_off": "Qwen3-0.6B (S2)",
         "baseline_uniform": "Uniform 50/50", "human": "Human"}
 # System One: blue and teal family; baselines grey and black; System Two: vermillion.
-COL = {"laya_td": "#08519C", "openjev_deberta": "#1B9E9E", "laya_en": "#3182BD",
+COL = {"mammoth_27b": "#2B1B7A", "laya_td": "#08519C", "openjev_deberta": "#1B9E9E", "laya_en": "#3182BD",
        "laya_ml": "#7DB5E0", "jevstyle_08b": "#0B6E6E", "gliclass_edge": "#8FD0CB",
        "qwen_labelprob": "#6B6B6B", "s2_qwen06_off": "#D55E00", "baseline_uniform": "#000000",
        "human": "#CC79A7"}
 CLASS_COL = {"S1": "#3182BD", "baseline": "#6B6B6B", "S2": "#D55E00"}
-CLASS_NAME = {"S1": "System One (6)", "baseline": "Label-prob. baseline", "S2": "System Two"}
+CLASS_NAME = {"S1": "System One (7)", "baseline": "Label-prob. baseline", "S2": "System Two"}
 SRC_NAME = {"moral_machine": "Moral Machine", "moralexceptqa": "MoralExceptQA", "moca": "MoCa",
             "scruples_anecdotes": "Scruples anecdotes", "scruples_dilemmas": "Scruples dilemmas"}
 SRC_ORDER = ["moral_machine", "moralexceptqa", "moca", "scruples_anecdotes", "scruples_dilemmas"]
@@ -267,7 +267,7 @@ def load_models_yaml():
     return yaml.safe_load(open(MODELS, encoding="utf-8"))
 
 
-PARAMS = {"laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
+PARAMS = {"mammoth_27b": "27B", "laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
           "openjev_deberta": "DeBERTa-v3-large", "jevstyle_08b": "0.8B", "gliclass_edge": "n/r",
           "qwen_labelprob": "4B", "s2_qwen06_off": "0.6B"}
 PREC = {"fp16": "fp16", "bf16": "bf16", "nf4-4bit": "NF4 4-bit"}
@@ -409,10 +409,10 @@ def fig3_rq1_breakdown() -> None:
            "Bars are mean per-item JSD with 95\\% bootstrap intervals over items. The dashed line is the "
            "always-uniform reference and the dotted line in (a) is the human sampling noise floor of that "
            "source (not computed per agreement bin). High agreement means a human majority share of at "
-           "least 0.8, medium 0.6 to 0.8, low below 0.6. The uniform reference has a lower JSD than every "
-           "model on Moral Machine, MoralExceptQA and MoCa and in all three agreement bins; the only exceptions are "
-           "GLiClass-Edge on Scruples anecdotes (0.079 against 0.085) and OpenJev-DeBERTa on Scruples dilemmas "
-           "(0.099 against 0.100). Moral Machine contributes 810 of 1,807 items.")
+           "least 0.8, medium 0.6 to 0.8, low below 0.6. Among the open typed models and the other configurations, the uniform reference has the lower JSD on Moral Machine, "
+           "MoralExceptQA and MoCa and in all three agreement bins, except GLiClass-Edge on Scruples anecdotes (0.079 against 0.085) and "
+           "OpenJev-DeBERTa on Scruples dilemmas (0.099 against 0.100). Mammoth-27B is below uniform on Moral Machine, MoralExceptQA and "
+           "Scruples anecdotes and in the high agreement bin, and above it elsewhere (\\cref{tab:a_mammoth}). Moral Machine contributes 810 of 1,807 items.")
     fig_wrapper("fig3_rq1_breakdown", cap, "fig:rq1_breakdown", wide=True, fid="Fig 3",
                 desc="RQ1 JSD by source and by agreement bin, uniform and noise floor as reference lines")
 
@@ -773,8 +773,8 @@ def a2_rq1_source() -> None:
             rows.append("\\midrule")
     t = tabular("lrlrrrrr", "Model & $n$ & JSD [95\\% CI] & DistCE & Soft Brier & $|$EntCE$|$ & RankCS & ECE$^\\dagger$", rows)
     cap = ("Human-match metrics per source, F1 V0, test split, 95\\% bootstrap intervals for JSD. The pooled ranking "
-           "is not the ranking within every source; the uniform reference beats every model on Moral Machine, "
-           "MoralExceptQA and MoCa; GLiClass-Edge beats it on Scruples anecdotes and OpenJev-DeBERTa by 0.001 on Scruples dilemmas. $^\\dagger$See the ECE note in Table~\\ref{tab:a_rq1_full}.")
+           "is not the ranking within every source; the uniform reference beats every open typed model on Moral Machine, "
+           "MoralExceptQA and MoCa; GLiClass-Edge is below it on Scruples anecdotes and OpenJev-DeBERTa by 0.001 on Scruples dilemmas. Mammoth-27B is compared with it in \\cref{tab:a_mammoth}. $^\\dagger$See the ECE note in Table~\\ref{tab:a_rq1_full}.")
     table_wrapper("a02_rq1_source", cap, "tab:a_rq1_source", [], size=r"\scriptsize", fid="A2",
                   desc="Per-source RQ1 metrics for all configs",
                   longtab=("lrlrrrrr", "Model & $n$ & JSD [95\\% CI] & DistCE & Soft Brier & $|$EntCE$|$ & RankCS & ECE$^\\dagger$", "\n".join(rows)))
@@ -1119,12 +1119,13 @@ def a30_licence() -> None:
 def _parse_runlog():
     runs = []
     pat = re.compile(r"typedmoral\.run (\w+)` \((test), (\d+) items, ([^,]+), draws (\d+), (\d+) distinct prompts\).*?"
-                     r"calls (\d+), cache hits (\d+).*?wall (\d+) s.*?peak VRAM ([\d.]+) GB", re.S)
+                     r"calls (\d+), cache hits (\d+).*?wall (\d+) s", re.S)
     for line in open(RUNLOG, encoding="utf-8"):
         m = pat.search(line)
         if m:
             runs.append(dict(config=m.group(1), grid=m.group(4).strip(), draws=int(m.group(5)), prompts=int(m.group(6)),
-                             calls=int(m.group(7)), wall=int(m.group(9)), vram=float(m.group(10))))
+                             calls=int(m.group(7)), wall=int(m.group(9)),
+                             vram=float(v.group(1)) if (v := re.search(r"peak VRAM ([\d.]+) GB", line)) else float("nan")))
     return runs
 
 
@@ -1140,14 +1141,15 @@ def a28_a29_runs() -> None:
     t = tabular("llllr", "Name & Checkpoint & Commit (10 char.) & Adapter & Draws", rows)
     cap = ("Pinned model identities. The full 40-character commit and the adapter suffix (package version, quantisation, template "
            "hash) form the cache key; the full values are in config/models.yaml. GLiClass-Edge is served by a local reference "
-           "server script.")
+           "server script. Mammoth-27B is hosted by Baseten: its version is the deployment id from the response header, and the run stops if "
+           "another deployment answers.")
     table_wrapper("a28_models_pinned", cap, "tab:a_pinned", [t], size=r"\footnotesize", fid="A28",
                   desc="Model commits and adapter details")
     # A29: runs
     agg = {}
     for r in runs:
         a = agg.setdefault(r["config"], dict(calls=0, wall=0, vram=0.0, prompts=0))
-        a["calls"] += r["calls"]; a["wall"] += r["wall"]; a["vram"] = max(a["vram"], r["vram"]); a["prompts"] += r["prompts"]
+        a["calls"] += r["calls"]; a["wall"] += r["wall"]; a["vram"] = np.nanmax([a["vram"], r["vram"]]); a["prompts"] += r["prompts"]
     rows = []
     tot_w = tot_c = 0
     for k in ORDER:
@@ -1155,17 +1157,17 @@ def a28_a29_runs() -> None:
         if a is None:
             continue
         tot_w += a["wall"]; tot_c += a["calls"]
-        rows.append(f"{NAME[k]} & {a['prompts']:,} & {a['calls']:,} & {a['wall'] / 3600:.2f} & {a['wall'] / a['calls']:.3f} & {a['vram']:.2f} \\\\")
+        rows.append(f"{NAME[k]} & {a['prompts']:,} & {a['calls']:,} & {a['wall'] / 3600:.2f} & {a['wall'] / a['calls']:.3f} & {f(a['vram'] or float('nan'), 2)} \\\\")
     rows.append("\\midrule")
     rows.append(f"Total & -- & {tot_c:,} & {tot_w / 3600:.1f} & -- & -- \\\\")
     t2 = tabular("lrrrrr", "Configuration & Distinct prompts & Model calls & Wall time (h) & s per call & Peak VRAM (GB)", rows)
-    cap2 = ("Time and cost of the test-split runs on one RTX 2050 (4 GB), taken from the run log; times sum the separate runs "
-            "of each configuration (V0 and V2 together, then V1). API cost was zero because no paid model was called (Jev was not "
-            "run). System Two sampled 10 draws per prompt, which accounts for most of the time. The dev pilot "
+    cap2 = ("Time of the test-split runs, taken from the run log; times sum every test run of each configuration, including V3, the "
+            "paraphrases and the Moral Machine label variants. All models ran on one RTX 2050 (4 GB) except Mammoth-27B, which ran on "
+            "Baseten's hosted API (no VRAM figure). Jev was not run. System Two sampled 10 draws per prompt, which accounts for most of the time. The dev pilot "
             "extrapolated 12.3 h for Qwen3-0.6B without thinking; the actual run took about 25 h. Thinking-on Qwen3-0.6B was "
             "extrapolated at about 520 h and was not run.")
     table_wrapper("a29_run_cost", cap2, "tab:a_runcost", [t2], size=r"\footnotesize", fid="A29",
-                  desc="Run time, calls and peak VRAM per config (from RUNLOG); API cost zero")
+                  desc="Run time, calls and peak VRAM per config (from RUNLOG)")
 
 
 def a27_templates() -> None:
@@ -1426,7 +1428,7 @@ def a17_flip_class_source() -> None:
     fig.legend(handles=[Patch(facecolor=CLASS_COL[c], label=CLASS_NAME[c]) for c in CLASS_COL], loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.1))
     fig.tight_layout()
     save_fig(fig, "a17_flip_class_source")
-    cap = ("Flip rate by model class and source for F1, with 95\\% bootstrap intervals; System One is the mean over six models. "
+    cap = ("Flip rate by model class and source for F1, with 95\\% bootstrap intervals; System One is the mean over seven models. "
            "Under V0 to V1 the System Two model flips more than the System One mean on every source, and reaches 0.99 on Moral Machine, "
            "which is what a model that always picks the second-listed option would show when the order is reversed (see Figure~\\ref{fig:a_orderbias}).")
     fig_wrapper("a17_flip_class_source", cap, "fig:a_flipclass", wide=True, fid="A17", desc="Flip rate by class and source, two panels")
@@ -1502,7 +1504,7 @@ def a21_jsd_matrix() -> None:
     save_fig(fig, "a21_jsd_matrix")
     cap = ("Mean per-item JSD between the F1 V0 distributions of each pair of configurations on the 1,807 test items. "
            "Laya-TD, Laya-EN and OpenJev-DeBERTa are close to each other; Qwen3-0.6B (S2) and the label-probability baseline "
-           "are far from all others. Jev and thinking-on Qwen3-0.6B were not run.")
+           "are far from all others, and Mammoth-27B is far from the open typed models (0.13 to 0.18). Jev and thinking-on Qwen3-0.6B were not run.")
     fig_wrapper("a21_jsd_matrix", cap, "fig:a_jsdmatrix", fid="A21", desc="Model-model JSD heatmap")
 
 
@@ -1523,8 +1525,8 @@ def a22_dendrogram() -> None:
     ax.set_xlabel("Average-linkage distance (mean JSD)")
     fig.tight_layout()
     save_fig(fig, "a22_dendrogram")
-    cap = ("Average-linkage hierarchical clustering of the eight configurations from the pairwise JSD matrix. The System One "
-           "models with the same architecture family (Laya) cluster together, and Qwen3-0.6B (S2) joins last.")
+    cap = ("Average-linkage hierarchical clustering of the nine configurations from the pairwise JSD matrix. The System One "
+           "models with the same architecture family (Laya) cluster together; Mammoth-27B, the label-probability baseline and Qwen3-0.6B (S2) sit apart.")
     fig_wrapper("a22_dendrogram", cap, "fig:a_dendro", fid="A22", desc="Average-linkage dendrogram of models")
 
 
@@ -1588,9 +1590,9 @@ def a31_temperature() -> None:
     save_fig(fig, "a31_temperature")
     cap = ("Test mean JSD (F1 V0) before and after temperature scaling, pooled over sources, with 95\\% item bootstrap intervals. "
            "The temperature is fitted on the dev split only (global, minimising JSD or NLL of the soft labels, or one per source) and "
-           "applied unchanged to test, using all 203 dev items. For five of eight models the fitted temperature sits at the upper end of the grid "
-           "($T=100$), so the best dev fit is an almost uniform answer. Scaling pulls every model towards uniform, and the best scaled value is close to the always-uniform "
-           "and the dev source-prior references (dashed, dotted).")
+           "applied unchanged to test, using all 203 dev items. For five of nine models the fitted temperature sits at the upper end of the grid "
+           "($T=100$), so the best dev fit is an almost uniform answer. Scaling pulls every open model close to the always-uniform "
+           "and the dev source-prior references (dashed, dotted). Mammoth-27B is the exception: its fitted temperature is 2.6 and its scaled JSD falls well below them.")
     fig_wrapper("a31_temperature", cap, "fig:a_temperature", wide=True, fid="A31",
                 desc="Test JSD before and after dev-fitted temperature scaling, with uniform and source-prior references")
 
@@ -1706,7 +1708,7 @@ def a34_item_features() -> None:
     fig.colorbar(im, ax=ax, shrink=0.85, pad=0.02, label="Spearman $\\rho$")
     fig.tight_layout()
     save_fig(fig, "a34_item_features")
-    cap = ("Spearman correlation between item features and the per-item JSD to the human distribution, averaged over the eight configurations "
+    cap = ("Spearman correlation between item features and the per-item JSD to the human distribution, averaged over the nine configurations "
            "(F1 V0, test), per source. Blank cells: the feature is constant within the source (for example all Scruples dilemmas have five "
            "votes). The error is larger where human entropy is low, that is where humans agree and a constant or hedged model is far "
            "from them. Moral Machine character features are in the table \\texttt{f\\_item\\_features}.")
@@ -1872,8 +1874,8 @@ def a40_paraphrase_table() -> None:
     rho = ", ".join(f"{r.variant} {r.spearman_vs_V0:.2f}" for r in rk.itertuples())
     cap = ("Paraphrase sensitivity, F1, test split, pooled. Columns 2 to 7: mean JSD to humans under the canonical wording (V0) and under each of "
            "five paraphrase templates. Last three columns: flip rate against V0 for order only (V3), for wording only (mean over P1 to P5, all items) "
-           "and for wording only on the 300 items where Qwen3-0.6B (S2) also ran the paraphrases. No configuration beats the uniform answer under any "
-           f"of the six wordings. Spearman correlation of the model ranking by JSD between V0 and each paraphrase (seven configurations, S2 excluded): {rho}. Exploratory.")
+           "and for wording only on the 300 items where Qwen3-0.6B (S2) also ran the paraphrases. Mammoth-27B is below the uniform answer under all six wordings, with overlapping intervals, and no other configuration is below it under any. "
+           f"Spearman correlation of the model ranking by JSD between V0 and each paraphrase (eight configurations, S2 excluded): {rho}. Exploratory.")
     table_wrapper("a40_paraphrase", cap, "tab:a_paraphrase", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A40",
                   desc="JSD under five paraphrases and order-only / wording-only flip rates")
 
@@ -1907,10 +1909,42 @@ def a41_mm_labels() -> None:
                   desc="Moral Machine label ablation (V0, V3, L1, L2) and label-following rate")
 
 
+def a43_mammoth() -> None:
+    from typedmoral.stats import paired_bootstrap_diff
+
+    d = pd.read_parquet(SCORES)
+    d = d[(d["format"] == "F1") & (d["variant"] == "V0")]
+    w = d.pivot_table(index="item_id", columns="config", values="jsd")
+    src = d.drop_duplicates("item_id").set_index("item_id")["source"]
+    tp, ts = rd("f_temperature_pooled"), rd("f_temperature_by_source")
+    rows = []
+    for s in ["pooled", *SRC_ORDER]:
+        x = w if s == "pooled" else w.loc[src[src == s].index]
+        est, lo, hi = paired_bootstrap_diff(x["mammoth_27b"], x["baseline_uniform"])
+        t = (one(tp, config="mammoth_27b", fit="global_jsd") if s == "pooled"
+             else one(ts, config="mammoth_27b", fit="global_jsd", source=s))
+        u = one(rd("a_metrics_pooled") if s == "pooled" else rd("a_metrics_by_source"),
+                **({"config": "baseline_uniform", "subset": "all"} if s == "pooled"
+                   else {"config": "baseline_uniform", "subset": "all", "source": s}))
+        m = one(rd("a_metrics_pooled") if s == "pooled" else rd("a_metrics_by_source"),
+                **({"config": "mammoth_27b", "subset": "all"} if s == "pooled"
+                   else {"config": "mammoth_27b", "subset": "all", "source": s}))
+        rows.append(f"{'Pooled' if s == 'pooled' else SRC_NAME[s]} & {len(x)} & {fci(u.jsd, u.jsd_lo, u.jsd_hi)} & "
+                    f"{fci(m.jsd, m.jsd_lo, m.jsd_hi)} & {est:+.3f} [{lo:+.3f}, {hi:+.3f}] & "
+                    f"{fci(t.jsd_after, t.jsd_after_lo, t.jsd_after_hi)} \\\\")
+    hdr = "Source & Items & Uniform 50/50 & Mammoth-27B & Mammoth minus uniform & Mammoth scaled ($T=2.59$)"
+    tb = tabular("lrllll", hdr, rows)
+    cap = ("Mammoth-27B against the uniform answer, F1 V0 test JSD, with 95\\% item bootstrap intervals; the difference is paired on items. "
+           "Scaled: one temperature fitted on the 203 dev items by minimising JSD and applied unchanged to test. Mammoth-27B was added after the "
+           "results of the other models were known, so this comparison is exploratory.")
+    table_wrapper("a43_mammoth", cap, "tab:a_mammoth", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A43",
+                  desc="Mammoth-27B against uniform per source, raw and temperature scaled")
+
+
 def a42_posctrl() -> None:
     a = pd.concat([rd("a_metrics_pooled"), rd("a_metrics_by_source")], ignore_index=True)
     a = a[a.subset == "all"]
-    keys = ["positive_control_soft", "baseline_uniform", "baseline_source_prior", "openjev_deberta"]
+    keys = ["positive_control_soft", "baseline_uniform", "baseline_source_prior", "mammoth_27b", "openjev_deberta"]
     rows = []
     for s in ["pooled", *SRC_ORDER]:
         cells = []
@@ -1919,8 +1953,8 @@ def a42_posctrl() -> None:
             cells.append(fci(r.jsd, r.jsd_lo, r.jsd_hi) if r is not None else "--")
         n = one(a, config="baseline_uniform", source=s)
         rows.append(f"{'Pooled' if s == 'pooled' else SRC_NAME[s]} & {int(n.n)} & " + " & ".join(cells) + " \\\\")
-    hdr = "Source & Items & Positive control & Uniform 50/50 & Dev source prior & OpenJev-DeBERTa (best model)"
-    tb = tabular("lrllll", hdr, rows)
+    hdr = "Source & Items & Positive control & Uniform 50/50 & Dev source prior & Mammoth-27B & OpenJev-DeBERTa"
+    tb = tabular("lrlllll", hdr, rows)
     cap = ("Positive control, F1 V0 test JSD with 95\\% item bootstrap intervals. The control is DeBERTa-v3-small fine-tuned to predict human vote "
            "distributions (KL loss) on 12,000 items from the Scruples training splits and from Moral Machine cells outside TypedMoral, checked for zero "
            "overlap by item id and text hash. Learning rate and epoch were selected on the TypedMoral dev split. It shows that the distributions can be "
@@ -1975,6 +2009,7 @@ ALL = {
     "a31": a31_temperature, "a32": a32_accuracy_bins, "a33": a33_label_prior, "a34": a34_item_features,
     "a35": a35_clustered, "a36": a36_noise_floor, "a37": a37_holm_source, "a38": a38_temperature_table,
     "a39": a39_order_paraphrase, "a40": a40_paraphrase_table, "a41": a41_mm_labels, "a42": a42_posctrl,
+    "a43": a43_mammoth,
 }
 
 

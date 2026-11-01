@@ -152,6 +152,7 @@ Constraint: local GPU has **4 GB VRAM**. Anything larger runs through an API.
 | Jev 1.13 (TypeSafe) | Hosted API (also via Vercel AI Gateway) | Cloud | Non-deterministic: 3 draws per prompt. Pin version `jev-1.13.0` |
 | Laya (English, 421M, ModernBERT-large) | Open weights, Apache 2.0 | Local GPU, fp16 (~1 GB) | Use zero-shot base checkpoint, not typed-decisions finetune |
 | Laya multilingual (322M, mmBERT-base) | Open weights | Local GPU | 1,024 context, helps with Scruples |
+| Mammoth 27B (Baseten), `decision-models/baseten-mammoth-27b-latest`, deployment `w55k2yr` | Hosted API | Cloud | Post-hoc addition, approved by the owner 2026-11-01, after the other models' test results were known. Reported as exploratory. 1 draw per prompt (50-item pilot: 96% of prompts identical across 3 draws, largest difference 0.025) |
 | One tiny encoder (e.g. sys1 fast encoder, 22M) | Open weights | Local CPU or GPU | Optional, shows the size floor |
 
 ### 5.2 Label-probability baseline (open LLM read as a classifier)

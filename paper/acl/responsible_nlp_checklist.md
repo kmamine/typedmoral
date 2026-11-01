@@ -26,7 +26,7 @@ Items marked **OWNER** need a decision or a fact that only the owner can supply.
 
 ## C. Did you run computational experiments? Yes
 
-**C1. Did you report the number of parameters, the total computational budget (GPU hours), and computing infrastructure?** Yes. Model roster table (parameters, precision, draws) and run-cost table (wall time per configuration, 29.4 hours in total, peak VRAM) in Appendix A; hardware is one RTX 2050 with 4 GB VRAM. DeBERTa and GLiClass-Edge parameter counts are marked "n/r" (not recorded) in the roster table. **OWNER**: fill in those two counts from the model cards.
+**C1. Did you report the number of parameters, the total computational budget (GPU hours), and computing infrastructure?** Yes. Model roster table (parameters, precision, draws) and run-cost table (wall time per configuration, 54.4 hours in total, peak VRAM) in Appendix A; hardware is one RTX 2050 with 4 GB VRAM, except Mammoth-27B on Baseten's hosted API. DeBERTa and GLiClass-Edge parameter counts are marked "n/r" (not recorded) in the roster table. **OWNER**: fill in those two counts from the model cards.
 
 **C2. Did you discuss the experimental setup, including hyperparameter search and best-found hyperparameter values?** Yes, with a note that there was no training and no hyperparameter search. Section 4 and Appendices A, C and E: models are used as released at pinned commits; prompts are one template per format and source plus two fixed variants; the only fitted quantity is one temperature per model fitted on the dev split (values in the temperature table, Appendix E). The V1 wording was revised once using dev data (Appendix C).
 

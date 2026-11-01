@@ -1,6 +1,6 @@
 variant,n_configs,spearman_vs_V0,best_config,best_config_V0
-P1,7,0.857143,laya_td,openjev_deberta
-P2,7,0.964286,openjev_deberta,openjev_deberta
-P3,7,0.75,laya_td,openjev_deberta
-P4,7,1,openjev_deberta,openjev_deberta
-P5,7,0.75,laya_td,openjev_deberta
+P1,8,0.904762,mammoth_27b,mammoth_27b
+P2,8,0.97619,mammoth_27b,mammoth_27b
+P3,8,0.833333,mammoth_27b,mammoth_27b
+P4,8,1,mammoth_27b,mammoth_27b
+P5,8,0.833333,mammoth_27b,mammoth_27b

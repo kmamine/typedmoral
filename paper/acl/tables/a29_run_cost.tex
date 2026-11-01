@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Time and cost of the test-split runs on one RTX 2050 (4 GB), taken from the run log; times sum the separate runs of each configuration (V0 and V2 together, then V1). API cost was zero because no paid model was called (Jev was not run). System Two sampled 10 draws per prompt, which accounts for most of the time. The dev pilot extrapolated 12.3 h for Qwen3-0.6B without thinking; the actual run took about 25 h. Thinking-on Qwen3-0.6B was extrapolated at about 520 h and was not run.}
+\caption{Time of the test-split runs, taken from the run log; times sum every test run of each configuration, including V3, the paraphrases and the Moral Machine label variants. All models ran on one RTX 2050 (4 GB) except Mammoth-27B, which ran on Baseten's hosted API (no VRAM figure). Jev was not run. System Two sampled 10 draws per prompt, which accounts for most of the time. The dev pilot extrapolated 12.3 h for Qwen3-0.6B without thinking; the actual run took about 25 h. Thinking-on Qwen3-0.6B was extrapolated at about 520 h and was not run.}
 \label{tab:a_runcost}
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}
@@ -7,6 +7,7 @@
 \toprule
 Configuration & Distinct prompts & Model calls & Wall time (h) & s per call & Peak VRAM (GB)\\
 \midrule
+Mammoth-27B & 43,181 & 43,177 & 3.67 & 0.306 & -- \\
 Laya-TD & 43,181 & 43,167 & 1.27 & 0.106 & 2.46 \\
 OpenJev-DeBERTa & 43,181 & 43,167 & 1.55 & 0.129 & 2.02 \\
 Laya-EN & 43,181 & 43,167 & 1.23 & 0.103 & 2.44 \\
@@ -16,7 +17,7 @@ GLiClass-Edge & 43,181 & 43,167 & 1.78 & 0.148 & 1.07 \\
 Qwen-LabelProb & 43,181 & 43,167 & 5.87 & 0.489 & 3.27 \\
 Qwen3-0.6B (S2) & 20,576 & 205,720 & 34.69 & 0.607 & 2.38 \\
 \midrule
-Total & -- & 507,889 & 50.7 & -- & -- \\
+Total & -- & 551,066 & 54.4 & -- & -- \\
 \bottomrule
 \end{tabular}}
 \end{table}

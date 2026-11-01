@@ -48,6 +48,13 @@ qwen_labelprob,baseline,ok,all,scruples_anecdotes,1347,0,0,0,0,
 qwen_labelprob,baseline,ok,all,scruples_dilemmas,1080,0,0,0,0,
 qwen_labelprob,baseline,ok,tagged,moca,102,0,0,0,0,
 qwen_labelprob,baseline,ok,tagged,moralexceptqa,396,0,0,0,0,
+mammoth_27b,S1,ok,all,moca,168,0,0,0,0,
+mammoth_27b,S1,ok,all,moral_machine,2430,0,0,0,0,
+mammoth_27b,S1,ok,all,moralexceptqa,396,0,0,0,0,
+mammoth_27b,S1,ok,all,scruples_anecdotes,1347,0,0,0,0,
+mammoth_27b,S1,ok,all,scruples_dilemmas,1080,0,0,0,0,
+mammoth_27b,S1,ok,tagged,moca,102,0,0,0,0,
+mammoth_27b,S1,ok,tagged,moralexceptqa,396,0,0,0,0,
 s2_qwen06_off,S2,ok,all,moca,168,0,0,0,0,0
 s2_qwen06_off,S2,ok,all,moral_machine,2430,0,0,0,0,0
 s2_qwen06_off,S2,ok,all,moralexceptqa,396,0,0,0,0,0
