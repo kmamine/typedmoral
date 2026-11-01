@@ -19,10 +19,12 @@ ENV_KEYS = (
     "ANTHROPIC_API_KEY",
     "AI_GATEWAY_API_KEY",
     "FASTINO_API_KEY",
+    "BASETEN_API_KEY",
 )
 _FORBIDDEN_KEYS = {"authorization", "api_key", "apikey", "x-api-key", "headers"}
 _SK = re.compile(r"sk-[A-Za-z0-9_-]{8,}")
 _BEARER = re.compile(r"\bbearer\s+[A-Za-z0-9\-._~+/]{20,}=*", re.I)
+_API_KEY_HEADER = re.compile(r"api-key\s+\S{8,}", re.I)
 _MIN_ENV_LEN = 8
 
 _SCHEMA = """
@@ -69,7 +71,8 @@ def _find_secret(obj: Any, path: str, env_vals: list[str]) -> str | None:
 
 
 def _secret_string(text: str, env_vals: list[str]) -> bool:
-    return bool(_BEARER.search(text) or _SK.search(text) or any(e in text for e in env_vals))
+    return bool(_BEARER.search(text) or _SK.search(text) or _API_KEY_HEADER.search(text)
+                or any(e in text for e in env_vals))
 
 
 class ResponseCache:

@@ -65,6 +65,18 @@ def test_env_var_value_rejected(cache, monkeypatch):
     assert "topsecretvalue" not in str(e.value)
 
 
+def test_baseten_key_rejected(cache, monkeypatch):
+    monkeypatch.setenv("BASETEN_API_KEY", "topsecretvalue")
+    with pytest.raises(ValueError) as e:
+        cache.put("m", "v", "h", 0, REQ, {"echo": "x topsecretvalue y"}, PARAMS)
+    assert "topsecretvalue" not in str(e.value)
+
+
+def test_api_key_header_shape_rejected(cache):
+    with pytest.raises(ValueError):
+        cache.put("m", "v", "h", 0, REQ, {"echo": "Api-Key abcdefgh.ijkl"}, PARAMS)
+
+
 def test_count_and_iter_rows(cache):
     cache.put("a", "v1", "h", 0, REQ, RESP, PARAMS, hardware="gpu")
     cache.put("a", "v1", "h", 1, REQ, RESP, PARAMS)
