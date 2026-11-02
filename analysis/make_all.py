@@ -46,7 +46,7 @@ EXPECTED_TABLES = [
     *_PS("d_h3_di"), *_PS("d_h3a_tests"), *_PS("d_h3b_tests"), "d_mixed_model",
     *_PS("d_refusals"),
     *_PS("e_flip_rates"), *_PS("e_flip_by_class"), *_PS("e_h4_tests"), *_PS("e_order_bias"),
-    *_PS("e_format_agreement"), *_PS("e_format_by_class"),
+    *_PS("e_format_agreement"), *_PS("e_format_by_class"), *_PS("e_format_rank"),
 ]
 F_TABLES = [*_PS("f_temperature"), *_PS("f_accuracy"), "f_mm_stay_rate", "f_pets_vs_humans",
             *_PS("f_clustered_ci"), "f_holm_by_source", "f_noise_floor", "f_noise_floor_ratio",

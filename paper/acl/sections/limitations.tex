@@ -11,6 +11,6 @@
 \item \textbf{Composition and dependence.} Moral Machine is 45\% of test items and has single-user cells. Long Scruples anecdotes are truncated. Items are not independent (Moral Machine cells share scenario structure, MoralExceptQA items are minimal edits of a few scenarios). Cluster intervals are wider than item intervals, and Moral Machine precision depends on the clustering assumption.
 \item \textbf{Moral Machine AMCE.} The Social Status effect is not reproduced (0.22 against 0.359 published) and is left out of the model-human comparison, though the nine-dimension profile distance includes it.
 \item \textbf{Metrics.} Majority-label ECE is not valid on disagreement data, and majority agreement depends on the label balance of each source. We report constant baselines beside it.
-\item \textbf{Licences.} Terms for Moral Machine redistribution, MoCa and Scruples are unresolved, which limits what item text can be released.
+\item \textbf{Licences and consent.} Only MoralExceptQA states a licence; for the other sources we contacted the authors. The Scruples anecdotes are Reddit posts whose authors did not consent to this use, and Mammoth-27B received them through a hosted API.
 \item \textbf{Label direction.} Human label direction was checked on samples from every source and model probabilities were rebuilt for 50 items (\cref{app:redflag}). Moral Machine was checked by effect direction on the built cells and not by re-aggregating the raw file. A residual mapping error cannot be ruled out for all 1,807 items.
 \end{itemize}

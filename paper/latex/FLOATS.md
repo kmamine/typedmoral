@@ -60,6 +60,9 @@ A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/ap
 | A41 | `tab:a_mmlabels` | table* | `tables/a41_mm_labels.tex` | Moral Machine label ablation (V0, V3, L1, L2) and label-following rate |
 | A42 | `tab:a_posctrl` | table* | `tables/a42_posctrl.tex` | Positive control (soft-label DeBERTa-v3-small) JSD per source |
 | A43 | `tab:a_mammoth` | table* | `tables/a43_mammoth.tex` | Mammoth-27B against uniform per source, raw and temperature scaled |
+| A44 | `tab:a_formatrank` | table* | `tables/a44_format_rank.tex` | Format agreement: threshold-based against rank-based (Spearman) |
+| A45 | `tab:a_tempvariants` | table* | `tables/a45_temp_variants.tex` | Dev V0 temperature applied to V1, V2, V3 and P1-P5 |
+| A46 | `tab:a_redflag` | table* | `tables/a46_redflag_source.tex` | High-agreement majority agreement per source against constant labels |
 | Fig 1 | `fig:pipeline` | figure* | `figures/pipeline.tex` | TikZ pipeline (hand written, not generated) |
 
 ## Notes for phase 3

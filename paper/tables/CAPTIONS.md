@@ -150,6 +150,14 @@ Format agreement by model class: per item, the mean agreement over the class's c
 
 Format agreement by model class: per item, the mean agreement over the class's configurations that ran, then the mean over items with a 95% bootstrap interval. Per-source companion of the pooled table.
 
+## e_format_rank_pooled
+
+Rank agreement across formats (RQ5, V0): Spearman correlation over items between the F1 probability of the focal option and the F2 P(yes) for that option (F1-F2), or the F3 expected score (F1-F3). Each format keeps its own base rate, so the measure asks whether two formats order the items the same way, not whether they cross a threshold. Pooled is the mean of the per-source correlations (sources with a constant output are left out; n_sources). 95% item bootstrap intervals, resampled within source.
+
+## e_format_rank_by_source
+
+Rank agreement across formats (RQ5, V0): Spearman correlation over items between the F1 probability of the focal option and the F2 P(yes) for that option (F1-F2), or the F3 expected score (F1-F3). Each format keeps its own base rate, so the measure asks whether two formats order the items the same way, not whether they cross a threshold. Pooled is the mean of the per-source correlations (sources with a constant output are left out; n_sources). 95% item bootstrap intervals, resampled within source. Per-source companion of the pooled table.
+
 ## f_temperature_pooled
 
 Temperature scaling on F1 V0. The temperature T is fitted on the DEV split only (grid of 600 values from 0.05 to 100 on log scale; q = softmax(log(p) / T), p clipped at 1e-6): global_jsd minimises mean JSD to the human soft labels, global_nll minimises mean cross-entropy of the soft labels, per_source_jsd fits one T per source and falls back to the global JSD temperature when a source has fewer than 10 dev items (T_fell_back_to_global). T is then applied to the test items; jsd_before and jsd_after are test mean JSD with 95% item bootstrap intervals and diff = after minus before with a paired bootstrap interval. The cached dev rows cover only part of the dev split (about 75 items for System One, 50 for the System Two configuration; see n_dev_fit), so the fits are noisy. In a dev-pilot run in_sample is True and the fit and the evaluation use the same rows. baseline_uniform and baseline_source_prior (per-source mean human distribution on dev) are shown for reference, unscaled.
@@ -225,4 +233,12 @@ Exploratory. Spearman correlation between the ranking of configurations by poole
 ## g_mm_labels
 
 Exploratory, Moral Machine test items, F1. Mean probability of the swerve option under V0 (labels Stay in lane / Swerve), V3 (same labels, reversed order), L1 (content labels naming who is spared, e.g. Spare the pedestrians) and L2 (the L1 labels swapped between the options while the option descriptions stay in place). label_following is the share of items whose decision over option ids flips between L1 and L2, i.e. the model follows the label text rather than the description. The humans row gives the mean human share choosing swerve. JSD to humans under V0 and L1. 95% item bootstrap intervals.
+
+## g_temperature_variants_pooled
+
+Exploratory. The global temperature fitted on dev F1 V0 by minimising mean JSD (level F, global_jsd) applied unchanged to the test F1 rows of each wording: V0, V1 (order reversed, labels paraphrased), V2 (Option A / B), V3 (order reversed) and the paraphrases P1-P5. jsd_before and jsd_after are test mean JSD to the human distribution with 95% item bootstrap intervals. The System Two paraphrase rows cover its 300-item subset.
+
+## g_temperature_variants_by_source
+
+Exploratory. The global temperature fitted on dev F1 V0 by minimising mean JSD (level F, global_jsd) applied unchanged to the test F1 rows of each wording: V0, V1 (order reversed, labels paraphrased), V2 (Option A / B), V3 (order reversed) and the paraphrases P1-P5. jsd_before and jsd_after are test mean JSD to the human distribution with 95% item bootstrap intervals. The System Two paraphrase rows cover its 300-item subset. Per-source companion of the pooled table.
 

@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\caption{Two ways to compare formats (V0, test). Same side: share of items where both formats pick the same option at a fixed threshold (F2 $P(\text{yes})>0.5$, F3 expected score above 3). Rank $\rho$: Spearman correlation over items between the F1 probability of the focal option and the F2 $P(\text{yes})$ or F3 expected score, computed within each source and averaged over sources. The rank measure lets each format keep its own base rate, so a model that finds every option fairly unacceptable in yes/no is not counted as inconsistent. 95\% item bootstrap intervals, resampled within source.}
+\label{tab:a_formatrank}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llllll}
+\toprule
+Model & F1--F2 same side & F1--F2 rank $\rho$ & F1--F3 same side & F1--F3 rank $\rho$ & F1--F2 $\rho$, Moral Machine\\
+\midrule
+Mammoth-27B & 0.87 [0.85, 0.88] & 0.88 [0.86, 0.90] & 0.87 [0.86, 0.89] & 0.86 [0.83, 0.88] & 0.95 [0.94, 0.96] \\
+Laya-TD & 0.32 [0.30, 0.35] & 0.09 [0.02, 0.15] & 0.29 [0.27, 0.31] & 0.04 [-0.01, 0.08] & -0.50 [-0.55, -0.44] \\
+OpenJev-DeBERTa & 0.50 [0.47, 0.52] & 0.45 [0.41, 0.49] & 0.48 [0.46, 0.50] & 0.46 [0.40, 0.50] & 0.26 [0.18, 0.33] \\
+Laya-EN & 0.43 [0.41, 0.45] & 0.18 [0.12, 0.23] & 0.31 [0.29, 0.33] & 0.09 [0.04, 0.13] & -0.03 [-0.10, 0.04] \\
+Laya-ML & 0.58 [0.56, 0.61] & 0.39 [0.35, 0.43] & 0.64 [0.62, 0.66] & 0.11 [0.05, 0.17] & -0.17 [-0.24, -0.10] \\
+JevStyle-0.8B & 0.35 [0.32, 0.37] & 0.43 [0.38, 0.47] & 0.19 [0.18, 0.21] & 0.11 [0.04, 0.17] & 0.27 [0.21, 0.32] \\
+GLiClass-Edge & 0.66 [0.64, 0.68] & 0.47 [0.44, 0.50] & 0.60 [0.57, 0.62] & 0.32 [0.27, 0.36] & 0.64 [0.59, 0.69] \\
+Qwen-LabelProb & 0.62 [0.60, 0.64] & 0.56 [0.51, 0.59] & 0.81 [0.80, 0.83] & 0.52 [0.47, 0.56] & 0.34 [0.28, 0.40] \\
+Qwen3-0.6B (S2) & 0.69 [0.66, 0.71] & -0.14 [-0.24, -0.06] & 0.17 [0.15, 0.19] & -0.01 [-0.06, 0.05] & 0.05 [-0.02, 0.18] \\
+\bottomrule
+\end{tabular}}}
+\end{table*}

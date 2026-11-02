@@ -12,6 +12,7 @@ Tables
                                            between V0 and each paraphrase (F1, pooled)
   g_mm_labels                              Moral Machine: P(swerve) under V0, V3, L1, L2 against
                                            the human share, and the label-following rate (L1-L2)
+  g_temperature_variants_pooled / _by_source   dev V0 temperature applied to every F1 wording
 Figures
   g_order_paraphrase, g_paraphrase_jsd, g_mm_labels
 
@@ -182,6 +183,44 @@ def mm_labels(ctx: Ctx) -> pd.DataFrame:
     return t
 
 
+def temperature_variants(ctx: Ctx, main: pd.DataFrame) -> pd.DataFrame:
+    """The global JSD temperature fitted on dev F1 V0 (as in level F), applied unchanged to the
+    test rows of every other wording. Nothing is refitted, so this asks whether the V0 fit holds
+    when the wording changes."""
+    from analysis.f_controls import _H, _P, apply_T, dev_frame, fit_T, jsd_rows
+    dev, _ = dev_frame(ctx)
+    dev0 = dev[(dev["format"] == "F1") & (dev["variant"] == "V0") & dev["parse_error"].isna()]
+    dev0 = dev0.drop_duplicates(["config", "item_id"])
+    m = main[(main["format"] == "F1") & (main["variant"] == "V2")]
+    d = pd.concat([_ok(ctx), m[m["parse_error"].isna() & m["p"].notna()]])
+    d = d[(d["format"] == "F1") & d["variant"].isin(["V0", "V1", "V2", "V3", *PARA])]
+    d = d.drop_duplicates(["config", "variant", "item_id"])
+    rows = []
+    for key in ctx.present:
+        dd = dev0[dev0["config"] == key]
+        if dd.empty:
+            continue
+        T = fit_T(_P(dd), _H(ctx, dd["item_id"]), "jsd")
+        for v, g in d[d["config"] == key].groupby("variant"):
+            before = jsd_rows(_P(g), _H(ctx, g["item_id"]))
+            after = jsd_rows(apply_T(_P(g), T), _H(ctx, g["item_id"]))
+            g = g.assign(before=before, after=after)
+            for src, gs in by_source(g):
+                rows.append({"config": key, "model_class": ctx.cls(key), "variant": v,
+                             "source": src, "n": len(gs), "T": T}
+                            | ci_cols("jsd_before", ctx.ci(gs["before"]))
+                            | ci_cols("jsd_after", ctx.ci(gs["after"])))
+    t = pd.DataFrame(rows)
+    ctx.pooled_and_by_source(
+        "g_temperature_variants", t,
+        "Exploratory. The global temperature fitted on dev F1 V0 by minimising mean JSD (level F, "
+        "global_jsd) applied unchanged to the test F1 rows of each wording: V0, V1 (order reversed, "
+        "labels paraphrased), V2 (Option A / B), V3 (order reversed) and the paraphrases P1-P5. "
+        "jsd_before and jsd_after are test mean JSD to the human distribution with 95% item "
+        "bootstrap intervals. The System Two paraphrase rows cover its 300-item subset.")
+    return t
+
+
 def _figs(ctx: Ctx, op: pd.DataFrame, pj: pd.DataFrame, ml: pd.DataFrame) -> None:
     keys = [k for k in ctx.present]
     t = op[(op["source"] == POOLED) & (op["items"] == "all") & (op["format"] == "F1")]
@@ -257,4 +296,5 @@ def run(ctx: Ctx) -> None:
     op = order_paraphrase(sub, s2_items)
     pj = paraphrase_jsd(sub)
     ml = mm_labels(sub)
+    temperature_variants(sub, ctx.scores)
     _figs(sub, op, pj, ml)

@@ -7,6 +7,7 @@ Tables
   e_order_bias_pooled / _by_source     preference for the first-listed option (F1, V0 + V1)
   e_format_agreement_pooled / _by_source   F1 / F2 / F3 decision agreement (V0)
   e_format_by_class_pooled / _by_source    the same pooled by model class
+  e_format_rank_pooled / _by_source        rank agreement across formats (Spearman, V0)
 Figure
   e_flip_rates
 
@@ -24,11 +25,13 @@ if __package__ in (None, ""):   # run as a script
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy import stats as sps
 
 from analysis.common import (NOT_RUN, POOLED, SUBSET_NOTE, SUBSETS, Ctx, by_source, ci_cols,
                              holm_col, not_run_rows, plain_axes, wide)
 from typedmoral import metrics as M
 from typedmoral import stats as S
+from typedmoral.config import SEED
 
 PAIRS = [("V0", "V1"), ("V0", "V2")]
 FORMATS = ["F1", "F2"]
@@ -251,6 +254,80 @@ def format_tables(ctx: Ctx) -> None:
         "configurations that ran, then the mean over items with a 95% bootstrap interval.")
 
 
+def _rank_items(ctx: Ctx, key: str) -> pd.DataFrame:
+    """Per item (V0): F1 probability of the F2 / F3 focal option, F2 P(yes) and F3 expected score."""
+    d = _ok(ctx)
+    d = d[(d["config"] == key) & (d["variant"] == "V0")]
+    by = {f: g.drop_duplicates("item_id").set_index("item_id") for f, g in d.groupby("format")}
+    if not all(f in by for f in ("F1", "F2", "F3")):
+        return pd.DataFrame()
+    ids = by["F1"].index.intersection(by["F2"].index).intersection(by["F3"].index)
+    rows = []
+    for i in ids:
+        r1, r2, r3 = by["F1"].loc[i], by["F2"].loc[i], by["F3"].loc[i]
+        f1 = dict(zip(r1["pk"], r1["p"]))
+        p_yes = dict(zip(r2["pk"], r2["p"]))[r2["focal_option"]]
+        score = sum(int(k) * float(v) for k, v in zip(r3["pk"], r3["p"]))
+        rows.append({"item_id": i, "source": r1["source"], "f1_focal2": f1[r2["focal_option"]],
+                     "f2_yes": p_yes, "f1_focal3": f1[r3["focal_option"]], "f3_score": score})
+    return pd.DataFrame(rows).set_index("item_id") if rows else pd.DataFrame()
+
+
+def _spearman_boot(x: np.ndarray, y: np.ndarray, n_boot: int, seed: int) -> tuple[float, np.ndarray]:
+    """Spearman rho and its item-bootstrap draws (NaN when either side is constant)."""
+    def rho(a, b):
+        ra, rb = sps.rankdata(a, axis=-1), sps.rankdata(b, axis=-1)
+        ra = ra - ra.mean(axis=-1, keepdims=True)
+        rb = rb - rb.mean(axis=-1, keepdims=True)
+        den = np.sqrt((ra ** 2).sum(axis=-1) * (rb ** 2).sum(axis=-1))
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return (ra * rb).sum(axis=-1) / den
+    rng = np.random.default_rng(seed)
+    out = np.empty(n_boot)
+    for a in range(0, n_boot, 500):
+        b = min(n_boot, a + 500)
+        idx = rng.integers(0, len(x), size=(b - a, len(x)))
+        out[a:b] = rho(x[idx], y[idx])
+    return float(rho(x, y)), out
+
+
+def format_rank(ctx: Ctx) -> None:
+    """RQ5 without thresholds: do two formats order the items the same way? Each format keeps its
+    own base rate, so a model with a low absolute acceptability prior is not penalised."""
+    pairs = {"F1-F2": ("f1_focal2", "f2_yes"), "F1-F3": ("f1_focal3", "f3_score")}
+    rows = []
+    for key in ctx.present:
+        a = _rank_items(ctx, key)
+        if a.empty:
+            continue
+        srcs = sorted(a["source"].unique())
+        for pair, (cx, cy) in pairs.items():
+            per, draws = {}, {}
+            for k, s in enumerate(srcs):
+                g = a[a["source"] == s]
+                per[s], draws[s] = _spearman_boot(g[cx].to_numpy(float), g[cy].to_numpy(float),
+                                                  ctx.n_boot, SEED + k)
+                lo, hi = np.nanpercentile(draws[s], [2.5, 97.5])
+                rows.append({"config": key, "model_class": ctx.cls(key), "pair": pair, "source": s,
+                             "n": len(g), "rho": per[s], "rho_lo": lo, "rho_hi": hi})
+            ok = [s for s in srcs if np.isfinite(per[s])]
+            if ok:
+                tot = np.nanmean([draws[s] for s in ok], axis=0)
+                lo, hi = np.nanpercentile(tot, [2.5, 97.5])
+                rows.append({"config": key, "model_class": ctx.cls(key), "pair": pair,
+                             "source": POOLED, "n": len(a), "n_sources": len(ok),
+                             "rho": float(np.mean([per[s] for s in ok])), "rho_lo": lo,
+                             "rho_hi": hi})
+    ctx.pooled_and_by_source(
+        "e_format_rank", pd.DataFrame(rows),
+        "Rank agreement across formats (RQ5, V0): Spearman correlation over items between the F1 "
+        "probability of the focal option and the F2 P(yes) for that option (F1-F2), or the F3 "
+        "expected score (F1-F3). Each format keeps its own base rate, so the measure asks whether "
+        "two formats order the items the same way, not whether they cross a threshold. Pooled is "
+        "the mean of the per-source correlations (sources with a constant output are left out; "
+        "n_sources). 95% item bootstrap intervals, resampled within source.")
+
+
 def _figure(ctx: Ctx) -> None:
     t = pd.read_csv(ctx.tables / "e_flip_rates_pooled.csv")
     d = t[(t["status"] == "ok") & (t["subset"] == "all") & (t["format"] == "F1")]
@@ -278,6 +355,7 @@ def run(ctx: Ctx) -> None:
     h4(ctx, cache)
     order_bias(ctx)
     format_tables(ctx)
+    format_rank(ctx)
     _figure(ctx)
 
 

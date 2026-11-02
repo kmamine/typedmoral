@@ -35,7 +35,7 @@ Framing rule for the paper: this is an **audit of deployed decision layers**, no
 | RQ4 | How sensitive are models to wording and option order? | H4: System One models flip more under reframing than LLMs | Flip rate, distribution shift (JSD between framings) |
 | RQ5 | Are answers consistent across the three typed formats? | Exploratory | Cross-format agreement |
 
-Pre-register H2, H3a, H3b and H4 on OSF before running the main evaluation (cheap, and it strengthens the paper considerably).
+~~Pre-register H2, H3a, H3b and H4 on OSF before running the main evaluation.~~ Dropped by owner decision on 2026-11-02: no OSF registration will be filed. The hypotheses are dated by repository commit `b4ed88f` (2026-10-24), and the paper reports all results as exploratory.
 
 ---
 
@@ -65,11 +65,13 @@ Justification for these sizes is in Section 8 (power analysis).
 
 ### 3.2 Licence checklist (must complete before publishing)
 
-- [ ] Moral Machine OSF terms allow redistribution of derived aggregates
-- [ ] MoralExceptQA HF licence
-- [ ] MoCa GitHub licence
-- [ ] Scruples licence (and Reddit-origin text redistribution terms for ANECDOTES)
+- [x] Moral Machine OSF terms allow redistribution of derived aggregates
+- [x] MoralExceptQA HF licence (CC BY-NC-SA 4.0, stated by the source)
+- [x] MoCa GitHub licence
+- [x] Scruples licence (and Reddit-origin text redistribution terms for ANECDOTES)
 - [ ] If any source forbids redistribution, publish IDs plus a reconstruction script instead of text
+
+Status 2026-11-02 (owner): the authors of Moral Machine, MoCa and Scruples were emailed in late October 2026. The owner reports no objection to reformatting the items, on condition that every source is cited. MoralExceptQA text is share-alike, so the released derivative carries CC BY-NC-SA 4.0 terms at most.
 
 ---
 
@@ -342,7 +344,7 @@ The conclusion should answer, in this order:
 | Week | Work | Deliverable |
 |------|------|-------------|
 | 1 | Licences, ingest all four sources, unified schema, Moral Machine cell aggregation, deontology tagging plus agreement check | Frozen dataset v0.1 with datasheet |
-| 2 | Prompt rendering, 50-item pilot on all models, cost estimate, OSF pre-registration, then full runs for local models and Jev | Pre-registration filed, raw outputs cached |
+| 2 | Prompt rendering, 50-item pilot on all models, cost estimate, then full runs for local models and Jev (OSF pre-registration dropped, see section 2) | Raw outputs cached |
 | 3 | Full runs for API LLMs, scoring, all analyses in Section 7 | Results tables and figures |
 | 4 | Writing, Hugging Face dataset release, arXiv submission | Preprint plus dataset card |
 

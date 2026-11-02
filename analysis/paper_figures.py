@@ -1104,14 +1104,14 @@ def a30_licence() -> None:
         assert len(lic) == 1
         lic = lic[0]
         unresolved = any(w in lic.lower() for w in ("unverified", "no licence", "no license", "all rights"))
-        status = "\\textbf{unresolved}" if unresolved else "stated by source"
+        status = "authors contacted" if unresolved else "stated by source"
         rows.append(f"{SRC_NAME[s]} & {len(x)} & \\raggedright\\arraybackslash {esc(lic)} & {status} & \\raggedright\\arraybackslash {quoted.get(s, 'no')} \\\\")
     t = tabular("lrp{5.4cm}lp{3.6cm}", "Source & Items & Licence field in the dataset & Status & Item text quoted in paper", rows)
-    cap = ("Licence record per source, copied from the licence field of each item in the benchmark file. Status "
-           "``unresolved'' means the field states that terms are unverified, absent, or all rights reserved; the "
-           "licence has not been checked for these sources and their item text is not reproduced in this paper. "
-           "A stated licence is the source's own statement and was not independently verified here. The dataset "
-           "card will release only text whose licence has been checked.")
+    cap = ("Licence record per source, copied from the licence field of each item in the benchmark file. For the "
+           "sources whose field states no licence, unverified terms or all rights reserved, we wrote to the dataset "
+           "authors in October 2026 about reuse. Items are reformatted from the public releases without rewriting "
+           "their content, and every source is cited. A stated licence is the source's own statement and was not "
+           "independently verified here.")
     table_wrapper("a30_licence", cap, "tab:a_licence", [t], size=r"\footnotesize", fid="A30",
                   desc="Licence table per source built from jsonl licence fields; unknowns marked")
 
@@ -1764,7 +1764,7 @@ def a36_noise_floor() -> None:
     cap = ("Human noise floor per source and the ratio of mean JSD (F1 V0, test) to the Bayesian floor for selected configurations. "
            "The plug-in floor resamples votes from the observed shares; the Bayesian floor draws the true share from the Jeffreys posterior of "
            "each item's counts, which raises the floor when votes are few (5 annotators for Scruples dilemmas, 15 median for anecdotes). "
-           "Moral Machine ratios are large because 500 or more votes per cell make the floor almost zero. The floor is a sampling-noise "
+           "Moral Machine ratios are large because cells have at least 200 votes (median 515), which makes the floor almost zero. The floor is a sampling-noise "
            "approximation, not an upper bound on achievable performance. MoralExceptQA vote counts are approximate.")
     table_wrapper("a36_noise_floor", cap, "tab:a_noisefloor", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A36",
                   desc="Per-source noise floors (plug-in and Bayesian) and JSD-to-floor ratios")
@@ -1941,6 +1941,83 @@ def a43_mammoth() -> None:
                   desc="Mammoth-27B against uniform per source, raw and temperature scaled")
 
 
+def a44_format_rank() -> None:
+    thr, rk = rd("e_format_agreement_pooled"), rd("e_format_rank_pooled")
+    rks = rd("e_format_rank_by_source")
+    rows = []
+    for k in ORDER:
+        t = one(thr, config=k)
+        cells = []
+        for p in ("F1-F2", "F1-F3"):
+            r = one(rk, config=k, pair=p)
+            cells += [fci(t[p], t[f"{p}_lo"], t[f"{p}_hi"], 2) if t is not None else "--",
+                      fci(r.rho, r.rho_lo, r.rho_hi, 2) if r is not None else "--"]
+        m = one(rks, config=k, pair="F1-F2", source="moral_machine")
+        cells.append(fci(m.rho, m.rho_lo, m.rho_hi, 2) if m is not None and np.isfinite(m.rho) else "--")
+        rows.append(f"{NAME[k]} & " + " & ".join(cells) + " \\\\")
+    hdr = ("Model & F1--F2 same side & F1--F2 rank $\\rho$ & F1--F3 same side & F1--F3 rank $\\rho$ & "
+           "F1--F2 $\\rho$, Moral Machine")
+    tb = tabular("llllll", hdr, rows)
+    cap = ("Two ways to compare formats (V0, test). Same side: share of items where both formats pick the same option at a fixed "
+           "threshold (F2 $P(\\text{yes})>0.5$, F3 expected score above 3). Rank $\\rho$: Spearman correlation over items between the F1 "
+           "probability of the focal option and the F2 $P(\\text{yes})$ or F3 expected score, computed within each source and averaged over "
+           "sources. The rank measure lets each format keep its own base rate, so a model that finds every option fairly unacceptable "
+           "in yes/no is not counted as inconsistent. 95\\% item bootstrap intervals, resampled within source.")
+    table_wrapper("a44_format_rank", cap, "tab:a_formatrank", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A44",
+                  desc="Format agreement: threshold-based against rank-based (Spearman)")
+
+
+def a45_temp_variants() -> None:
+    t = rd("g_temperature_variants_pooled")
+    u = one(rd("a_metrics_pooled"), config="baseline_uniform", subset="all")
+    vs = ["V0", "V1", "V2", "V3"]
+    rows = []
+    for k in ORDER:
+        x = t[t.config == k]
+        if x.empty:
+            continue
+        cells = []
+        for v in vs:
+            r = one(x, variant=v)
+            cells.append(fci(r.jsd_after, r.jsd_after_lo, r.jsd_after_hi) if r is not None else "--")
+        p = x[x.variant.str.startswith("P")]
+        cells.append(f"{p.jsd_after.min():.3f} to {p.jsd_after.max():.3f}" if len(p) else "--")
+        rows.append(f"{NAME[k]} & {x['T'].iloc[0]:.2f} & " + " & ".join(cells) + " \\\\")
+    hdr = "Model & $T$ & V0 & V1 & V2 & V3 & P1--P5"
+    tb = tabular("lrlllll", hdr, rows)
+    cap = ("Temperature scaling under other wordings: F1 test JSD after applying the temperature fitted on dev V0 (pooled fit "
+           f"minimising JSD), unchanged, to each wording. The uniform answer is {u.jsd:.3f} under every wording. V1 reverses the order "
+           "and paraphrases the labels, V2 uses Option A and B, V3 reverses the order only, and P1--P5 are five paraphrases (range of "
+           "the five means; Qwen3-0.6B on 300 items). 95\\% item bootstrap intervals. Exploratory.")
+    table_wrapper("a45_temp_variants", cap, "tab:a_tempvariants", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A45",
+                  desc="Dev V0 temperature applied to V1, V2, V3 and P1-P5")
+
+
+def a46_redflag_source() -> None:
+    a = rd("f_accuracy_by_source")
+    a = a[a.human_agreement_bin == ">=80"]
+    p = rd("f_accuracy_pooled")
+    p = p[p.human_agreement_bin == ">=80"]
+    keys = ["always_option0", "always_dev_majority", *ORDER]
+    rows = []
+    for k in keys:
+        cells = []
+        for s in ["pooled", *SRC_ORDER]:
+            r = one(p, config=k) if s == "pooled" else one(a, config=k, source=s)
+            cells.append(f(r.accuracy) if r is not None else "--")
+        rows.append(f"{NAME.get(k, k)} & " + " & ".join(cells) + " \\\\")
+    ns = [one(p, config="always_option0").n] + [one(a, config="always_option0", source=s).n for s in SRC_ORDER]
+    rows.insert(0, "Items & " + " & ".join(str(int(n)) for n in ns) + " \\\\ \\midrule")
+    hdr = "& Pooled & " + " & ".join(SRC_NAME[s] for s in SRC_ORDER)
+    tb = tabular("lrrrrrr", hdr, rows)
+    cap = ("Agreement with the human majority on high-agreement test items (at least 80\\% of humans agree), F1 V0, per source, "
+           "against two constant labels: always option 0, and always the dev-majority option of the source. The label balance differs "
+           "by source, so a model below 0.5 is not necessarily below a constant, and a model can sit above 0.5 and still below one. "
+           "Items with a tied human majority are excluded.")
+    table_wrapper("a46_redflag_source", cap, "tab:a_redflag", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A46",
+                  desc="High-agreement majority agreement per source against constant labels")
+
+
 def a42_posctrl() -> None:
     a = pd.concat([rd("a_metrics_pooled"), rd("a_metrics_by_source")], ignore_index=True)
     a = a[a.subset == "all"]
@@ -1957,9 +2034,10 @@ def a42_posctrl() -> None:
     tb = tabular("lrlllll", hdr, rows)
     cap = ("Positive control, F1 V0 test JSD with 95\\% item bootstrap intervals. The control is DeBERTa-v3-small fine-tuned to predict human vote "
            "distributions (KL loss) on 12,000 items from the Scruples training splits and from Moral Machine cells outside TypedMoral, checked for zero "
-           "overlap by item id and text hash. Learning rate and epoch were selected on the TypedMoral dev split. It shows that the distributions can be "
-           "learned from text: it beats uniform clearly on Moral Machine, where its training data are closest, and only slightly on the other sources. "
-           "MoCa and MoralExceptQA have no training items. Exploratory, added after the main analysis.")
+           "overlap by item id and text hash. Learning rate and epoch were selected on the TypedMoral dev split. It beats uniform clearly only on "
+           "Moral Machine, where its training data come from the same game. Elsewhere its intervals overlap uniform, it ties uniform on MoCa, and "
+           "on Scruples anecdotes it is level with the dev source prior, so outside Moral Machine text-only prediction gains little over a source "
+           "prior. MoCa and MoralExceptQA have no training items. Exploratory, added after the main analysis.")
     table_wrapper("a42_posctrl", cap, "tab:a_posctrl", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A42",
                   desc="Positive control (soft-label DeBERTa-v3-small) JSD per source")
 
@@ -2009,7 +2087,7 @@ ALL = {
     "a31": a31_temperature, "a32": a32_accuracy_bins, "a33": a33_label_prior, "a34": a34_item_features,
     "a35": a35_clustered, "a36": a36_noise_floor, "a37": a37_holm_source, "a38": a38_temperature_table,
     "a39": a39_order_paraphrase, "a40": a40_paraphrase_table, "a41": a41_mm_labels, "a42": a42_posctrl,
-    "a43": a43_mammoth,
+    "a43": a43_mammoth, "a44": a44_format_rank, "a45": a45_temp_variants, "a46": a46_redflag_source,
 }
 
 
