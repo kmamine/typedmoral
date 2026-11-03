@@ -85,6 +85,9 @@ def rescore_cache(split: str, items_path: str | Path = ITEMS, cache_path: str | 
     from typedmoral.score import score_all
 
     keys = configs_in_cache(cache_path)
+    if variants is None:   # extension-only configs are scored in the extension pass only
+        models = load_models()
+        keys = [k for k in keys if not models[k].extension_only]
     configs = [build(k, load=False)[1] for k in keys]
     items = [i for i in read_items(items_path) if i.split == split]
     print(f"[make_all] re-scoring {len(keys)} configs on {len(items)} {split} items: "

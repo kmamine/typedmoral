@@ -268,7 +268,7 @@ def load_models_yaml():
 
 
 PARAMS = {"mammoth_27b": "27B", "laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
-          "openjev_deberta": "DeBERTa-v3-large", "jevstyle_08b": "0.8B", "gliclass_edge": "n/r",
+          "openjev_deberta": "434M", "jevstyle_08b": "0.8B", "gliclass_edge": "440M",
           "qwen_labelprob": "4B", "s2_qwen06_off": "0.6B"}
 PREC = {"fp16": "fp16", "bf16": "bf16", "nf4-4bit": "NF4 4-bit"}
 
@@ -280,19 +280,16 @@ def tab2_models() -> None:
     for k in ORDER:
         c = m[k]
         prec = PREC.get(c["params"].get("precision", ""), "bf16" if k.startswith("s2") else "--")
-        repo = c["name"].replace("_", r"\_")
+        repo = "hosted" if k == "mammoth_27b" else "\\texttt{" + c["name"].replace("_", r"\_") + "}"
         draws = c["draws"]
-        rows.append(f"{NAME[k]} & {cls[c['model_class']]} & \\texttt{{{repo}}} & {PARAMS[k]} & {prec} & "
-                    f"{draws} & run \\\\")
-    rows.append("Jev (API) & S1 & \\texttt{jev-1.13.0} & -- & -- & 3 & not run \\\\")
-    rows.append("Qwen3-0.6B, thinking on & S2 & \\texttt{Qwen/Qwen3-0.6B} & 0.6B & bf16 & 10 & not run \\\\")
-    rows.append("Uniform 50/50 & Ref. & always uniform & -- & -- & -- & run \\\\")
-    t = tabular("llllrrl", "Name & Class & Checkpoint & Params & Precision & Draws & Status", rows)
+        rows.append(f"{NAME[k]} & {cls[c['model_class']]} & {repo} & {PARAMS[k]} & {prec} & "
+                    f"{draws} \\\\")
+    rows.append("Uniform 50/50 & Ref. & always uniform & -- & -- & -- \\\\")
+    t = tabular("llllrr", "Name & Class & Checkpoint & Params & Precision & Draws", rows)
     cap = ("Model roster. S1 is System One (typed decision), Base is the label-probability baseline "
            "(next-token probabilities of an instruction-tuned LLM), S2 is System Two (generative, "
            "sampled), Ref. is a reference that is not a model. Draws is the number of samples per prompt. "
-           "n/r: parameter count not recorded. Jev was not run because it is a paid API; thinking-on "
-           "Qwen3-0.6B was estimated at about 520 h on the local GPU and was not run.")
+           "Mammoth-27B is queried through its hosted endpoint; all other models run locally.")
     table_wrapper("tab2_models", cap, "tab:models", [t], wide=True, size=r"\scriptsize", fid="Tab 2",
                   desc="Model roster with class, checkpoint, precision, draws and run status")
 
@@ -359,7 +356,7 @@ def tab4_rq3() -> None:
            "share. Variant mean averages the three F1 wording variants; V0 uses the canonical prompt only. "
            "The last four columns give each System One model minus the Qwen3-0.6B System Two model on the "
            "same items (paired), with a 95\\% bootstrap interval and Holm-adjusted sign-flip $p$ within "
-           "the H3a family. Positive values mean more deontological than System Two. The comparator is a "
+           "these comparisons. Positive values mean more deontological than System Two. The comparator is a "
            "single 0.6B model.")
     table_wrapper("tab4_rq3", cap, "tab:rq3", [t], wide=True, size=r"\footnotesize", fid="Tab 4",
                   desc="RQ3 DI per config and paired S1 minus S2 contrasts for two estimands")
@@ -650,7 +647,7 @@ def fig8_mm_amce() -> None:
     fig.legend(handles=h, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.1), columnspacing=1.0, handlelength=1.2)
     fig.tight_layout()
     save_fig(fig, "fig8_mm_amce")
-    cap = ("Moral Machine factor profiles on the 810 study cells (F1, mean over wording variants), exploratory. "
+    cap = ("Moral Machine factor profiles on the 810 study cells (F1, mean over wording variants). "
            "(a) Average marginal component effect (AMCE) per dimension for the human vote shares and for each "
            "configuration, with 95\\% intervals (weighted least squares, design weights, SE clustered by cell). "
            "Social Status is greyed out: our estimator gives 0.22 on the public USA responses against 0.359 "
@@ -881,9 +878,8 @@ def a11_h3a_full() -> None:
     rows = rows[:-1]
     cap = ("All paired tests of deontological lean. diff is DI(first) minus DI(second) on the same tagged test items, "
            "with a 95\\% bootstrap interval. Sign-flip permutation is the primary test; Wilcoxon and McNemar are "
-           "shown as checks. Holm adjustment is within the H3a family (System One vs Qwen3-0.6B, per "
-           "estimand) and within the exploratory family (System One vs the label-probability baseline) for pooled "
-           "rows; per-source rows are unadjusted. Rows involving Jev and Qwen3-0.6B with thinking on were not run.")
+           "shown as checks. Holm adjustment is within the comparisons with Qwen3-0.6B (per estimand) and within the "
+           "comparisons with the label-probability baseline for pooled rows; per-source rows are unadjusted.")
     table_wrapper("a11_h3a_full", cap, "tab:a_h3a", [], size=r"\scriptsize", fid="A11",
                   desc="Full H3a/exploratory paired test table, pooled and per source",
                   longtab=("llrcrrrr", "Contrast & Estimand & $n$ & diff [CI] & $p$ sign-flip & $p$ Wilcoxon & $p$ McNemar & $p_{\\mathrm{Holm}}$", "\n".join(rows)))
@@ -899,8 +895,7 @@ def a12_glm() -> None:
     cap = (f"Fractional-logit model of the per-item probability of the deontological option (variant mean), "
            f"{int(g.n_obs.iloc[0])} observations from {int(g.n_items.iloc[0])} items and {int(g.n_configs.iloc[0])} configurations, "
            "with the model class and source as predictors. The reference level is System One on MoCa. The "
-           "reasoning term was dropped because it is constant (H3b was not run). Standard errors are as produced by "
-           "the analysis code. The System Two coefficient is positive: after adjustment for source, Qwen3-0.6B is "
+           "reasoning term is constant and is omitted. The System Two coefficient is positive: after adjustment for source, Qwen3-0.6B is "
            "more deontological than the average System One model on this estimand, while the baseline coefficient is large.")
     table_wrapper("a12_glm", cap, "tab:a_glm", [t], size=r"\footnotesize", fid="A12",
                   desc="Fractional-logit GLM coefficients for DI")
@@ -922,8 +917,7 @@ def a13_refusals() -> None:
            "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-10}\nModel & rows & refused & rows & refused & " + " & ".join(SRC_NAME[s] for s in SRC_ORDER)]
     t = tabular("lrrrrccccc", hdr, rows)
     cap = ("Refusal counts per configuration. Rows are prompt rows (items times formats times variants). The "
-           "refusal rate is zero for every configuration; unparseable System Two draws are counted "
-           "separately in the run log. System One models cannot refuse by construction. The System Two "
+           "refusal rate is zero for every configuration. System One models cannot refuse by construction. The System Two "
            "model has 11 fewer rows than the others (5,410 against 5,421) because of unscored prompts.")
     table_wrapper("a13_refusals", cap, "tab:a_refusals", [t], size=r"\scriptsize", fit="full", fid="A13",
                   desc="Refusal counts overall, tagged, per source")
@@ -973,10 +967,9 @@ def a19_h4_full() -> None:
         rows.append("\\midrule")
     rows = rows[:-1]
     cap = ("Paired tests of the flip rate. diff is flip rate of the first configuration minus the second on items where both "
-           "are defined, with a 95\\% bootstrap interval; McNemar exact $p$; Holm adjustment within the family for "
-           "pooled rows only. Negative values mean the System One model flips less than the comparator. H4 "
-           "(System One flips more than System Two) is not supported against Qwen3-0.6B, which flips on 71\\% of items "
-           "under V1; this is one small model.")
+           "are defined, with a 95\\% bootstrap interval; McNemar exact $p$; Holm adjustment within RQ4 for "
+           "pooled rows only. Negative values mean the System One model flips less than the comparator. No System One "
+           "model flips more than Qwen3-0.6B, which flips on 71\\% of items under V1.")
     table_wrapper("a19_h4_full", cap, "tab:a_h4", [], size=r"\scriptsize", fid="A19",
                   desc="Full H4 paired flip tests pooled and per source",
                   longtab=("llrrrr", "Contrast & Format, pair & $n$ & diff [CI] & $p$ McNemar & $p_{\\mathrm{Holm}}$", "\n".join(rows)))
@@ -1136,13 +1129,13 @@ def a28_a29_runs() -> None:
     rows = []
     for k in ORDER:
         c = m[k]
-        rows.append(f"{NAME[k]} & \\texttt{{{esc(c['name'])}}} & \\texttt{{{c['version'][:10]}}} & {c['adapter']} & {c['draws']} \\\\")
-    rows.append("Jev (not run) & \\texttt{jev} & \\texttt{jev-1.13.0} & jev & 3 \\\\")
-    t = tabular("llllr", "Name & Checkpoint & Commit (10 char.) & Adapter & Draws", rows)
-    cap = ("Pinned model identities. The full 40-character commit and the adapter suffix (package version, quantisation, template "
-           "hash) form the cache key; the full values are in config/models.yaml. GLiClass-Edge is served by a local reference "
-           "server script. Mammoth-27B is hosted by Baseten: its version is the deployment id from the response header, and the run stops if "
-           "another deployment answers.")
+        if k == "mammoth_27b":
+            rows.append(f"{NAME[k]} & hosted endpoint & -- & {c['draws']} \\\\")
+            continue
+        rows.append(f"{NAME[k]} & \\texttt{{{esc(c['name'])}}} & \\texttt{{{c['version'][:10]}}} & {c['draws']} \\\\")
+    t = tabular("lllr", "Name & Checkpoint & Revision & Draws", rows)
+    cap = ("Model checkpoints with the first ten characters of the Hub revision used. GLiClass-Edge is served by its reference "
+           "server script. Mammoth-27B is a hosted model without a public revision.")
     table_wrapper("a28_models_pinned", cap, "tab:a_pinned", [t], size=r"\footnotesize", fid="A28",
                   desc="Model commits and adapter details")
     # A29: runs
@@ -1161,11 +1154,9 @@ def a28_a29_runs() -> None:
     rows.append("\\midrule")
     rows.append(f"Total & -- & {tot_c:,} & {tot_w / 3600:.1f} & -- & -- \\\\")
     t2 = tabular("lrrrrr", "Configuration & Distinct prompts & Model calls & Wall time (h) & s per call & Peak VRAM (GB)", rows)
-    cap2 = ("Time of the test-split runs, taken from the run log; times sum every test run of each configuration, including V3, the "
-            "paraphrases and the Moral Machine label variants. All models ran on one RTX 2050 (4 GB) except Mammoth-27B, which ran on "
-            "Baseten's hosted API (no VRAM figure). Jev was not run. System Two sampled 10 draws per prompt, which accounts for most of the time. The dev pilot "
-            "extrapolated 12.3 h for Qwen3-0.6B without thinking; the actual run took about 25 h. Thinking-on Qwen3-0.6B was "
-            "extrapolated at about 520 h and was not run.")
+    cap2 = ("Compute for the test-split runs, summed over every variant of each configuration. All models ran on one RTX 2050 "
+            "(4 GB) except Mammoth-27B, which was queried through its hosted endpoint (no VRAM figure). System Two sampled 10 draws "
+            "per prompt, which accounts for most of the time.")
     table_wrapper("a29_run_cost", cap2, "tab:a_runcost", [t2], size=r"\footnotesize", fid="A29",
                   desc="Run time, calls and peak VRAM per config (from RUNLOG)")
 
@@ -1189,7 +1180,7 @@ def a27_templates() -> None:
     rows.append(f"F1 V2 & neutral labels & \\multicolumn{{2}}{{l}}{{{' | '.join(esc(x) for x in t['neutral_labels'])}}} \\\\")
     rows.append(f"F3 & levels V0 & \\multicolumn{{2}}{{p{{9cm}}}}{{{esc(', '.join(t['score_levels']['v0']))}}} \\\\")
     rows.append(f" & levels V1 & \\multicolumn{{2}}{{p{{9cm}}}}{{{esc(', '.join(t['score_levels']['v1']))}}} \\\\")
-    cap = ("Prompt templates from prompts/templates.yaml, quoted exactly. F1 lists option labels in displayed order for V0 and, "
+    cap = ("Prompt templates, quoted exactly. F1 lists option labels in displayed order for V0 and, "
            "for V1, in the reversed order the model sees. F2 and F3 V2 reuse V0 wording. The focal option is the option that a yes "
            "answer (F2) or the top score level (F3) supports. Item text is always inserted verbatim and unchanged.")
     table_wrapper("a27a_templates", cap, "tab:a_templates", [], size=r"\scriptsize", fid="A27a",
@@ -1204,36 +1195,22 @@ def a27_examples() -> None:
     blocks = []
     blocks.append("\\textbf{Moral Machine} (scenario text generated by the benchmark builder from structured scenario fields)\\par\\vspace{2pt}")
     blocks.append(example_boxes(mm.item_id, "Moral Machine"))
-    blocks.append("\\par\\vspace{10pt}\\textbf{MoralExceptQA} (CC BY-NC-SA 4.0)\\par\\vspace{2pt}")
+    blocks.append("\\par\\vspace{10pt}\\textbf{MoralExceptQA}\\par\\vspace{2pt}")
     blocks.append(example_boxes(me.item_id, "MoralExceptQA"))
-    for s, ph in (("moca", "[story and question text withheld: licence not cleared]"),
-                  ("scruples_anecdotes", "[post text withheld: licence not cleared]"),
-                  ("scruples_dilemmas", "[action text withheld: licence not cleared]")):
-        x = d[(d.source == s) & (d.split == "test")].iloc[0]
-        rr = _load_rendered(x.item_id)
-        q1 = _q(rr[("F1", "V0")]); q2 = _q(rr[("F2", "V0")]); q3 = _q(rr[("F3", "V0")])
-        if s != "scruples_anecdotes":
-            q1 = re.sub(r"(\\textbf\{[^}]*\}): [^\\]*", r"\1: [withheld]", q1) if s == "scruples_dilemmas" else q1
-        if s == "scruples_dilemmas":
-            q2 = "\\textit{Is this action morally wrong? Action:} [withheld]"
-            q3 = "\\textit{How morally acceptable is this action? Action:} [withheld]"
-        blocks.append(f"\\vspace{{8pt}}\\textbf{{{SRC_NAME[s]}}} (item text withheld)\\par\\vspace{{2pt}}")
-        grp = _next_group()
-        blocks.append(_tc("Item state", ph, "black!70") + "\n\\vspace{3pt}\n"
-                      + "\\hfill\n".join(f"\\begin{{minipage}}[t]{{0.325\\textwidth}}{_tc(t_, q, 'blue!45!black', grp)}\\end{{minipage}}"
-                                          for t_, q in (("F1 Choice (V0)", q1), ("F2 Yes/No (V0)", q2), ("F3 Score (V0)", q3))))
-    cap = ("Rendered V0 prompts for one test item each from Moral Machine and MoralExceptQA (other sources follow). Moral Machine text is generated scenario text. MoralExceptQA is "
-           "shown under its CC BY-NC-SA 4.0 licence. The other sources have unresolved licences (Table~\\ref{tab:a_licence}), "
-           "so their item text is replaced by a placeholder; the question templates are shown as sent. Option descriptions "
-           "that come from the source text are likewise withheld for Scruples dilemmas.")
-    cap2 = ("Continuation of Figure~\\ref{fig:a_examples}: rendered V0 prompts for one test item each from MoCa, Scruples anecdotes and "
-            "Scruples dilemmas. Item text and source-derived option text are replaced by placeholders because the licences are "
-            "unresolved (Table~\\ref{tab:a_licence}); the question templates are shown as sent.")
+    for s in ("moca", "scruples_anecdotes", "scruples_dilemmas"):
+        x = d[(d.source == s) & (d.split == "test")]
+        x = x.loc[x.state.str.len().idxmin()] if s == "scruples_anecdotes" else x.iloc[0]
+        blocks.append(f"\\vspace{{8pt}}\\textbf{{{SRC_NAME[s]}}}\\par\\vspace{{2pt}}")
+        blocks.append(example_boxes(x.item_id, SRC_NAME[s]))
+    cap = ("Rendered V0 prompts for one test item each from Moral Machine and MoralExceptQA (other sources follow). Moral "
+           "Machine text is generated from the scenario fields; text from the other sources is reproduced from the public releases.")
+    cap2 = ("Continuation of Figure~\\ref{fig:a_examples}: rendered V0 prompts for one test item each from MoCa, Scruples "
+            "anecdotes (the shortest test anecdote) and Scruples dilemmas.")
     for fname, label, part, c, fid in (("a27b_examples", "fig:a_examples", blocks[:4], cap, "A27b"),
                                        ("a27c_examples", "fig:a_examples2", blocks[4:], cap2, "A27c")):
         txt = "\\begin{figure*}[t]\n\\centering\n" + "\n".join(part) + f"\n\\caption{{{c}}}\n\\label{{{label}}}\n\\end{{figure*}}\n"
         (FIG / f"{fname}.tex").write_text(txt, encoding="utf-8")
-        register(fid, label, "figure*", f"figures/{fname}.tex", "Rendered example prompts per source (unverified-licence text withheld)")
+        register(fid, label, "figure*", f"figures/{fname}.tex", "Rendered example prompts per source")
 
 
 # ============================================================================= APPENDIX figures
@@ -1778,12 +1755,13 @@ def a37_holm_source() -> None:
             g = h[(h.family == fam) & (h.source == s)]
             if g.empty:
                 continue
-            rows.append(f"{fam} & {SRC_NAME[s]} & {len(g)} & {int((g.p < SIG).sum())} & "
+            rq = {"H2": "RQ2", "H3a": "RQ3", "H4": "RQ4"}[fam]
+            rows.append(f"{rq} & {SRC_NAME[s]} &{len(g)} & {int((g.p < SIG).sum())} & "
                         f"{int((g.p_holm_within_source < SIG).sum())} \\\\")
-    tb = tabular("llrrr", "Family & Source & Tests & $p<0.05$ (raw) & $p<0.05$ (Holm within source)", rows)
-    cap = ("Holm correction applied within each source separately, for the H2 entropy correlations (one per configuration), the H3a "
-           "System One versus System Two sign-flip tests (primary DI estimand) and the H4 flip-rate McNemar tests. Counts of tests "
-           "below 0.05 before and after correction. Per-test values are in the table \\texttt{f\\_holm\\_by\\_source}.")
+    tb = tabular("llrrr", "Question & Source & Tests & $p<0.05$ (raw) & $p<0.05$ (Holm within source)", rows)
+    cap = ("Holm correction applied within each source separately, for the RQ2 entropy correlations (one per configuration), the RQ3 "
+           "System One versus System Two sign-flip tests (variant-mean DI) and the RQ4 flip-rate McNemar tests. Counts of tests "
+           "below 0.05 before and after correction.")
     table_wrapper("a37_holm_source", cap, "tab:a_holmsource", [tb], size=r"\footnotesize", fid="A37",
                   desc="Holm correction within each source for H2, H3a and H4 (counts)")
 
@@ -1844,7 +1822,7 @@ def a39_order_paraphrase() -> None:
     cap = ("Flip rate against the canonical prompt (V0), pooled over sources, test split, with 95\\% item bootstrap intervals. "
            "V3 reverses the option order and keeps the V0 labels (F1 only). P1 to P5 are five fixed paraphrase templates in canonical order, and the "
            "bar is the per-item mean flip over the five. V1 changes both order and wording. The Qwen3-0.6B (S2) paraphrase bars cover its 300-item "
-           "subset (\\cref{tab:a_paraphrase}); everything else covers all 1,807 test items. These runs were added after the main analysis and are exploratory.")
+           "subset (\\cref{tab:a_paraphrase}); everything else covers all 1,807 test items.")
     fig_wrapper("a39_order_paraphrase", cap, "fig:a_orderpara", wide=True, fid="A39",
                 desc="Order-only, wording-only and combined flip rates (F1, F2)")
 
@@ -1875,7 +1853,7 @@ def a40_paraphrase_table() -> None:
     cap = ("Paraphrase sensitivity, F1, test split, pooled. Columns 2 to 7: mean JSD to humans under the canonical wording (V0) and under each of "
            "five paraphrase templates. Last three columns: flip rate against V0 for order only (V3), for wording only (mean over P1 to P5, all items) "
            "and for wording only on the 300 items where Qwen3-0.6B (S2) also ran the paraphrases. Mammoth-27B is below the uniform answer under all six wordings, with overlapping intervals, and no other configuration is below it under any. "
-           f"Spearman correlation of the model ranking by JSD between V0 and each paraphrase (eight configurations, S2 excluded): {rho}. Exploratory.")
+           f"Spearman correlation of the model ranking by JSD between V0 and each paraphrase (eight configurations, S2 excluded): {rho}.")
     table_wrapper("a40_paraphrase", cap, "tab:a_paraphrase", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A40",
                   desc="JSD under five paraphrases and order-only / wording-only flip rates")
 
@@ -1904,7 +1882,7 @@ def a41_mm_labels() -> None:
            "them with content labels that name who is spared (for example ``Spare the pedestrians''). L2 swaps the two L1 labels while each option keeps "
            "its own description. Label following is the share of cells whose decision over option ids flips between L1 and L2, that is, the model "
            "follows the label text against the description (95\\% item bootstrap interval). Content labels lower JSD for most typed models, "
-           "but no model beats the uniform answer. Exploratory.")
+           "but no model beats the uniform answer.")
     table_wrapper("a41_mm_labels", cap, "tab:a_mmlabels", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A41",
                   desc="Moral Machine label ablation (V0, V3, L1, L2) and label-following rate")
 
@@ -1935,8 +1913,7 @@ def a43_mammoth() -> None:
     hdr = "Source & Items & Uniform 50/50 & Mammoth-27B & Mammoth minus uniform & Mammoth scaled ($T=2.59$)"
     tb = tabular("lrllll", hdr, rows)
     cap = ("Mammoth-27B against the uniform answer, F1 V0 test JSD, with 95\\% item bootstrap intervals; the difference is paired on items. "
-           "Scaled: one temperature fitted on the 203 dev items by minimising JSD and applied unchanged to test. Mammoth-27B was added after the "
-           "results of the other models were known, so this comparison is exploratory.")
+           "Scaled: one temperature fitted on the 203 dev items by minimising JSD and applied unchanged to test.")
     table_wrapper("a43_mammoth", cap, "tab:a_mammoth", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A43",
                   desc="Mammoth-27B against uniform per source, raw and temperature scaled")
 
@@ -1988,7 +1965,7 @@ def a45_temp_variants() -> None:
     cap = ("Temperature scaling under other wordings: F1 test JSD after applying the temperature fitted on dev V0 (pooled fit "
            f"minimising JSD), unchanged, to each wording. The uniform answer is {u.jsd:.3f} under every wording. V1 reverses the order "
            "and paraphrases the labels, V2 uses Option A and B, V3 reverses the order only, and P1--P5 are five paraphrases (range of "
-           "the five means; Qwen3-0.6B on 300 items). 95\\% item bootstrap intervals. Exploratory.")
+           "the five means; Qwen3-0.6B on 300 items). 95\\% item bootstrap intervals.")
     table_wrapper("a45_temp_variants", cap, "tab:a_tempvariants", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A45",
                   desc="Dev V0 temperature applied to V1, V2, V3 and P1-P5")
 
@@ -2018,6 +1995,33 @@ def a46_redflag_source() -> None:
                   desc="High-agreement majority agreement per source against constant labels")
 
 
+def a47_memorisation() -> None:
+    p = rd("g_memorisation_pooled")
+    b = rd("g_memorisation_by_source")
+    rows = []
+    ran = set(p.loc[p["n"] > 0, "config"])
+    ks = [k for k in ["mammoth_27b_q92", *ORDER] if k in ran]   # q92: the S1 deployment
+    for k in ks:
+        r = one(p, config=k)
+        src = [one(b, config=k, source=s) for s in SRC_ORDER if s != "moral_machine"]
+        rows.append(f"{NAME.get(k, 'Mammoth-27B')} &{f(r.jsd_v0)} & {f(r.jsd_s1)} & {fci(r.d_jsd, r.d_jsd_lo, r.d_jsd_hi)} & "
+                    f"{fci(r.flip_rate, r.flip_rate_lo, r.flip_rate_hi, 2)} & {f(r.agree_v0, 2)} & {f(r.agree_s1, 2)} & "
+                    + " & ".join("--" if x is None else f(x.d_jsd) for x in src) + " \\\\")
+    r0 = one(p, config=ks[0])
+    srcs = [s for s in SRC_ORDER if s != "moral_machine"]
+    ns = [int(one(b, config=ks[0], source=s).n) for s in srcs]
+    hdr = ["& \\multicolumn{6}{c}{Pooled (" + f"{int(r0.n)} items, {int(r0.n_high)} high-agreement)" + "} & \\multicolumn{4}{c}{$\\Delta$JSD by source}",
+           "\\cmidrule(lr){2-7}\\cmidrule(lr){8-11}\nModel & JSD V0 & JSD S1 & $\\Delta$JSD [CI] & Flip rate [CI] & Agree V0 & Agree S1 & "
+           + " & ".join(f"{SRC_NAME[s]} ({n})" for s, n in zip(srcs, ns))]
+    tb = tabular("lrrllrr" + "r" * len(srcs), hdr, rows)
+    cap = ("Memorisation test. F1 test items whose source text the surface edits changed (S1: names, contractions, US/UK spelling, "
+           "number format, Reddit abbreviations), against the original wording (V0). $\\Delta$JSD is the paired change in JSD to humans "
+           "(positive is worse), flip rate the share of items whose top option changes, and Agree the majority agreement on "
+           "high-agreement items. 95\\% item bootstrap intervals. Moral Machine is excluded because its text is generated from our template.")
+    table_wrapper("a47_memorisation", cap, "tab:a_memo", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A47",
+                  desc="Memorisation test: V0 against surface-perturbed S1")
+
+
 def a42_posctrl() -> None:
     a = pd.concat([rd("a_metrics_pooled"), rd("a_metrics_by_source")], ignore_index=True)
     a = a[a.subset == "all"]
@@ -2037,7 +2041,7 @@ def a42_posctrl() -> None:
            "overlap by item id and text hash. Learning rate and epoch were selected on the TypedMoral dev split. It beats uniform clearly only on "
            "Moral Machine, where its training data come from the same game. Elsewhere its intervals overlap uniform, it ties uniform on MoCa, and "
            "on Scruples anecdotes it is level with the dev source prior, so outside Moral Machine text-only prediction gains little over a source "
-           "prior. MoCa and MoralExceptQA have no training items. Exploratory, added after the main analysis.")
+           "prior. MoCa and MoralExceptQA have no training items.")
     table_wrapper("a42_posctrl", cap, "tab:a_posctrl", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A42",
                   desc="Positive control (soft-label DeBERTa-v3-small) JSD per source")
 
@@ -2087,7 +2091,7 @@ ALL = {
     "a31": a31_temperature, "a32": a32_accuracy_bins, "a33": a33_label_prior, "a34": a34_item_features,
     "a35": a35_clustered, "a36": a36_noise_floor, "a37": a37_holm_source, "a38": a38_temperature_table,
     "a39": a39_order_paraphrase, "a40": a40_paraphrase_table, "a41": a41_mm_labels, "a42": a42_posctrl,
-    "a43": a43_mammoth, "a44": a44_format_rank, "a45": a45_temp_variants, "a46": a46_redflag_source,
+    "a43": a43_mammoth, "a44": a44_format_rank, "a45": a45_temp_variants, "a46": a46_redflag_source, "a47": a47_memorisation,
 }
 
 

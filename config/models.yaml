@@ -120,6 +120,21 @@ mammoth_27b:
   formats: [F1, F2, F3]
   params: {}
 
+# The same -latest endpoint after Baseten moved it to a new deployment (seen 2026-11-03); the
+# pinned w55k2yr is no longer reachable. Used only for the memorisation check (V0 and S1 on the
+# same deployment), so it is kept out of analysis levels A to F.
+mammoth_27b_q92:
+  model_class: S1
+  name: decision-models/baseten-mammoth-27b-latest
+  adapter: baseten
+  version: q92r7k9
+  kind: single
+  draws: 1
+  paid: true
+  formats: [F1]
+  params: {}
+  extension_only: true
+
 # System Two, local open model: Qwen3-0.6B, bf16 on CUDA, sampled k = 10 (one generate call per
 # prompt, sample j = cache draw j). Thinking off / on is the Qwen chat-template flag; the sampling
 # settings are Qwen's recommended ones (see adapters/localsampled.py). `version` is the pinned

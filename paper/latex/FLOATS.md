@@ -42,8 +42,8 @@ A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/ap
 | A25 | `tab:a_country` | table | `tables/a25_country.tex` | Nearest-country table (descriptive) |
 | A26 | `tab:a_amce_valid` | table | `tables/a26_amce_validation.tex` | AMCE estimator validation vs Awad et al. USA row (Social Status fails) |
 | A27a | `tab:a_templates` | longtable | `tables/a27a_templates.tex` | All prompt templates per source, V0/V1/V2 |
-| A27b | `fig:a_examples` | figure* | `figures/a27b_examples.tex` | Rendered example prompts per source (unverified-licence text withheld) |
-| A27c | `fig:a_examples2` | figure* | `figures/a27c_examples.tex` | Rendered example prompts per source (unverified-licence text withheld) |
+| A27b | `fig:a_examples` | figure* | `figures/a27b_examples.tex` | Rendered example prompts per source |
+| A27c | `fig:a_examples2` | figure* | `figures/a27c_examples.tex` | Rendered example prompts per source |
 | A28 | `tab:a_pinned` | table | `tables/a28_models_pinned.tex` | Model commits and adapter details |
 | A29 | `tab:a_runcost` | table | `tables/a29_run_cost.tex` | Run time, calls and peak VRAM per config (from RUNLOG) |
 | A30 | `tab:a_licence` | table | `tables/a30_licence.tex` | Licence table per source built from jsonl licence fields; unknowns marked |
@@ -63,6 +63,7 @@ A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/ap
 | A44 | `tab:a_formatrank` | table* | `tables/a44_format_rank.tex` | Format agreement: threshold-based against rank-based (Spearman) |
 | A45 | `tab:a_tempvariants` | table* | `tables/a45_temp_variants.tex` | Dev V0 temperature applied to V1, V2, V3 and P1-P5 |
 | A46 | `tab:a_redflag` | table* | `tables/a46_redflag_source.tex` | High-agreement majority agreement per source against constant labels |
+| A47 | `tab:a_memo` | table* | `tables/a47_memorisation.tex` | Memorisation test: V0 against surface-perturbed S1 |
 | Fig 1 | `fig:pipeline` | figure* | `figures/pipeline.tex` | TikZ pipeline (hand written, not generated) |
 
 ## Notes for phase 3

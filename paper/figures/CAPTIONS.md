@@ -16,11 +16,11 @@ Distance of each configuration's Moral Machine AMCE profile from the human profi
 
 ## c_jsd_heatmap
 
-Pairwise mean JSD between configurations (F1 V0, shared items, pooled). Not run (absent from the matrix): jev_1130, s2_qwen06_on.
+Pairwise mean JSD between configurations (F1 V0, shared items, pooled). Not run (absent from the matrix): jev_1130, mammoth_27b_q92, s2_qwen06_on.
 
 ## c_dendrogram
 
-Average-linkage hierarchical clustering of configurations on the pooled pairwise JSD matrix; model class in brackets. Not run (absent from the matrix): jev_1130, s2_qwen06_on.
+Average-linkage hierarchical clustering of configurations on the pooled pairwise JSD matrix; model class in brackets. Not run (absent from the matrix): jev_1130, mammoth_27b_q92, s2_qwen06_on.
 
 ## d_di_forest
 

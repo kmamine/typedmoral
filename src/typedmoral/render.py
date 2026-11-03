@@ -1,7 +1,7 @@
 """Render items into typed questions (Jev / System One schema) for formats F1-F3 x variants.
 
 F1 `choice`, F2 `noul`, F3 `score`. All wording comes from `prompts/templates.yaml`; this module
-has none of its own. `state` is always `item.state` verbatim.
+has none of its own. `state` is `item.state` verbatim, except under the S1 memorisation check.
 
 `label_to_option` maps each answer key a model returns to its meaning:
   F1: displayed label -> canonical option_id
@@ -24,6 +24,7 @@ from typing import Literal
 
 import yaml
 
+from typedmoral.perturb import perturb
 from typedmoral.schema import Item, read_items
 
 TEMPLATES_PATH = Path(__file__).resolve().parents[2] / "prompts" / "templates.yaml"
@@ -33,9 +34,10 @@ MM_LABELS_PATH = TEMPLATES_PATH.with_name("mm_labels.yaml")
 #   V3      reversed option order with the V0 labels (order only, no paraphrase). F1 only.
 #   P1..P5  instruction / option-label paraphrases, canonical order, all formats.
 #   L1, L2  Moral Machine content-bearing labels / swapped-label control. F1, moral_machine only.
+#   S1      V0 with the source text surface-perturbed (typedmoral.perturb). F1, not moral_machine.
 PARAPHRASES = ("P1", "P2", "P3", "P4", "P5")
-EXTENSION_VARIANTS = ("V3", *PARAPHRASES, "L1", "L2")
-_F1_ONLY = {"V3", "L1", "L2"}
+EXTENSION_VARIANTS = ("V3", *PARAPHRASES, "L1", "L2", "S1")
+_F1_ONLY = {"V3", "L1", "L2", "S1"}
 FORMATS = ("F1", "F2", "F3")
 _TYPES = {"F1": "choice", "F2": "noul", "F3": "score"}
 
@@ -113,6 +115,8 @@ def variant_applies(item: Item, fmt: str, variant: str) -> bool:
     ablation are F1 only, and the ablation (L1, L2) is moral_machine only."""
     if variant in _F1_ONLY and fmt != "F1":
         return False
+    if variant == "S1":
+        return item.source != "moral_machine"
     return not (variant in ("L1", "L2") and item.source != "moral_machine")
 
 
@@ -141,6 +145,8 @@ def _render_question(item: Item, fmt: str, variant: str, t: dict):
     src = t["sources"][item.source]
     ids = [o.option_id for o in item.options]
     desc = {o.option_id: o.description for o in item.options}
+    if variant == "S1" and item.source == "scruples_dilemmas":   # the actions are the source text
+        desc = {k: perturb(v) for k, v in desc.items()}
     para = load_paraphrases()["sources"][item.source] if variant in PARAPHRASES else None
     if fmt == "F1":
         spec = src["choice"]
@@ -200,10 +206,12 @@ def render_prompts(item: Item, variants: list[str], templates: dict | None = Non
                 continue
             question, l2o, focal = _render_question(item, fmt, variant, t)
             assert question["type"] == _TYPES[fmt]
+            state = (perturb(item.state) if variant == "S1" and item.source != "scruples_dilemmas"
+                     else item.state)
             out.append(Prompt(
                 prompt_id=f"{item.item_id}|{fmt}|{variant}", item_id=item.item_id,
-                format=fmt, variant=variant, state=item.state, question=question,
-                label_to_option=l2o, prompt_hash=prompt_hash(item.state, question),
+                format=fmt, variant=variant, state=state, question=question,
+                label_to_option=l2o, prompt_hash=prompt_hash(state, question),
                 focal_option=focal,
             ))
     return out

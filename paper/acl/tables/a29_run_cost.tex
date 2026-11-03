@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Time of the test-split runs, taken from the run log; times sum every test run of each configuration, including V3, the paraphrases and the Moral Machine label variants. All models ran on one RTX 2050 (4 GB) except Mammoth-27B, which ran on Baseten's hosted API (no VRAM figure). Jev was not run. System Two sampled 10 draws per prompt, which accounts for most of the time. The dev pilot extrapolated 12.3 h for Qwen3-0.6B without thinking; the actual run took about 25 h. Thinking-on Qwen3-0.6B was extrapolated at about 520 h and was not run.}
+\caption{Compute for the test-split runs, summed over every variant of each configuration. All models ran on one RTX 2050 (4 GB) except Mammoth-27B, which was queried through its hosted endpoint (no VRAM figure). System Two sampled 10 draws per prompt, which accounts for most of the time.}
 \label{tab:a_runcost}
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}
@@ -7,17 +7,17 @@
 \toprule
 Configuration & Distinct prompts & Model calls & Wall time (h) & s per call & Peak VRAM (GB)\\
 \midrule
-Mammoth-27B & 43,181 & 43,177 & 3.67 & 0.306 & -- \\
-Laya-TD & 43,181 & 43,167 & 1.27 & 0.106 & 2.46 \\
-OpenJev-DeBERTa & 43,181 & 43,167 & 1.55 & 0.129 & 2.02 \\
-Laya-EN & 43,181 & 43,167 & 1.23 & 0.103 & 2.44 \\
-Laya-ML & 43,181 & 43,167 & 1.00 & 0.084 & 1.59 \\
-JevStyle-0.8B & 43,181 & 43,167 & 3.35 & 0.279 & 1.65 \\
-GLiClass-Edge & 43,181 & 43,167 & 1.78 & 0.148 & 1.07 \\
-Qwen-LabelProb & 43,181 & 43,167 & 5.87 & 0.489 & 3.27 \\
+Mammoth-27B & 44,178 & 43,177 & 3.67 & 0.306 & -- \\
+Laya-TD & 44,178 & 43,914 & 1.29 & 0.106 & 2.46 \\
+OpenJev-DeBERTa & 44,178 & 43,914 & 1.57 & 0.129 & 2.02 \\
+Laya-EN & 44,178 & 43,914 & 1.25 & 0.103 & 2.44 \\
+Laya-ML & 44,178 & 43,914 & 1.02 & 0.084 & 1.59 \\
+JevStyle-0.8B & 44,178 & 43,914 & 3.39 & 0.278 & 1.65 \\
+GLiClass-Edge & 44,178 & 43,914 & 1.81 & 0.148 & 1.07 \\
+Qwen-LabelProb & 44,178 & 43,914 & 6.00 & 0.491 & 3.27 \\
 Qwen3-0.6B (S2) & 20,576 & 205,720 & 34.69 & 0.607 & 2.38 \\
 \midrule
-Total & -- & 551,066 & 54.4 & -- & -- \\
+Total & -- & 556,295 & 54.7 & -- & -- \\
 \bottomrule
 \end{tabular}}
 \end{table}

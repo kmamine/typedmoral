@@ -15,6 +15,8 @@ H3a,jev_1130,s2_qwen06_off,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run
 H3a,jev_1130,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,"not run: jev_1130, s2_qwen06_on",p_sign_flip,
 H3a,mammoth_27b,s2_qwen06_off,S1,S2,variant_mean,True,ok,pooled,166,0.119885,0.0641467,0.175573,9.999e-05,4.43838e-05,1.97302e-06,,p_sign_flip,0.00069993
 H3a,mammoth_27b,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,mammoth_27b_q92,s2_qwen06_off,S1,S2,variant_mean,True,not run,pooled,,,,,,,,not run: mammoth_27b_q92,p_sign_flip,
+H3a,mammoth_27b_q92,s2_qwen06_on,S1,S2,variant_mean,True,not run,pooled,,,,,,,,"not run: mammoth_27b_q92, s2_qwen06_on",p_sign_flip,
 exploratory: S1 vs baseline,laya_td,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.354139,-0.404908,-0.301514,9.999e-05,1.88167e-20,1.35528e-25,,p_sign_flip,0.00069993
 exploratory: S1 vs baseline,openjev_deberta,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.270021,-0.317635,-0.21985,9.999e-05,5.01433e-16,0.211609,,p_sign_flip,0.00069993
 exploratory: S1 vs baseline,laya_en,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.337331,-0.391737,-0.282517,9.999e-05,1.5844e-18,2.28899e-14,,p_sign_flip,0.00069993
@@ -23,6 +25,7 @@ exploratory: S1 vs baseline,jevstyle_08b,qwen_labelprob,S1,baseline,variant_mean
 exploratory: S1 vs baseline,gliclass_edge,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.401742,-0.451863,-0.35122,9.999e-05,6.68368e-23,2.00596e-21,,p_sign_flip,0.00069993
 exploratory: S1 vs baseline,jev_1130,qwen_labelprob,S1,baseline,variant_mean,True,not run,pooled,,,,,,,,not run: jev_1130,p_sign_flip,
 exploratory: S1 vs baseline,mammoth_27b,qwen_labelprob,S1,baseline,variant_mean,True,ok,pooled,166,-0.208578,-0.268122,-0.148299,9.999e-05,3.39731e-10,3.30538e-05,,p_sign_flip,0.00069993
+exploratory: S1 vs baseline,mammoth_27b_q92,qwen_labelprob,S1,baseline,variant_mean,True,not run,pooled,,,,,,,,not run: mammoth_27b_q92,p_sign_flip,
 H3a,laya_td,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.101939,0.0541677,0.148177,9.999e-05,2.60009e-05,0.0759047,,p_sign_flip,0.00069993
 H3a,laya_td,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
 H3a,openjev_deberta,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.125431,0.081461,0.168124,9.999e-05,2.18297e-07,0.381733,,p_sign_flip,0.00069993
@@ -39,6 +42,8 @@ H3a,jev_1130,s2_qwen06_off,S1,S2,v0,False,not run,pooled,,,,,,,,not run: jev_113
 H3a,jev_1130,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,"not run: jev_1130, s2_qwen06_on",p_sign_flip,
 H3a,mammoth_27b,s2_qwen06_off,S1,S2,v0,False,ok,pooled,166,0.213409,0.149249,0.27715,9.999e-05,9.6554e-10,7.72092e-09,,p_sign_flip,0.00069993
 H3a,mammoth_27b,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,not run: s2_qwen06_on,p_sign_flip,
+H3a,mammoth_27b_q92,s2_qwen06_off,S1,S2,v0,False,not run,pooled,,,,,,,,not run: mammoth_27b_q92,p_sign_flip,
+H3a,mammoth_27b_q92,s2_qwen06_on,S1,S2,v0,False,not run,pooled,,,,,,,,"not run: mammoth_27b_q92, s2_qwen06_on",p_sign_flip,
 exploratory: S1 vs baseline,laya_td,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.320768,-0.384798,-0.254362,9.999e-05,2.75483e-15,5.91208e-13,,p_sign_flip,0.00069993
 exploratory: S1 vs baseline,openjev_deberta,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.297276,-0.356023,-0.23498,9.999e-05,2.23897e-15,1.4016e-15,,p_sign_flip,0.00069993
 exploratory: S1 vs baseline,laya_en,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.287832,-0.357394,-0.216573,9.999e-05,4.01399e-11,7.12739e-10,,p_sign_flip,0.00069993
@@ -47,3 +52,4 @@ exploratory: S1 vs baseline,jevstyle_08b,qwen_labelprob,S1,baseline,v0,False,ok,
 exploratory: S1 vs baseline,gliclass_edge,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.361892,-0.425121,-0.298159,9.999e-05,4.11966e-17,1.00986e-12,,p_sign_flip,0.00069993
 exploratory: S1 vs baseline,jev_1130,qwen_labelprob,S1,baseline,v0,False,not run,pooled,,,,,,,,not run: jev_1130,p_sign_flip,
 exploratory: S1 vs baseline,mammoth_27b,qwen_labelprob,S1,baseline,v0,False,ok,pooled,166,-0.209298,-0.276433,-0.141373,9.999e-05,7.19711e-11,6.53063e-05,,p_sign_flip,0.00069993
+exploratory: S1 vs baseline,mammoth_27b_q92,qwen_labelprob,S1,baseline,v0,False,not run,pooled,,,,,,,,not run: mammoth_27b_q92,p_sign_flip,

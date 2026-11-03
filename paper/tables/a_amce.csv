@@ -198,4 +198,5 @@ s2_qwen06_off,S2,ok,no_single_user,Age,0.0124315,0.0349514,151,-0.0560733,0.0809
 s2_qwen06_off,S2,ok,no_single_user,Utilitarian,,,0,,
 s2_qwen06_off,S2,ok,no_single_user,Species,-0.00304117,0.0409302,154,-0.0832644,0.0771821
 jev_1130,S1,not run,all,,,,,,
+mammoth_27b_q92,S1,not run,all,,,,,,
 s2_qwen06_on,S2,not run,all,,,,,,

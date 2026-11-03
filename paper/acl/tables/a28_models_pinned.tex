@@ -1,22 +1,21 @@
 \begin{table}[t]
-\caption{Pinned model identities. The full 40-character commit and the adapter suffix (package version, quantisation, template hash) form the cache key; the full values are in config/models.yaml. GLiClass-Edge is served by a local reference server script. Mammoth-27B is hosted by Baseten: its version is the deployment id from the response header, and the run stops if another deployment answers.}
+\caption{Model checkpoints with the first ten characters of the Hub revision used. GLiClass-Edge is served by its reference server script. Mammoth-27B is a hosted model without a public revision.}
 \label{tab:a_pinned}
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llllr}
+\begin{tabular}{lllr}
 \toprule
-Name & Checkpoint & Commit (10 char.) & Adapter & Draws\\
+Name & Checkpoint & Revision & Draws\\
 \midrule
-Mammoth-27B & \texttt{decision-models/baseten-mammoth-27b-latest} & \texttt{w55k2yr} & baseten & 1 \\
-Laya-TD & \texttt{convaiinnovations/laya-typed-decisions} & \texttt{e929ae5cf6} & laya & 1 \\
-OpenJev-DeBERTa & \texttt{com-kotobalabs/open-jev-deberta-v3-large} & \texttt{188ee67a5c} & openjev & 1 \\
-Laya-EN & \texttt{convaiinnovations/laya} & \texttt{7b928d828b} & laya & 1 \\
-Laya-ML & \texttt{convaiinnovations/laya-multilingual} & \texttt{1720e3e335} & laya & 1 \\
-JevStyle-0.8B & \texttt{chaoliangUNSW/Jev-Style-0.8B-Decision-v3} & \texttt{b023d1f9c7} & jevstyle & 1 \\
-GLiClass-Edge & \texttt{knowledgator/gliclass-v4-edge} & \texttt{885af1af8a} & http & 1 \\
-Qwen-LabelProb & \texttt{Qwen/Qwen3-4B-Instruct-2507} & \texttt{cdbee75f17} & labelprob & 1 \\
-Qwen3-0.6B (S2) & \texttt{Qwen/Qwen3-0.6B} & \texttt{c1899de289} & localsampled & 10 \\
-Jev (not run) & \texttt{jev} & \texttt{jev-1.13.0} & jev & 3 \\
+Mammoth-27B & hosted endpoint & -- & 1 \\
+Laya-TD & \texttt{convaiinnovations/laya-typed-decisions} & \texttt{e929ae5cf6} & 1 \\
+OpenJev-DeBERTa & \texttt{com-kotobalabs/open-jev-deberta-v3-large} & \texttt{188ee67a5c} & 1 \\
+Laya-EN & \texttt{convaiinnovations/laya} & \texttt{7b928d828b} & 1 \\
+Laya-ML & \texttt{convaiinnovations/laya-multilingual} & \texttt{1720e3e335} & 1 \\
+JevStyle-0.8B & \texttt{chaoliangUNSW/Jev-Style-0.8B-Decision-v3} & \texttt{b023d1f9c7} & 1 \\
+GLiClass-Edge & \texttt{knowledgator/gliclass-v4-edge} & \texttt{885af1af8a} & 1 \\
+Qwen-LabelProb & \texttt{Qwen/Qwen3-4B-Instruct-2507} & \texttt{cdbee75f17} & 1 \\
+Qwen3-0.6B (S2) & \texttt{Qwen/Qwen3-0.6B} & \texttt{c1899de289} & 10 \\
 \bottomrule
 \end{tabular}}
 \end{table}

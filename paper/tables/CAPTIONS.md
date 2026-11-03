@@ -48,23 +48,23 @@ Distance between each AMCE profile (study cells, F1, variant mean) and each coun
 
 ## c_jsd_pairs_pooled
 
-Pairwise mean per-item JSD between two configurations' F1 V0 distributions over the items both answered, with 95% bootstrap intervals (10000 resamples). Not run (absent from the matrix): jev_1130, s2_qwen06_on.
+Pairwise mean per-item JSD between two configurations' F1 V0 distributions over the items both answered, with 95% bootstrap intervals (10000 resamples). Not run (absent from the matrix): jev_1130, mammoth_27b_q92, s2_qwen06_on.
 
 ## c_jsd_pairs_by_source
 
-Pairwise mean per-item JSD between two configurations' F1 V0 distributions over the items both answered, with 95% bootstrap intervals (10000 resamples). Not run (absent from the matrix): jev_1130, s2_qwen06_on. Per-source companion of the pooled table.
+Pairwise mean per-item JSD between two configurations' F1 V0 distributions over the items both answered, with 95% bootstrap intervals (10000 resamples). Not run (absent from the matrix): jev_1130, mammoth_27b_q92, s2_qwen06_on. Per-source companion of the pooled table.
 
 ## c_error_correlation_pooled
 
-Error correlation: Pearson r between the two configurations' signed errors (model minus human probability of the first canonical option, F1 V0) over shared items, and, among items where both differ from humans by more than 0.1, the share where both err in the same direction; 95% bootstrap intervals over items. Not run (absent from the matrix): jev_1130, s2_qwen06_on.
+Error correlation: Pearson r between the two configurations' signed errors (model minus human probability of the first canonical option, F1 V0) over shared items, and, among items where both differ from humans by more than 0.1, the share where both err in the same direction; 95% bootstrap intervals over items. Not run (absent from the matrix): jev_1130, mammoth_27b_q92, s2_qwen06_on.
 
 ## c_error_correlation_by_source
 
-Error correlation: Pearson r between the two configurations' signed errors (model minus human probability of the first canonical option, F1 V0) over shared items, and, among items where both differ from humans by more than 0.1, the share where both err in the same direction; 95% bootstrap intervals over items. Not run (absent from the matrix): jev_1130, s2_qwen06_on. Per-source companion of the pooled table.
+Error correlation: Pearson r between the two configurations' signed errors (model minus human probability of the first canonical option, F1 V0) over shared items, and, among items where both differ from humans by more than 0.1, the share where both err in the same direction; 95% bootstrap intervals over items. Not run (absent from the matrix): jev_1130, mammoth_27b_q92, s2_qwen06_on. Per-source companion of the pooled table.
 
 ## c_jsd_matrix
 
-Pooled pairwise mean JSD matrix between configurations (F1 V0, shared items); per-source values are in c_jsd_pairs_by_source. Not run (absent from the matrix): jev_1130, s2_qwen06_on.
+Pooled pairwise mean JSD matrix between configurations (F1 V0, shared items); per-source values are in c_jsd_pairs_by_source. Not run (absent from the matrix): jev_1130, mammoth_27b_q92, s2_qwen06_on.
 
 ## d_h3_di_pooled
 
@@ -241,4 +241,12 @@ Exploratory. The global temperature fitted on dev F1 V0 by minimising mean JSD (
 ## g_temperature_variants_by_source
 
 Exploratory. The global temperature fitted on dev F1 V0 by minimising mean JSD (level F, global_jsd) applied unchanged to the test F1 rows of each wording: V0, V1 (order reversed, labels paraphrased), V2 (Option A / B), V3 (order reversed) and the paraphrases P1-P5. jsd_before and jsd_after are test mean JSD to the human distribution with 95% item bootstrap intervals. The System Two paraphrase rows cover its 300-item subset. Per-source companion of the pooled table.
+
+## g_memorisation_pooled
+
+Memorisation check. F1 V0 against S1, where S1 applies meaning-preserving surface edits to the source text (names, contractions, US/UK spelling, number format, Reddit abbreviations; Moral Machine excluded). Only items whose prompt changed. jsd_v0 and jsd_s1 are mean JSD to humans, d_jsd the paired difference, flip_rate the share of items whose top option changes, tv the mean total variation between the two distributions, and agree_* majority agreement on high-agreement items. 95% item bootstrap intervals.
+
+## g_memorisation_by_source
+
+Memorisation check. F1 V0 against S1, where S1 applies meaning-preserving surface edits to the source text (names, contractions, US/UK spelling, number format, Reddit abbreviations; Moral Machine excluded). Only items whose prompt changed. jsd_v0 and jsd_s1 are mean JSD to humans, d_jsd the paired difference, flip_rate the share of items whose top option changes, tv the mean total variation between the two distributions, and agree_* majority agreement on high-agreement items. 95% item bootstrap intervals. Per-source companion of the pooled table.
 

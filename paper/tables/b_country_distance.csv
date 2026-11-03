@@ -1300,4 +1300,5 @@ human (study cells),human,ok,VEN,9,0.454149,130,0.0127835,False
 human (study cells),human,ok,VNM,9,0.31634,82,0.0109775,False
 human (study cells),human,ok,ZAF,9,0.257524,32,0.00979775,False
 jev_1130,S1,not run,,,,,,
+mammoth_27b_q92,S1,not run,,,,,,
 s2_qwen06_on,S2,not run,,,,,,

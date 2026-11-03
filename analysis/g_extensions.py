@@ -221,6 +221,63 @@ def temperature_variants(ctx: Ctx, main: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
+def memorisation(ctx: Ctx) -> pd.DataFrame:
+    """V0 against S1 (surface-perturbed source text, typedmoral.perturb) on the F1 items whose
+    prompt the perturbation changed. A model that recalls memorised strings should lose more
+    agreement with humans under S1 than one that reads the content."""
+    d = _ok(ctx)
+    d = d[(d["format"] == "F1") & d["variant"].isin(["V0", "S1"])]
+    rows = []
+    for key in ctx.present:
+        k = d[d["config"] == key]
+        if "S1" not in set(k["variant"]):
+            continue
+        cols = ["item_id", "p", "jsd", "prompt_hash"]
+        a = k[k["variant"] == "V0"][cols].drop_duplicates("item_id").set_index("item_id")
+        b = k[k["variant"] == "S1"][cols].drop_duplicates("item_id").set_index("item_id")
+        w = a.join(b, how="inner", lsuffix="_v0", rsuffix="_s1")
+        w = w[w["prompt_hash_v0"] != w["prompt_hash_s1"]]
+        p0, p1 = w["p_v0"], w["p_s1"]
+        g = pd.DataFrame({
+            "d_jsd": w["jsd_s1"].astype(float) - w["jsd_v0"].astype(float),
+            "jsd_v0": w["jsd_v0"].astype(float), "jsd_s1": w["jsd_s1"].astype(float),
+            "flip": [M.flip(a, b) for a, b in zip(p0, p1)],
+            "tv": [0.5 * float(np.abs(np.asarray(a) - np.asarray(b)).sum()) for a, b in zip(p0, p1)],
+        }, index=w.index)
+        g["flip"] = g["flip"].astype(float)
+        hum = {i: np.asarray(ctx.items[i].human_dist) for i in g.index}
+        maj = {i: (int(np.argmax(h)) if np.sort(h)[-1] > np.sort(h)[-2] else None) for i, h in hum.items()}
+        hi = [i for i in g.index if ctx.items[i].agreement_bin == "high" and maj[i] is not None]
+        g["agree_v0"] = np.nan
+        g["agree_s1"] = np.nan
+        for i in hi:
+            g.loc[i, "agree_v0"] = float(int(np.argmax(p0[i])) == maj[i])
+            g.loc[i, "agree_s1"] = float(int(np.argmax(p1[i])) == maj[i])
+        g["source"] = [ctx.items[i].source for i in g.index]
+        for src, gs in by_source(g):
+            hs = gs.dropna(subset=["agree_v0"])
+            rows.append({"config": key, "model_class": ctx.cls(key), "source": src, "n": len(gs),
+                         "n_high": len(hs)}
+                        | ci_cols("jsd_v0", ctx.ci(gs["jsd_v0"]))
+                        | ci_cols("jsd_s1", ctx.ci(gs["jsd_s1"]))
+                        | ci_cols("d_jsd", ctx.ci(gs["d_jsd"]))
+                        | ci_cols("flip_rate", ctx.ci(gs["flip"]))
+                        | ci_cols("tv", ctx.ci(gs["tv"]))
+                        | ci_cols("agree_v0", ctx.ci(hs["agree_v0"]))
+                        | ci_cols("agree_s1", ctx.ci(hs["agree_s1"]))
+                        | ci_cols("d_agree", ctx.ci(hs["agree_s1"] - hs["agree_v0"])))
+    t = pd.DataFrame(rows)
+    ctx.pooled_and_by_source(
+        "g_memorisation", t,
+        "Memorisation check. F1 V0 against S1, where S1 applies meaning-preserving surface edits "
+        "to the source text (names, contractions, US/UK spelling, number format, Reddit "
+        "abbreviations; Moral Machine excluded). Only items whose prompt changed. jsd_v0 and "
+        "jsd_s1 are mean JSD to humans, d_jsd the paired difference, flip_rate the share of items "
+        "whose top option changes, tv the mean total variation between the two distributions, and "
+        "agree_* majority agreement on high-agreement items. 95% item bootstrap intervals.")
+    return t
+
+
 def _figs(ctx: Ctx, op: pd.DataFrame, pj: pd.DataFrame, ml: pd.DataFrame) -> None:
     keys = [k for k in ctx.present]
     t = op[(op["source"] == POOLED) & (op["items"] == "all") & (op["format"] == "F1")]
@@ -290,11 +347,13 @@ def run(ctx: Ctx) -> None:
     if ext is None or ext.empty:
         print("[g] no extension scores; skipped", flush=True)
         return
-    sub = replace(ctx, scores=ext)   # shares the caption lists with ctx
+    only = [k for k, m in ctx.models.items() if m.extension_only]
+    sub = replace(ctx, scores=ext[~ext["config"].isin(only)])   # shares the caption lists
     s2 = ext[(ext["config"] == S2_PARA_KEY) & ext["variant"].isin(PARA)]
     s2_items = set(s2["item_id"])
     op = order_paraphrase(sub, s2_items)
     pj = paraphrase_jsd(sub)
     ml = mm_labels(sub)
     temperature_variants(sub, ctx.scores)
+    memorisation(replace(ctx, scores=ext))
     _figs(sub, op, pj, ml)
