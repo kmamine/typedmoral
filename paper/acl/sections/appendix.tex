@@ -4,7 +4,7 @@
 
 \paragraph{Cache and code.} Every model response is cached, keyed by model, revision, prompt and draw, so all scores are recomputed without model calls. The code builds the benchmark from the public releases, runs each model and regenerates every table and figure in this paper (about 25 minutes with 10,000 bootstrap resamples).
 
-\paragraph{Compute.} All local models ran on one RTX 2050 with 4 GB of VRAM, one model at a time (torch 2.14.1, transformers 5.20.2, bitsandbytes 0.50.2). \Cref{tab:a_runcost} gives wall time and peak memory: 54.4 hours in total, of which 34.7 hours are the ten draws of Qwen3-0.6B and 3.7 hours are calls to the Mammoth-27B endpoint.
+\paragraph{Compute.} All local models ran on one RTX 2050 with 4 GB of VRAM, one model at a time (torch 2.14.1, transformers 5.20.2, bitsandbytes 0.50.2). \Cref{tab:a_runcost} gives wall time and peak memory: 54.9 hours in total, of which 34.7 hours are the ten draws of Qwen3-0.6B and 3.9 hours are calls to the Mammoth-27B endpoint.
 
 \input{figures/pipeline}
 \input{tables/tab2_models}

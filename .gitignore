@@ -11,3 +11,9 @@ __pycache__/
 data/processed/*.jsonl
 prompts/rendered_*.jsonl
 outputs/scores/*.parquet
+
+# model outputs and caches live on the Hugging Face dataset repo (model_outputs/)
+outputs/
+release/hf/
+# internal review notes
+reports/*review*.md

@@ -44,5 +44,5 @@ Format after Gebru et al., "Datasheets for Datasets". Frozen file: `data/process
 
 ## Distribution and maintenance
 
-- **Licences.** Mixed and partly unresolved. See `data/LICENCES.md`. We plan to release ids, counts, tags and reconstruction code, and text only where the licence allows.
+- **Licences.** See `data/LICENCES.md`. All sources may be redistributed with credit; the release is CC BY-NC-SA 4.0.
 - **Maintenance.** Versioned by file name. v0.1 is frozen and will not be edited. Tag changes after the agreement check go into a new version with a new checksum.

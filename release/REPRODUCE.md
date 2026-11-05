@@ -64,10 +64,11 @@ Logged V1 passes: laya_td 563 s, openjev_deberta 671 s. The pilot report estimat
 - `outputs/cache/responses.sqlite` holds every raw response with model, pinned version, prompt hash, draw index and call parameters. `make_all.py` re-scores from it, so the paper's numbers do not need a GPU.
 - With the cache present, steps 6 to 8 need no GPU and no network.
 - Scores land in `outputs/scores`. Dev rows are in `outputs/scores/dev`.
-- `outputs/` is currently untracked in git. OWNER: decide what ships (see `release/README.md`). Prompts and cached responses embed source text.
+- `outputs/` is not tracked in git. The cache, score tables and positive-control predictions are in the private Hugging Face dataset `Amine-CV/TypedMoral` under `model_outputs/`. Download `model_outputs/responses.sqlite` to `outputs/cache/responses.sqlite` to regenerate everything without model calls.
 
 ## What needs an API (not run)
 
 - **Jev (`jev_1130`, version `jev-1.13.0`)**: hosted TypeSafe API, needs `TYPESAFE_API_KEY` in the environment, 3 draws per prompt. Not run: no key and no paid calls (owner decision). The adapter was tested on hand-written fixtures only. The runner refuses paid configurations unless `--allow-paid` is passed.
 - **Frontier System Two models**: the planned small and large model pairs, with reasoning on and off, are not run. The only System Two configuration run is local Qwen3-0.6B with thinking off. `s2_qwen06_on` was dropped on 2026-10-25 (about 348 s per prompt, an extrapolated 520 hours for the test F1 prompts), so H3b is reported as not run.
+- **Mammoth-27B** (`mammoth_27b`, `mammoth_27b_q92`): Baseten's hosted `/v1/systemone`, needs `BASETEN_API_KEY`. The `-latest` endpoint moves between deployments; the runner pins the deployment id and refuses responses from any other. Both deployments' responses are in the cache.
 - API keys come from environment variables only. Never write them to files or logs.

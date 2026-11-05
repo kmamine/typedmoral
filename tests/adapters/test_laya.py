@@ -193,6 +193,7 @@ def test_local_models_smoke_gpu(key):
     gc.collect()
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
+    base = torch.cuda.memory_allocated()   # left over by earlier GPU tests in this process
     server = None
     if key == "gliclass_edge":  # the reference server, in this process so its VRAM is measured
         server, url = _start_gliclass_server()
@@ -208,7 +209,7 @@ def test_local_models_smoke_gpu(key):
             assert sum(d.probs.values()) == pytest.approx(1.0, abs=1e-9)
             sums.append((p.format, {k: round(v, 3) for k, v in d.probs.items()},
                          d.raw.get("input_truncated")))
-        peak = torch.cuda.max_memory_allocated()
+        peak = torch.cuda.max_memory_allocated() - base
         print(f"\nSMOKE {key} version={adapter.version} peak_vram={peak / 1e9:.3f}GB "
               f"decisions={sums}")
         assert peak < 3.5e9

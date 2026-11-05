@@ -1141,7 +1141,8 @@ def a28_a29_runs() -> None:
     # A29: runs
     agg = {}
     for r in runs:
-        a = agg.setdefault(r["config"], dict(calls=0, wall=0, vram=0.0, prompts=0))
+        key = "mammoth_27b" if r["config"] == "mammoth_27b_q92" else r["config"]   # same model
+        a = agg.setdefault(key, dict(calls=0, wall=0, vram=0.0, prompts=0))
         a["calls"] += r["calls"]; a["wall"] += r["wall"]; a["vram"] = np.nanmax([a["vram"], r["vram"]]); a["prompts"] += r["prompts"]
     rows = []
     tot_w = tot_c = 0
