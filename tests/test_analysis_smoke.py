@@ -1,9 +1,12 @@
 """analysis/make_all.py on a synthetic score table (no cache, no models).
 
 The fixture has three configurations from config/models.yaml (two System One, the label-probability
-baseline). Every other registry configuration, including all System Two ones, must show as
-"not run".
+baseline) and the positive-control reference. Every other registry configuration, including all
+System Two ones, must show as "not run". Laya-TD reports that its own input limit cut one Scruples
+item (MODEL_CUT), on top of the two items truncated when the dataset was built.
 """
+import re
+
 import numpy as np
 import pandas as pd
 import polars as pl
@@ -12,10 +15,12 @@ from scipy.stats import entropy
 
 from analysis import make_all as MA
 from typedmoral import metrics as M
+from typedmoral import stats as S
 from typedmoral.schema import Item, Option, write_items
 from typedmoral.score import SCHEMA
 
 PRESENT = ["laya_td", "openjev_deberta", "qwen_labelprob"]
+MODEL_CUT = ("laya_td", "scruples_anecdotes-4")   # item cut by that configuration's input limit
 VARIANTS = ["V0", "V1", "V2"]
 CHARS = [({"Woman": 1}, {"Man": 1}, "Gender"), ({"Boy": 2}, {"OldMan": 2}, "Age"),
          ({"Man": 3}, {"Man": 1}, "Utilitarian"), ({"Man": 1}, {"Dog": 1}, "Species")]
@@ -73,6 +78,8 @@ def _rows(items, rng):
                              single_user_flag=it.factors.get("single_user_flag"),
                              format=fmt, variant=v, prompt_id=f"{it.item_id}-{fmt}-{v}",
                              prompt_hash="h", n_draws=1, refused=False)
+                    if cfg == MODEL_CUT[0]:   # Laya reports input_truncated on every row
+                        r["input_truncated"] = it.item_id == MODEL_CUT[1]
                     p0 = float(np.clip(h[0] + rng.normal(0, 0.15), 0.01, 0.99))
                     if it.item_id == "scruples_anecdotes-3" and cfg == "laya_td" and v == "V1":
                         p0 = 0.5   # an exact tie: flip is undefined
@@ -97,6 +104,25 @@ def _rows(items, rng):
                                  model_entropy=float(entropy(f)), human_entropy=float(entropy(h)),
                                  deon_prob=p0 if it.deon_option else None)
                     rows.append(r)
+    for it in items:   # positive-control reference: F1 only, close to the human distribution
+        h = np.array(it.human_dist)
+        for v in VARIANTS:
+            p0 = float(np.clip(h[0] + rng.normal(0, 0.05), 0.01, 0.99))
+            f = np.array([p0, 1 - p0])
+            ids = [o.option_id for o in it.options]
+            r = dict.fromkeys(SCHEMA)
+            r.update(config="positive_control_soft", model="positive_control_soft", version="1",
+                     kind="baseline", item_id=it.item_id, source=it.source,
+                     agreement_bin=it.agreement_bin, split=it.split,
+                     tag_confidence=it.tag_confidence, truncated=it.truncated,
+                     single_user_flag=it.factors.get("single_user_flag"), format="F1", variant=v,
+                     prompt_id=f"{it.item_id}-F1-{v}", prompt_hash="h", n_draws=0, refused=False,
+                     probs=[{"key": ids[0], "p": p0}, {"key": ids[1], "p": 1 - p0}],
+                     jsd=M.jsd(f, h), soft_brier=M.soft_brier(f, h), kl=M.kl_human_model(h, f),
+                     dist_ce=M.dist_ce(f, h), ent_ce=M.ent_ce(f, h), rank_cs=M.rank_cs(f, h),
+                     model_entropy=float(entropy(f)), human_entropy=float(entropy(h)),
+                     deon_prob=p0 if it.deon_option else None)
+            rows.append(r)
     return rows
 
 
@@ -175,6 +201,40 @@ def test_test_split_refused_without_final(fixture_paths, tmp_path):
                     out_root=tmp_path, rescore=False, split="test")
     with pytest.raises(SystemExit):
         MA.main(["--split", "test", "--no-rescore"])
+
+
+def test_no_truncated_subset_drops_items_any_configuration_cut(outputs):
+    # 2 items truncated at build time + 1 item cut only by Laya-TD's own input limit: every
+    # configuration loses all 3, so the subset compares them on the same fully read items
+    tables, _ = outputs
+    a = pd.read_csv(tables / "a_metrics_pooled.csv")
+    n = a[a.status == "ok"].set_index(["config", "subset"])["n"]
+    for cfg in PRESENT:
+        assert n[(cfg, "all")] - n[(cfg, "no_truncated")] == 3, cfg
+    b = pd.read_csv(tables / "b_human_relative_pooled.csv")
+    floor = b[b.config == "human_floor"].set_index("subset")["n"]
+    assert floor["all"] - floor["no_truncated"] == 3
+    e = pd.read_csv(tables / "e_flip_rates_pooled.csv")
+    e = e[(e.config == "openjev_deberta") & (e.format == "F1") & (e.pair == "V0-V1")]
+    pairs = e.set_index("subset")["n_pairs"]
+    assert pairs["all"] - pairs["no_truncated"] == 3
+
+
+def test_h2_reports_positive_control_outside_the_holm_family(outputs):
+    tables, _ = outputs
+    t = pd.read_csv(tables / "a_h2_entropy_pooled.csv")
+    t = t[t.subset == "all"]
+    pc = t[t.config == "positive_control_soft"].iloc[0]
+    assert np.isfinite(pc.rho)   # trained on human distributions: not a constant reference
+    fam = t[t.family == "H2"]
+    assert set(fam.config) == set(PRESENT)
+    assert np.allclose(fam.p_holm, S.holm(fam.p.to_numpy()))   # Holm over the family only
+
+
+def test_captions_have_no_unformatted_placeholders(outputs):
+    for folder in outputs:
+        text = (folder / "CAPTIONS.md").read_text(encoding="utf-8")
+        assert not re.search(r"\{[A-Z_]+\}", text), folder
 
 
 def test_level_f_controls_run_on_fixture(outputs):

@@ -32,7 +32,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats as sps
 
-from analysis.common import POOLED, Ctx, by_source, ci_cols, holm_col, plain_axes
+from analysis.common import (POOLED, REFERENCE_KEYS, Ctx, by_source, ci_cols, cut_item_ids,
+                             holm_col, plain_axes)
 from analysis.d_s1_vs_s2 import deon_by_item
 from analysis.e_framing_format import item_flips
 from typedmoral import stats as S
@@ -255,9 +256,8 @@ def temperature(ctx: Ctx) -> pd.DataFrame:
         f"to the global JSD temperature when a source has fewer than {MIN_DEV_PER_SOURCE} dev "
         "items (T_fell_back_to_global). T is then applied to the test items; jsd_before and "
         "jsd_after are test mean JSD with 95% item bootstrap intervals and diff = after minus "
-        "before with a paired bootstrap interval. The cached dev rows cover only part of the "
-        "dev split (about 75 items for System One, 50 for the System Two configuration; see "
-        "n_dev_fit), so the fits are noisy. In a dev-pilot run in_sample is True and the fit "
+        "before with a paired bootstrap interval. n_dev_fit is the number of dev items behind "
+        "each fit. In a dev-pilot run in_sample is True and the fit "
         "and the evaluation use the same rows. baseline_uniform and baseline_source_prior "
         "(per-source mean human distribution on dev) are shown for reference, unscaled.")
     _fig_temperature(ctx, t)
@@ -614,7 +614,7 @@ def holm_by_source(ctx: Ctx) -> None:
     if h2.exists():
         t = pd.read_csv(h2)
         t = t[(t["status"] == "ok") & (t["subset"] == "all") & t["p"].notna()
-              & ~t["config"].isin([UNIFORM, SRC_PRIOR])]
+              & ~t["config"].isin(REFERENCE_KEYS)]
         for src, g in t.groupby("source"):
             adj = holm_col(g["p"].reset_index(drop=True))
             for (_, r), pa in zip(g.iterrows(), adj):
@@ -744,13 +744,14 @@ def _desc(it) -> str:
 
 
 def _features(ctx: Ctx, ids) -> pd.DataFrame:
+    cut = cut_item_ids(ctx.scores)
     rows = []
     for i in ids:
         it = ctx.items[i]
         f = it.factors
         r = {"item_id": i, "source": it.source, "human_entropy": it.human_entropy,
              "log_human_n": float(np.log(it.human_n)), "text_len": len(it.state),
-             "truncated": float(bool(it.truncated))}
+             "truncated": float(i in cut or bool(it.truncated))}
         if it.source == "moral_machine":
             a, b = f.get("stay_characters") or {}, f.get("swerve_characters") or {}
             r["mm_n_characters"] = sum(a.values()) + sum(b.values())
@@ -795,7 +796,8 @@ def item_level(ctx: Ctx) -> None:
         "per source. Targets: mean_all_models (mean over the configurations that ran), mean_S1 "
         "(System One configurations), and each configuration. Features: human_entropy, "
         "log_human_n (log of the number of human votes), text_len (characters of the "
-        "dilemma text), truncated (1 if the text was truncated; point-biserial), and for "
+        "dilemma text), truncated (1 if the text was cut at build time or by the input limit of "
+        "any configuration; point-biserial), and for "
         "Moral Machine the number of characters, the absolute difference in the numbers killed "
         "by each option, the number of character types, whether a pet is involved and PedPed. "
         "Features that are constant within a source are omitted. p values are nominal and not "

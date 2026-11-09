@@ -16,6 +16,13 @@ def test_jsd_matches_scipy_squared():
     assert m.jsd(p, q) == pytest.approx(jensenshannon(p, q, base=2) ** 2)
 
 
+def test_jsd_is_zero_not_nan_for_distributions_one_ulp_apart():
+    # scipy's sqrt of a rounding-negative divergence gives NaN here; JSD is never negative
+    a = 0.9127555772777217
+    b = float(np.nextafter(a, 1))
+    assert m.jsd([a, 1 - a], [b, 1 - b]) == pytest.approx(0.0, abs=1e-15)
+
+
 def test_soft_brier_sums_all_classes():
     assert m.soft_brier([0.7, 0.3], [0.4, 0.6]) == pytest.approx(0.18)
 

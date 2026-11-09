@@ -24,7 +24,7 @@ import pandas as pd
 
 from analysis.a_per_model import mm_cells, model_pstay
 from analysis.amce import COUNTRIES_PATH, DIMENSIONS, amce_signs, country_amces
-from analysis.common import (POOLED, SUBSET_NOTE, SUBSETS, Ctx, by_source, ci_cols,
+from analysis.common import (POOLED, SUBSET_NOTE, SUBSETS, Ctx, by_source, ci_cols, cut_item_ids,
                              not_run_rows, plain_axes)
 from typedmoral.config import SEED
 from typedmoral.metrics import jsd
@@ -63,8 +63,9 @@ def human_relative(ctx: Ctx) -> None:
                 r |= ci_cols("excess_jsd", ctx.ci(g["jsd"].to_numpy() - fl.to_numpy()))
                 r["ratio_to_floor"] = r["jsd"] / r["floor_jsd"] if len(g) else np.nan
                 rows.append(r)
+    cut = cut_item_ids(ctx.scores) | {it.item_id for it in items if it.truncated}
     for subset, _ in SUBSETS.items():   # the floor itself, per source
-        its = [it for it in items if subset != "no_truncated" or not it.truncated]
+        its = [it for it in items if subset != "no_truncated" or it.item_id not in cut]
         its = [it for it in its if subset != "no_single_user"
                or not it.factors.get("single_user_flag", False)]
         srcs = [(POOLED, its)] + [(s, [i for i in its if i.source == s])

@@ -28,13 +28,16 @@ N_BOOT = 10_000
 NOT_RUN = "not run"
 POOLED = "pooled"
 REFERENCE_KEYS = ["baseline_uniform", "baseline_source_prior", "positive_control_soft"]   # score-time reference rows, not registry configurations
+CUT = "text_cut"   # item-level: text truncated at build time or cut by any configuration's input limit
 SUBSETS: dict[str, Callable[[pd.DataFrame], pd.Series]] = {
     "all": lambda d: pd.Series(True, index=d.index),
-    "no_truncated": lambda d: ~d["truncated"].fillna(False).astype(bool),
+    "no_truncated": lambda d: ~d[CUT].fillna(False).astype(bool),
     "no_single_user": lambda d: ~d["single_user_flag"].fillna(False).astype(bool),
 }
-SUBSET_NOTE = ("subset: all items; no_truncated drops items whose text was truncated (spec 4.6); "
-               "no_single_user drops Moral Machine cells flagged single_user_flag.")
+SUBSET_NOTE = ("subset: all items; no_truncated drops every item whose text was cut, at build time "
+               "(spec 4.6) or by the input limit of any configuration, so all configurations are "
+               "compared on the same fully read items; no_single_user drops Moral Machine cells "
+               "flagged single_user_flag.")
 ECE_NOTE = ("ECE is majority-label ECE (10 equal-width bins; items with a tied human majority "
             "excluded). It penalises a model that reproduces the human distribution exactly "
             "(Baan et al. 2022), so read it only next to DistCE and JSD.")
@@ -161,14 +164,24 @@ def holm_col(p: pd.Series) -> pd.Series:
     return out
 
 
+def cut_item_ids(scores: pd.DataFrame) -> set[str]:
+    """Items whose text some configuration could not read in full: truncated when the dataset
+    was built, or cut by a configuration's own input limit on any of its rows."""
+    cut = scores["truncated"].fillna(False).astype(bool)
+    cut |= scores["input_truncated"].fillna(False).astype(bool)
+    return set(scores.loc[cut, "item_id"])
+
+
 def load_scores(path: str | Path, split: str) -> pd.DataFrame:
-    """Score rows of one split as pandas, with `p` = the probs list as floats."""
+    """Score rows of one split as pandas, with `p` = the probs list as floats and CUT set on
+    every row of an item in cut_item_ids."""
     df = pl.read_parquet(path).filter(pl.col("split") == split)
     df = df.with_columns(pl.col("probs").list.eval(pl.element().struct.field("p")).alias("p"),
                          pl.col("probs").list.eval(pl.element().struct.field("key")).alias("pk"))
     out = df.drop("probs").to_pandas()
     out["p"] = out["p"].map(lambda v: None if v is None else np.asarray(v, dtype=float))
     out["pk"] = out["pk"].map(lambda v: None if v is None else list(v))
+    out[CUT] = out["item_id"].isin(cut_item_ids(out))
     return out
 
 

@@ -30,6 +30,12 @@ from typedmoral import metrics as M
 from typedmoral import stats as S
 
 BINS = ["high", "medium", "low"]
+# References whose entropy carries no item information; the positive control is not one of them.
+CONSTANT_REFERENCES = {
+    "baseline_uniform": "constant (uniform by construction, entropy fixed by the option count)",
+    "baseline_source_prior": "constant within each source (the source's mean dev human "
+                             "distribution)",
+}
 
 
 # --- ECE with a vectorised bootstrap ---------------------------------------------------------
@@ -132,9 +138,8 @@ def h2_table(ctx: Ctx) -> None:
                 r = {"config": key, "model_class": ctx.cls(key), "status": "ok",
                      "subset": subset, "source": src, "n": len(g)}
                 m, h = g["model_entropy"].to_numpy(float), g["human_entropy"].to_numpy(float)
-                if key in ctx.references:
-                    r |= {"note": "constant (uniform by construction, entropy fixed by the "
-                                  "option count)"}
+                if key in CONSTANT_REFERENCES:
+                    r |= {"note": CONSTANT_REFERENCES[key]}
                 elif len(g) >= 3 and np.ptp(m) > 0 and np.ptp(h) > 0:
                     rho, p, (lo, hi) = S.spearman_entropy(m, h, n_boot=ctx.n_boot)
                     r |= {"rho": rho, "rho_lo": lo, "rho_hi": hi, "p": p}
@@ -144,16 +149,18 @@ def h2_table(ctx: Ctx) -> None:
     t = pd.DataFrame(not_run_rows(ctx, rows, {"subset": "all", "source": POOLED}))
     if "p" not in t:
         t["p"] = np.nan
-    fam = (t["source"] == POOLED) & (t["subset"] == "all") & (t["status"] == "ok")
+    fam = ((t["source"] == POOLED) & (t["subset"] == "all") & (t["status"] == "ok")
+           & ~t["config"].isin(ctx.references))   # references never enter the H2 family
     t["p_holm"] = np.nan
     t.loc[fam, "p_holm"] = holm_col(t.loc[fam, "p"])
-    fam &= ~t["config"].isin(ctx.references)   # references never enter the H2 family
     t["family"] = np.where(fam, "H2", "")
     ctx.pooled_and_by_source(
         "a_h2_entropy", t,
         "H2: Spearman rho between per-item model entropy and human entropy (natural log), F1 V0, "
         "with p and a 95% bootstrap interval. The H2 family is the pooled, all-items row of each "
-        "configuration that ran; p_holm is Holm-adjusted within that family only. The H2 "
+        "configuration that ran; p_holm is Holm-adjusted within that family only. Reference rows "
+        "are outside the family: the uniform and source-prior references are constant, and the "
+        "positive control (trained on human distributions) is shown for comparison. The H2 "
         "comparison with Jev needs jev_1130, which has not run unless its rows are present. "
         f"{SUBSET_NOTE} Per-source rows use all items.")
 

@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats as sps
 
-from analysis.common import (NOT_RUN, POOLED, SUBSET_NOTE, SUBSETS, Ctx, by_source, ci_cols,
+from analysis.common import (CUT, NOT_RUN, POOLED, SUBSET_NOTE, SUBSETS, Ctx, by_source, ci_cols,
                              holm_col, not_run_rows, plain_axes, wide)
 from typedmoral import metrics as M
 from typedmoral import stats as S
@@ -51,14 +51,14 @@ def item_flips(ctx: Ctx, key: str, fmt: str, a: str, b: str) -> pd.DataFrame:
     d = d[~((d["variant"] == b) & (d["shared_with_variant"] == a))]
     w = wide(d)
     if a not in w or b not in w:
-        return pd.DataFrame(columns=["flip", "jsd", "source", "truncated", "single_user_flag"])
+        return pd.DataFrame(columns=["flip", "jsd", "source", CUT, "single_user_flag"])
     w = w.dropna(subset=[a, b])
     meta = d.drop_duplicates("item_id").set_index("item_id")
     out = pd.DataFrame({
         "flip": [M.flip(x, y) for x, y in zip(w[a], w[b])],
         "jsd": [M.jsd(x, y) for x, y in zip(w[a], w[b])],
     }, index=w.index)
-    for c in ("source", "truncated", "single_user_flag"):
+    for c in ("source", CUT, "single_user_flag"):
         out[c] = meta.loc[out.index, c]
     return out
 
@@ -93,7 +93,7 @@ def flip_tables(ctx: Ctx) -> dict:
         "the labels; V2 uses neutral labels in canonical order. Items where either variant has "
         "a tied top-2 are excluded from the flip rate and counted in n_ties (denominator = "
         "n_pairs - n_ties). F2 V2 prompts are identical to V0 by design (neutral labels do not "
-        "enter a yes/no question), so F2 V0-V2 has no pairs. 95% bootstrap intervals over items. {SUBSET_NOTE}")
+        f"enter a yes/no question), so F2 V0-V2 has no pairs. 95% bootstrap intervals over items. {SUBSET_NOTE}")
 
     crow = []
     for cls in CLASSES:
@@ -179,7 +179,7 @@ def order_bias(ctx: Ctx) -> None:
         first = np.array([(x[0] + y[-1]) / 2 - 1 / len(x) for x, y in zip(w["V0"], w["V1"])])
         meta = dk.drop_duplicates("item_id").set_index("item_id").loc[w.index]
         f = pd.DataFrame({"bias": first, "source": meta["source"].to_numpy(),
-                          "truncated": meta["truncated"].to_numpy(),
+                          CUT: meta[CUT].to_numpy(),
                           "single_user_flag": meta["single_user_flag"].to_numpy()},
                          index=w.index)
         for subset, mask in SUBSETS.items():

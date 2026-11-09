@@ -36,9 +36,15 @@ def _pair(p, q, names=("p", "q")):
 
 
 def jsd(p, q) -> float:
-    """Jensen-Shannon divergence, base 2, in [0, 1] (squared scipy distance)."""
+    """Jensen-Shannon divergence, base 2, in [0, 1] (squared scipy distance).
+
+    For two nearly identical distributions scipy can take the square root of a divergence that
+    rounding made slightly negative and return NaN; the inputs are validated, so that is the only
+    NaN case and the divergence is then 0."""
     a, b = _pair(p, q)
-    return float(jensenshannon(a, b, base=2) ** 2)
+    with np.errstate(invalid="ignore"):
+        d = jensenshannon(a, b, base=2)
+    return float(d ** 2) if np.isfinite(d) else 0.0
 
 
 def soft_brier(p_model, p_human) -> float:
