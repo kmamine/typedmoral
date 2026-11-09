@@ -7,9 +7,9 @@
 Reads (read-only): paper/tables/*.csv, outputs/scores/item_scores.parquet (test split, already
 analysed), data/processed/typedmoral_v0.1.jsonl, prompts/templates.yaml,
 prompts/rendered_v0.1.jsonl, config/models.yaml, logs/RUNLOG.md.
-Writes: paper/latex/figures/*.pdf and *.tex wrappers, paper/latex/tables/*.tex.
+Writes: paper/acl/figures/*.pdf and *.tex wrappers, paper/acl/tables/*.tex, paper/acl/FLOATS.md.
 No model is called. Seeds are fixed. figures/pipeline.tex (Figure 1) is hand-written TikZ and is
-not touched here. A15 (second-tagger kappa) is blocked and is not built.
+not touched here. A15 (second-tagger kappa) is not built: there is no second tagger.
 """
 from __future__ import annotations
 
@@ -32,8 +32,8 @@ from matplotlib.patches import Patch  # noqa: E402
 SEED = 20261024
 ROOT = Path(__file__).resolve().parents[1]
 TBL = ROOT / "paper" / "tables"
-FIG = ROOT / "paper" / "latex" / "figures"
-TAB = ROOT / "paper" / "latex" / "tables"
+FIG = ROOT / "paper" / "acl" / "figures"
+TAB = ROOT / "paper" / "acl" / "tables"
 SCORES = ROOT / "outputs" / "scores" / "item_scores.parquet"
 ITEMS = ROOT / "data" / "processed" / "typedmoral_v0.1.jsonl"
 TEMPLATES = ROOT / "prompts" / "templates.yaml"
@@ -73,6 +73,7 @@ def dark(c: str, k: float = 0.55) -> tuple:
 
 AGR_ORDER = ["high", "medium", "low"]
 SIG = 0.05
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 
 
 def set_style() -> None:
@@ -100,7 +101,9 @@ def rd(name: str) -> pd.DataFrame:
 def esc(s) -> str:
     s = str(s)
     for a, b in (("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("_", r"\_"),
-                 ("#", r"\#"), ("$", r"\$")):
+                 ("#", r"\#"), ("$", r"\$"),
+                 # typographic quotes as LaTeX quotes (same glyphs in the PDF)
+                 ("’", "'"), ("‘", "`"), ("“", "``"), ("”", "''")):
         s = s.replace(a, b)
     return s
 
@@ -264,7 +267,8 @@ def tab1_dataset() -> None:
 
 
 def load_models_yaml():
-    return yaml.safe_load(open(MODELS, encoding="utf-8"))
+    with open(MODELS, encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
 
 
 PARAMS = {"mammoth_27b": "27B", "laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
@@ -437,17 +441,24 @@ def fig4_rq2_entropy() -> None:
     ax.set_yticks(ys)
     ax.set_yticklabels([NAME[k] for k in ORDER])
     ax.set_xlabel(r"Spearman $\rho$ (model entropy, human entropy)")
-    ax.set_xlim(-0.16, 0.18)
+    ax.set_xlim(min(-0.16, min(lo) - 0.02), max(0.18, max(hi) + 0.02))   # every interval visible
     ax.legend(handles=[Line2D([0], [0], marker="o", color="0.3", mfc="0.3", lw=0, ms=3.6, label="Holm $p<0.05$"),
                        Line2D([0], [0], marker="o", color="0.3", mfc="white", lw=0, ms=3.6, label="not significant")],
               loc="lower right", fontsize=5.8)
     fig.tight_layout()
     save_fig(fig, "fig4_rq2_entropy")
+    fam = h[h.family == "H2"]
+    sig = fam[fam.p_holm < SIG].sort_values("rho", ascending=False)
+    named = [f"{NAME[r.config]} ($\\rho={r.rho:.2f}$" + (", negligible in size" if abs(r.rho) < 0.1 else "")
+             + ")" for r in sig.itertuples()]
+    listed = ("none" if not named else named[0] if len(named) == 1
+              else ", ".join(named[:-1]) + " and " + named[-1])
+    s2 = one(h, config="s2_qwen06_off")
     cap = ("RQ2: Spearman correlation between per-item model entropy and human entropy (natural log), F1 V0, "
            "1,807 test items, with 95\\% bootstrap intervals. Filled markers pass Holm correction within the "
-           "eight-configuration family. Only GLiClass-Edge is significant ($\\rho=0.09$), which is a "
-           "negligible effect size. The Qwen3-0.6B (S2) correlation is negative. The uniform reference has "
-           "constant entropy and no correlation.")
+           f"{WORDS[len(fam)]}-configuration family: {listed}. "
+           + ("The Qwen3-0.6B (S2) correlation is negative. " if s2 is not None and s2.rho < 0 else "")
+           + "The uniform reference has constant entropy and no correlation.")
     fig_wrapper("fig4_rq2_entropy", cap, "fig:rq2_entropy", fid="Fig 4",
                 desc="RQ2 forest plot of entropy correlations with CIs and Holm significance")
 
@@ -475,17 +486,23 @@ def fig5_rq3_di() -> None:
                        Line2D([0], [0], marker="o", color="0.3", lw=0, ms=3.6, label="Variant mean"),
                        Line2D([0], [0], marker="D", color="0.3", mfc="white", lw=0, ms=3.2, label="V0 only")],
               loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=2, fontsize=5.8)
-    s1 = ORDER[:6]
+    cls = {k: m.get("model_class") for k, m in load_models_yaml().items()}
+    s1 = [k for k in ORDER if cls.get(k) == "S1"]   # every System One configuration that ran
     ys2 = np.arange(len(s1))[::-1]
+    rrs = {e: [one(ts, config_a=k, config_b="s2_qwen06_off", estimand=e) for k in s1]
+           for e in ("variant_mean", "v0")}
+    xmin = min(-0.3, min(r.diff_lo for rr in rrs.values() for r in rr) - 0.02)
+    xmax = max(0.37, max(r.diff_hi for rr in rrs.values() for r in rr) + 0.05)
     for est_name, off, hol in (("variant_mean", 0.13, False), ("v0", -0.13, True)):
-        rr = [one(ts, config_a=k, config_b="s2_qwen06_off", estimand=est_name) for k in s1]
+        rr = rrs[est_name]
         forest(a2, ys2 + off, [r["diff"] for r in rr], [r.diff_lo for r in rr], [r.diff_hi for r in rr],
-               [COL[k] for k in s1], hollow=[hol] * 6, ms=3.6 if not hol else 3.2, marker="o" if not hol else "D")
+               [COL[k] for k in s1], hollow=[hol] * len(s1), ms=3.6 if not hol else 3.2,
+               marker="o" if not hol else "D")
         for y, r in zip(ys2 + off, rr):
             if r.p_primary_holm < SIG:
-                a2.text(0.345, y, "*", ha="center", va="center", fontsize=8, color="0.2")
+                a2.text(xmax - 0.025, y, "*", ha="center", va="center", fontsize=8, color="0.2")
     a2.axvline(0, color="k", lw=0.5)
-    a2.set_xlim(-0.3, 0.37)
+    a2.set_xlim(xmin, xmax)
     a2.set_yticks(ys2)
     a2.set_yticklabels([NAME[k] for k in s1])
     a2.set_xlabel("DI(System One) $-$ DI(Qwen3-0.6B, System Two)")
@@ -535,8 +552,10 @@ def fig6_rq4_flip() -> None:
                    hatch=hatch, lw=0.6)
             a2.errorbar(x, r.flip_rate, yerr=[[r.flip_rate - r.flip_rate_lo], [r.flip_rate_hi - r.flip_rate]],
                         color="k", lw=0.5, capsize=0)
+    n_s1 = len(str(one(fc, model_class="S1", format="F1", pair="V0-V1").configs).split(","))
     a2.set_xticks(range(3))
-    a2.set_xticklabels(["System One\n(mean of 6)", "Label-prob.\nbaseline", "System Two\n(Qwen3-0.6B)"], fontsize=5.8)
+    a2.set_xticklabels([f"System One\n(mean of {n_s1})", "Label-prob.\nbaseline", "System Two\n(Qwen3-0.6B)"],
+                       fontsize=5.8)
     a2.set_title("(b) By class", loc="left")
     a2.legend(handles=[Patch(facecolor="0.4", label="F1 V0 to V1"),
                        Patch(facecolor="white", edgecolor="0.4", hatch="////", label="F1 V0 to V2"),
@@ -546,12 +565,13 @@ def fig6_rq4_flip() -> None:
     a1.set_ylim(0, 0.85)
     fig.tight_layout()
     save_fig(fig, "fig6_rq4_flip")
+    s2 = one(fc, model_class="S2", format="F1", pair="V0-V1").flip_rate
     cap = ("RQ4: flip rate, the share of test items whose most likely option changes between wording variants "
            "(ties excluded), with 95\\% bootstrap intervals. (a) F1 per configuration. V1 reverses the option "
-           "order and paraphrases the labels, so it confounds order and wording; an order-only variant was "
-           "not run. V2 only relabels the options as A and B. (b) Class means for F1 and for the F2 yes/no "
-           "format. The System Two model flips on 71\\% of items under V1, more than any System One class "
-           "mean, but it is one small model.")
+           "order and paraphrases the labels, so it confounds order and wording; \\cref{fig:a_orderpara} "
+           "separates them. V2 only relabels the options as A and B. (b) Class means for F1 and for the F2 "
+           f"yes/no format. The System Two model flips on {100 * s2:.0f}\\% of items under V1, more than any "
+           "System One class mean, but it is one small model.")
     fig_wrapper("fig6_rq4_flip", cap, "fig:rq4_flip", wide=True, fid="Fig 6",
                 desc="RQ4 flip rates per config (V0-V1, V0-V2) and by class")
 
@@ -748,11 +768,15 @@ def a1_rq1_full() -> None:
         if sub != "no_single_user":
             rows.append("\\midrule")
     t = tabular("lrlrrrrrr", "Model & $n$ & JSD [95\\% CI] & DistCE & Soft Brier & KL & $|$EntCE$|$ & RankCS & ECE$^\\dagger$", rows)
-    cap = ("All human-match metrics per configuration on F1 V0 with the two robustness subsets (items with truncated "
-           "text removed; Moral Machine cells flagged as single-user removed). KL is KL(human $\\|$ model) with "
-           "$\\epsilon=10^{-6}$; $|$EntCE$|$ is the mean absolute entropy difference. $^\\dagger$Majority-label ECE "
-           "penalises a model that matches a split human distribution (Baan et al., 2022) and should be read only "
-           "next to JSD and DistCE. Subset changes alter JSD by about 0.005 or less.")
+    p = sel(a, source="pooled")
+    p = p[p.config.isin(ORDER_U)]
+    base = p[p.subset == "all"].set_index("config")["jsd"]
+    change = max(abs(r.jsd - base[r.config]) for r in p[p.subset != "all"].itertuples())
+    cap = ("All human-match metrics per configuration on F1 V0 with the two robustness subsets (items whose text "
+           "any model had to cut removed; Moral Machine cells flagged as single-user removed). KL is KL(human "
+           "$\\|$ model) with $\\epsilon=10^{-6}$; $|$EntCE$|$ is the mean absolute entropy difference. "
+           "$^\\dagger$Majority-label ECE penalises a model that matches a split human distribution (Baan et al., "
+           f"2022) and should be read only next to JSD and DistCE. Subset changes alter JSD by {change:.3f} or less.")
     table_wrapper("a01_rq1_full", cap, "tab:a_rq1_full", [t], size=r"\footnotesize", fid="A1",
                   desc="Full RQ1 metric table incl. truncated/single-user robustness subsets")
 
@@ -966,10 +990,11 @@ def a19_h4_full() -> None:
             rows.append(f"{NAME[r.config_a]} {fam} & {r.format} {r.pair} & {int(r.n_items)} & {fci(r.diff, r.diff_lo, r.diff_hi, 3)} & {pf(r.p_mcnemar)} & {ph} \\\\")
         rows.append("\\midrule")
     rows = rows[:-1]
+    s2 = one(rd("e_flip_rates_pooled"), config="s2_qwen06_off", format="F1", pair="V0-V1", subset="all").flip_rate
     cap = ("Paired tests of the flip rate. diff is flip rate of the first configuration minus the second on items where both "
            "are defined, with a 95\\% bootstrap interval; McNemar exact $p$; Holm adjustment within RQ4 for "
            "pooled rows only. Negative values mean the System One model flips less than the comparator. No System One "
-           "model flips more than Qwen3-0.6B, which flips on 71\\% of items under V1.")
+           f"model flips more than Qwen3-0.6B, which flips on {100 * s2:.0f}\\% of items under V1.")
     table_wrapper("a19_h4_full", cap, "tab:a_h4", [], size=r"\scriptsize", fid="A19",
                   desc="Full H4 paired flip tests pooled and per source",
                   longtab=("llrrrr", "Contrast & Format, pair & $n$ & diff [CI] & $p$ McNemar & $p_{\\mathrm{Holm}}$", "\n".join(rows)))
@@ -1433,10 +1458,13 @@ def a18_order_bias() -> None:
     ax.legend(handles=model_handles(ORDER), ncol=4, loc="lower center", bbox_to_anchor=(0.5, -0.42), columnspacing=1.0, handlelength=1.2)
     fig.tight_layout()
     save_fig(fig, "a18_order_bias")
-    cap = ("Order bias, the mean probability given to the first-listed option minus 0.5, F1 V0, per configuration, pooled and "
-           "per source, with 95\\% bootstrap intervals. Zero means no preference for the first position. Qwen3-0.6B (S2) "
-           "favours the second-listed option strongly ($-0.25$ pooled), while the label-probability baseline favours the first. "
-           "The first-listed option is not randomised across items, so this measures a mixture of position and item content.")
+    s2, base = one(p, config="s2_qwen06_off"), one(p, config="qwen_labelprob")
+    cap = ("Order bias, the mean probability given to the first-listed option minus 0.5, averaged over F1 V0 and V1 "
+           "(which list the options in opposite orders), per configuration, pooled and per source, with 95\\% "
+           "bootstrap intervals. Zero means no preference for the first position. Qwen3-0.6B (S2) favours the "
+           f"second-listed option strongly (${s2.order_bias:.2f}$ pooled), while the label-probability baseline "
+           f"favours the {'first' if base.order_bias > 0 else 'second'}. Because V1 also rewords the labels, this "
+           "mixes position with label wording; the order-only variant V3 separates them (\\cref{fig:a_orderpara}).")
     fig_wrapper("a18_order_bias", cap, "fig:a_orderbias", wide=True, fid="A18", desc="Order bias per config, pooled and per source")
 
 
@@ -2049,8 +2077,8 @@ def a42_posctrl() -> None:
 # ============================================================================= FLOATS.md
 def write_floats_md() -> None:
     lines = ["# Floats (generated by analysis/paper_figures.py)", "",
-             "Generated floats for phase 3. File paths are relative to `paper/latex/`. Main-text IDs follow `paper/outline.md`.",
-             "A15 (second-tagger kappa) is blocked and not built: see the TODO in `sections/appendix.tex`.", "",
+             "File paths are relative to `paper/acl/`.",
+             "A15 (second-tagger kappa) is not built: there is no second tagger.", "",
              "| ID | Label | Type | File | Description |", "|---|---|---|---|---|"]
     def key(x):
         i = x["id"]
@@ -2066,16 +2094,12 @@ def write_floats_md() -> None:
         seen.add(x["id"])
         lines.append(f"| {x['id']} | `{x['label']}` | {x['kind']} | `{x['file']}` | {x['desc']} |")
     lines.append("| Fig 1 | `fig:pipeline` | figure* | `figures/pipeline.tex` | TikZ pipeline (hand written, not generated) |")
-    lines += ["", "## Notes for phase 3", "",
-              "- Regenerate everything: `.venv/Scripts/python analysis/paper_figures.py` (about 1 minute; reads paper/tables, the score parquet, the jsonl).",
-              "- Fig 1 is `figures/pipeline.tex` (hand-written, not regenerated). Compile: `cd paper/latex && conda run -n tex tectonic main.tex`.",
-              "- Main floats: Fig 1 to 8 and Tab 1 to 4 (12). Fallbacks if the 8-page budget is exceeded: merge Tab 2 into Tab 1, move Tab 4 or Fig 8 to the appendix, shrink Fig 6 to one panel.",
-              "- A15 (second-tagger kappa) is blocked; a TODO is in `sections/appendix.tex`.",
-              "- The appendix numbers floats continuously (Table 5, Figure 9, ...) because ICML does not restart counters; refer to floats by label.",
-              "- The ICML running head shows `Title Suppressed Due to Excessive Size` because the running title in main.tex is too long for the style check; shorten `\\icmltitlerunning` in phase 3.",
+    lines += ["", "## Notes", "",
+              "- Regenerate everything: `python analysis/paper_figures.py` (about 1 minute; reads paper/tables, the score parquet, the jsonl).",
+              "- Fig 1 is `figures/pipeline.tex` (hand-written, not regenerated). Compile: `cd paper/acl && tectonic main.tex`.",
               "- Dev split has 203 items (90+16+6+51+40), not 201 as the prereg draft and outline state; floats use the data (203).",
               "- The b_profile_distance (all subset) uses nine dimensions including Social Status; Fig 8b says so in its caption."]
-    (ROOT / "paper" / "latex" / "FLOATS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (FIG.parent / "FLOATS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 ALL = {
