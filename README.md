@@ -84,7 +84,7 @@ Reordering or rewording the options flips **3% to 62%** of decisions across type
 <tr>
 <td colspan="2" valign="top">
 
-### 5. The leader is not reciting the test set
+### 5. The leader does not depend on the exact test text
 Rule-based edits to names, spelling and number format leave Mammoth-27B's divergence unchanged (ΔJSD **−0.001** [−0.003, 0.001]) and flip **3%** of its decisions, fewer than for any open typed model (4% to 20%).
 
 </td>
@@ -294,7 +294,7 @@ xychart-beta
 | JevStyle-0.8B | 0.141 [0.134, 0.149] | 0.074 | 13.3 | | **0.030** | 0.43 |
 | Qwen-LabelProb | 0.227 [0.216, 0.237] | 0.071 | 21.4 | | 0.210 | 0.56 |
 | Qwen3-0.6B (S2) | 0.274 [0.263, 0.285] | 0.075 | 25.8 | | 0.754 | −0.14 |
-| *Uniform 50/50* | *0.074* [0.069, 0.078] | | *6.9* | | | |
+| *Uniform 50/50* | *0.074* [0.069, 0.078] | | *7.0* | | | |
 | *Positive control* | *0.052* [0.047, 0.056] | | *4.9* | | | |
 
 <sub>Entropy ρ: only Mammoth-27B and GLiClass-Edge pass Holm correction; the other configurations lie between −0.06 and 0.09 and are left blank. JevStyle-0.8B's low flip rate comes with a strong fixed lean: its Deontology Index on rule-exception items is 0.20, against 0.56 for humans.</sub>
@@ -362,11 +362,19 @@ git clone https://github.com/kmamine/typedmoral.git
 cd typedmoral
 uv sync
 
+# The frozen item file is not in git: rebuild it from the public sources (about 15 GB,
+# mostly the Moral Machine responses), then check data/processed/SHA256SUMS
+uv run python scripts/download_raw.py
+uv run python -m typedmoral.ingest.moral_machine --build-cells
+uv run python -m typedmoral.build
+uv run python -m typedmoral.render
+
 # Download the response cache (1.7 GB) and score files from Hugging Face
 uv run hf download Amine-CV/TypedMoral --repo-type dataset \
     --include "model_outputs/*" --local-dir release/hf
-mkdir -p outputs/cache
+mkdir -p outputs/cache outputs/positive_control
 cp release/hf/model_outputs/responses.sqlite outputs/cache/responses.sqlite
+cp release/hf/model_outputs/positive_control_preds.jsonl outputs/positive_control/preds.jsonl
 
 # Analysis levels A to G, then the paper floats
 PYTHONPATH=src:. uv run python analysis/make_all.py --final
@@ -407,7 +415,7 @@ The expected failure is a known gap: the Moral Machine effect for social status 
 
 ### Hardware
 
-All local runs used one 4 GB laptop GPU. The local typed models run in fp16 or bf16 with peak memory from 1.1 to 2.5 GB, and the 4B baseline runs in 4-bit at 3.3 GB. Total compute for the paper was 54.9 GPU and API hours, of which the 10-draw generative model took about 25.
+All local runs used one 4 GB laptop GPU. The local typed models run in fp16 or bf16 with peak memory from 1.1 to 2.5 GB, and the 4B baseline runs in 4-bit at 3.3 GB. Total compute for the paper was 54.9 GPU and API hours, of which the 10-draw generative model took about 35.
 
 ---
 

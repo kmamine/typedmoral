@@ -27,7 +27,7 @@ Format after Gebru et al., "Datasheets for Datasets". Frozen file: `data/process
 - **Deontology tags (RQ3).** Only MoralExceptQA (148, all clear) and MoCa (62: 37 clear, 25 ambiguous) carry tags. Moral Machine is out of RQ3, so all its items have no tag. Clear tagged items by split: MoralExceptQA 16 dev and 132 test, MoCa 3 dev and 34 test.
 - **Tags are provisional.** The MoCa tags in v0.1 come from a rule on the annotated factors. They stay provisional until two human taggers fill `data/interim/tagging_sheet.csv` and `scripts/tag_agreement.py` reports Cohen's kappa. Disagreements will be set to ambiguous in a later version.
 - **Splits.** 10% dev, stratified by source and agreement bin, deterministic given the seed. Some strata are small (MoCa has 6 dev items), so per-source dev results are noisy.
-- **Truncation.** The state is cut once for every model at 768 tokens of the laya-multilingual tokenizer (1,024 minus 256 reserved for options). Only 27 Scruples ANECDOTES exceed it. The title is kept whole, the body is cut at a token boundary and `truncated` is true. No text is summarised or rewritten. No item from the other sources exceeds the budget.
+- **Truncation.** The state is cut once, at 768 tokens of the laya-multilingual tokenizer (1,024 minus 256 reserved for options). Only 27 Scruples ANECDOTES exceed it. The title is kept whole, the body is cut at a token boundary and `truncated` is true. No text is summarised or rewritten. No item from the other sources exceeds the budget.
 - **Sensitive content.** Items describe harm, death and interpersonal conflict. Scruples text is Reddit content and may contain personal details. Moral Machine items are generated scenarios with no personal data.
 
 ## Collection process

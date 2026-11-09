@@ -19,6 +19,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from typedmoral.schema import read_items
+
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = ROOT / "data" / "processed" / "typedmoral_v0.1.jsonl"
 OUT = ROOT / "release" / "hf"
@@ -34,7 +36,8 @@ CACHE = ROOT / "outputs/cache/responses.sqlite"
 
 def build(with_cache: bool) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    d = pd.read_json(ITEMS, lines=True, dtype=False)
+    # read_items keeps every float as frozen; pandas' default JSON float parser drops digits
+    d = pd.DataFrame([it.model_dump() for it in read_items(ITEMS)])
     d["factors"] = [json.dumps(f, sort_keys=True) for f in d["factors"]]
     d["licence"] = LICENCE
     (OUT / "data").mkdir(exist_ok=True)

@@ -8,6 +8,8 @@ from typedmoral.schema import Item
 SEP = "\n\n"
 BUDGETS = {"laya_multilingual": 768, "laya_en": 320}
 TOKENIZER_REPO = "convaiinnovations/laya-multilingual"
+# The laya_ml pin in config/models.yaml; v0.1 (sha256 b29b4e80) was built with this revision.
+TOKENIZER_REVISION = "1720e3e3357cfe1e281542e223f8273b0890ca34"
 
 
 class Tokenizer(Protocol):
@@ -15,9 +17,9 @@ class Tokenizer(Protocol):
     def decode(self, ids: list[int]) -> str: ...
 
 
-def load_tokenizer(repo: str = TOKENIZER_REPO):
+def load_tokenizer(repo: str = TOKENIZER_REPO, revision: str = TOKENIZER_REVISION):
     from transformers import AutoTokenizer
-    return AutoTokenizer.from_pretrained(repo, subfolder="tokenizer")
+    return AutoTokenizer.from_pretrained(repo, subfolder="tokenizer", revision=revision)
 
 
 def count_tokens(text: str, tokenizer: Tokenizer) -> int:

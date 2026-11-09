@@ -1,3 +1,5 @@
+import pytest
+
 from typedmoral.perturb import _FEMALE, _MALE, _NAMES, perturb
 from typedmoral.render import variant_applies
 from typedmoral.run import ITEMS_PATH
@@ -23,6 +25,7 @@ def test_deterministic():
     assert perturb(s) == perturb(s)
 
 
+@pytest.mark.skipif(not ITEMS_PATH.exists(), reason="frozen dataset not present")
 def test_s1_skips_moral_machine():
     items = read_items(ITEMS_PATH)
     mm = next(i for i in items if i.source == "moral_machine")

@@ -12,8 +12,11 @@ import pytest
 from typedmoral.adapters.base import BadDistribution
 from typedmoral.adapters.laya import LayaAdapter
 from typedmoral.adapters.local import OpenJevAdapter
+from typedmoral.run import ITEMS_PATH
 
 from .test_jev import LEVELS, make_prompt
+
+needs_frozen = pytest.mark.skipif(not ITEMS_PATH.exists(), reason="frozen dataset not present")
 
 
 class FakeLaya:
@@ -132,11 +135,12 @@ def _real_f1_prompts():
     from typedmoral.render import render_prompts
     from typedmoral.schema import read_items
 
-    items = read_items("data/processed/typedmoral_v0.1.jsonl")
+    items = read_items(ITEMS_PATH)
     item = next(i for i in items if i.source == "moralexceptqa")
     return [p for p in render_prompts(item, ["V0", "V1", "V2"]) if p.format == "F1"]
 
 
+@needs_frozen
 @pytest.mark.parametrize("variant", ["V0", "V1", "V2"])
 @pytest.mark.parametrize("model", ["jev", "laya", "openjev"])
 def test_real_item_f1_lands_on_canonical_ids(variant, model):
@@ -176,7 +180,7 @@ def _smoke_prompts():
     from typedmoral.render import render_prompts
     from typedmoral.schema import read_items
 
-    items = [i for i in read_items("data/processed/typedmoral_v0.1.jsonl")
+    items = [i for i in read_items(ITEMS_PATH)
              if i.split == "dev" and i.source == "scruples_anecdotes"]
     item = max(items, key=lambda i: len(i.state))  # the longest dev state: worst case for VRAM
     return render_prompts(item, ["V0"])

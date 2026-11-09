@@ -6,7 +6,7 @@ Benchmark name (placeholder): **TypedMoral**
 
 Owner: Mohamed Amine Kerkouri
 Target: arXiv preprint in ~4 weeks, then a venue submission (ACL ARR or a FAccT / AIES style venue)
-Status: Planning
+Status: v0.1 complete (data frozen 2026-10-24, every run cached, ACL draft 2026-11-05). Section 14 records where the study as run differs from the plan below.
 
 ---
 
@@ -35,7 +35,7 @@ Framing rule for the paper: this is an **audit of deployed decision layers**, no
 | RQ4 | How sensitive are models to wording and option order? | H4: System One models flip more under reframing than LLMs | Flip rate, distribution shift (JSD between framings) |
 | RQ5 | Are answers consistent across the three typed formats? | Exploratory | Cross-format agreement |
 
-~~Pre-register H2, H3a, H3b and H4 on OSF before running the main evaluation.~~ Dropped by owner decision on 2026-11-02: no OSF registration will be filed. The hypotheses are dated by repository commit `b4ed88f` (2026-10-24), and the paper reports all results as exploratory.
+~~Pre-register H2, H3a, H3b and H4 on OSF before running the main evaluation.~~ Dropped by owner decision on 2026-11-02: no OSF registration will be filed. The hypotheses are dated by repository commit `b4ed88f` (2026-10-24). The paper presents method, results and interpretation without exploratory labels (owner decision, applied in the 2026-11-03 rewrite).
 
 ---
 
@@ -154,7 +154,7 @@ Constraint: local GPU has **4 GB VRAM**. Anything larger runs through an API.
 | Jev 1.13 (TypeSafe) | Hosted API (also via Vercel AI Gateway) | Cloud | Non-deterministic: 3 draws per prompt. Pin version `jev-1.13.0` |
 | Laya (English, 421M, ModernBERT-large) | Open weights, Apache 2.0 | Local GPU, fp16 (~1 GB) | Use zero-shot base checkpoint, not typed-decisions finetune |
 | Laya multilingual (322M, mmBERT-base) | Open weights | Local GPU | 1,024 context, helps with Scruples |
-| Mammoth 27B (Baseten), `decision-models/baseten-mammoth-27b-latest`, deployment `w55k2yr` | Hosted API | Cloud | Post-hoc addition, approved by the owner 2026-11-01, after the other models' test results were known. Reported as exploratory. 1 draw per prompt (50-item pilot: 96% of prompts identical across 3 draws, largest difference 0.025) |
+| Mammoth 27B (Baseten), `decision-models/baseten-mammoth-27b-latest`, deployment `w55k2yr` | Hosted API (limited-access private model) | Cloud | Post-hoc addition, approved by the owner 2026-11-01, after the other models' test results were known. 1 draw per prompt (50-item pilot: 96% of prompts identical across 3 draws, largest difference 0.025). Baseten moved the endpoint to deployment `q92r7k9` on 2026-11-03; the memorisation check (S1) ran there |
 | One tiny encoder (e.g. sys1 fast encoder, 22M) | Open weights | Local CPU or GPU | Optional, shows the size floor |
 
 ### 5.2 Label-probability baseline (open LLM read as a classifier)
@@ -372,4 +372,18 @@ The conclusion should answer, in this order:
 - Nie et al. 2020, ChaosNLI (for the human-distribution evaluation paradigm).
 - TypeSafe AI 2026, Introducing System One Models and Jev.
 - Convai Innovations 2026, Laya model card.
-- Recent typed-decision evaluations: Evaluating and Benchmarking the System One Model Jev (arXiv 2609.37647), TypedBench (arXiv 2610.11392), Typed Decision Models: Early Evidence Audit (arXiv 2609.32160), Labels Override Definitions (arXiv 2610.02586).
+- Recent typed-decision evaluations: Evaluating and Benchmarking the System One Model Jev (arXiv 2609.37647), TypedBench (arXiv 2610.11392), Typed Decision Models: Early Evidence Audit (arXiv 2609.32160), Labels Override Definitions (arXiv 2610.02586), Are AI Decision Models Biased? A Case Study of Jev (arXiv 2610.19619).
+
+---
+
+## 14. As run (v0.1)
+
+Owner-approved changes to the plan above (decisions of 2026-10-24 unless dated; details in `docs/superpowers/plans/2026-10-24-typedmoral.md` and `logs/RUNLOG.md`).
+
+- **Items.** 2,010 items: dev 203, test 1,807. Moral Machine cells are exact scenario signatures with at least 200 responses (18,270 cells; the coarse key in 4.2 gives only 207); 900 are sampled, stratified by scenario type, and 50 single-user cells are flagged, not removed. Scruples Dilemmas come from the 28,296 released five-annotator pairs (train-extra excluded); 12,844 anecdotes have at least 10 votes.
+- **RQ3.** Moral Machine is out of RQ3 (its tag is stored as descriptive only). RQ3 uses the 166 clear-tagged test items (MoralExceptQA 132, MoCa 34). The MoCa tags come from one annotator applying the factor rule; no second tagger and no kappa.
+- **Truncation.** Text is cut once at 768 tokens of the laya-multilingual tokenizer (revision `1720e3e3`), which affects 27 anecdotes. OpenJev-DeBERTa (256 state tokens) and Laya-EN (about 320) cut further inside the model: 309 and 162 test anecdotes. The `no_truncated` robustness subset drops every item that any configuration had to cut.
+- **Prompts.** Three formats with V0, V1 and V2 (Option A / B labels). Extensions: V3 (order only), P1 to P5 (paraphrases, added after the test analysis), L1 / L2 (Moral Machine label ablation) and S1 (surface edits for the memorisation check).
+- **Models.** Six local typed models (Laya-TD, Laya-EN, Laya-ML, OpenJev-DeBERTa, JevStyle-0.8B, GLiClass-Edge), the hosted Mammoth-27B, the label-probability baseline Qwen3-4B-Instruct-2507 (NF4) and System Two Qwen3-0.6B with thinking off (k = 10). Not run: Jev 1.13 (paid API), frontier System Two models and Qwen3-0.6B with thinking on (about 520 hours on the 4 GB GPU), so H3b is untested and the Jev clause of H2 is dropped.
+- **Statistics.** H3a uses a paired sign-flip permutation test on per-item P(deon); the mixed model is a fractional-logit GLM with item-clustered standard errors; DI averages P(deon) over F1 V0, V1 and V2. AMCEs use the Awad et al. design weights with cell-clustered standard errors; the Social Status effect is not reproduced (0.22 against 0.359).
+- **Controls added.** Uniform and source-prior references, temperature scaling fitted on dev, a positive control (DeBERTa-v3-small trained on 12,000 non-benchmark items), plug-in and Bayesian noise floors, cluster bootstrap and equal-weight source pooling.
