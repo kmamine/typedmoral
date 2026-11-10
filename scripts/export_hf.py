@@ -32,6 +32,16 @@ OUTPUTS = {
     "model_outputs/positive_control_preds.jsonl": ROOT / "outputs/positive_control/preds.jsonl",
 }
 CACHE = ROOT / "outputs/cache/responses.sqlite"
+SIDE_FILES = (".sqlite-shm", ".sqlite-wal")   # SQLite opens these next to a database it reads
+
+
+def release_files() -> list[str]:
+    """Paths under OUT that make up the release: the card, SHA256SUMS, the split parquet files and
+    model_outputs/. Hidden paths (the `hf download` cache, .gitattributes, which the Hub manages)
+    and SQLite side files are left out of the checksums and the upload."""
+    return [p.relative_to(OUT).as_posix() for p in sorted(OUT.rglob("*"))
+            if p.is_file() and not p.relative_to(OUT).parts[0].startswith(".")
+            and not p.name.endswith(SIDE_FILES)]
 
 
 def build(with_cache: bool) -> None:
@@ -51,29 +61,37 @@ def build(with_cache: bool) -> None:
             c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         shutil.copyfile(CACHE, OUT / "model_outputs" / "responses.sqlite")
     shutil.copyfile(ROOT / "release" / "DATASET_CARD.md", OUT / "README.md")
-    sums = {p.relative_to(OUT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(OUT.rglob("*")) if p.is_file() and p.name != "SHA256SUMS"}
+    sums = {rel: _sha256(OUT / rel) for rel in release_files() if rel != "SHA256SUMS"}
     (OUT / "SHA256SUMS").write_text("".join(f"{h}  {p}\n" for p, h in sums.items()), encoding="utf-8")
     print(f"[export] {len(d)} items, {len(sums)} files in {OUT}")
 
 
-def upload(repo_id: str) -> None:
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:   # the cache is gigabytes: hash it in chunks
+        for chunk in iter(lambda: f.read(1 << 24), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def upload(repo_id: str, message: str = "TypedMoral v0.1") -> None:
     from huggingface_hub import HfApi
     api = HfApi()
     api.create_repo(repo_id, repo_type="dataset", private=True, exist_ok=True)
     api.upload_folder(repo_id=repo_id, repo_type="dataset", folder_path=OUT,
-                      commit_message="TypedMoral v0.1")
+                      allow_patterns=release_files(), commit_message=message)
     print(f"[export] uploaded to https://huggingface.co/datasets/{repo_id} (private)")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--no-cache", action="store_true", help="leave out the 1.7 GB response cache")
+    ap.add_argument("--no-cache", action="store_true", help="leave out the response cache (about 2.6 GB)")
     ap.add_argument("--upload", metavar="REPO_ID", help="create the private dataset repo and upload")
+    ap.add_argument("--message", default="TypedMoral v0.1", help="commit message of the upload")
     a = ap.parse_args()
     build(with_cache=not a.no_cache)
     if a.upload:
-        upload(a.upload)
+        upload(a.upload, a.message)
 
 
 if __name__ == "__main__":

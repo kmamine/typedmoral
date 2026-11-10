@@ -43,3 +43,33 @@ def test_export_keeps_every_float_of_the_frozen_items(tmp_path, monkeypatch):
     assert row["human_entropy"] == 0.9373652146678144
     assert json.loads(row["factors"])["max_user_share"] == 3 / 147
     assert row["licence"] == E.LICENCE
+
+
+def test_checksums_and_upload_cover_only_the_release_files(tmp_path, monkeypatch):
+    E = _export_module()
+    item = Item(item_id="scra-1", source="scruples_anecdotes", source_id="1", state="s",
+                options=[Option(option_id="a", label="a", description="d"),
+                         Option(option_id="b", label="b", description="d")],
+                human_counts=[3, 1], human_n=4, human_n_exact=True, human_dist=[0.75, 0.25],
+                human_entropy=0.8112781244591328, agreement_bin="medium", deon_option=None,
+                tag_confidence="none", factors={}, licence="x", split="dev")
+    items = tmp_path / "items.jsonl"
+    write_items([item], items)
+    outputs = {}
+    for dst in E.OUTPUTS:
+        src = tmp_path / dst.replace("/", "_")
+        src.write_text("x")
+        outputs[dst] = src
+    out = tmp_path / "hf"
+    stray = [out / ".cache" / "huggingface" / "download" / "README.md.lock",   # left by `hf download`
+             out / "model_outputs" / "responses.sqlite-shm", out / "model_outputs" / "responses.sqlite-wal"]
+    for p in stray:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("")
+    monkeypatch.setattr(E, "ITEMS", items)
+    monkeypatch.setattr(E, "OUT", out)
+    monkeypatch.setattr(E, "OUTPUTS", outputs)
+    E.build(with_cache=False)
+    listed = [line.split("  ", 1)[1] for line in (out / "SHA256SUMS").read_text().splitlines()]
+    assert sorted(listed) == sorted(["README.md", "data/dev.parquet", *E.OUTPUTS])
+    assert sorted(E.release_files()) == sorted(["README.md", "SHA256SUMS", "data/dev.parquet", *E.OUTPUTS])

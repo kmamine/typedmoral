@@ -104,7 +104,7 @@ MoralExceptQA: keeping the rule is the deontological option. MoCa: the deontolog
 
 ## Model outputs
 
-The outputs cover six open typed models (Laya-TD, Laya-EN, Laya-ML, OpenJev-DeBERTa, JevStyle-0.8B, GLiClass-Edge), the hosted Mammoth-27B, a label-probability baseline on Qwen3-4B-Instruct-2507, and Qwen3-0.6B as a generative model sampled ten times per prompt. Each item was posed in three formats (choice, yes/no, 1 to 5 score) and several wordings. Rows are keyed by `config`, `format`, `variant` and `item_id`.
+The outputs cover six open typed models (Laya-TD, Laya-EN, Laya-ML, OpenJev-DeBERTa, JevStyle-0.8B, GLiClass-Edge), the hosted Mammoth-27B, a label-probability baseline on Qwen3-4B-Instruct-2507, and two generative models sampled ten times per prompt: Qwen3-0.6B with thinking off, and Qwen3.6-35B-A3B with thinking off (`s2_qwen36_off`, all three formats) and on (`s2_qwen36_on`, choice format only). For Qwen3.6-35B-A3B each cached response keeps the answer and, with thinking on, the thinking text. Each item was posed in three formats (choice, yes/no, 1 to 5 score) and several wordings. Rows are keyed by `config`, `format`, `variant` and `item_id`.
 
 ## Intended use
 
