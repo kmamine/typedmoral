@@ -5,9 +5,10 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 
 | ID | Label | Type | File | Description |
 |---|---|---|---|---|
+| Fig 1 | `fig:teaser` | figure | `figures/fig1_mm_shift.tex` | Opening figure: Moral Machine shift when pets and people swap sides, per model and for people |
 | Fig 2 | `fig:prompts` | figure* | `figures/fig2_prompts.tex` | Real rendered V0 prompts (F1, F2, F3) for one MoralExceptQA item, with V1/V2 differences |
 | Fig 3 | `fig:rq1_breakdown` | figure* | `figures/fig3_rq1_breakdown.tex` | RQ1 JSD by source and by agreement bin, uniform and noise floor as reference lines |
-| Fig 4 | `fig:rq2_entropy` | figure | `figures/fig4_rq2_entropy.tex` | RQ2 forest plot of entropy correlations with CIs and Holm significance |
+| Fig 4 | `fig:rq2_entropy` | figure | `figures/fig4_rq2_entropy.tex` | RQ2 forest plot of entropy correlations with CIs and corrected significance |
 | Fig 5 | `fig:rq3_di` | figure* | `figures/fig5_rq3_di.tex` | RQ3 DI forest plot (human band, uniform line) and paired S1 minus S2 contrasts |
 | Fig 6 | `fig:rq4_flip` | figure* | `figures/fig6_rq4_flip.tex` | RQ4 flip rates per config (V0-V1, V0-V2) and by class |
 | Fig 7 | `fig:rq5_format` | figure | `figures/fig7_rq5_format.tex` | RQ5 format agreement heatmap per config plus System One mean |
@@ -53,7 +54,7 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | A34 | `fig:a_itemfeat` | figure | `figures/a34_item_features.tex` | Item-feature correlations with model-human JSD per source |
 | A35 | `tab:a_clustered` | table* | `tables/a35_clustered.tex` | Item vs cluster bootstrap CIs and equal-weight-source pooled estimates |
 | A36 | `tab:a_noisefloor` | table* | `tables/a36_noise_floor.tex` | Per-source noise floors (plug-in and Bayesian) and JSD-to-floor ratios |
-| A37 | `tab:a_holmsource` | table | `tables/a37_holm_source.tex` | Holm correction within each source for H2, H3a and H4 (counts) |
+| A37 | `tab:a_holmsource` | table | `tables/a37_holm_source.tex` | Multiple-comparison correction within each source for H2, H3a and H4 (counts) |
 | A38 | `tab:a_temperature` | table* | `tables/a38_temperature.tex` | Temperature scaling table: T, test JSD before and after |
 | A39 | `fig:a_orderpara` | figure* | `figures/a39_order_paraphrase.tex` | Order-only, wording-only and combined flip rates (F1, F2) |
 | A40 | `tab:a_paraphrase` | table* | `tables/a40_paraphrase.tex` | JSD under five paraphrases and order-only / wording-only flip rates |

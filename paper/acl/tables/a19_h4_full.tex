@@ -1,12 +1,12 @@
 {\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{llrrrr}
-\caption{Paired tests of the flip rate. diff is flip rate of the first configuration minus the second on items where both are defined, with a 95\% bootstrap interval; McNemar exact $p$; Holm adjustment within RQ4 for pooled rows only. Negative values mean the System One model flips less than the comparator. F1 V0 to V1 flip rates of the comparators: Qwen3-0.6B 75\%, Qwen3.6-35B 46\%, Qwen3.6-35B-Think 5\%. Of the System One models, against Qwen3-0.6B, none flips significantly more; against Qwen3.6-35B, one flips significantly more; against Qwen3.6-35B-Think, five flip significantly more.}\label{tab:a_h4}\\
+\caption{Paired tests of the flip rate. diff is flip rate of the first configuration minus the second on items where both are defined, with a 95\% bootstrap interval; McNemar exact $p$, corrected for multiple comparisons within RQ4 for pooled rows only. Negative values mean the System One model flips less than the comparator. F1 V0 to V1 flip rates of the comparators: Qwen3-0.6B 75\%, Qwen3.6-35B 46\%, Qwen3.6-35B-Think 5\%. Of the System One models, against Qwen3-0.6B, none flips significantly more; against Qwen3.6-35B, one flips significantly more; against Qwen3.6-35B-Think, five flip significantly more.}\label{tab:a_h4}\\
 \toprule
-Contrast & Format, pair & $n$ & diff [CI] & $p$ McNemar & $p_{\mathrm{Holm}}$\\
+Contrast & Format, pair & $n$ & diff [CI] & $p$ McNemar & $p$ (corr.)\\
 \midrule
 \endfirsthead
 \toprule
-Contrast & Format, pair & $n$ & diff [CI] & $p$ McNemar & $p_{\mathrm{Holm}}$\\
+Contrast & Format, pair & $n$ & diff [CI] & $p$ McNemar & $p$ (corr.)\\
 \midrule
 \endhead
 \bottomrule

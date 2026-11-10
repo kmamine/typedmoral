@@ -59,8 +59,8 @@ def test_fig6_counts_system_one_configs_and_reads_the_s2_rate_from_the_data(dirs
     assert ticks["fig6_rq4_flip"][0] == "System One\n(mean of 5)"
     assert ticks["fig6_rq4_flip"][2] == f"System Two\n(mean of {len(PF.S2_KEYS)})"
     cap = (paper /"figures" / "fig6_rq4_flip.tex").read_text(encoding="utf-8")
-    assert "Qwen3-0.6B on 75\\%" in cap and "Qwen3.6-35B on 20\\%" in cap
-    assert "Qwen3.6-35B-Think ran F1 only" in cap
+    assert "Qwen3-0.6B on 75.4\\%" in cap and "Qwen3.6-35B on 20.0\\%" in cap
+    assert "Qwen3.6-35B-Think ran the choice format (F1) only" in cap
     assert "not run" not in cap
 
 
@@ -103,7 +103,7 @@ def test_fig4_shows_every_interval_and_names_the_significant_configurations(dirs
     PF.fig4_rq2_entropy()
     assert xlim["fig4_rq2_entropy"][1] >= 0.44   # Mammoth-27B's interval ends at 0.44
     cap = (paper /"figures" / "fig4_rq2_entropy.tex").read_text(encoding="utf-8")
-    assert f"{PF.WORDS[len(PF.ORDER)]}-configuration family" in cap
+    assert f"after correction for the {PF.WORDS[len(PF.ORDER)]} comparisons" in cap
     assert "Mammoth-27B ($\\rho=0.40$)" in cap
     assert "GLiClass-Edge ($\\rho=0.09$, negligible in size)" in cap
 
@@ -190,8 +190,8 @@ def test_tab4_compares_every_system_one_model_with_every_system_two_config(dirs)
     tex = (paper / "tables" / "tab4_rq3.tex").read_text(encoding="utf-8")
     gl = next(l for l in tex.splitlines() if l.startswith("GLiClass-Edge"))
     assert gl.count("$-$0.12") == 0 and gl.count("-0.12 [") == len(PF.S2_KEYS)   # every comparator, GLiClass included
-    assert f"over the {len(s1) * len(PF.S2_KEYS)} comparisons" in tex
-    assert "Qwen3.6-35B-Think minus Qwen3.6-35B: $+0.076$ [0.025, 0.127]" in tex
+    assert f"corrected for the {len(s1) * len(PF.S2_KEYS)} comparisons" in tex
+    assert "Qwen3.6-35B-Think minus Qwen3.6-35B: $+0.076$ [0.025, 0.127], corrected $p=0.004$" in tex
 
 
 def test_small_multiples_draw_one_panel_per_configuration(dirs, monkeypatch):

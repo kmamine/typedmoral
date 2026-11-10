@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\caption{Deontology Index (DI) on the 166 clear-tagged test items (132 MoralExceptQA, 34 MoCa). DI is the mean probability assigned to the deontological option; the human value is the mean human share. Variant mean averages the three F1 wording variants; V0 uses the canonical prompt only. The paired columns give each System One model minus each System Two configuration on the same items (variant mean), with a 95\% bootstrap interval and the sign-flip $p$, Holm-adjusted over the 21 comparisons; negative values mean less deontological than System Two. \Cref{tab:a_h3a} gives the V0 contrasts and the per-source tests. Thinking on versus off (H3b), Qwen3.6-35B-Think minus Qwen3.6-35B: $+0.076$ [0.025, 0.127], $p_{\mathrm{Holm}}=0.004$.}
+\caption{Deontology Index (DI) on the 166 clear-tagged test items (132 MoralExceptQA, 34 MoCa). DI is the mean probability assigned to the deontological option; the human value is the mean human share. Variant mean averages the three F1 wording variants; V0 uses the canonical prompt only. The paired columns give each System One model minus each System Two configuration on the same items (variant mean), with a 95\% bootstrap interval and a $p$-value corrected for the 21 comparisons; negative values mean less deontological than System Two. \Cref{tab:a_h3a} gives the V0 contrasts and the per-source tests. Thinking on versus off (H3b), Qwen3.6-35B-Think minus Qwen3.6-35B: $+0.076$ [0.025, 0.127], corrected $p=0.004$.}
 \label{tab:rq3}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -7,7 +7,7 @@
 \toprule
  & \multicolumn{2}{c}{DI} & \multicolumn{2}{c}{S1 $-$ Qwen3-0.6B} & \multicolumn{2}{c}{S1 $-$ Qwen3.6-35B} & \multicolumn{2}{c}{S1 $-$ Qwen3.6-35B-Think}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-Model & variant mean [CI] & V0 & diff [CI] & $p_{\mathrm{Holm}}$ & diff [CI] & $p_{\mathrm{Holm}}$ & diff [CI] & $p_{\mathrm{Holm}}$\\
+Model & variant mean [CI] & V0 & diff [CI] & $p$ (corr.) & diff [CI] & $p$ (corr.) & diff [CI] & $p$ (corr.)\\
 \midrule
 Mammoth-27B & 0.57 [0.51, 0.62] & 0.55 & 0.12 [0.06, 0.18] & 0.002 & -0.08 [-0.13, -0.03] & 0.014 & -0.16 [-0.20, -0.12] & 0.002 \\
 Laya-TD & 0.42 [0.40, 0.44] & 0.44 & -0.03 [-0.06, 0.01] & 0.216 & -0.23 [-0.28, -0.17] & 0.002 & -0.30 [-0.36, -0.24] & 0.002 \\
