@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Fractional-logit model of the per-item probability of the deontological option (variant mean), 1494 observations from 166 items and 9 configurations, with the model class and source as predictors. The reference level is System One on MoCa. The reasoning term is constant and is omitted. The System Two coefficient is positive: after adjustment for source, Qwen3-0.6B is more deontological than the average System One model on this estimand, while the baseline coefficient is large.}
+\caption{Fractional-logit model of the per-item probability of the deontological option (variant mean), 1826 observations from 166 items and 11 configurations, with model class, thinking and source as predictors and standard errors clustered by item. The reference level is System One on MoCa. The thinking term rests on one configuration (Qwen3.6-35B-Think), so it is that model's thinking effect, not a general one. The System Two coefficient is positive: after adjustment for source, the System Two configurations without thinking are more deontological than the average System One model on this estimand.}
 \label{tab:a_glm}
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}
@@ -7,10 +7,11 @@
 \toprule
 Term & Coef. (logit) & SE & $z$ & $p$ & 95\% CI\\
 \midrule
-Intercept (System One, MoCa) & -0.385 & 0.075 & -5.15 & $<$0.001 & [-0.531, -0.238] \\
-System Two (vs System One) & 0.143 & 0.066 & 2.17 & 0.030 & [0.014, 0.272] \\
+Intercept (System One, MoCa) & -0.301 & 0.082 & -3.66 & $<$0.001 & [-0.462, -0.140] \\
+System Two (vs System One) & 0.545 & 0.048 & 11.25 & $<$0.001 & [0.450, 0.640] \\
 Label-prob. baseline (vs System One) & 1.592 & 0.133 & 11.96 & $<$0.001 & [1.331, 1.853] \\
-MoralExceptQA (vs MoCa) & 0.027 & 0.082 & 0.34 & 0.738 & [-0.133, 0.188] \\
+MoralExceptQA (vs MoCa) & -0.078 & 0.095 & -0.82 & 0.412 & [-0.264, 0.108] \\
+Thinking on (vs off) & 0.768 & 0.134 & 5.73 & $<$0.001 & [0.505, 1.031] \\
 \bottomrule
 \end{tabular}}
 \end{table}

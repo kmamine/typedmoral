@@ -15,15 +15,15 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | Tab 1 | `tab:dataset` | table | `tables/tab1_dataset.tex` | Dataset statistics per source (items, dev/test, votes, entropy, tags, truncation) |
 | Tab 2 | `tab:models` | table* | `tables/tab2_models.tex` | Model roster with class, checkpoint, precision, draws and run status |
 | Tab 3 | `tab:rq1` | table* | `tables/tab3_rq1.tex` | RQ1 headline metrics per configuration with uniform reference and noise floor |
-| Tab 4 | `tab:rq3` | table* | `tables/tab4_rq3.tex` | RQ3 DI per config and paired S1 minus S2 contrasts for two estimands |
+| Tab 4 | `tab:rq3` | table* | `tables/tab4_rq3.tex` | RQ3 DI per config and paired S1 minus S2 contrasts (variant mean), H3b in caption |
 | A1 | `tab:a_rq1_full` | table | `tables/a01_rq1_full.tex` | Full RQ1 metric table incl. truncated/single-user robustness subsets |
 | A2 | `tab:a_rq1_source` | longtable | `tables/a02_rq1_source.tex` | Per-source RQ1 metrics for all configs |
 | A3 | `tab:a_agreement` | table | `tables/a03_agreement.tex` | RQ1 by agreement bin pooled and per source |
 | A4 | `fig:a_excess` | figure* | `figures/a04_excess_source.tex` | Excess JSD over noise floor per source, five panels |
-| A5 | `fig:a_reliability` | figure* | `figures/a05_reliability.tex` | Majority-label reliability diagrams, 8 panels |
-| A6 | `fig:a_probscatter` | figure* | `figures/a06_prob_scatter.tex` | P(first option) vs human share scatter, 8 panels |
+| A5 | `fig:a_reliability` | figure* | `figures/a05_reliability.tex` | Majority-label reliability diagrams, one panel per configuration |
+| A6 | `fig:a_probscatter` | figure* | `figures/a06_prob_scatter.tex` | P(first option) vs human share scatter, one panel per configuration |
 | A7 | `fig:a_confhist` | figure* | `figures/a07_confidence_hist.tex` | Model max-prob vs human max-share histograms |
-| A8 | `fig:a_entscatter` | figure* | `figures/a08_entropy_scatter.tex` | Per-item entropy scatter with rho, 8 panels |
+| A8 | `fig:a_entscatter` | figure* | `figures/a08_entropy_scatter.tex` | Per-item entropy scatter with rho, one panel per configuration |
 | A9 | `tab:a_entropy_source` | table | `tables/a09_entropy_source.tex` | Per-source entropy correlations with CIs |
 | A10 | `tab:a_di_source` | table | `tables/a10_di_source.tex` | DI per source with human DI and relative DI |
 | A11 | `tab:a_h3a` | longtable | `tables/a11_h3a_full.tex` | Full H3a/exploratory paired test table, pooled and per source |
@@ -35,7 +35,7 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | A18 | `fig:a_orderbias` | figure* | `figures/a18_order_bias.tex` | Order bias per config, pooled and per source |
 | A19 | `tab:a_h4` | longtable | `tables/a19_h4_full.tex` | Full H4 paired flip tests pooled and per source |
 | A20 | `tab:a_format` | table | `tables/a20_format_tables.tex` | Format agreement by class and source; F1-F2 per config and source |
-| A21 | `fig:a_jsdmatrix` | figure | `figures/a21_jsd_matrix.tex` | Model-model JSD heatmap |
+| A21 | `fig:a_jsdmatrix` | figure* | `figures/a21_jsd_matrix.tex` | Model-model JSD heatmap |
 | A22 | `fig:a_dendro` | figure | `figures/a22_dendrogram.tex` | Average-linkage dendrogram of models |
 | A23 | `fig:a_errcorr` | figure* | `figures/a23_error_corr.tex` | Error correlation and same-direction heatmaps |
 | A24 | `tab:a_amce` | table* | `tables/a24_amce_tables.tex` | AMCE tables for both subsets and profile distances |

@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Refusal counts per configuration. Rows are prompt rows (items times formats times variants). The refusal rate is zero for every configuration. System One models cannot refuse by construction. The System Two model has 11 fewer rows than the others (5,410 against 5,421) because of unscored prompts.}
+\caption{Refusal counts per configuration. Rows are prompt rows of the F1 choice format (items times wording variants), 5,421 for every configuration. No configuration refused. System One models cannot refuse by construction; a System Two row counts as refused when more than half of its sampled answers refuse.}
 \label{tab:a_refusals}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -18,6 +18,8 @@ JevStyle-0.8B & 5421 & 0 & 498 & 0 & 0/2430 & 0/396 & 0/168 & 0/1347 & 0/1080 \\
 GLiClass-Edge & 5421 & 0 & 498 & 0 & 0/2430 & 0/396 & 0/168 & 0/1347 & 0/1080 \\
 Qwen-LabelProb & 5421 & 0 & 498 & 0 & 0/2430 & 0/396 & 0/168 & 0/1347 & 0/1080 \\
 Qwen3-0.6B (S2) & 5421 & 0 & 498 & 0 & 0/2430 & 0/396 & 0/168 & 0/1347 & 0/1080 \\
+Qwen3.6-35B (S2) & 5421 & 0 & 498 & 0 & 0/2430 & 0/396 & 0/168 & 0/1347 & 0/1080 \\
+Qwen3.6-35B-Think (S2) & 5421 & 0 & 498 & 0 & 0/2430 & 0/396 & 0/168 & 0/1347 & 0/1080 \\
 \bottomrule
 \end{tabular}}}
 \end{table}

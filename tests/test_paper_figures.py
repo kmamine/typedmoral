@@ -25,7 +25,7 @@ def _flip_tables(tbl, s2_v1=0.754):
     rows = [dict(config=k, format="F1", pair=p, subset="all", source="pooled", status="ok", **rate)
             for k in PF.ORDER for p in ("V0-V1", "V0-V2")]
     pd.DataFrame(rows).to_csv(tbl / "e_flip_rates_pooled.csv", index=False)
-    configs = {"S1": ",".join(S1_KEYS), "baseline": "qwen_labelprob", "S2": "s2_qwen06_off"}
+    configs = {"S1": ",".join(S1_KEYS), "baseline": "qwen_labelprob", "S2": ",".join(PF.S2_KEYS)}
     rows = []
     for cls, cfgs in configs.items():
         for fmt, pair in (("F1", "V0-V1"), ("F1", "V0-V2"), ("F2", "V0-V1")):
@@ -44,6 +44,10 @@ def test_esc_turns_curly_quotes_into_latex_quotes():
 def test_fig6_counts_system_one_configs_and_reads_the_s2_rate_from_the_data(dirs, monkeypatch):
     tbl, paper = dirs
     _flip_tables(tbl)
+    fl = pd.read_csv(tbl / "e_flip_rates_pooled.csv")
+    m = (fl.config == "s2_qwen06_off") & (fl.pair == "V0-V1")
+    fl.loc[m, ["flip_rate", "flip_rate_lo", "flip_rate_hi"]] = [0.754, 0.733, 0.775]
+    fl.to_csv(tbl / "e_flip_rates_pooled.csv", index=False)
     ticks = {}
 
     def capture(fig, name):
@@ -53,8 +57,10 @@ def test_fig6_counts_system_one_configs_and_reads_the_s2_rate_from_the_data(dirs
     monkeypatch.setattr(PF, "save_fig", capture)
     PF.fig6_rq4_flip()
     assert ticks["fig6_rq4_flip"][0] == "System One\n(mean of 5)"
+    assert ticks["fig6_rq4_flip"][2] == f"System Two\n(mean of {len(PF.S2_KEYS)})"
     cap = (paper /"figures" / "fig6_rq4_flip.tex").read_text(encoding="utf-8")
-    assert "75\\%" in cap
+    assert "Qwen3-0.6B on 75\\%" in cap and "Qwen3.6-35B on 20\\%" in cap
+    assert "Qwen3.6-35B-Think ran F1 only" in cap
     assert "not run" not in cap
 
 
@@ -97,7 +103,7 @@ def test_fig4_shows_every_interval_and_names_the_significant_configurations(dirs
     PF.fig4_rq2_entropy()
     assert xlim["fig4_rq2_entropy"][1] >= 0.44   # Mammoth-27B's interval ends at 0.44
     cap = (paper /"figures" / "fig4_rq2_entropy.tex").read_text(encoding="utf-8")
-    assert "nine-configuration family" in cap
+    assert f"{PF.WORDS[len(PF.ORDER)]}-configuration family" in cap
     assert "Mammoth-27B ($\\rho=0.40$)" in cap
     assert "GLiClass-Edge ($\\rho=0.09$, negligible in size)" in cap
 
@@ -129,7 +135,8 @@ def test_h4_table_caption_reads_the_system_two_flip_rate_from_the_analysis(dirs)
     pd.DataFrame([dict(test, source="moca")]).to_csv(tbl / "e_h4_tests_by_source.csv", index=False)
     PF.a19_h4_full()
     cap = (paper /"tables" / "a19_h4_full.tex").read_text(encoding="utf-8")
-    assert "75\\% of items under V1" in cap
+    assert "Qwen3-0.6B 75\\%" in cap
+    assert "against Qwen3-0.6B, none flips significantly more" in cap
 
 
 def test_fig5_compares_every_system_one_configuration_with_system_two(dirs, monkeypatch):
@@ -163,3 +170,99 @@ def test_floats_index_is_written_next_to_the_floats(dirs, monkeypatch):
     text = (paper / "FLOATS.md").read_text(encoding="utf-8")
     assert "`fig:rq4_flip`" in text
     assert "paper/acl" in text and "ICML" not in text
+
+
+def test_tab4_compares_every_system_one_model_with_every_system_two_config(dirs):
+    tbl, paper = dirs
+    di = [dict(config=k, subset="all", source="pooled", estimand=e, di=0.5, di_lo=0.45, di_hi=0.55,
+               human_di=0.555, human_di_lo=0.51, human_di_hi=0.60)
+          for k in PF.ORDER for e in ("variant_mean", "v0")]
+    pd.DataFrame(di).to_csv(tbl / "d_h3_di_pooled.csv", index=False)
+    s1 = PF.s1_keys()
+    ts = [dict(config_a=a, config_b=b, estimand="variant_mean", source="pooled", status="ok",
+               diff=-0.123 if a == "gliclass_edge" else -0.05, diff_lo=-0.2, diff_hi=0.0, p_primary_holm=0.01)
+          for a in s1 for b in PF.S2_KEYS]
+    pd.DataFrame(ts).to_csv(tbl / "d_h3a_tests_pooled.csv", index=False)
+    pd.DataFrame([dict(family="H3b", config_a="s2_qwen36_on", config_b="s2_qwen36_off", estimand="variant_mean",
+                       source="pooled", status="ok", diff=0.0756, diff_lo=0.0246, diff_hi=0.1272,
+                       p_primary_holm=0.0042)]).to_csv(tbl / "d_h3b_tests_pooled.csv", index=False)
+    PF.tab4_rq3()
+    tex = (paper / "tables" / "tab4_rq3.tex").read_text(encoding="utf-8")
+    gl = next(l for l in tex.splitlines() if l.startswith("GLiClass-Edge"))
+    assert gl.count("$-$0.12") == 0 and gl.count("-0.12 [") == len(PF.S2_KEYS)   # every comparator, GLiClass included
+    assert f"over the {len(s1) * len(PF.S2_KEYS)} comparisons" in tex
+    assert "Qwen3.6-35B-Think minus Qwen3.6-35B: $+0.076$ [0.025, 0.127]" in tex
+
+
+def test_small_multiples_draw_one_panel_per_configuration(dirs, monkeypatch):
+    tbl, _ = dirs
+    rows = [dict(config=k, subset="all", source="pooled", rho=0.1, rho_lo=0.0, rho_hi=0.2) for k in PF.ORDER]
+    pd.DataFrame(rows).to_csv(tbl / "a_h2_entropy_pooled.csv", index=False)
+    scores = pd.DataFrame([dict(config=k, format="F1", variant="V0", source="moca", human_entropy=0.5,
+                                model_entropy=0.3) for k in PF.ORDER])
+    monkeypatch.setattr(PF, "scores_df", lambda: scores)
+    titles = {}
+
+    def capture(fig, name):
+        titles[name] = [ax.get_title() for ax in fig.axes if ax.get_visible()]
+        PF.plt.close(fig)
+
+    monkeypatch.setattr(PF, "save_fig", capture)
+    PF.a8_entropy_scatter()
+    assert len(titles["a08_entropy_scatter"]) == len(PF.ORDER)
+    assert any(t.startswith(PF.NAME[PF.ORDER[-1]]) for t in titles["a08_entropy_scatter"])
+
+
+def test_run_cost_counts_a_resumed_run_once(dirs, tmp_path, monkeypatch):
+    log = tmp_path / "RUNLOG.md"
+    line = ("| d | `typedmoral.run s2_qwen36_on` (test, 1807 items, F1 x V0/V1/V2, draws 10, 5421 distinct prompts){extra} | m | "
+            "calls {c}, cache hits {h}, wall {w} s |\n")
+    log.write_text(line.format(extra=", first segment", c=17340, h=0, w=11864)
+                   + line.format(extra="", c=36870, h=17340, w=20803), encoding="utf-8")
+    monkeypatch.setattr(PF, "RUNLOG", log)
+    PF.a28_a29_runs()
+    tex = (dirs[1] / "tables" / "a29_run_cost.tex").read_text(encoding="utf-8")
+    row = next(l for l in tex.splitlines() if l.startswith(PF.NAME["s2_qwen36_on"]))
+    assert row.startswith(f"{PF.NAME['s2_qwen36_on']} & 5,421 & 54,210 & ")
+
+
+def test_fig3_caption_lists_every_configuration_below_uniform(dirs, monkeypatch):
+    tbl, paper = dirs
+    base = dict(subset="all", jsd_lo=0.0, jsd_hi=0.3, n=10)
+    src = [dict(base, config=k, source=s, jsd=0.2) for k in [*PF.ORDER, "baseline_uniform"] for s in PF.SRC_ORDER]
+    for r in src:
+        if r["config"] == "baseline_uniform":
+            r["jsd"] = 0.1
+        if (r["config"], r["source"]) == ("gliclass_edge", "scruples_anecdotes"):
+            r["jsd"] = 0.079
+    pd.DataFrame(src).to_csv(tbl / "a_metrics_by_source.csv", index=False)
+    agr = [dict(base, config=k, source="pooled", agreement_bin=g, jsd=0.1 if k == "baseline_uniform" else
+                (0.05 if (k, g) == ("s2_qwen36_on", "high") else 0.2))
+           for k in [*PF.ORDER, "baseline_uniform"] for g in PF.AGR_ORDER]
+    pd.DataFrame(agr).to_csv(tbl / "a_metrics_by_agreement_pooled.csv", index=False)
+    pd.DataFrame([dict(config="laya_td", subset="all", source=s, floor_jsd=0.01) for s in PF.SRC_ORDER]) \
+        .to_csv(tbl / "b_human_relative_by_source.csv", index=False)
+    monkeypatch.setattr(PF, "save_fig", lambda fig, name: PF.plt.close(fig))
+    PF.fig3_rq1_breakdown()
+    cap = (paper / "figures" / "fig3_rq1_breakdown.tex").read_text(encoding="utf-8")
+    assert "GLiClass-Edge on Scruples anecdotes (0.079 against 0.100)" in cap
+    assert f"{PF.S2_SHORT['s2_qwen36_on']} in the high agreement bin (0.050 against 0.100)" in cap
+
+
+def test_fig7_shows_only_configurations_that_ran_three_formats(dirs, monkeypatch):
+    tbl, _ = dirs
+    pairs = {p: 0.5 for p in ("F1-F2", "F1-F3", "F2-F3")}
+    keys = PF.multi_format(PF.ORDER)
+    assert "s2_qwen36_on" not in keys and "s2_qwen36_off" in keys
+    pd.DataFrame([dict(config=k, status="ok", source="pooled", **pairs) for k in keys]) \
+        .to_csv(tbl / "e_format_agreement_pooled.csv", index=False)
+    pd.DataFrame([dict(model_class="S1", status="ok", **pairs)]).to_csv(tbl / "e_format_by_class_pooled.csv", index=False)
+    rows = {}
+
+    def capture(fig, name):
+        rows[name] = [t.get_text() for t in fig.axes[0].get_yticklabels()]
+        PF.plt.close(fig)
+
+    monkeypatch.setattr(PF, "save_fig", capture)
+    PF.fig7_rq5_format()
+    assert rows["fig7_rq5_format"] == [PF.NAME[k] for k in keys] + ["System One mean"]

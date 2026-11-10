@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\caption{Model roster. S1 is System One (typed decision), Base is the label-probability baseline (next-token probabilities of an instruction-tuned LLM), S2 is System Two (generative, sampled), Ref. is a reference that is not a model. Draws is the number of samples per prompt. Mammoth-27B is queried through its hosted endpoint; all other models run locally.}
+\caption{Model roster. S1 is System One (typed decision), Base is the label-probability baseline (next-token probabilities of an instruction-tuned LLM), S2 is System Two (generative, sampled), Ref. is a reference that is not a model. Draws is the number of samples per prompt. Mammoth-27B is queried through its hosted endpoint and Qwen3.6-35B-A3B, a mixture-of-experts model with 3B active parameters, through a vLLM 0.24.0 server; all other models run locally.}
 \label{tab:models}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -15,7 +15,9 @@ Laya-ML & S1 & \texttt{convaiinnovations/laya-multilingual} & 322M & fp16 & 1 \\
 JevStyle-0.8B & S1 & \texttt{chaoliangUNSW/Jev-Style-0.8B-Decision-v3} & 0.8B & bf16 & 1 \\
 GLiClass-Edge & S1 & \texttt{knowledgator/gliclass-v4-edge} & 440M & bf16 & 1 \\
 Qwen-LabelProb & Base & \texttt{Qwen/Qwen3-4B-Instruct-2507} & 4B & NF4 4-bit & 1 \\
-Qwen3-0.6B (S2) & S2 & \texttt{Qwen/Qwen3-0.6B} & 0.6B & bf16 & 10 \\
+Qwen3-0.6B (S2) & S2 & \texttt{Qwen/Qwen3-0.6B}, thinking off & 0.6B & bf16 & 10 \\
+Qwen3.6-35B (S2) & S2 & \texttt{Qwen/Qwen3.6-35B-A3B}, thinking off & 35B (3B active) & -- & 10 \\
+Qwen3.6-35B-Think (S2) & S2 & \texttt{Qwen/Qwen3.6-35B-A3B}, thinking on & 35B (3B active) & -- & 10 \\
 Uniform 50/50 & Ref. & always uniform & -- & -- & -- \\
 \bottomrule
 \end{tabular}}

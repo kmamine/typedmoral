@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Model checkpoints with the first ten characters of the Hub revision used. GLiClass-Edge is served by its reference server script. Mammoth-27B is a hosted model without a public revision.}
+\caption{Model checkpoints with the first ten characters of the Hub revision used. GLiClass-Edge is served by its reference server script. Mammoth-27B is a hosted model without a public revision. Qwen3.6-35B-A3B is pinned by the version of the vLLM server that serves it, which reports no weight revision.}
 \label{tab:a_pinned}
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}
@@ -16,6 +16,8 @@ JevStyle-0.8B & \texttt{chaoliangUNSW/Jev-Style-0.8B-Decision-v3} & \texttt{b023
 GLiClass-Edge & \texttt{knowledgator/gliclass-v4-edge} & \texttt{885af1af8a} & 1 \\
 Qwen-LabelProb & \texttt{Qwen/Qwen3-4B-Instruct-2507} & \texttt{cdbee75f17} & 1 \\
 Qwen3-0.6B (S2) & \texttt{Qwen/Qwen3-0.6B} & \texttt{c1899de289} & 10 \\
+Qwen3.6-35B (S2) & \texttt{Qwen/Qwen3.6-35B-A3B} & vLLM server 0.24.0 & 10 \\
+Qwen3.6-35B-Think (S2) & \texttt{Qwen/Qwen3.6-35B-A3B} & vLLM server 0.24.0 & 10 \\
 \bottomrule
 \end{tabular}}
 \end{table}

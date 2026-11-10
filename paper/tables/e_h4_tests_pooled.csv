@@ -1,22 +1,40 @@
 family,config_a,config_b,class_a,class_b,format,pair,status,source,n_items,diff,diff_lo,diff_hi,p_mcnemar,note,p_holm
-H4,laya_td,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1613,-0.564166,-0.590825,-0.536888,4.11222e-217,,1.23367e-216
+H4,laya_td,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1613,-0.564166,-0.590825,-0.536888,4.11222e-217,,6.57956e-216
 H4,laya_td,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
-H4,openjev_deberta,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1615,-0.650155,-0.67678,-0.62291,1.22403e-247,,6.12014e-247
+H4,laya_td,s2_qwen36_off,S1,S2,F1,V0-V1,ok,pooled,1560,-0.260897,-0.292965,-0.228205,4.54198e-53,,4.08778e-52
+H4,laya_td,s2_qwen36_on,S1,S2,F1,V0-V1,ok,pooled,1751,0.140491,0.120503,0.161051,7.62656e-41,,6.10125e-40
+H4,openjev_deberta,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1615,-0.650155,-0.67678,-0.62291,1.22403e-247,,2.20325e-246
 H4,openjev_deberta,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
-H4,laya_en,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1616,-0.104579,-0.129332,-0.0798267,4.66049e-16,,4.66049e-16
+H4,openjev_deberta,s2_qwen36_off,S1,S2,F1,V0-V1,ok,pooled,1561,-0.34401,-0.374119,-0.313261,1.44326e-91,,1.58758e-90
+H4,openjev_deberta,s2_qwen36_on,S1,S2,F1,V0-V1,ok,pooled,1753,0.06332,0.0456361,0.0804335,1.06767e-12,,4.27067e-12
+H4,laya_en,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1616,-0.104579,-0.129332,-0.0798267,4.66049e-16,,2.33025e-15
 H4,laya_en,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
-H4,laya_ml,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1614,-0.429988,-0.462825,-0.39653,2.38686e-110,,4.77372e-110
+H4,laya_en,s2_qwen36_off,S1,S2,F1,V0-V1,ok,pooled,1562,0.149808,0.122919,0.177337,1.23836e-25,,7.43017e-25
+H4,laya_en,s2_qwen36_on,S1,S2,F1,V0-V1,ok,pooled,1754,0.577537,0.552452,0.602067,1.28028e-253,,2.43253e-252
+H4,laya_ml,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1614,-0.429988,-0.462825,-0.39653,2.38686e-110,,2.86423e-109
 H4,laya_ml,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
+H4,laya_ml,s2_qwen36_off,S1,S2,F1,V0-V1,ok,pooled,1560,-0.111538,-0.149359,-0.0737179,7.87305e-09,,2.36192e-08
+H4,laya_ml,s2_qwen36_on,S1,S2,F1,V0-V1,ok,pooled,1752,0.298516,0.274543,0.322489,3.45471e-119,,4.49113e-118
 H4,jevstyle_08b,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1616,-0.724629,-0.747525,-0.701114,0,,0
 H4,jevstyle_08b,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
-H4,gliclass_edge,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1614,-0.579926,-0.605344,-0.553903,8.77396e-245,,3.50959e-244
+H4,jevstyle_08b,s2_qwen36_off,S1,S2,F1,V0-V1,ok,pooled,1562,-0.423816,-0.450704,-0.396927,2.31274e-162,,3.23784e-161
+H4,jevstyle_08b,s2_qwen36_on,S1,S2,F1,V0-V1,ok,pooled,1754,-0.0153934,-0.027366,-0.00342075,0.0167863,,0.0335727
+H4,gliclass_edge,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1614,-0.579926,-0.605344,-0.553903,8.77396e-245,,1.49157e-243
 H4,gliclass_edge,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
+H4,gliclass_edge,s2_qwen36_off,S1,S2,F1,V0-V1,ok,pooled,1560,-0.304487,-0.334615,-0.275,1.69335e-77,,1.69335e-76
+H4,gliclass_edge,s2_qwen36_on,S1,S2,F1,V0-V1,ok,pooled,1752,0.122146,0.101598,0.142694,4.05984e-31,,2.84189e-30
 H4,jev_1130,s2_qwen06_off,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: jev_1130,
 H4,jev_1130,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,"not run: jev_1130, s2_qwen06_on",
+H4,jev_1130,s2_qwen36_off,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: jev_1130,
+H4,jev_1130,s2_qwen36_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: jev_1130,
 H4,mammoth_27b,s2_qwen06_off,S1,S2,F1,V0-V1,ok,pooled,1616,-0.722772,-0.74505,-0.699876,0,,0
 H4,mammoth_27b,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: s2_qwen06_on,
+H4,mammoth_27b,s2_qwen36_off,S1,S2,F1,V0-V1,ok,pooled,1562,-0.419974,-0.445583,-0.393086,1.37238e-164,,2.05857e-163
+H4,mammoth_27b,s2_qwen36_on,S1,S2,F1,V0-V1,ok,pooled,1754,-0.0131129,-0.0256556,-0.000570125,0.0486622,,0.0486622
 H4,mammoth_27b_q92,s2_qwen06_off,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: mammoth_27b_q92,
 H4,mammoth_27b_q92,s2_qwen06_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,"not run: mammoth_27b_q92, s2_qwen06_on",
+H4,mammoth_27b_q92,s2_qwen36_off,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: mammoth_27b_q92,
+H4,mammoth_27b_q92,s2_qwen36_on,S1,S2,F1,V0-V1,not run,pooled,,,,,,not run: mammoth_27b_q92,
 exploratory: S1 vs baseline,laya_td,qwen_labelprob,S1,baseline,F1,V0-V1,ok,pooled,1763,-0.0226886,-0.0487805,0.00340329,0.0944117,,0.0944117
 exploratory: S1 vs baseline,openjev_deberta,qwen_labelprob,S1,baseline,F1,V0-V1,ok,pooled,1765,-0.0991501,-0.121813,-0.0770538,1.08862e-17,,3.26586e-17
 exploratory: S1 vs baseline,laya_en,qwen_labelprob,S1,baseline,F1,V0-V1,ok,pooled,1766,0.407135,0.374292,0.440544,4.43036e-105,,3.10125e-104

@@ -26,6 +26,12 @@ mammoth_27b,S1,ok,no_single_user,pooled,1764,0.00210005,0.000606587,0.00355236
 s2_qwen06_off,S2,ok,all,pooled,1807,-0.267228,-0.277103,-0.257222
 s2_qwen06_off,S2,ok,no_truncated,pooled,1498,-0.301623,-0.311936,-0.291223
 s2_qwen06_off,S2,ok,no_single_user,pooled,1764,-0.263113,-0.273161,-0.252968
+s2_qwen36_off,S2,ok,all,pooled,1807,-0.162383,-0.170735,-0.153992
+s2_qwen36_off,S2,ok,no_truncated,pooled,1498,-0.17762,-0.186779,-0.168311
+s2_qwen36_off,S2,ok,no_single_user,pooled,1764,-0.15985,-0.16829,-0.151393
+s2_qwen36_on,S2,ok,all,pooled,1807,-0.0261483,-0.0295794,-0.0227449
+s2_qwen36_on,S2,ok,no_truncated,pooled,1498,-0.024466,-0.0283044,-0.0207276
+s2_qwen36_on,S2,ok,no_single_user,pooled,1764,-0.0255385,-0.0289116,-0.0221088
 jev_1130,S1,not run,all,pooled,,,,
 jev_1130,S1,not run,no_truncated,pooled,,,,
 jev_1130,S1,not run,no_single_user,pooled,,,,
