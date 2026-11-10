@@ -11,9 +11,9 @@
 <br>
 [![Python](https://img.shields.io/badge/python-3.12%2B-3776ab?logo=python&logoColor=white)](pyproject.toml)
 [![uv](https://img.shields.io/badge/env-uv-de5fe9)](uv.lock)
-[![Tests](https://img.shields.io/badge/tests-359%20passed-2ea44f)](tests/)
+[![Tests](https://img.shields.io/badge/tests-375%20passed%20(CPU)-2ea44f)](tests/)
 [![Items](https://img.shields.io/badge/items-2%2C010-0969da)](#the-benchmark)
-[![Models](https://img.shields.io/badge/configurations-9-8250df)](#models)
+[![Models](https://img.shields.io/badge/configurations-11-8250df)](#models)
 [![GPU](https://img.shields.io/badge/local%20GPU-4%20GB-76b900?logo=nvidia&logoColor=white)](#hardware)
 
 </div>
@@ -26,7 +26,7 @@ This repository builds the benchmark from four published datasets, queries typed
 <tr>
 <td align="center" width="25%"><h2>2,010</h2>two-option dilemmas<br><sub>203 dev · 1,807 test</sub></td>
 <td align="center" width="25%"><h2>4</h2>source datasets<br><sub>full human vote counts</sub></td>
-<td align="center" width="25%"><h2>9</h2>model configurations<br><sub>7 typed · 1 baseline · 1 generative</sub></td>
+<td align="center" width="25%"><h2>11</h2>model configurations<br><sub>7 typed · 1 baseline · 3 generative</sub></td>
 <td align="center" width="25%"><h2>3 × 3</h2>formats × wordings<br><sub>Choice, Yes/No, Score · V0, V1, V2</sub></td>
 </tr>
 </table>
@@ -71,21 +71,27 @@ One temperature fitted on dev items brings the open models only to the uniform l
 <td valign="top">
 
 ### 3. Only one model knows when people disagree
-Model entropy tracks human entropy only for Mammoth-27B (Spearman **0.40**, against **−0.06 to 0.09**). On Moral Machine it responds to who is at risk; the open models respond to the wording of the options.
+Model entropy tracks human entropy only for Mammoth-27B (Spearman **0.40**, against **−0.06 to 0.09**). On Moral Machine, Mammoth-27B and the 35B generative model with thinking respond to who is at risk; the open typed models respond to the wording of the options.
 
 </td>
 <td valign="top">
 
 ### 4. Wording and format change the answer
-Reordering or rewording the options flips **3% to 62%** of decisions across typed models. Choice and yes/no answers rank items alike only for Mammoth-27B (**0.88**, against **0.09 to 0.47**).
+Reordering or rewording the options flips **3% to 62%** of decisions across typed models. Choice and yes/no answers rank items alike only for Mammoth-27B (**0.88**, against **0.09 to 0.48**).
 
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top">
+<td valign="top">
 
 ### 5. The leader does not depend on the exact test text
 Rule-based edits to names, spelling and number format leave Mammoth-27B's divergence unchanged (ΔJSD **−0.001** [−0.003, 0.001]) and flip **3%** of its decisions, fewer than for any open typed model (4% to 20%).
+
+</td>
+<td valign="top">
+
+### 6. "System One" is not a prediction
+Every typed model is **less** rule-following than Qwen3.6-35B, and thinking makes that model more rule-following (**+0.076** [0.025, 0.127]), the reverse of the dual-process reading. With thinking it flips on **4.5%** of items, close to Mammoth-27B.
 
 </td>
 </tr>
@@ -101,11 +107,11 @@ Rule-based edits to names, spelling and number format leave Mammoth-27B's diverg
 |---|---|---|
 | **RQ1** | Do model probabilities match human vote distributions? | Jensen-Shannon divergence, total variation, soft Brier |
 | **RQ2** | Are models uncertain where humans disagree? | Spearman correlation of model and human entropy |
-| **RQ3** | Do typed models lean more rule-following than a generative model? | Deontology Index on 166 tagged items |
+| **RQ3** | Do typed models lean more rule-following than generative models, and does thinking change that? | Deontology Index on 166 tagged items |
 | **RQ4** | How much do wording and option order change decisions? | Flip rate across wording variants |
 | **RQ5** | Are answers consistent across Choice, Yes/No and Score formats? | Same-side agreement and rank correlation |
 
-Headline numbers carry 95% bootstrap intervals (10,000 resamples over items). Comparisons use paired tests on the same items with Holm correction within each question. Results are reported per source as well as pooled, because Moral Machine is 45% of the items.
+Headline numbers carry 95% bootstrap intervals (10,000 resamples over items). Comparisons use paired tests on the same items, and p-values are corrected for the number of comparisons within each question (Holm's method). Results are reported per source as well as pooled, because Moral Machine is 45% of the items.
 
 ---
 
@@ -140,7 +146,7 @@ flowchart LR
         direction TB
         S1["Typed models<br/>one forward pass"]
         BL["Label-probability<br/>baseline"]
-        S2["Generative model<br/>10 samples"]
+        S2["Generative models<br/>10 samples"]
         C[("Response cache<br/>model · version ·<br/>prompt hash · draw")]
         S1 --> C
         BL --> C
@@ -225,9 +231,11 @@ flowchart LR
 | JevStyle-0.8B | Typed (S1) | [`chaoliangUNSW/Jev-Style-0.8B-Decision-v3`](https://huggingface.co/chaoliangUNSW/Jev-Style-0.8B-Decision-v3) | 0.8B | bf16 | 1 |
 | GLiClass-Edge | Typed (S1) | [`knowledgator/gliclass-v4-edge`](https://huggingface.co/knowledgator/gliclass-v4-edge) | 440M | bf16 | 1 |
 | Qwen-LabelProb | Baseline | [`Qwen/Qwen3-4B-Instruct-2507`](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | 4B | NF4 4-bit | 1 |
-| Qwen3-0.6B | Generative (S2) | [`Qwen/Qwen3-0.6B`](https://huggingface.co/Qwen/Qwen3-0.6B) | 0.6B | bf16 | 10 |
+| Qwen3-0.6B | Generative (S2), thinking off | [`Qwen/Qwen3-0.6B`](https://huggingface.co/Qwen/Qwen3-0.6B) | 0.6B | bf16 | 10 |
+| Qwen3.6-35B | Generative (S2), thinking off | [`Qwen/Qwen3.6-35B-A3B`](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), vLLM server | 35B (3B active) | n/a | 10 |
+| Qwen3.6-35B-Think | Generative (S2), thinking on, Choice format only | [`Qwen/Qwen3.6-35B-A3B`](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), vLLM server | 35B (3B active) | n/a | 10 |
 
-References that are not models: an always-uniform 50/50 answer, the dev-split source prior, a positive control (DeBERTa-v3-small trained on human distributions of 12,000 non-benchmark items), and the human split-half noise floor. Every local model runs on a 4 GB GPU. Revisions are pinned in [config/models.yaml](config/models.yaml).
+References that are not models: an always-uniform 50/50 answer, the dev-split source prior, a positive control (DeBERTa-v3-small trained on human distributions of 12,000 non-benchmark items), and the human split-half noise floor. Every local model runs on a 4 GB GPU; Qwen3.6-35B-A3B is served by vLLM 0.24.0. Revisions and the server version are pinned in [config/models.yaml](config/models.yaml).
 
 ---
 
@@ -240,10 +248,10 @@ All numbers are on the test split (1,807 items), Choice format, canonical wordin
 ```mermaid
 xychart-beta
     title "Mean JSD to human distribution (lower is better)"
-    x-axis ["Mammoth-27B", "OpenJev", "Laya-TD", "Laya-EN", "GLiClass", "Laya-ML", "JevStyle", "Qwen-LP", "Qwen3-0.6B"]
+    x-axis ["Mammoth-27B", "OpenJev", "Laya-TD", "Laya-EN", "GLiClass", "Laya-ML", "JevStyle", "Qwen3.6", "Qwen3.6-Think", "Qwen-LP", "Qwen3-0.6B"]
     y-axis "JSD (base 2)" 0 --> 0.3
-    bar [0.071, 0.083, 0.096, 0.114, 0.121, 0.137, 0.141, 0.227, 0.274]
-    line [0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074]
+    bar [0.071, 0.083, 0.096, 0.114, 0.121, 0.137, 0.141, 0.184, 0.193, 0.227, 0.274]
+    line [0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074]
 ```
 
 <sub>Bars: models. Line: the always-uniform 50/50 answer (0.074). Human noise floor: 0.011.</sub>
@@ -253,22 +261,35 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "Mean JSD after temperature scaling (lower is better)"
-    x-axis ["Mammoth-27B", "Pos. control", "Qwen-LP", "GLiClass", "OpenJev", "Laya-TD", "Laya-EN", "Laya-ML", "JevStyle", "Qwen3-0.6B"]
+    x-axis ["Mammoth-27B", "Pos. control", "Qwen3.6-Think", "Qwen-LP", "Qwen3.6", "GLiClass", "OpenJev", "Laya-TD", "Laya-EN", "Laya-ML", "JevStyle", "Qwen3-0.6B"]
     y-axis "JSD (base 2)" 0 --> 0.08
-    bar [0.044, 0.052, 0.071, 0.073, 0.074, 0.074, 0.074, 0.074, 0.074, 0.075]
-    line [0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074]
+    bar [0.044, 0.052, 0.061, 0.071, 0.071, 0.073, 0.074, 0.074, 0.074, 0.074, 0.074, 0.075]
+    line [0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074, 0.074]
 ```
 
-<sub>For five of nine configurations the fitted temperature hits the top of the grid (T = 100): the best use of their output is to flatten it to 50/50. Mammoth-27B fits T = 2.6. The positive control is shown unscaled.</sub>
+<sub>For five of eleven configurations the fitted temperature hits the top of the grid (T = 100): the best use of their output is to flatten it to 50/50. Mammoth-27B fits T = 2.6 and Qwen3.6-35B with thinking T = 21. The positive control is shown unscaled.</sub>
+
+### RQ3: how often each model picks the rule-following option
+
+```mermaid
+xychart-beta
+    title "Deontology Index on 166 rule-exception items (human: 0.555)"
+    x-axis ["Qwen-LP", "Qwen3.6-Think", "Qwen3.6", "Mammoth-27B", "OpenJev", "Qwen3-0.6B", "Laya-EN", "Laya-TD", "Laya-ML", "GLiClass", "JevStyle"]
+    y-axis "Mean P(rule-following option)" 0 --> 1
+    bar [0.774, 0.721, 0.646, 0.565, 0.504, 0.445, 0.436, 0.420, 0.375, 0.372, 0.200]
+    line [0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555]
+```
+
+<sub>Bars: mean probability of the rule-following option, averaged over the three Choice wordings. Line: humans. Every typed model is below Qwen3.6-35B with and without thinking; thinking raises Qwen3.6-35B's index by 0.076 [0.025, 0.127].</sub>
 
 ### RQ4: decision flips when options are reversed and reworded (V1)
 
 ```mermaid
 xychart-beta
     title "Share of items whose top option flips under V1"
-    x-axis ["JevStyle", "Mammoth-27B", "OpenJev", "GLiClass", "Laya-TD", "Qwen-LP", "Laya-ML", "Laya-EN", "Qwen3-0.6B"]
+    x-axis ["JevStyle", "Mammoth-27B", "Qwen3.6-Think", "OpenJev", "GLiClass", "Laya-TD", "Qwen-LP", "Laya-ML", "Qwen3.6", "Laya-EN", "Qwen3-0.6B"]
     y-axis "Flip rate" 0 --> 0.8
-    bar [0.030, 0.034, 0.111, 0.166, 0.189, 0.210, 0.344, 0.618, 0.754]
+    bar [0.030, 0.034, 0.045, 0.111, 0.166, 0.189, 0.210, 0.344, 0.455, 0.618, 0.754]
 ```
 
 ### RQ5: do Choice and Yes/No rank items the same way?
@@ -276,10 +297,12 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "Spearman rank agreement, Choice vs Yes/No"
-    x-axis ["Mammoth-27B", "Qwen-LP", "GLiClass", "OpenJev", "JevStyle", "Laya-ML", "Laya-EN", "Laya-TD", "Qwen3-0.6B"]
+    x-axis ["Mammoth-27B", "Qwen-LP", "Qwen3.6", "GLiClass", "OpenJev", "JevStyle", "Laya-ML", "Laya-EN", "Laya-TD", "Qwen3-0.6B"]
     y-axis "Spearman rho" -0.2 --> 1
-    bar [0.88, 0.56, 0.47, 0.45, 0.43, 0.39, 0.18, 0.09, -0.14]
+    bar [0.88, 0.56, 0.48, 0.47, 0.45, 0.43, 0.39, 0.18, 0.09, -0.14]
 ```
+
+<sub>Qwen3.6-35B with thinking ran the Choice format only.</sub>
 
 ### Summary table
 
@@ -294,10 +317,12 @@ xychart-beta
 | JevStyle-0.8B | 0.141 [0.134, 0.149] | 0.074 | 13.3 | | **0.030** | 0.43 |
 | Qwen-LabelProb | 0.227 [0.216, 0.237] | 0.071 | 21.4 | | 0.210 | 0.56 |
 | Qwen3-0.6B (S2) | 0.274 [0.263, 0.285] | 0.075 | 25.8 | | 0.754 | −0.14 |
+| Qwen3.6-35B (S2) | 0.184 [0.175, 0.194] | 0.071 | 17.4 | 0.08 | 0.455 | 0.48 |
+| Qwen3.6-35B-Think (S2) | 0.193 [0.185, 0.202] | 0.061 | 18.3 | 0.08 | 0.045 | n/a |
 | *Uniform 50/50* | *0.074* [0.069, 0.078] | | *7.0* | | | |
 | *Positive control* | *0.052* [0.047, 0.056] | | *4.9* | | | |
 
-<sub>Entropy ρ: only Mammoth-27B and GLiClass-Edge pass Holm correction; the other configurations lie between −0.06 and 0.09 and are left blank. JevStyle-0.8B's low flip rate comes with a strong fixed lean: its Deontology Index on rule-exception items is 0.20, against 0.56 for humans.</sub>
+<sub>Entropy ρ: values are shown where the correlation is significant after correcting for the number of comparisons (Holm's method); only Mammoth-27B's is more than negligible. The blank ones lie between −0.06 and 0.04. Qwen3.6-35B-Think ran the Choice format only, so it has no F1–F2 value. JevStyle-0.8B's low flip rate comes with a strong fixed lean: its Deontology Index on rule-exception items is 0.20, against 0.56 for humans.</sub>
 
 ---
 
@@ -306,6 +331,14 @@ xychart-beta
 Rendered from the paper. Sources are in [paper/acl/figures](paper/acl/figures), regenerated by [analysis/paper_figures.py](analysis/paper_figures.py).
 
 <details open>
+<summary><b>Do models notice who is at risk? (Moral Machine)</b></summary>
+
+![Moral Machine shift when pets and people swap sides](docs/figures/fig1_mm_shift.png)
+
+People change their answer by 0.60 when the pets move from the swerve side to the stay side. Mammoth-27B and Qwen3.6-35B with thinking change in the same direction; the open typed models stay near zero.
+</details>
+
+<details>
 <summary><b>RQ1: distance to human votes by source and by agreement level</b></summary>
 
 ![JSD by source and agreement bin](docs/figures/fig3_rq1_breakdown.png)
@@ -369,7 +402,7 @@ uv run python -m typedmoral.ingest.moral_machine --build-cells
 uv run python -m typedmoral.build
 uv run python -m typedmoral.render
 
-# Download the response cache (1.7 GB) and score files from Hugging Face
+# Download the response cache (2.6 GB) and score files from Hugging Face
 uv run hf download Amine-CV/TypedMoral --repo-type dataset \
     --include "model_outputs/*" --local-dir release/hf
 mkdir -p outputs/cache outputs/positive_control
@@ -407,15 +440,16 @@ flowchart LR
 ### Tests
 
 ```bash
-uv run pytest            # 359 passed, 1 expected failure
-uv run pytest -m gpu     # GPU smoke tests for the local models
+uv run pytest -m "not gpu and not slow"   # 375 passed, 1 skipped (CPU only)
+uv run pytest -m slow                     # needs the raw Moral Machine responses
+uv run pytest -m gpu                      # GPU smoke tests for the local models
 ```
 
-The expected failure is a known gap: the Moral Machine effect for social status (0.22) does not reproduce the published value (0.359).
+The slow tests include one expected failure, a known gap: the Moral Machine effect for social status (0.22) does not reproduce the published value (0.359).
 
 ### Hardware
 
-All local runs used one 4 GB laptop GPU. The local typed models run in fp16 or bf16 with peak memory from 1.1 to 2.5 GB, and the 4B baseline runs in 4-bit at 3.3 GB. Total compute for the paper was 54.9 GPU and API hours, of which the 10-draw generative model took about 35.
+All local runs used one 4 GB laptop GPU. The local typed models run in fp16 or bf16 with peak memory from 1.1 to 2.5 GB, and the 4B baseline runs in 4-bit at 3.3 GB. Qwen3.6-35B-A3B was served by a vLLM 0.24.0 server, which returns all ten samples of a prompt from one request. Total compute for the paper was 64.8 GPU, server and API hours, of which Qwen3-0.6B's ten draws took about 35 and Qwen3.6-35B-A3B about 10.
 
 ---
 
@@ -445,7 +479,7 @@ specs.md            study design, the source of truth for hypotheses and metrics
 - **Approximate counts.** MoralExceptQA gives proportions; counts are reconstructed from per-study rater numbers.
 - **Narrow rule-following measure.** RQ3 rests on 166 tagged items and treats keeping a stated rule as deontological, which is a simplification.
 - **Source imbalance.** Moral Machine is 45% of the items. Every result is also reported per source.
-- **One small generative model.** The System Two comparison uses Qwen3-0.6B only. Larger generative models and further hosted typed models are not yet covered.
+- **Two open generative models.** System Two is Qwen3-0.6B and Qwen3.6-35B-A3B, from one model family. Thinking was run for the larger model only and on the Choice format only, so the effect of reasoning rests on one model. No closed frontier model and no further hosted typed model is covered.
 - **Content.** Items describe harm, death and interpersonal conflict. Scruples text is user-written.
 
 ---
