@@ -98,6 +98,14 @@ def test_embedded_and_key_secrets_rejected(cache, req):
         cache.put("m", "v", "h", 0, req, RESP, PARAMS)
 
 
+@pytest.mark.parametrize("text", ["the risk-reduction argument", "a task-oriented reading",
+                                  "a risk-minimizing choice"])
+def test_words_containing_sk_dash_are_not_secrets(cache, text):
+    # model reasoning about risk must be cacheable; keys start a token ("sk-...", "=sk-...")
+    cache.put("m", "v", "h", 0, REQ, {"reasoning": text}, PARAMS)
+    assert cache.get("m", "v", "h", 0) == {"reasoning": text}
+
+
 def test_secret_in_scalar_args_rejected(cache):
     with pytest.raises(ValueError):
         cache.put("m", "v", "h", 0, REQ, RESP, PARAMS, hardware="Bearer abcdefghijklmnopqrstuvwxyz0123")

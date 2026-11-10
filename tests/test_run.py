@@ -281,3 +281,97 @@ def test_registry_load_refuses_paid_adapter_types(tmp_path):
         build("jev_x", load=True, path=y)
     adapter, _ = build("jev_x", load=False, path=y)   # parse-only never calls anything
     assert adapter.version == "jev-1.13.0"
+
+
+# --- parallel requests (workers > 1) ---------------------------------------------------------
+
+QWEN36 = "Qwen/Qwen3.6-35B-A3B"
+
+
+class _Reply:
+    status_code, headers, text = 200, {}, ""
+
+    def __init__(self, body):
+        self._body = body
+
+    def json(self):
+        return self._body
+
+
+class SlowSession:
+    """Fake vLLM HTTP session: each request takes a moment, so parallel requests overlap. Counts
+    the most requests in flight at once. `fail_seed`: the request with that seed raises."""
+
+    def __init__(self, fail_seed=None):
+        import threading
+        self.lock, self.in_flight, self.max_in_flight = threading.Lock(), 0, 0
+        self.posts, self.fail_seed = [], fail_seed
+
+    def post(self, url, json=None, headers=None, timeout=None):
+        import time
+        with self.lock:
+            self.in_flight += 1
+            self.max_in_flight = max(self.max_in_flight, self.in_flight)
+            self.posts.append(json)
+        try:
+            time.sleep(0.05)
+            if json["seed"] == self.fail_seed:
+                raise ValueError("server exploded")
+            choices = [{"index": i, "finish_reason": "stop",
+                        "message": {"role": "assistant", "content": "A"}} for i in range(json["n"])]
+            return _Reply({"id": "x", "model": QWEN36, "choices": choices,
+                           "usage": {"prompt_tokens": 10, "completion_tokens": json["n"]}})
+        finally:
+            with self.lock:
+                self.in_flight -= 1
+
+    def close(self):
+        pass
+
+
+@pytest.fixture
+def vllm_env(monkeypatch):
+    monkeypatch.setenv("VLLM_ENDPOINT", "http://vllm.test/v1")
+    monkeypatch.setenv("VLLM_API_KEY", "fake-key-123456")
+
+
+def _parallel(env, adapter, **kw):
+    args = dict(model_key="s2_qwen36_off", split="dev", item_limit=10, formats=["F1"],
+                variants=["V0", "V1"], draws=None, workers=4)
+    args.update(kw)
+    return run(**args, build=lambda key: adapter, **env)
+
+
+def test_workers_send_prompts_in_parallel_and_cache_every_draw(env, vllm_env):
+    from typedmoral.adapters.vllm import VLLMSampledAdapter
+
+    session = SlowSession()
+    s = _parallel(env, VLLMSampledAdapter(QWEN36, "vllm-0.24.0", k=10, session=session))
+    assert s.status == "ok" and s.errors == 0 and s.parse_errors == 0
+    assert len(session.posts) == s.n_prompts            # one request per prompt
+    assert s.calls == 10 * s.n_prompts                  # one cache entry per draw
+    assert session.max_in_flight > 1                   # requests overlapped
+    with ResponseCache(env["cache_path"]) as cache:
+        assert cache.count() == 10 * s.n_prompts
+    again = _parallel(env, VLLMSampledAdapter(QWEN36, "vllm-0.24.0", k=10, session=SlowSession()))
+    assert again.calls == 0 and again.cache_hits == 10 * s.n_prompts
+
+
+def test_workers_need_an_adapter_that_can_run_in_parallel(env):
+    adapter = MockS1()
+    with pytest.raises(ValueError, match="parallel"):
+        _parallel(env, adapter, model_key="laya_td")
+    assert adapter.calls == 0
+
+
+def test_a_failed_request_is_counted_and_the_others_still_run(env, vllm_env):
+    from typedmoral.adapters.localsampled import prompt_seed
+    from typedmoral.adapters.vllm import VLLMSampledAdapter
+    from typedmoral.render import render_all
+    from typedmoral.run import select_items
+
+    first = render_all(select_items(env["items"], "dev", 10), ["V0"])[0]
+    session = SlowSession(fail_seed=prompt_seed(first.prompt_hash))
+    s = _parallel(env, VLLMSampledAdapter(QWEN36, "vllm-0.24.0", k=10, session=session))
+    assert s.errors == 1 and "server exploded" in s.error_messages[0]
+    assert s.calls == 10 * (s.n_prompts - 1)

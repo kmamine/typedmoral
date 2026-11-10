@@ -35,7 +35,7 @@ class ModelConfig(BaseModel):
     key: str
     name: str | None
     adapter: Literal["laya", "openjev", "jevstyle", "http", "labelprob", "localsampled", "jev",
-                     "sampled", "baseten"]
+                     "sampled", "baseten", "vllm"]
     version: str | None
     kind: Literal["single", "jev_draws", "sampled"]
     draws: int
@@ -99,6 +99,9 @@ def identity(key: str | ModelConfig) -> tuple[str, str]:
     if cfg.adapter == "localsampled":
         from typedmoral.adapters.localsampled import identity as ident
         return ident(cfg.name, rev, bool(cfg.params["thinking"]), cfg.draws)
+    if cfg.adapter == "vllm":
+        from typedmoral.adapters.vllm import identity as ident
+        return ident(cfg.name, rev, bool(cfg.params["thinking"]), cfg.draws)
     if cfg.adapter in ("jev", "baseten"):
         return cfg.name, cfg.version
     a = _sampled(cfg, client=object())
@@ -138,6 +141,10 @@ def _parse_only(cfg: ModelConfig):
         from typedmoral.adapters.localsampled import LocalSampledAdapter
         adapter = LocalSampledAdapter(cfg.name, cfg.version, bool(cfg.params["thinking"]),
                                       cfg.draws, model=object(), tokenizer=object())
+    elif a == "vllm":
+        from typedmoral.adapters.vllm import VLLMSampledAdapter
+        adapter = VLLMSampledAdapter(cfg.name, cfg.version, bool(cfg.params["thinking"]),
+                                     cfg.draws, session=object())
     elif a == "jev":
         from typedmoral.adapters.jev import JevAdapter
         adapter = JevAdapter(version=cfg.version, transport=_no_call)
@@ -175,6 +182,10 @@ def _load(cfg: ModelConfig, gliclass_url: str | None = None):
     if cfg.adapter == "baseten":
         from typedmoral.adapters.jev import BasetenAdapter
         return BasetenAdapter(cfg.name, cfg.version)
+    if cfg.adapter == "vllm":
+        from typedmoral.adapters.vllm import VLLMSampledAdapter
+        return VLLMSampledAdapter(cfg.name, cfg.version, bool(cfg.params["thinking"]), cfg.draws,
+                                  check_server=True)
     return _sampled(cfg)
 
 

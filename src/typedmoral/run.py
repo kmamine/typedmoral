@@ -8,7 +8,9 @@
     share V0's hash by design, so they cost nothing extra);
   - is resumable: every call goes through `cached_decide`, so a re-run after an interruption
     only makes the calls that are not cached yet;
-  - runs in the calling thread only (single cache writer). Local models run one at a time;
+  - keeps every cache read and write in the calling thread (single cache writer). With
+    `workers=N` an API adapter that has `sample_all` (vLLM) gets up to N prompts requested at
+    once from worker threads that only make the requests (`_run_parallel`). Local models run one at a time;
     free GPU memory is checked before loading, the peak is measured, and the adapter is closed
     (GPU memory freed) before returning;
   - appends one line to logs/RUNLOG.md (also when interrupted).
@@ -79,6 +81,7 @@ class RunSummary:
     started_at: str = ""
     item_ids: list[str] = field(default_factory=list)
     status: str = "ok"
+    workers: int = 1            # prompts requested at once (worker threads; see _run_parallel)
 
     @property
     def s_per_call(self) -> float | None:
@@ -181,7 +184,8 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
         cache_path: str | Path = CACHE_PATH, runlog_path: str | Path = RUNLOG_PATH,
         models_path: str | Path = MODELS_PATH, tagged_only: bool = False,
         sources: list[str] | None = None,
-        build: Callable[[str], Any] | None = None, gpu: Any = None) -> RunSummary:
+        build: Callable[[str], Any] | None = None, gpu: Any = None,
+        workers: int = 1) -> RunSummary:
     """Run one configuration; see the module docstring. `build(key) -> adapter` replaces the
     registry (tests); GPU measurement and the GLiClass server are used only without it, unless
     `gpu` (a torch-like object, tests) is given. `tagged_only`: only items tagged `clear`
@@ -249,37 +253,13 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
                                         path=models_path, allow_paid=allow_paid)
         s.model, s.version = adapter.name, adapter.version
         s.load_s = round(time.perf_counter() - t_start, 2)
-        consecutive = 0
+        if workers > 1 and not (hasattr(adapter, "sample_all")
+                                and getattr(adapter, "max_concurrency", 1) > 1):
+            raise ValueError(f"{model_key}: its adapter cannot send requests in parallel "
+                             f"(workers={workers})")
+        s.workers = min(workers, getattr(adapter, "max_concurrency", 1)) if workers > 1 else 1
         with ResponseCache(cache_path) as cache:
-            for p, d in itertools.product(work, range(draws)):
-                hit = cache.get(adapter.name, adapter.version, p.prompt_hash, d) is not None
-                t0 = time.perf_counter()
-                dec = None
-                try:
-                    dec = cached_decide(adapter, p, d, cache)
-                except BadDistribution:
-                    s.parse_errors += 1
-                except VersionDrift:
-                    raise
-                except Exception as e:  # noqa: BLE001 - counted, aborts after a streak
-                    s.errors += 1
-                    consecutive += 1
-                    if len(s.error_messages) < 5:
-                        s.error_messages.append(f"{p.prompt_id} d{d}: {type(e).__name__}: {e}"[:300])
-                    if consecutive >= MAX_CONSECUTIVE_ERRORS:
-                        raise RuntimeError(f"{consecutive} consecutive errors; last: {e}") from e
-                    continue
-                consecutive = 0
-                if hit:
-                    s.cache_hits += 1
-                else:
-                    s.calls += 1
-                    s.call_s += time.perf_counter() - t0
-                if dec is not None:
-                    if "input_truncated" in dec.raw:
-                        s.n_truncation_known += 1
-                        s.n_truncated += bool(dec.raw["input_truncated"])
-                    s.tokens += _tokens(dec.raw)
+            (_run_parallel if s.workers > 1 else _run_sequential)(adapter, work, draws, cache, s)
         status = "ok"
     except BaseException as e:
         status = (f"{'interrupted' if isinstance(e, KeyboardInterrupt) else 'failed'}: "
@@ -308,6 +288,117 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
     return s
 
 
+def _count_decision(s: RunSummary, dec: Any) -> None:
+    if "input_truncated" in dec.raw:
+        s.n_truncation_known += 1
+        s.n_truncated += bool(dec.raw["input_truncated"])
+    s.tokens += _tokens(dec.raw)
+
+
+def _run_sequential(adapter: Any, work: list, draws: int, cache: ResponseCache,
+                    s: RunSummary) -> None:
+    """One `cached_decide` per (prompt, draw), in order."""
+    consecutive = 0
+    for p, d in itertools.product(work, range(draws)):
+        hit = cache.get(adapter.name, adapter.version, p.prompt_hash, d) is not None
+        t0 = time.perf_counter()
+        dec = None
+        try:
+            dec = cached_decide(adapter, p, d, cache)
+        except BadDistribution:
+            s.parse_errors += 1
+        except VersionDrift:
+            raise
+        except Exception as e:  # noqa: BLE001 - counted, aborts after a streak
+            s.errors += 1
+            consecutive += 1
+            if len(s.error_messages) < 5:
+                s.error_messages.append(f"{p.prompt_id} d{d}: {type(e).__name__}: {e}"[:300])
+            if consecutive >= MAX_CONSECUTIVE_ERRORS:
+                raise RuntimeError(f"{consecutive} consecutive errors; last: {e}") from e
+            continue
+        consecutive = 0
+        if hit:
+            s.cache_hits += 1
+        else:
+            s.calls += 1
+            s.call_s += time.perf_counter() - t0
+        if dec is not None:
+            _count_decision(s, dec)
+
+
+def _run_parallel(adapter: Any, work: list, draws: int, cache: ResponseCache,
+                  s: RunSummary) -> None:
+    """Up to `s.workers` prompts in flight at once. Worker threads only call
+    `adapter.sample_all(prompt)` (all draws of one prompt from one request); this thread does
+    every cache read and write, as in `cached_decide`: a missing draw j is cached from sample j
+    with its own request, a malformed answer is cached and then counted as a parse error, and a
+    put that loses a race (CacheConflict) keeps the stored answer. A failed request counts one
+    error for its prompt; MAX_CONSECUTIVE_ERRORS failed requests in a row abort the run."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    from typedmoral.cache import CacheConflict
+
+    def parse(p, raw):
+        try:
+            _count_decision(s, adapter.parse(p, raw))
+        except BadDistribution:
+            s.parse_errors += 1
+
+    todo = []
+    for p in work:
+        missing = []
+        for d in range(draws):
+            raw = cache.get(adapter.name, adapter.version, p.prompt_hash, d)
+            if raw is None:
+                missing.append(d)
+            else:
+                s.cache_hits += 1
+                parse(p, raw)
+        if missing:
+            todo.append((p, missing))
+
+    def fetch(p):
+        t0 = time.perf_counter()
+        return adapter.sample_all(p), time.perf_counter() - t0
+
+    hardware = getattr(adapter, "hardware", None)
+    consecutive = 0
+    ex = ThreadPoolExecutor(max_workers=s.workers, thread_name_prefix="typedmoral-run")
+    try:
+        futures = {ex.submit(fetch, p): (p, missing) for p, missing in todo}
+        for fut in as_completed(futures):
+            p, missing = futures.pop(fut)
+            try:
+                raws, secs = fut.result()
+            except VersionDrift:
+                raise
+            except Exception as e:  # noqa: BLE001 - counted, aborts after a streak
+                s.errors += 1
+                consecutive += 1
+                if len(s.error_messages) < 5:
+                    s.error_messages.append(f"{p.prompt_id}: {type(e).__name__}: {e}"[:300])
+                if consecutive >= MAX_CONSECUTIVE_ERRORS:
+                    raise RuntimeError(f"{consecutive} consecutive errors; last: {e}") from e
+                continue
+            consecutive = 0
+            s.call_s += secs
+            for d in missing:
+                key = (adapter.name, adapter.version, p.prompt_hash, d)
+                raw = raws[d]
+                try:
+                    cache.put(*key, request=adapter.request(p, d), response=raw,
+                              params={"model": adapter.name, "version": adapter.version,
+                                      "draw": d, **adapter.params}, hardware=hardware)
+                    s.calls += 1
+                except CacheConflict:
+                    raw = cache.get(*key)
+                    s.cache_hits += 1
+                parse(p, raw)
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
+
+
 def append_runlog(s: RunSummary, path: str | Path = RUNLOG_PATH) -> None:
     vram = "" if s.free_vram_gb is None else f", free VRAM before {s.free_vram_gb} GB"
     if s.peak_vram_gb is not None:
@@ -317,6 +408,7 @@ def append_runlog(s: RunSummary, path: str | Path = RUNLOG_PATH) -> None:
              if s.n_truncation_known else "")
     errs = f" ({'; '.join(s.error_messages)})" if s.error_messages else ""
     status = "" if s.status == "ok" else f", {s.status}"
+    spc += f", {s.workers} requests at once" if s.workers > 1 else ""
     line = (f"| {date.today()} | `typedmoral.run {s.model_key}` ({s.split}, {s.n_items} items, "
             f"{'/'.join(s.formats)} x {'/'.join(s.variants)}, draws {s.draws}, "
             f"{s.n_prompts} distinct prompts) | {s.model} @ {s.version} | calls {s.calls}, "
@@ -583,6 +675,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--summaries", type=Path, default=None, help="save summaries here")
     ap.add_argument("--allow-test", action="store_true")
     ap.add_argument("--allow-paid", action="store_true")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="prompts requested at once (API adapters with sample_all only)")
     a = ap.parse_args(argv)
     keys = list(LOCAL_KEYS) if a.all_models else (a.models or "").split(",")
     keys = [k for k in keys if k]
@@ -600,7 +694,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             s = run(key, a.split, a.items, split(a.formats), split(a.variants), a.draws,
                     allow_test=a.allow_test, allow_paid=a.allow_paid, tagged_only=a.tagged,
-                    sources=split(a.sources))
+                    sources=split(a.sources), workers=a.workers)
         except Exception as e:  # noqa: BLE001 - next model still runs; RUNLOG has the line
             print(f"[run] {key} FAILED: {type(e).__name__}: {e}", flush=True)
             failed.append(key)

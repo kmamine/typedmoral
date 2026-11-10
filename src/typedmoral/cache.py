@@ -20,9 +20,10 @@ ENV_KEYS = (
     "AI_GATEWAY_API_KEY",
     "FASTINO_API_KEY",
     "BASETEN_API_KEY",
+    "VLLM_API_KEY",
 )
 _FORBIDDEN_KEYS = {"authorization", "api_key", "apikey", "x-api-key", "headers"}
-_SK = re.compile(r"sk-[A-Za-z0-9_-]{8,}")
+_SK = re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{8,}")   # not inside words like risk-reduction
 _BEARER = re.compile(r"\bbearer\s+[A-Za-z0-9\-._~+/]{20,}=*", re.I)
 _API_KEY_HEADER = re.compile(r"\bapi-key\s+\S{8,}", re.I)  # Baseten's auth header
 _MIN_ENV_LEN = 8

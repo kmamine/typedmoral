@@ -164,3 +164,34 @@ s2_qwen06_on:
   paid: false
   formats: [F1]     # reasoning on: F1 only (spec 6.2)
   params: {thinking: true}
+
+# System Two, larger open model: Qwen3.6-35B-A3B (mixture of experts, 3B active) served by vLLM's
+# OpenAI-compatible API, sampled k = 10 in one request per prompt (sample j = cache draw j), with the
+# same prompt and Qwen sampling settings as s2_qwen06 (see adapters/vllm.py). The endpoint and key
+# come from VLLM_ENDPOINT and VLLM_API_KEY. `version` pins the vLLM server version (the server
+# reports no weight revision); the adapter appends thinking, a sampling hash and the template hash.
+s2_qwen36_off:
+  model_class: S2
+  family: s2_qwen36
+  reasoning: false
+  name: Qwen/Qwen3.6-35B-A3B
+  adapter: vllm
+  version: vllm-0.24.0
+  kind: sampled
+  draws: 10
+  paid: false
+  formats: [F1, F2, F3]
+  params: {thinking: false}
+
+s2_qwen36_on:
+  model_class: S2
+  family: s2_qwen36
+  reasoning: true
+  name: Qwen/Qwen3.6-35B-A3B
+  adapter: vllm
+  version: vllm-0.24.0
+  kind: sampled
+  draws: 10
+  paid: false
+  formats: [F1]     # reasoning on: F1 only (spec 6.2)
+  params: {thinking: true}
