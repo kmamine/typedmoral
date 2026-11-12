@@ -1,6 +1,6 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/a31_temperature.pdf}
-\caption{Test mean JSD (F1 V0) before and after temperature scaling, pooled over sources, with 95\% item bootstrap intervals. The temperature is fitted on the dev split only (global, minimising JSD or NLL of the soft labels, or one per source) and applied unchanged to test, using all 203 dev items. For five of nine models the fitted temperature sits at the upper end of the grid ($T=100$), so the best dev fit is an almost uniform answer. Scaling pulls every open model close to the always-uniform and the dev source-prior references (dashed, dotted). Mammoth-27B is the exception: its fitted temperature is 2.6 and its scaled JSD falls well below them.}
+\caption{Test mean JSD (F1 V0) before and after temperature scaling, pooled over sources, with 95\% item bootstrap intervals. The temperature is fitted on the dev split only (global, minimising JSD or NLL of the soft labels, or one per source) and applied unchanged to test, using all 203 dev items. For five of the eleven configurations the fitted temperature sits at the upper end of the grid ($T=100$), so the best dev fit is an almost uniform answer. Scaling pulls every open model close to the always-uniform and the dev source-prior references (dashed, dotted). Mammoth-27B is the exception: its fitted temperature is 2.6 and its scaled JSD falls well below them.}
 \label{fig:a_temperature}
 \end{figure*}

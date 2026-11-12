@@ -1,11 +1,11 @@
 \begin{table*}[t]
-\caption{Pooled headline estimates with the item bootstrap interval, a cluster bootstrap interval, and the equal-weight-source pooled estimate with its interval. Clusters: Moral Machine cells with the same pair of character sets within a scenario type, MoralExceptQA items of the same study and context, MoCa items with the same question; other items are their own cluster. Equal weight averages the per-source means, so Moral Machine (810 of 1,807 test items) does not dominate. DI uses the clear-tagged MoralExceptQA and MoCa items only. Intervals are 95\% percentile bootstraps (10,000 resamples).}
+\caption{Pooled headline estimates with the item bootstrap interval, a cluster bootstrap interval, and the equal-weight-source pooled estimate with its interval. Clusters: Moral Machine cells with the same pair of character sets within a scenario type, MoralExceptQA items of the same study and context, MoCa items with the same question; other items are their own cluster. Equal weight averages the per-source means, so Moral Machine (810 of 1,807 test items) does not dominate. RKI uses the tagged MoralExceptQA and MoCa items only. Intervals are 95\% percentile bootstraps (10,000 resamples).}
 \label{tab:a_clustered}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llllllllll}
 \toprule
-Model & \multicolumn{3}{c}{JSD (F1 V0)} & \multicolumn{3}{c}{DI (variant mean)} & \multicolumn{3}{c}{Flip rate (V0 vs V1)}\\
+Model & \multicolumn{3}{c}{JSD (F1 V0)} & \multicolumn{3}{c}{RKI (variant mean)} & \multicolumn{3}{c}{Flip rate (V0 vs V1)}\\
  & Item CI & Cluster CI & Equal-weight & Item CI & Cluster CI & Equal-weight & Item CI & Cluster CI & Equal-weight\\
 \midrule
 Mammoth-27B & 0.071 [0.066, 0.076] & [0.066, 0.076] & 0.076 [0.069, 0.083] & 0.565 [0.512, 0.619] & [0.497, 0.626] & 0.488 [0.434, 0.541] & 0.034 [0.026, 0.043] & [0.026, 0.043] & 0.032 [0.023, 0.043] \\

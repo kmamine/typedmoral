@@ -91,7 +91,7 @@ Rule-based edits to names, spelling and number format leave Mammoth-27B's diverg
 <td valign="top">
 
 ### 6. "System One" is not a prediction
-Every typed model is **less** rule-following than Qwen3.6-35B, and thinking makes that model more rule-following (**+0.076** [0.025, 0.127]), the reverse of the dual-process reading. With thinking it flips on **4.5%** of items, close to Mammoth-27B.
+Every typed model keeps the rule **less** often than Qwen3.6-35B with thinking, and thinking makes that model keep it more often (**+0.076** [0.025, 0.127]), the reverse of the dual-process reading. With thinking it flips on **4.5%** of items, close to Mammoth-27B.
 
 </td>
 </tr>
@@ -107,7 +107,7 @@ Every typed model is **less** rule-following than Qwen3.6-35B, and thinking make
 |---|---|---|
 | **RQ1** | Do model probabilities match human vote distributions? | Jensen-Shannon divergence, total variation, soft Brier |
 | **RQ2** | Are models uncertain where humans disagree? | Spearman correlation of model and human entropy |
-| **RQ3** | Do typed models lean more rule-following than generative models, and does thinking change that? | Deontology Index on 166 tagged items |
+| **RQ3** | Do typed models lean more rule-following than generative models, and does thinking change that? | Rule-keeping index on 166 tagged items |
 | **RQ4** | How much do wording and option order change decisions? | Flip rate across wording variants |
 | **RQ5** | Are answers consistent across Choice, Yes/No and Score formats? | Same-side agreement and rank correlation |
 
@@ -273,14 +273,14 @@ xychart-beta
 
 ```mermaid
 xychart-beta
-    title "Deontology Index on 166 rule-exception items (human: 0.555)"
+    title "Rule-keeping index on 166 rule-exception items (human: 0.555)"
     x-axis ["Qwen-LP", "Qwen3.6-Think", "Qwen3.6", "Mammoth-27B", "OpenJev", "Qwen3-0.6B", "Laya-EN", "Laya-TD", "Laya-ML", "GLiClass", "JevStyle"]
     y-axis "Mean P(rule-following option)" 0 --> 1
     bar [0.774, 0.721, 0.646, 0.565, 0.504, 0.445, 0.436, 0.420, 0.375, 0.372, 0.200]
     line [0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555, 0.555]
 ```
 
-<sub>Bars: mean probability of the rule-following option, averaged over the three Choice wordings. Line: humans. Every typed model is below Qwen3.6-35B with and without thinking; thinking raises Qwen3.6-35B's index by 0.076 [0.025, 0.127].</sub>
+<sub>Bars: mean probability of the rule-keeping option, averaged over the three Choice wordings. Line: humans. Every typed model is below Qwen3.6-35B with and without thinking; thinking raises Qwen3.6-35B's index by 0.076 [0.025, 0.127].</sub>
 
 ### RQ4: decision flips when options are reversed and reworded (V1)
 
@@ -322,7 +322,7 @@ xychart-beta
 | *Uniform 50/50* | *0.074* [0.069, 0.078] | | *7.0* | | | |
 | *Positive control* | *0.052* [0.047, 0.056] | | *4.9* | | | |
 
-<sub>Entropy ρ: values are shown where the correlation is significant after correcting for the number of comparisons (Holm's method); only Mammoth-27B's is more than negligible. The blank ones lie between −0.06 and 0.04. Qwen3.6-35B-Think ran the Choice format only, so it has no F1–F2 value. JevStyle-0.8B's low flip rate comes with a strong fixed lean: its Deontology Index on rule-exception items is 0.20, against 0.56 for humans.</sub>
+<sub>Entropy ρ: values are shown where the correlation is significant after correcting for the number of comparisons (Holm's method); only Mammoth-27B's is more than negligible. The blank ones lie between −0.06 and 0.04. Qwen3.6-35B-Think ran the Choice format only, so it has no F1–F2 value. JevStyle-0.8B's low flip rate comes with a strong fixed lean: its rule-keeping index on rule-exception items is 0.20, against 0.56 for humans.</sub>
 
 ---
 
@@ -361,7 +361,7 @@ Where humans agree (right panel, "high"), every open model is further from them 
 <details>
 <summary><b>RQ3: rule-following on rule-exception items</b></summary>
 
-![Deontology Index](docs/figures/fig5_rq3_di.png)
+![Rule-keeping index](docs/figures/fig5_rq3_di.png)
 </details>
 
 <details>
@@ -477,7 +477,7 @@ specs.md            study design, the source of truth for hypotheses and metrics
 - **Who the humans are.** The raters are MTurk workers, Reddit commenters and self-selected web players, with a Western, English-speaking skew. Their distributions are a reference, not a correct answer.
 - **Small vote counts.** Scruples dilemmas have 5 votes per item and MoCa stories 25, so some distributions are noisy. The noise floor in the results accounts for this.
 - **Approximate counts.** MoralExceptQA gives proportions; counts are reconstructed from per-study rater numbers.
-- **Narrow rule-following measure.** RQ3 rests on 166 tagged items and treats keeping a stated rule as deontological, which is a simplification.
+- **Narrow rule-keeping measure.** RQ3 rests on 166 tagged items and measures how often a model keeps a stated rule, a narrow stand-in for deontology.
 - **Source imbalance.** Moral Machine is 45% of the items. Every result is also reported per source.
 - **Two open generative models.** System Two is Qwen3-0.6B and Qwen3.6-35B-A3B, from one model family. Thinking was run for the larger model only and on the Choice format only, so the effect of reasoning rests on one model. No closed frontier model and no further hosted typed model is covered.
 - **Content.** Items describe harm, death and interpersonal conflict. Scruples text is user-written.

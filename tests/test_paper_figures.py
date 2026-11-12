@@ -226,27 +226,18 @@ def test_run_cost_counts_a_resumed_run_once(dirs, tmp_path, monkeypatch):
     assert row.startswith(f"{PF.NAME['s2_qwen36_on']} & 5,421 & 54,210 & ")
 
 
-def test_fig3_caption_lists_every_configuration_below_uniform(dirs, monkeypatch):
-    tbl, paper = dirs
-    base = dict(subset="all", jsd_lo=0.0, jsd_hi=0.3, n=10)
-    src = [dict(base, config=k, source=s, jsd=0.2) for k in [*PF.ORDER, "baseline_uniform"] for s in PF.SRC_ORDER]
-    for r in src:
-        if r["config"] == "baseline_uniform":
-            r["jsd"] = 0.1
-        if (r["config"], r["source"]) == ("gliclass_edge", "scruples_anecdotes"):
-            r["jsd"] = 0.079
-    pd.DataFrame(src).to_csv(tbl / "a_metrics_by_source.csv", index=False)
-    agr = [dict(base, config=k, source="pooled", agreement_bin=g, jsd=0.1 if k == "baseline_uniform" else
-                (0.05 if (k, g) == ("s2_qwen36_on", "high") else 0.2))
-           for k in [*PF.ORDER, "baseline_uniform"] for g in PF.AGR_ORDER]
-    pd.DataFrame(agr).to_csv(tbl / "a_metrics_by_agreement_pooled.csv", index=False)
-    pd.DataFrame([dict(config="laya_td", subset="all", source=s, floor_jsd=0.01) for s in PF.SRC_ORDER]) \
-        .to_csv(tbl / "b_human_relative_by_source.csv", index=False)
-    monkeypatch.setattr(PF, "save_fig", lambda fig, name: PF.plt.close(fig))
-    PF.fig3_rq1_breakdown()
-    cap = (paper / "figures" / "fig3_rq1_breakdown.tex").read_text(encoding="utf-8")
-    assert "GLiClass-Edge on Scruples anecdotes (0.079 against 0.100)" in cap
-    assert f"{PF.S2_SHORT['s2_qwen36_on']} in the high agreement bin (0.050 against 0.100)" in cap
+def test_fig2_caption_calls_a_difference_only_when_its_interval_excludes_zero():
+    cmp = {(k, col, g): (0.05, 0.02, 0.08)     # significantly further from people than uniform
+           for k in PF.ORDER for col, groups in (("source", PF.SRC_ORDER), ("agreement_bin", PF.AGR_ORDER))
+           for g in groups}
+    cmp[("mammoth_27b", "source", "moral_machine")] = (-0.011, -0.017, -0.005)
+    cmp[("mammoth_27b", "agreement_bin", "high")] = (-0.09, -0.10, -0.08)
+    cmp[("mammoth_27b", "source", "moralexceptqa")] = (-0.008, -0.029, 0.012)
+    cmp[("gliclass_edge", "source", "scruples_anecdotes")] = (-0.006, -0.02, 0.01)   # below zero, but not significant
+    txt = PF._below_uniform_text(cmp)
+    assert "Mammoth-27B is closer on Moral Machine and in the high agreement bin and level on MoralExceptQA" in txt
+    assert "GLiClass-Edge is level on Scruples anecdotes" in txt
+    assert "Laya-TD" not in txt
 
 
 def test_fig7_shows_only_configurations_that_ran_three_formats(dirs, monkeypatch):

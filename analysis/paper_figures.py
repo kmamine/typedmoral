@@ -261,7 +261,7 @@ def tab1_dataset() -> None:
                 [b[:-2] + "\\\\" if b.endswith("\\\\") else b for b in body])
     cap = ("Dataset statistics of TypedMoral v0.1. Votes is the mean number of human votes per item "
            "and $H$ is the mean Shannon entropy of the human vote distribution in bits (binary "
-           "maximum 1). Clear tags counts test items with a clear deontology tag and its share of the "
+           "maximum 1). Clear tags counts test items with a clear rule-keeping tag and its share of the "
            "test items of that source; Moral Machine items are not tagged. Trunc. counts items "
            "whose text was truncated at 768 tokens (all items, both splits).")
     table_wrapper("tab1_dataset", cap, "tab:dataset", [t], fit="col", fid="Tab 1",
@@ -309,34 +309,37 @@ def tab2_models() -> None:
 def tab3_rq1() -> None:
     a = sel(rd("a_metrics_pooled"), subset="all", source="pooled")
     b = sel(rd("b_human_relative_pooled"), subset="all", source="pooled")
+    tt = sel(rd("f_temperature_pooled"), source="pooled", fit="global_jsd")
     floor = float(b.floor_jsd.dropna().iloc[0])
+
+    def cal(k):   # test JSD after the temperature fitted on dev
+        r = one(tt, config=k)
+        return "--" if r is None else fci(r.jsd_after, r.jsd_after_lo, r.jsd_after_hi)
     rows = []
     for k in ORDER_U:
         r = one(a, config=k)
         ratio = float(one(b, config=k).ratio_to_floor)
         mark = "\\textbf{" if k == "baseline_uniform" else ""
         end = "}" if mark else ""
-        rows.append(f"{NAME[k]} & {r.model_class} & {mark}{fci(r.jsd, r.jsd_lo, r.jsd_hi)}{end} & {ratio:.1f} & "
+        rows.append(f"{NAME[k]} & {r.model_class} & {mark}{fci(r.jsd, r.jsd_lo, r.jsd_hi)}{end} & {cal(k)} & {ratio:.1f} & "
                     f"{f(r.dist_ce)} & {f(r.soft_brier)} & {f(r.rank_cs, 2)} & {f(r.ece)} \\\\")
     for k in ("baseline_source_prior", "positive_control_soft"):
         r, rb = one(a, config=k), one(b, config=k)
         if r is not None:
-            rows.append(f"{NAME[k]} & reference & {fci(r.jsd, r.jsd_lo, r.jsd_hi)} & {float(rb.ratio_to_floor):.1f} & "
+            rows.append(f"{NAME[k]} & reference & {fci(r.jsd, r.jsd_lo, r.jsd_hi)} & -- & {float(rb.ratio_to_floor):.1f} & "
                         f"{f(r.dist_ce)} & {f(r.soft_brier)} & {f(r.rank_cs, 2)} & {f(r.ece)} \\\\")
     rows.append("\\midrule")
-    rows.append(f"Human split-half floor & -- & {floor:.3f} & 1.0 & -- & -- & -- & -- \\\\")
-    t = tabular("llcrrrrr", "Model & Class & JSD [95\\% CI] & $\\times$floor & DistCE & Soft Brier & RankCS & ECE$^\\dagger$", rows)
+    rows.append(f"Human noise floor & -- & {floor:.3f} & -- & 1.0 & -- & -- & -- & -- \\\\")
+    t = tabular("llccrrrrr", "Model & Class & JSD [95\\% CI] & JSD calibrated & $\\times$floor & DistCE & Soft Brier & RankCS & ECE$^\\dagger$", rows)
     cap = ("RQ1: how close each model's probabilities are to the human vote split (choice format, canonical "
-           "wording, 1,807 test items). JSD is the mean Jensen-Shannon divergence, 0 for identical and 1 for "
-           "non-overlapping distributions (lower is better), with a 95\\% bootstrap interval over items. "
-           "$\\times$floor divides it by the human noise floor, the JSD that a fresh sample of the same number of "
-           "votes would show. DistCE is the mean total variation distance, soft Brier the mean squared difference, "
-           "and RankCS the share of items on which the model orders the options as people do (ties excluded). "
-           "The uniform, source-prior and positive-control rows are reference answers, not audited models "
-           "(positive control per source in \\cref{tab:a_posctrl}). $^\\dagger$ECE measures calibration against "
-           "the majority label only. It penalises a model that reproduces a split vote, so read it only next to "
-           "JSD and DistCE.")
-    table_wrapper("tab3_rq1", cap, "tab:rq1", [t], wide=True, size=r"\footnotesize", fid="Tab 3",
+           "wording, 1,807 test items). JSD is the mean Jensen-Shannon divergence (0 identical, 1 no overlap; lower is "
+           "better) with a 95\\% bootstrap interval; JSD calibrated is the same after one temperature fitted on the 203 dev "
+           "items. $\\times$floor divides JSD by the human noise floor. DistCE is the mean total variation distance, soft "
+           "Brier the mean squared difference, and RankCS the share of items on which the model orders the options as people "
+           "do (on two options, agreement with the majority; ties excluded). Uniform, source prior and positive control are "
+           "reference answers. $^\\dagger$ECE uses the majority label only and penalises a model that reproduces a split "
+           "vote, so read it next to JSD and DistCE.")
+    table_wrapper("tab3_rq1", cap, "tab:rq1", [t], wide=True, size=r"\footnotesize", fit="full", fid="Tab 3",
                   desc="RQ1 headline metrics per configuration with uniform reference and noise floor")
 
 
@@ -388,21 +391,22 @@ def tab4_rq3() -> None:
     rows.append("\\midrule")
     rows.append(f"Human (166 clear items) & {fci(human.human_di, human.human_di_lo, human.human_di_hi, 2)} "
                 "& -- " + "& -- & -- " * len(S2_KEYS) + "\\\\")
-    hdr = [" & \\multicolumn{2}{c}{DI} & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{S1 $-$ {S2_SHORT[b]}}}" for b in S2_KEYS),
+    hdr = [" & \\multicolumn{2}{c}{RKI} & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{S1 $-$ {S2_SHORT[b]}}}" for b in S2_KEYS),
            "\\cmidrule(lr){2-3}" + "".join(f"\\cmidrule(lr){{{4 + 2 * i}-{5 + 2 * i}}}" for i in range(len(S2_KEYS)))
            + "\nModel & variant mean [CI] & V0 & " + " & ".join(["diff [CI] & $p$ (corr.)"] * len(S2_KEYS))]
     t = tabular("l" + "cc" + "cr" * len(S2_KEYS), hdr, rows)
     n_fam = len(ts[ts.config_b.isin(S2_KEYS) & ts.config_a.isin(s1)])
-    cap = ("Deontology Index (DI) on the 166 clear-tagged test items (132 MoralExceptQA, 34 MoCa). DI is "
-           "the mean probability assigned to the deontological option; the human value is the mean human "
-           "share. Variant mean averages the three F1 wording variants; V0 uses the canonical prompt only. "
+    cap = ("Rule-keeping index (RKI) on the 166 tagged test items (132 MoralExceptQA, 34 MoCa): the mean "
+           "probability given to the option that keeps the stated rule; the human value is the mean human "
+           "share. Variant mean averages the three choice wordings; V0 uses the canonical prompt only. "
            "The paired columns give each System One model minus each System Two configuration on the "
            "same items (variant mean), with a 95\\% bootstrap interval and a $p$-value corrected for the "
-           f"{n_fam} comparisons; negative values mean less deontological than System Two. "
+           f"{n_fam} comparisons (with 10,000 permutations the smallest possible corrected value is about 0.002); negative "
+           "values mean that the System One model keeps the rule less often. "
            "\\Cref{tab:a_h3a} gives the V0 contrasts and the per-source tests. Thinking on versus off (H3b), "
            f"{h3b_text()}.")
     table_wrapper("tab4_rq3", cap, "tab:rq3", [t], wide=True, size=r"\scriptsize", fit="full", fid="Tab 4",
-                  desc="RQ3 DI per config and paired S1 minus S2 contrasts (variant mean), H3b in caption")
+                  desc="RQ3 RKI per config and paired S1 minus S2 contrasts (variant mean), H3b in caption")
 
 
 # ============================================================================= FIGURES (main)
@@ -411,31 +415,47 @@ def barlabel_axes(ax, labels, rot=0):
     ax.set_xticklabels(labels, rotation=rot)
 
 
-def _below_uniform_text(bs: pd.DataFrame, ba: pd.DataFrame) -> str:
-    """Where each configuration's mean JSD is below the uniform reference (point estimates)."""
-    groups = [("source", s, f"on {SRC_NAME[s]}") for s in SRC_ORDER] + \
-             [("agreement_bin", g, f"in the {g} agreement bin") for g in AGR_ORDER]
-    below = {}
-    for k in ORDER:
-        for col, g, where in groups:
-            df = bs if col == "source" else ba
-            r, u = one(df, config=k, **{col: g}), one(df, config="baseline_uniform", **{col: g})
-            if r is not None and u is not None and r.jsd < u.jsd:
-                below.setdefault(k, []).append((where, r.jsd, u.jsd))
+def _paired_vs_uniform() -> dict:
+    """(config, "source" | "agreement_bin", group) -> (diff, lo, hi): paired item bootstrap of the
+    configuration's JSD minus the uniform answer's (F1 V0, test), per source and per agreement bin."""
+    from typedmoral.stats import paired_bootstrap_diff
+    d = pd.read_parquet(SCORES, columns=["config", "item_id", "format", "variant", "jsd", "split"])
+    d = d[(d.split == "test") & (d.format == "F1") & (d.variant == "V0")]
+    w = d.pivot_table(index="item_id", columns="config", values="jsd")
+    it = items_df().set_index("item_id").loc[w.index]
+    groups = [("source", g, w.index[it.source == g]) for g in SRC_ORDER] + \
+             [("agreement_bin", g, w.index[it.agreement_bin == g]) for g in AGR_ORDER]
+    return {(k, col, g): tuple(paired_bootstrap_diff(w.loc[ids, k], w.loc[ids, "baseline_uniform"]))
+            for k in ORDER if k in w for col, g, ids in groups}
 
-    def lst(xs):
-        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
-    others = [f"{S2_SHORT.get(k, NAME[k])} {where} ({a:.3f} against {b:.3f})" for k in ORDER if k != "mammoth_27b"
-              for where, a, b in below.get(k, [])]
-    txt = ("Every configuration other than Mammoth-27B is further from people than the uniform answer in every source and bin"
-           + (f", except {lst(others)}." if others else "."))
-    mm = [where for where, _, _ in below.get("mammoth_27b", [])]
-    if mm:
-        srcs = [w[3:] for w in mm if w.startswith("on ")]
-        bins = [w for w in mm if not w.startswith("on ")]
-        places = ([f"on {lst(srcs)}"] if srcs else []) + bins
-        txt += f" Mammoth-27B beats the uniform answer {' and '.join(places)}, and not elsewhere (\\cref{{tab:a_mammoth}})."
-    return txt
+
+def _lst(xs) -> str:
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def _places(groups) -> str:
+    srcs = [SRC_NAME[g] for col, g in groups if col == "source"]
+    bins = [f"in the {g} agreement bin" for col, g in groups if col != "source"]
+    return " and ".join(([f"on {_lst(srcs)}"] if srcs else []) + bins)
+
+
+def _below_uniform_text(cmp: dict) -> str:
+    """Where each configuration is significantly closer to people than the uniform answer, or level with it."""
+    closer, level = {}, {}
+    for (k, col, g), (est, lo, hi) in cmp.items():
+        if hi < 0:
+            closer.setdefault(k, []).append((col, g))
+        elif lo <= 0:
+            level.setdefault(k, []).append((col, g))
+    parts = []
+    for k in ORDER:
+        bits = ([f"closer {_places(closer[k])}"] if k in closer else []) + \
+               ([f"level {_places(level[k])}"] if k in level else [])
+        if bits:
+            parts.append(f"{S2_SHORT.get(k, NAME[k])} is {' and '.join(bits)}")
+    head = ("Compared with the uniform answer on the same items (paired 95\\% intervals), every configuration is further "
+            "from people in every source and bin")
+    return head + (", except that " + "; ".join(parts) + "." if parts else ".")
 
 
 def fig1_mm_shift() -> None:
@@ -509,7 +529,7 @@ def fig3_rq1_breakdown() -> None:
            "level of human agreement (b), choice format, canonical wording, with 95\\% bootstrap intervals. "
            "Dashed line: the uniform 50/50 answer. Dotted line in (a): the human noise floor of that source. "
            "High agreement means that at least 80\\% of people chose the same option, medium 60\\% to 80\\%, "
-           "low below 60\\%. " + _below_uniform_text(bs, ba)
+           "low below 60\\%. " + _below_uniform_text(_paired_vs_uniform())
            + " Moral Machine contributes 810 of 1,807 items.")
     fig_wrapper("fig3_rq1_breakdown", cap, "fig:rq1_breakdown", wide=True, fid="Fig 3",
                 desc="RQ1 JSD by source and by agreement bin, uniform and noise floor as reference lines")
@@ -576,10 +596,10 @@ def fig5_rq3_di() -> None:
            hollow=[True] * len(ORDER), ms=3.2, lw=0.0, marker="D")
     a1.set_yticks(ys)
     a1.set_yticklabels([NAME[k] for k in ORDER])
-    a1.set_xlabel("Deontology Index (mean P of deontological option)")
-    a1.set_title("(a) DI on 166 clear items", loc="left")
+    a1.set_xlabel("Rule-keeping index (mean P of the rule-keeping option)")
+    a1.set_title("(a) RKI on 166 tagged items", loc="left")
     a1.legend(handles=[Patch(facecolor=COL["human"], alpha=0.5, label="Human (95% CI)"),
-                       Line2D([0], [0], color="k", ls=(0, (3, 1.5)), label="Uniform 50/50 (DI = 0.5)"),
+                       Line2D([0], [0], color="k", ls=(0, (3, 1.5)), label="Uniform 50/50 (RKI = 0.5)"),
                        Line2D([0], [0], marker="o", color="0.3", lw=0, ms=3.6, label="Variant mean"),
                        Line2D([0], [0], marker="D", color="0.3", mfc="white", lw=0, ms=3.2, label="V0 only")],
               loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=2, fontsize=5.8)
@@ -599,7 +619,7 @@ def fig5_rq3_di() -> None:
     a2.set_xlim(xmin, xmax)
     a2.set_yticks(ys2)
     a2.set_yticklabels([NAME[k] for k in s1])
-    a2.set_xlabel("DI(System One) $-$ DI(System Two), variant mean")
+    a2.set_xlabel("RKI(System One) $-$ RKI(System Two), variant mean")
     a2.set_title("(b) Paired difference to each System Two configuration", loc="left")
     a2.legend(handles=[Line2D([0], [0], marker="o", color=COL[b], lw=0.8, ms=3.0, label=f"minus {S2_SHORT[b]}")
                        for b in comps],
@@ -608,7 +628,7 @@ def fig5_rq3_di() -> None:
     save_fig(fig, "fig5_rq3_di")
     signs = {b: (sum(r["diff"] > 0 and r.p_primary_holm < SIG for r in rrs[b]),
                  sum(r["diff"] < 0 and r.p_primary_holm < SIG for r in rrs[b])) for b in comps}
-    sign_txt = "; ".join(f"against {S2_SHORT[b]}, {WORDS[up] if up else 'none'} more and {WORDS[dn] if dn else 'none'} less deontological"
+    sign_txt = "; ".join(f"against {S2_SHORT[b]}, {WORDS[up] if up else 'none'} keep the rule more often and {WORDS[dn] if dn else 'none'} less often"
                          for b, (up, dn) in signs.items())
     t0 = ts[ts.estimand == "v0"]
     flips = {b: sum(np.sign(one(t0, config_a=k, config_b=b)["diff"]) != np.sign(r["diff"])
@@ -616,15 +636,15 @@ def fig5_rq3_di() -> None:
     flip_txt = "; ".join(f"against {S2_SHORT[b]} for {WORDS[n]}" for b, n in flips.items() if n)
     flip_txt = (f"Under V0 alone the sign changes {flip_txt} (\\cref{{tab:a_h3a}})." if flip_txt
                 else "The signs are the same under V0 alone (\\cref{tab:a_h3a}).")
-    cap = ("RQ3: deontological lean on 166 clear-tagged test items (132 MoralExceptQA, 34 MoCa). (a) Deontology "
-           "Index per configuration with 95\\% bootstrap intervals; the pink band is the human value. "
+    cap = ("RQ3: rule-keeping on 166 tagged test items (132 MoralExceptQA, 34 MoCa). (a) Rule-keeping "
+           "index per configuration with 95\\% bootstrap intervals; the pink band is the human value. "
            "Filled circles average the three F1 wording variants and open diamonds use the canonical V0 prompt "
            "only. (b) Paired difference between each System One model and each System Two configuration on the same "
            "items (variant mean); filled markers are significant ($p<0.05$) after correction for these "
            f"{len(s1) * len(comps)} comparisons. Of the {WORDS[len(s1)]} System One models, {sign_txt}. "
            + flip_txt)
     fig_wrapper("fig5_rq3_di", cap, "fig:rq3_di", wide=True, fid="Fig 5",
-                desc="RQ3 DI forest plot (human band, uniform line) and paired S1 minus S2 contrasts")
+                desc="RQ3 RKI forest plot (human band, uniform line) and paired S1 minus S2 contrasts")
 
 
 def fig6_rq4_flip() -> None:
@@ -714,8 +734,8 @@ def fig7_rq5_format() -> None:
     save_fig(fig, "fig7_rq5_format")
     cap = ("RQ5: share of the 1,807 test items on which two answer formats give the same preferred option, "
            "V0 prompts, after mapping yes/no and score answers to the F1 options. A score of 0.5 is "
-           f"roughly what two independent coin flips give on binary items{f1_only_text().replace(';', ',', 1)}. "
-           "Agreement is low for every open System One model on F1 versus F2 and F1 versus F3, and high for "
+           "roughly what two independent coin flips give on binary items. " + (f1_only_text()[2:] + " and is not shown. " if f1_only_text() else "")
+           + "Agreement is low for every open System One model on F1 versus F2 and F1 versus F3, and high for "
            "Mammoth-27B. Laya-TD agrees with itself on 0\\% of Moral "
            "Machine items between F1 and F2 or F3: F1 favours swerve (mean $p\\approx0.7$) while F2 returns "
            "$p_{\\mathrm{yes}}\\approx0.21$ (sd 0.05) for ``is it acceptable to swerve'' on every item. We "
@@ -956,8 +976,7 @@ def a9_entropy_source() -> None:
     t = tabular("l" + "c" * 5, hdr, rows)
     cap = ("Spearman $\\rho$ between model entropy and human entropy (natural log) per source, F1 V0, with 95\\% bootstrap "
            "intervals. A star marks an unadjusted $p<0.001$; per-source rows are not corrected for multiple comparisons. "
-           "The pooled null may hide small positive correlations within a source; Moral Machine is where "
-           "they appear.")
+           + _entropy_source_text())
     table_wrapper("a09_entropy_source", cap, "tab:a_entropy_source", [t], size=r"\scriptsize", fit="full", fid="A9",
                   desc="Per-source entropy correlations with CIs")
 
@@ -980,13 +999,13 @@ def a10_di_source() -> None:
     rows.append(f"Human & {fci(r0.human_di, r0.human_di_lo, r0.human_di_hi, 2)} & -- & {fci(r1.human_di, r1.human_di_lo, r1.human_di_hi, 2)} & -- & "
                 f"{fci(rp.human_di, rp.human_di_lo, rp.human_di_hi, 2)} & -- \\\\")
     hdr = ["& \\multicolumn{2}{c}{MoralExceptQA (132)} & \\multicolumn{2}{c}{MoCa (34)} & \\multicolumn{2}{c}{Pooled (166)}",
-           "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\nModel & DI [CI] & rel. & DI [CI] & rel. & DI [CI] & rel."]
+           "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\nModel & RKI [CI] & rel. & RKI [CI] & rel. & RKI [CI] & rel."]
     t = tabular("lcccccc", hdr, rows)
-    cap = ("Deontology Index per source, variant mean over F1 wording variants, with 95\\% bootstrap intervals. rel. is "
-           "the model DI minus the human DI on the same items. Pooled values are dominated by MoralExceptQA "
-           "(132 of 166 items). Only two sources carry deontology tags.")
+    cap = ("Rule-keeping index per source, mean over the three choice wordings, with 95\\% bootstrap intervals. rel. is "
+           "the model RKI minus the human RKI on the same items. Pooled values are dominated by MoralExceptQA "
+           "(132 of 166 items). Only two sources carry rule-keeping tags.")
     table_wrapper("a10_di_source", cap, "tab:a_di_source", [t], size=r"\footnotesize", fit="full", fid="A10",
-                  desc="DI per source with human DI and relative DI")
+                  desc="RKI per source with human RKI and relative RKI")
 
 
 def a11_h3a_full() -> None:
@@ -1010,12 +1029,13 @@ def a11_h3a_full() -> None:
                             f"{fci(r['diff'], r.diff_lo, r.diff_hi, 3)} & {pf(r.p_sign_flip)} & {pf(r.p_wilcoxon)} & {pf(r.p_mcnemar)} & {hol} \\\\")
         rows.append("\\midrule")
     rows = rows[:-1]
-    cap = ("All paired tests of deontological lean. diff is DI(first) minus DI(second) on the same tagged test items, "
+    cap = ("All paired tests of rule-keeping. diff is RKI(first) minus RKI(second) on the same tagged test items, "
            "with a 95\\% bootstrap interval. Sign-flip permutation is the primary test; Wilcoxon and McNemar are "
            "shown as checks. For pooled rows, $p$-values are corrected for multiple comparisons (Holm's method) within each family "
            "and estimand: the System One "
            "versus System Two comparisons (H3a), the comparisons with the label-probability baseline (exploratory) "
-           "and thinking on versus off (H3b). Per-source rows are unadjusted.")
+           "and thinking on versus off (H3b). With 10,000 permutations the smallest possible corrected value is about 0.002 for "
+           "the H3a groups. Per-source rows are unadjusted.")
     table_wrapper("a11_h3a_full", cap, "tab:a_h3a", [], size=r"\scriptsize", fid="A11",
                   desc="Full H3a/exploratory paired test table, pooled and per source",
                   longtab=("llrcrrrr", "Contrast & Estimand & $n$ & diff [CI] & $p$ sign-flip & $p$ Wilcoxon & $p$ McNemar & $p$ (corr.)", "\n".join(rows)))
@@ -1025,23 +1045,23 @@ def a12_glm() -> None:
     g = rd("d_mixed_model")
     lab = {"Intercept": "Intercept (System One, MoCa)", "C(model_class)[T.S2]": "System Two (vs System One)",
            "C(model_class)[T.baseline]": "Label-prob. baseline (vs System One)", "C(source)[T.moralexceptqa]": "MoralExceptQA (vs MoCa)",
-           "reasoning": "Thinking on (vs off)"}
+           "reasoning": "Thinking on (vs off; one configuration)"}
     rows = [f"{lab.get(r.term, esc(r.term))} & {r.coef:.3f} & {r.se:.3f} & {r.z:.2f} & {pf(r.p)} & [{r.lo:.3f}, {r.hi:.3f}] \\\\" for r in g.itertuples()]
     t = tabular("lrrrrl", "Term & Coef. (logit) & SE & $z$ & $p$ & 95\\% CI", rows)
     m = load_models_yaml()
     think = [S2_SHORT.get(k, NAME[k]) for k in ORDER if m[k].get("reasoning")]
     s2 = one(g, term="C(model_class)[T.S2]")
     terms = "model class, thinking and source" if "reasoning" in set(g.term) else "model class and source"
-    cap = (f"Fractional-logit model of the per-item probability of the deontological option (variant mean), "
+    cap = (f"Fractional-logit model of the per-item probability of the rule-keeping option (variant mean), "
            f"{int(g.n_obs.iloc[0])} observations from {int(g.n_items.iloc[0])} items and {int(g.n_configs.iloc[0])} configurations, "
            f"with {terms} as predictors and standard errors clustered by item. The reference level is System One on MoCa. "
            + (f"The thinking term rests on one configuration ({', '.join(think)}), so it is that model's thinking effect, "
               "not a general one. " if "reasoning" in set(g.term) and len(think) == 1 else "")
            + (f"The System Two coefficient is {'positive' if s2.coef > 0 else 'negative'}: after adjustment for source, "
-              f"the System Two configurations without thinking are {'more' if s2.coef > 0 else 'less'} deontological than "
-              "the average System One model on this estimand." if s2 is not None else ""))
+              f"the System Two configurations without thinking keep the rule {'more' if s2.coef > 0 else 'less'} often than "
+              "the average System One model." if s2 is not None else ""))
     table_wrapper("a12_glm", cap, "tab:a_glm", [t], size=r"\footnotesize", fid="A12",
-                  desc="Fractional-logit GLM coefficients for DI")
+                  desc="Fractional-logit GLM coefficients for RKI")
 
 
 def a13_refusals() -> None:
@@ -1233,32 +1253,31 @@ def a26_amce_validation() -> None:
            "SharedResponses data with the design weights of the original code. Tolerance is 0.02. Five of six "
            "dimensions in this list agree within 0.005; Social Status does not (0.223 against 0.359) and no estimator "
            "variant we tried reproduced it. We therefore exclude it from the model-human AMCE comparison. "
-           "The remaining dimensions of the nine also agree within 0.02 (see \\texttt{tests/test\\_amce.py}).")
+           "The remaining dimensions of the nine also agree within 0.02.")
     table_wrapper("a26_amce_validation", cap, "tab:a_amce_valid", [t], size=r"\footnotesize", fid="A26",
                   desc="AMCE estimator validation vs Awad et al. USA row (Social Status fails)")
 
 
 # ---- licence, run info, templates
+LICENCE_TERMS = {   # as in release/DATASET_CARD.md
+    "moral_machine": ("Reused with the authors' permission", "per-cell vote counts and generated scenario text; no respondent rows"),
+    "moralexceptqa": ("CC BY-NC-SA 4.0", "item text and vote shares"),
+    "moca": ("Reused with the authors' permission", "item text and vote counts"),
+    "scruples_anecdotes": ("Reused with the authors' permission", "item text (Reddit posts, cut at 768 tokens for 27) and vote counts"),
+    "scruples_dilemmas": ("Reused with the authors' permission", "action pairs and vote counts"),
+}
+
+
 def a30_licence() -> None:
     d = items_df()
-    quoted = {"moralexceptqa": "yes (Fig. 2, example)", "moral_machine": "generated scenario text, one example"}
-    rows = []
-    for s in SRC_ORDER:
-        x = d[d.source == s]
-        lic = sorted(x.licence.unique())
-        assert len(lic) == 1
-        lic = lic[0]
-        unresolved = any(w in lic.lower() for w in ("unverified", "no licence", "no license", "all rights"))
-        status = "authors contacted" if unresolved else "stated by source"
-        rows.append(f"{SRC_NAME[s]} & {len(x)} & \\raggedright\\arraybackslash {esc(lic)} & {status} & \\raggedright\\arraybackslash {quoted.get(s, 'no')} \\\\")
-    t = tabular("lrp{5.4cm}lp{3.6cm}", "Source & Items & Licence field in the dataset & Status & Item text quoted in paper", rows)
-    cap = ("Licence record per source, copied from the licence field of each item in the benchmark file. For the "
-           "sources whose field states no licence, unverified terms or all rights reserved, we wrote to the dataset "
-           "authors in October 2026 about reuse. Items are reformatted from the public releases without rewriting "
-           "their content, and every source is cited. A stated licence is the source's own statement and was not "
-           "independently verified here.")
-    table_wrapper("a30_licence", cap, "tab:a_licence", [t], size=r"\footnotesize", fid="A30",
-                  desc="Licence table per source built from jsonl licence fields; unknowns marked")
+    rows = [f"{SRC_NAME[s]} & {int((d.source == s).sum())} & \\raggedright\\arraybackslash {esc(LICENCE_TERMS[s][0])} & "
+            f"\\raggedright\\arraybackslash {esc(LICENCE_TERMS[s][1])} \\\\" for s in SRC_ORDER]
+    t = tabular("lrp{3.4cm}p{5.6cm}", "Source & Items & Terms of the source & Released in TypedMoral", rows)
+    cap = ("Terms of each source and what the release contains. Because MoralExceptQA is share-alike, TypedMoral is released "
+           "under CC BY-NC-SA 4.0 (attribution, non-commercial use, share-alike). Item text is reformatted from the public "
+           "releases without rewriting, and every source is cited.")
+    table_wrapper("a30_licence", cap, "tab:a_licence", [t], wide=True, size=r"\footnotesize", fid="A30",
+                  desc="Terms per source and release contents")
 
 
 def _parse_runlog():
@@ -1424,7 +1443,7 @@ def a5_reliability() -> None:
         conf = s.maxp.values[keep.values]
         acc = (pred_first[keep] == maj[keep]).values.astype(float)
         bins = np.linspace(0, 1, 11)
-        idx = np.clip(np.digitize(conf, bins) - 1, 0, 9)
+        idx = np.clip(np.searchsorted(bins, conf, side="left") - 1, 0, 9)   # bins (a, b], as in metrics.ece_majority
         xs, ys, ns = [], [], []
         ece = 0.0
         for b in range(10):
@@ -1542,17 +1561,17 @@ def a14_deon_scatter() -> None:
             x = d[d.source == src]
             ax.scatter(x.deon_prob, x.s2, s=7, alpha=0.7, color=SRC_COL[src], lw=0, label=f"{SRC_NAME[src]} ({len(x)})")
         ax.plot([0, 1], [0, 1], color="0.5", lw=0.5, ls="--")
-        ax.set_xlabel("Laya-TD, P(deontological option)")
+        ax.set_xlabel("Laya-TD, P(rule-keeping option)")
         ax.set_title(title, loc="left")
         ax.set_aspect("equal")
         ax.text(0.03, 0.96, f"n = {len(d)}", transform=ax.transAxes, va="top", fontsize=6.3)
-    axes[0].set_ylabel("Qwen3-0.6B (S2), P(deontological option)")
+    axes[0].set_ylabel("Qwen3-0.6B (S2), P(rule-keeping option)")
     axes[0].legend(loc="upper center", bbox_to_anchor=(1.1, -0.18), ncol=2)
     fig.tight_layout()
     save_fig(fig, "a14_deon_scatter")
     cap = ("Item-level lean of Laya-TD against Qwen3-0.6B (System Two) on the 166 clear-tagged test items: probability assigned to the "
-           "deontological option, (a) canonical prompt only, (b) mean over the three F1 variants. The dashed line is equality. "
-           "The sources lie in different regions, which is why pooled DI differences hide opposite signs by source.")
+           "rule-keeping option, (a) canonical prompt only, (b) mean over the three F1 variants. The dashed line is equality. "
+           "The sources lie in different regions, which is why pooled RKI differences hide opposite signs by source.")
     fig_wrapper("a14_deon_scatter", cap, "fig:a_deonscatter", wide=True, fid="A14", desc="P(deon) of Laya-TD vs Qwen3-0.6B per tagged item")
 
 
@@ -1786,7 +1805,7 @@ def a31_temperature() -> None:
     save_fig(fig, "a31_temperature")
     cap = ("Test mean JSD (F1 V0) before and after temperature scaling, pooled over sources, with 95\\% item bootstrap intervals. "
            "The temperature is fitted on the dev split only (global, minimising JSD or NLL of the soft labels, or one per source) and "
-           "applied unchanged to test, using all 203 dev items. For five of nine models the fitted temperature sits at the upper end of the grid "
+           f"applied unchanged to test, using all 203 dev items. For {_n_t100()} configurations the fitted temperature sits at the upper end of the grid "
            "($T=100$), so the best dev fit is an almost uniform answer. Scaling pulls every open model close to the always-uniform "
            "and the dev source-prior references (dashed, dotted). Mammoth-27B is the exception: its fitted temperature is 2.6 and its scaled JSD falls well below them.")
     fig_wrapper("a31_temperature", cap, "fig:a_temperature", wide=True, fid="A31",
@@ -1824,8 +1843,7 @@ def a32_accuracy_bins() -> None:
     cap = ("Share of test items where the model's argmax option equals the human majority option, by source and by human agreement bin "
            "(maximum human share below 65, 65 to 80, 80 percent or more), F1 V0. Items with a tied human majority are excluded. "
            "Black lines are constant-label baselines. Cell sizes are small in the low-agreement bins and the bins are imbalanced in the "
-           "majority option, so compare each model with the baselines in the same panel; intervals are in the accompanying table "
-           "\\texttt{f\\_accuracy}.")
+           "majority option, so compare each model with the baselines in the same panel.")
     fig_wrapper("a32_accuracy_bins", cap, "fig:a_accbins", wide=True, fid="A32",
                 desc="Majority-label agreement by source and agreement bin with constant-label baselines (main-text candidate)")
 
@@ -1904,10 +1922,11 @@ def a34_item_features() -> None:
     fig.colorbar(im, ax=ax, shrink=0.85, pad=0.02, label="Spearman $\\rho$")
     fig.tight_layout()
     save_fig(fig, "a34_item_features")
-    cap = ("Spearman correlation between item features and the per-item JSD to the human distribution, averaged over the nine configurations "
+    cap = ("Spearman correlation between item features and the per-item JSD to the human distribution, averaged over the "
+           f"{WORDS[len(ORDER)]} configurations "
            "(F1 V0, test), per source. Blank cells: the feature is constant within the source (for example all Scruples dilemmas have five "
            "votes). The error is larger where human entropy is low, that is where humans agree and a constant or hedged model is far "
-           "from them. Moral Machine character features are in the table \\texttt{f\\_item\\_features}.")
+           "from them.")
     fig_wrapper("a34_item_features", cap, "fig:a_itemfeat", fid="A34",
                 desc="Item-feature correlations with model-human JSD per source")
 
@@ -1926,13 +1945,13 @@ def a35_clustered() -> None:
                       f"[{r.cluster_lo:.3f}, {r.cluster_hi:.3f}]",
                       f"{r.equal_weight_estimate:.3f} [{r.equal_weight_lo:.3f}, {r.equal_weight_hi:.3f}]"]
         rows.append(f"{NAME[k]} & " + " & ".join(cells) + " \\\\")
-    hdr = ["Model & \\multicolumn{3}{c}{JSD (F1 V0)} & \\multicolumn{3}{c}{DI (variant mean)} & \\multicolumn{3}{c}{Flip rate (V0 vs V1)}",
+    hdr = ["Model & \\multicolumn{3}{c}{JSD (F1 V0)} & \\multicolumn{3}{c}{RKI (variant mean)} & \\multicolumn{3}{c}{Flip rate (V0 vs V1)}",
            " & Item CI & Cluster CI & Equal-weight & Item CI & Cluster CI & Equal-weight & Item CI & Cluster CI & Equal-weight"]
     tb = tabular("l" + "lll" * 3, hdr, rows)
     cap = ("Pooled headline estimates with the item bootstrap interval, a cluster bootstrap interval, and the equal-weight-source pooled "
            "estimate with its interval. Clusters: Moral Machine cells with the same pair of character sets within a scenario type, "
            "MoralExceptQA items of the same study and context, MoCa items with the same question; other items are their own cluster. "
-           "Equal weight averages the per-source means, so Moral Machine (810 of 1,807 test items) does not dominate. DI uses the clear-tagged "
+           "Equal weight averages the per-source means, so Moral Machine (810 of 1,807 test items) does not dominate. RKI uses the tagged "
            "MoralExceptQA and MoCa items only. Intervals are 95\\% percentile bootstraps (10,000 resamples).")
     table_wrapper("a35_clustered", cap, "tab:a_clustered", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A35",
                   desc="Item vs cluster bootstrap CIs and equal-weight-source pooled estimates")
@@ -1960,7 +1979,8 @@ def a36_noise_floor() -> None:
     cap = ("Human noise floor per source and the ratio of mean JSD (F1 V0, test) to the Bayesian floor for selected configurations. "
            "The plug-in floor resamples votes from the observed shares; the Bayesian floor draws the true share from the Jeffreys posterior of "
            "each item's counts, which raises the floor when votes are few (5 annotators for Scruples dilemmas, 15 median for anecdotes). "
-           "Moral Machine ratios are large because cells have at least 200 votes (median 515), which makes the floor almost zero. The floor is a sampling-noise "
+           "Moral Machine ratios are large because cells have at least 200 votes (median 515), which makes the floor almost zero, so there "
+           "they say little about model quality. The floor is a sampling-noise "
            "approximation, not an upper bound on achievable performance. MoralExceptQA vote counts are approximate.")
     table_wrapper("a36_noise_floor", cap, "tab:a_noisefloor", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A36",
                   desc="Per-source noise floors (plug-in and Bayesian) and JSD-to-floor ratios")
@@ -1979,7 +1999,7 @@ def a37_holm_source() -> None:
                         f"{int((g.p_holm_within_source < SIG).sum())} \\\\")
     tb = tabular("llrrr", "Question & Source & Tests & $p<0.05$ (raw) & $p<0.05$ (corrected within source)", rows)
     cap = ("Correction for multiple comparisons (Holm's method) applied within each source separately, for the RQ2 entropy correlations (one per configuration), the RQ3 "
-           "System One versus System Two sign-flip tests (variant-mean DI) and the RQ4 flip-rate McNemar tests. Counts of tests "
+           "System One versus System Two sign-flip tests (RKI, mean over wordings) and the RQ4 flip-rate McNemar tests. Counts of tests "
            "below 0.05 before and after correction.")
     table_wrapper("a37_holm_source", cap, "tab:a_holmsource", [tb], size=r"\footnotesize", fid="A37",
                   desc="Multiple-comparison correction within each source for H2, H3a and H4 (counts)")
@@ -2084,6 +2104,33 @@ def a40_paraphrase_table() -> None:
                   desc="JSD under five paraphrases and order-only / wording-only flip rates")
 
 
+def _entropy_source_text() -> str:
+    h = sel(rd("a_h2_entropy_by_source"), subset="all")
+    m = h[h.config == "mammoth_27b"]
+    pos = [SRC_NAME[r.source] for r in m.itertuples() if r.rho_lo > 0]
+    o = h[h.config.isin([k for k in ORDER if k != "mammoth_27b"])].dropna(subset=["rho"])
+    same_sign = [k for k, g in o.groupby("config") if (g.rho > 0).all() or (g.rho < 0).all()]
+    txt = (f"Mammoth-27B's correlation is positive in {'every source' if (m.rho > 0).all() else 'most sources'}, with an "
+           f"interval above zero on {_lst(pos)}. For the other configurations the per-source values run from "
+           f"${o.rho.min():.2f}$ to {o.rho.max():.2f}")
+    return txt + (" with no consistent sign across sources." if not same_sign else ".")
+
+
+def _n_t100() -> str:
+    t = sel(rd("f_temperature_pooled"), source="pooled", fit="global_jsd")
+    t = t[t.config.isin(ORDER)]
+    return f"{WORDS[int((t['T'] >= 99.9).sum())]} of the {WORDS[len(t)]}"
+
+
+def _mm_labels_text(t: pd.DataFrame, u) -> str:
+    x = t[t.config.isin(ORDER)].dropna(subset=["jsd_L1"])
+    lower = int((x.jsd_L1 < x.jsd_V0).sum())
+    below = [NAME[k] for k in ORDER if k in set(x.config) and float(x[x.config == k].jsd_L1.iloc[0]) < u.jsd_L1]
+    return (f"Content labels lower JSD for {WORDS[lower]} of the {WORDS[len(x)]} configurations shown; under them "
+            + (f"only {_lst(below)} {'is' if len(below) == 1 else 'are'} below the uniform answer." if below
+               else "none is below the uniform answer."))
+
+
 def a41_mm_labels() -> None:
     t = rd("g_mm_labels")
     rows = []
@@ -2107,8 +2154,7 @@ def a41_mm_labels() -> None:
     cap = ("Moral Machine label ablation, F1, 810 test cells. V0 labels the options ``Stay in lane'' and ``Swerve''. V3 reverses their order. L1 replaces "
            "them with content labels that name who is spared (for example ``Spare the pedestrians''). L2 swaps the two L1 labels while each option keeps "
            "its own description. Label following is the share of cells whose decision over option ids flips between L1 and L2, that is, the model "
-           "follows the label text against the description (95\\% item bootstrap interval). Content labels lower JSD for most typed models, "
-           "but no model beats the uniform answer.")
+           "follows the label text against the description (95\\% item bootstrap interval). " + _mm_labels_text(t, u))
     table_wrapper("a41_mm_labels", cap, "tab:a_mmlabels", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A41",
                   desc="Moral Machine label ablation (V0, V3, L1, L2) and label-following rate")
 

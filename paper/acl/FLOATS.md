@@ -9,14 +9,14 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | Fig 2 | `fig:prompts` | figure* | `figures/fig2_prompts.tex` | Real rendered V0 prompts (F1, F2, F3) for one MoralExceptQA item, with V1/V2 differences |
 | Fig 3 | `fig:rq1_breakdown` | figure* | `figures/fig3_rq1_breakdown.tex` | RQ1 JSD by source and by agreement bin, uniform and noise floor as reference lines |
 | Fig 4 | `fig:rq2_entropy` | figure | `figures/fig4_rq2_entropy.tex` | RQ2 forest plot of entropy correlations with CIs and corrected significance |
-| Fig 5 | `fig:rq3_di` | figure* | `figures/fig5_rq3_di.tex` | RQ3 DI forest plot (human band, uniform line) and paired S1 minus S2 contrasts |
+| Fig 5 | `fig:rq3_di` | figure* | `figures/fig5_rq3_di.tex` | RQ3 RKI forest plot (human band, uniform line) and paired S1 minus S2 contrasts |
 | Fig 6 | `fig:rq4_flip` | figure* | `figures/fig6_rq4_flip.tex` | RQ4 flip rates per config (V0-V1, V0-V2) and by class |
 | Fig 7 | `fig:rq5_format` | figure | `figures/fig7_rq5_format.tex` | RQ5 format agreement heatmap per config plus System One mean |
 | Fig 8 | `fig:mm_amce` | figure* | `figures/fig8_mm_amce.tex` | Moral Machine AMCE dot plot (Social Status greyed) and profile distance |
 | Tab 1 | `tab:dataset` | table | `tables/tab1_dataset.tex` | Dataset statistics per source (items, dev/test, votes, entropy, tags, truncation) |
 | Tab 2 | `tab:models` | table* | `tables/tab2_models.tex` | Model roster with class, checkpoint, precision, draws and run status |
 | Tab 3 | `tab:rq1` | table* | `tables/tab3_rq1.tex` | RQ1 headline metrics per configuration with uniform reference and noise floor |
-| Tab 4 | `tab:rq3` | table* | `tables/tab4_rq3.tex` | RQ3 DI per config and paired S1 minus S2 contrasts (variant mean), H3b in caption |
+| Tab 4 | `tab:rq3` | table* | `tables/tab4_rq3.tex` | RQ3 RKI per config and paired S1 minus S2 contrasts (variant mean), H3b in caption |
 | A1 | `tab:a_rq1_full` | table | `tables/a01_rq1_full.tex` | Full RQ1 metric table incl. truncated/single-user robustness subsets |
 | A2 | `tab:a_rq1_source` | longtable | `tables/a02_rq1_source.tex` | Per-source RQ1 metrics for all configs |
 | A3 | `tab:a_agreement` | table | `tables/a03_agreement.tex` | RQ1 by agreement bin pooled and per source |
@@ -26,9 +26,9 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | A7 | `fig:a_confhist` | figure* | `figures/a07_confidence_hist.tex` | Model max-prob vs human max-share histograms |
 | A8 | `fig:a_entscatter` | figure* | `figures/a08_entropy_scatter.tex` | Per-item entropy scatter with rho, one panel per configuration |
 | A9 | `tab:a_entropy_source` | table | `tables/a09_entropy_source.tex` | Per-source entropy correlations with CIs |
-| A10 | `tab:a_di_source` | table | `tables/a10_di_source.tex` | DI per source with human DI and relative DI |
+| A10 | `tab:a_di_source` | table | `tables/a10_di_source.tex` | RKI per source with human RKI and relative RKI |
 | A11 | `tab:a_h3a` | longtable | `tables/a11_h3a_full.tex` | Full H3a/exploratory paired test table, pooled and per source |
-| A12 | `tab:a_glm` | table | `tables/a12_glm.tex` | Fractional-logit GLM coefficients for DI |
+| A12 | `tab:a_glm` | table | `tables/a12_glm.tex` | Fractional-logit GLM coefficients for RKI |
 | A13 | `tab:a_refusals` | table | `tables/a13_refusals.tex` | Refusal counts overall, tagged, per source |
 | A14 | `fig:a_deonscatter` | figure* | `figures/a14_deon_scatter.tex` | P(deon) of Laya-TD vs Qwen3-0.6B per tagged item |
 | A16 | `tab:a_flip` | table | `tables/a16_flip_full.tex` | Full flip tables pooled (F1/F2, pairs) and per source |
@@ -47,7 +47,7 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | A27c | `fig:a_examples2` | figure* | `figures/a27c_examples.tex` | Rendered example prompts per source |
 | A28 | `tab:a_pinned` | table | `tables/a28_models_pinned.tex` | Model commits and adapter details |
 | A29 | `tab:a_runcost` | table | `tables/a29_run_cost.tex` | Run time, calls and peak VRAM per config (from RUNLOG) |
-| A30 | `tab:a_licence` | table | `tables/a30_licence.tex` | Licence table per source built from jsonl licence fields; unknowns marked |
+| A30 | `tab:a_licence` | table* | `tables/a30_licence.tex` | Terms per source and release contents |
 | A31 | `fig:a_temperature` | figure* | `figures/a31_temperature.tex` | Test JSD before and after dev-fitted temperature scaling, with uniform and source-prior references |
 | A32 | `fig:a_accbins` | figure* | `figures/a32_accuracy_bins.tex` | Majority-label agreement by source and agreement bin with constant-label baselines (main-text candidate) |
 | A33 | `fig:a_labelprior` | figure* | `figures/a33_label_prior.tex` | Moral Machine predicts-stay rate vs human stay majority, and the pets-versus-humans invariance check |
