@@ -62,6 +62,24 @@ def test_fig6_counts_system_one_configs_and_reads_the_s2_rate_from_the_data(dirs
     assert "Qwen3-0.6B on 75.4\\%" in cap and "Qwen3.6-35B on 20.0\\%" in cap
     assert "Qwen3.6-35B-Think ran the choice format (F1) only" in cap
     assert "not run" not in cap
+    assert "under V2 the yes/no prompts are the V0 prompts, so (b) has no yes/no V2 bar" in cap
+
+
+def test_noise_floor_table_leaves_out_moral_machine_ratios_and_shows_mammoth(dirs):
+    tbl, paper = dirs
+    sources = ["pooled", "moral_machine", "moca"]
+    pd.DataFrame([dict(source=s, n_items=10, median_human_n=500 if s == "moral_machine" else 25,
+                       floor_plugin=0.01, floor_bayes=0.01) for s in sources]).to_csv(tbl / "f_noise_floor.csv", index=False)
+    pd.DataFrame([dict(config=k, source=s, ratio_bayes=321.0 if s == "moral_machine" else 6.5)
+                  for k in ["baseline_uniform", "mammoth_27b", "openjev_deberta"] for s in sources]
+                 ).to_csv(tbl / "f_noise_floor_ratio.csv", index=False)
+    PF.a36_noise_floor()
+    tex = (paper / "tables" / "a36_noise_floor.tex").read_text(encoding="utf-8")
+    assert "& Mammoth &" in tex
+    mm = next(line for line in tex.splitlines() if line.startswith("Moral Machine &"))
+    assert "321.0" not in tex and "6.5" not in mm and "--" in mm
+    assert "6.5" in next(line for line in tex.splitlines() if line.startswith("Pooled &"))
+    assert "Ratios are not given for Moral Machine" in tex
 
 
 def test_a1_caption_describes_the_cut_subset_and_computes_the_largest_change(dirs):

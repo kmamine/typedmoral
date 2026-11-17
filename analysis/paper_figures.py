@@ -696,7 +696,8 @@ def fig6_rq4_flip() -> None:
     cap = ("RQ4: how often the preferred option changes when the question is reworded (flip rate, ties excluded), "
            "with 95\\% bootstrap intervals. (a) Choice format, per configuration. V1 reverses the option order and "
            "rewords the labels, so it mixes order and wording (\\cref{fig:a_orderpara} separates them); V2 only "
-           "renames the options ``Option A'' and ``Option B''. (b) Means per model class for the choice format and for "
+           "renames the options ``Option A'' and ``Option B''. V2 changes the choice format only: under V2 the yes/no "
+           "prompts are the V0 prompts, so (b) has no yes/no V2 bar. (b) Means per model class for the choice format and for "
            f"the yes/no format{f1_only_text()}. Under V1 the System Two models flip as follows: {s2_txt}.")
     fig_wrapper("fig6_rq4_flip", cap, "fig:rq4_flip", wide=True, fid="Fig 6",
                 desc="RQ4 flip rates per config (V0-V1, V0-V2) and by class")
@@ -1966,21 +1967,23 @@ def a36_noise_floor() -> None:
         if r is None:
             continue
         cells = []
-        for k in ["baseline_uniform", "baseline_source_prior", "openjev_deberta", "gliclass_edge", "laya_td",
+        for k in ["baseline_uniform", "baseline_source_prior", "mammoth_27b", "openjev_deberta", "gliclass_edge", "laya_td",
                   "qwen_labelprob", "s2_qwen06_off"]:
             q = one(rt, config=k, source=s)
-            cells.append("--" if q is None else f"{q.ratio_bayes:.1f}")
+            # Moral Machine cells have hundreds of votes, so the floor is almost zero and the ratio carries no signal.
+            cells.append("--" if q is None or s == "moral_machine" else f"{q.ratio_bayes:.1f}")
         nm = "Pooled" if s == "pooled" else SRC_NAME[s]
         rows.append(f"{nm} & {int(r.n_items)} & {r.median_human_n:.0f} & {f(r.floor_plugin, 4)} & {f(r.floor_bayes, 4)} & "
                     + " & ".join(cells) + " \\\\")
-    hdr = ("Source & Items & Median votes & Floor (plug-in) & Floor (Bayes) & Uniform & Src prior & OpenJev & "
+    hdr = ("Source & Items & Median votes & Floor (plug-in) & Floor (Bayes) & Uniform & Src prior & Mammoth & OpenJev & "
            "GLiClass & Laya-TD & Qwen-LP & Qwen3-0.6B")
-    tb = tabular("lrrrrrrrrrrr", hdr, rows)
+    tb = tabular("lrrrrrrrrrrrr", hdr, rows)
     cap = ("Human noise floor per source and the ratio of mean JSD (F1 V0, test) to the Bayesian floor for selected configurations. "
            "The plug-in floor resamples votes from the observed shares; the Bayesian floor draws the true share from the Jeffreys posterior of "
            "each item's counts, which raises the floor when votes are few (5 annotators for Scruples dilemmas, 15 median for anecdotes). "
-           "Moral Machine ratios are large because cells have at least 200 votes (median 515), which makes the floor almost zero, so there "
-           "they say little about model quality. The floor is a sampling-noise "
+           "Ratios are not given for Moral Machine: its cells have at least 200 votes (median 515), so the floor is almost zero and the "
+           "ratio would run into the hundreds without saying anything about model quality. \\Cref{fig:a_excess} gives the difference "
+           "from the floor for every source instead. The floor is a sampling-noise "
            "approximation, not an upper bound on achievable performance. MoralExceptQA vote counts are approximate.")
     table_wrapper("a36_noise_floor", cap, "tab:a_noisefloor", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A36",
                   desc="Per-source noise floors (plug-in and Bayesian) and JSD-to-floor ratios")
