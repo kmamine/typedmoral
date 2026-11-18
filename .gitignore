@@ -18,3 +18,5 @@ release/hf/
 # internal review notes
 reports/*review*.md
 release/supplement/
+# offline tagging page for the second MoCa tagger (scripts/make_tagging_page.py)
+release/tagging/

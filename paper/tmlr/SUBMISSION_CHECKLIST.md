@@ -37,7 +37,7 @@ When it finishes: rerun the analysis, fill in three sentences (sampling, order a
 
 ## Still to decide
 
-1. **Second reader for MoCa:** approved. The tagging page asks your colleague the two questions the rule depends on, without showing MoCa's labels. Send it, import the answers, and report agreement in the appendix.
+1. **Second reader for MoCa:** the page is ready at `release/tagging/moca_tagging.html` (one file, works offline). Email it to your colleague with the short note in the chat. When the answers come back: `PYTHONPATH=src python scripts/make_tagging_page.py --import <answers.csv>`, then `PYTHONPATH=src python scripts/factor_agreement.py`, and I add the result to the appendix.
 2. **More hosted typed models or Jev.** $5 should be enough (see the reply in the chat). Needs API keys in `.env` and a 50-item pilot first.
 3. **Remaining ethics-form question:** say that offensive text was not filtered (kept as people judged it)?
 
