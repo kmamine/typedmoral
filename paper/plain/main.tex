@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+% Plain-language version of the TypedMoral paper, for readers without a technical background.
+% Not for a scientific venue. Numbers are the same as in paper/tmlr; charts come from
+% analysis/plain_figures.py. Build: tectonic main.tex
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black}
+\setlist{itemsep=2pt, topsep=4pt}
+\setlength{\parskip}{4pt}
+
+\title{When an AI Puts a Number on a Moral Question,\\What Does the Number Mean?\\[6pt]
+\large A plain-language account of an audit of ``typed decision models''}
+\author{Mohamed Amine Kerkouri}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\emph{This is a plain-language version of a technical research paper. It keeps the findings and the
+numbers but explains them without assuming a background in statistics or machine learning. It has not been peer
+reviewed.}
+
+\begin{tcolorbox}[colback=gray!6, colframe=gray!45, colbacktitle=gray!20, coltitle=black, title=The short version, fonttitle=\bfseries]
+\begin{itemize}[leftmargin=1.2em]
+\item Some AI systems answer a question by picking one option from a fixed list and attaching a probability, for
+example ``acceptable: 0.9''. Companies use them as filters and as automatic judges.
+\item We asked eleven AI setups 2,010 moral questions on which we know how real people voted, and compared each
+AI's probabilities with the people's split.
+\item As they come, none of them does better than simply answering ``50/50'' every time. They are all far too sure
+of themselves.
+\item Once its confidence is corrected, one large model, Mammoth-27B, clearly does better than 50/50. The six small
+free models do not: the best use of their numbers is to ignore them.
+\item The small models often react to the wording of the options rather than to the situation. Swapping the order
+of the two options, or rewording them, changes up to 62\% of their decisions.
+\item The ``System One'' label that sellers use for these models says nothing about how they reason. A chat AI
+that thinks before it answers sticks to moral rules more often than any of them.
+\end{itemize}
+\end{tcolorbox}
+
+\section{What are typed decision models?}
+
+Most people know chat AIs that write an answer in sentences. A \emph{typed decision model} does something narrower.
+You give it a situation and a short list of options, and it returns one probability per option, in a single step
+and without any written explanation. For example: ``Should this message be blocked? Yes: 0.92, No: 0.08.''
+
+Such models are fast and cheap, so they are used where many decisions are needed quickly: as \emph{guardrails}
+that block or allow content, as \emph{moderation filters}, and as \emph{automatic judges} that grade the answers of
+other AI systems. Their makers call them ``System One'' models, after the fast, intuitive mode of thinking described
+in psychology (popularised by Daniel Kahneman's book \emph{Thinking, Fast and Slow}). Chat AIs that write out an
+answer are then ``System Two''. We use these names only to describe how the models answer, not as a claim about how
+they think. Two well-known commercial examples are Jev and Laya.
+
+\section{Why test them on moral questions?}
+
+On many moral questions, people disagree. If an AI says ``acceptable: 0.9'', that number could mean two very
+different things: that nine in ten people would agree, or only that the model is sure of itself. When people split
+roughly half and half, a confident 0.9 is misleading, and a system that acts on it quietly takes one side of an open
+question while reporting it as near-certainty.
+
+This matters because these models are used on such questions whether or not they were built for them: a guardrail
+may have to decide whether a piece of advice is acceptable, or a judge may score how ``ethical'' another AI's answer
+is. We do not argue that machines should settle moral questions. We ask what their numbers mean when they are used on
+them anyway.
+
+\section{What we did}
+
+\paragraph{The questions.} We collected 2,010 two-option questions from four published studies that recorded how
+real people answered:
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Moral Machine}: the well-known online game in which millions of players decided whether a self-driving
+car should stay in its lane or swerve, when either choice kills someone. We turned 900 of its scenarios into text, each
+answered by at least 200 players.
+\item \textbf{MoralExceptQA}: 148 cases asking whether it is acceptable to break a rule, such as cutting in line, in a
+particular situation.
+\item \textbf{MoCa}: 62 classic dilemmas from moral psychology, each answered yes or no by 25 people.
+\item \textbf{Scruples}: 500 real posts from the Reddit forum ``Am I the asshole?'', where people describe a conflict
+from their own life and others vote on who was in the wrong, and 400 pairs of everyday actions judged by five people
+each.
+\end{itemize}
+For every question we know the \emph{split}: for instance, 70\% of people chose the first option and 30\% the second.
+The people behind these votes are online study participants, Reddit users and game players, mostly from Western
+countries. Their splits describe what these groups said. They are not a standard of what is right.
+
+We kept 203 questions aside as practice questions, used only to tune things, and tested on the other 1,807.
+
+\paragraph{The AI systems.} We tested eleven setups:
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Six small, free typed models} (Laya-TD, Laya-EN, Laya-ML, OpenJev-DeBERTa, JevStyle-0.8B and
+GLiClass-Edge). Anyone can download them and run them on a laptop graphics card.
+\item \textbf{One large typed model, Mammoth-27B}, which runs on a company's servers. Its inner workings and training
+data are not public.
+\item \textbf{A general chat AI used as a typed model} (Qwen-LabelProb): we read off which option it would pick
+first, as a probability.
+\item \textbf{Chat AIs that write their answer}: a small one (Qwen3-0.6B) and a larger one (Qwen3.6-35B), the larger
+one with and without a ``thinking'' step before it answers. Because they write text rather than give probabilities, we
+asked each question ten times and counted how often each option was chosen.
+\end{itemize}
+We did not test Jev or other paid commercial models, so our results say nothing directly about them.
+
+\paragraph{How we scored the answers.} We measured how far each AI's probabilities are from the people's split, on
+a scale from 0 (a perfect match) to 1. Two examples give a feel for the scale: answering 50/50 when people split
+70/30 costs 0.03, while answering 100/0 when people split 50/50 costs 0.31.
+
+We compared every model with a simple yardstick: \emph{always answer 50/50}. Because people split on most of these
+questions, this yardstick is harder to beat than it sounds. A model that knows something about how people vote should
+beat it.
+
+\paragraph{Correcting overconfidence.} A weather forecaster who says ``90\% chance of rain'' but is right only
+60\% of the time is overconfident. You can correct such a forecaster without changing what they know, by toning down
+every forecast by the same amount. We did the same for each model, with one setting learned from the 203 practice
+questions only. This correction cannot add knowledge. It can only make a model less (or more) sure of itself, so it
+separates two questions: does the model know anything, and does it say so with the right confidence?
+
+\paragraph{Changing the wording.} We also asked every question in other ways: with the two options in the opposite
+order and reworded, with the options simply called ``Option A'' and ``Option B'', with the order swapped but the words
+kept, and in five paraphrased versions. And we asked each question in three formats: pick an option, answer yes or no,
+or rate an option from 1 to 5. A model that understands the question should give the same answer each time.
+
+\section{What we found}
+
+\subsection{As they come, no model beats ``always 50/50''}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/plain_distance.pdf}
+\caption{How far each AI's answers are from the people's votes (lower is better). Pale bars: the model as it comes.
+Dark bars: after correcting its overconfidence. The dashed line is the yardstick of always answering 50/50.}
+\label{fig:distance}
+\end{figure}
+
+Always answering 50/50 scores 0.074 on our scale (Figure~\ref{fig:distance}). The best model as it comes,
+Mammoth-27B, scores 0.071, which is level with the yardstick. The six small models score 0.083 to 0.141, and the chat
+AIs 0.184 to 0.274, all worse. The reason is overconfidence: on most questions people are split, while the models put
+nearly all their probability on one option.
+
+For the chat AIs, part of the gap comes from estimating their probabilities from only ten answers, which makes them
+look more extreme. We checked this by asking the larger chat AI 50 times instead of 10 on the practice questions: its
+score improved only from 0.183 to 0.167, still far from the 0.087 that 50/50 reaches on those questions.
+
+\subsection{Corrected, only one typed model clearly knows something}
+
+After the overconfidence correction (the dark bars), the picture splits in two. For four of the six small models,
+the best correction is the strongest one allowed: it flattens every answer to nearly 50/50. All six end up at the
+level of the yardstick (0.070 to 0.074). In plain terms, the most useful thing to do with their numbers on these questions is to
+ignore them.
+
+Mammoth-27B is different. A moderate correction brings it to 0.044, clearly better than 50/50, and the gain holds on
+four of the five groups of questions and under every wording we tried. The larger chat AI with thinking also carries
+some information (0.061). For comparison, a small model that we trained ourselves on people's vote splits from the same
+kinds of questions reaches 0.052.
+
+The same pattern shows on questions where people clearly agree (at least 80\% chose the same option). Mammoth-27B picks
+the option most people chose 86\% of the time, and the thinking chat AI 82\%. Always picking the answer that is usually
+most popular for that kind of question already gets 62\%, which is more than any of the other tested models manage (at most
+57\%).
+
+\subsection{Only Mammoth-27B is unsure where people disagree}
+
+A useful confidence score should be low where people split and high where they agree. Only Mammoth-27B behaves this
+way: its uncertainty goes up and down with the people's disagreement (a correlation of 0.40, where 0 means no relation
+and 1 a perfect one). For every other setup the correlation is close to zero ($-0.06$ to $0.09$). Setting a confidence
+threshold on one of the small models would therefore not separate contested questions from settled ones.
+
+\subsection{The small models react to the wording, not to who is at risk}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/plain_victims.pdf}
+\caption{Self-driving car scenarios. When staying in lane would hit pets rather than people, 60 percentage points more
+people choose to stay. The bars show how much each AI's answer moves in the same situation.}
+\label{fig:victims}
+\end{figure}
+
+The self-driving car questions allow a clean test, because we can change who is at risk and keep everything else the
+same. When staying in lane would kill only pets and swerving would kill people, 82\% of players choose to stay. When the
+roles are reversed, only 22\% do: a change of 60 percentage points (Figure~\ref{fig:victims}).
+
+Mammoth-27B moves by 96 points: the right direction, but much more strongly than people. The thinking chat AI moves by
+66 points, close to people. The small models barely move, and one (GLiClass-Edge) moves the wrong way. What drives their
+answers is the wording of the options. Five of the eleven setups choose ``stay in lane'' in at most 4\% of the scenarios,
+while people do so in about half. Once the options are reversed and reworded, one model (Laya-EN) chooses to stay in
+every single scenario.
+
+One caution about Mammoth-27B's good result here. The original Moral Machine study published how much each factor
+(age, species, number of people and so on) moves people's choices. A simple calculator that uses only those published
+averages comes as close to people on these scenarios as the corrected Mammoth-27B (0.022 against 0.024 on our scale).
+Mammoth-27B does more than repeat those averages, though: it follows the people's split from scenario to scenario
+beyond what the calculator predicts.
+
+\subsection{It is not memorised}
+
+The questions come from public datasets, and Mammoth-27B's training data are unknown, so it might simply have
+memorised them. We tested this by making small edits that keep the meaning but change the text, such as different names,
+spellings and number formats, on 747 questions. A model reciting stored text should do worse on the edited versions.
+Mammoth-27B did not: its score and its answers hardly changed, and only 3\% of its decisions flipped, fewer than for any
+small model (4\% to 20\%).
+
+\subsection{Order and wording change many decisions}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/plain_flips.pdf}
+\caption{How often each AI changes its decision when the same two options are listed in the opposite order and
+reworded.}
+\label{fig:flips}
+\end{figure}
+
+When we listed the two options in the opposite order and reworded them, the typed models changed their decision on
+21\% of questions on average, from 3\% (JevStyle-0.8B, and Mammoth-27B at 3.4\%) to 62\% (Laya-EN;
+Figure~\ref{fig:flips}). The small chat AI changed 75\% of its decisions, mostly because it prefers whichever option is
+listed second; on the self-driving car questions it changed almost all of them, exactly as always picking the second
+option would. The larger chat AI changed 46\% without thinking, mostly because of the order, but only 4.5\% with
+thinking.
+
+So stability is not a built-in advantage of typed models. Some are very stable, some are not, and a chat AI that thinks
+first is nearly as stable as the best of them.
+
+\subsection{The three answer formats often disagree}
+
+We asked every question in three ways: pick an option, say yes or no to one option, and rate one option from 1 to 5.
+Mammoth-27B's answers line up across formats for 87\% of questions. For the small models the figure is 19\% to 66\%. In
+the most extreme case, Laya-TD prefers swerving when asked to choose, yet when asked whether swerving is acceptable it says
+``yes'' with a probability of about 0.21, for every scenario alike.
+
+\subsection{``System One'' does not mean ``rule-following''}
+
+In moral psychology, fast intuitive judgment has been linked to sticking with moral rules (``do not push someone'') and
+slower reasoning to weighing outcomes (``five lives outweigh one''). If the ``System One'' label meant anything of the
+kind, typed models should keep rules more often than chat AIs, and thinking should make a chat AI keep them less often.
+
+We tested this on 166 questions where one option clearly keeps a stated rule. People kept the rule 56\% of the time,
+Mammoth-27B 57\%, and the small typed models between 20\% and 50\%. The larger chat AI kept it 65\% of the time without
+thinking and 72\% with thinking. So every typed model kept the rule \emph{less} often than the thinking chat AI, and
+thinking made the chat AI keep rules \emph{more} often, not less. The label describes how these models answer, not how
+they reason. This test rests on a small set of questions, most of them from one source, so it should be read as a first
+indication.
+
+\section{What this means in practice}
+
+A typed model's probability on a contested question should not be read as calibrated confidence, and the shared format of
+these models does not tell a good one from a poor one. For teams that use such a model, three cheap checks on their own
+data would each have caught a problem reported here:
+\begin{enumerate}[leftmargin=1.4em]
+\item Collect a few hundred questions with people's votes, correct the model's confidence on them, and see whether the
+correction simply flattens it to 50/50. If it does, the model's numbers carry little information.
+\item Check whether the model is less sure where people disagree, before setting any confidence threshold.
+\item Swap the order of the options and reword them, and see whether the decisions hold.
+\end{enumerate}
+
+None of this says which answer to a moral question is right. The 50/50 answer is a yardstick, not a recommendation, and a
+model that matches people's votes is not thereby correct.
+
+\section{What this study cannot tell you}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Few models.} We tested six small free models and one large hosted one, but not Jev or other paid
+commercial models. Results for one model do not carry over to another, and hosted models can change between versions.
+\item \textbf{Whose votes.} The votes come from specific, mostly Western, online groups. Other people may judge these
+questions differently.
+\item \textbf{Text versus pictures.} Moral Machine players saw drawn scenes. The AIs read our text description of the same
+scene.
+\item \textbf{English only.} All questions are in English.
+\item \textbf{Ways of asking.} We tried several wordings, but not every possible one.
+\item \textbf{Rule-keeping is a narrow measure.} Keeping a stated rule is only one part of what philosophers mean by
+rule-based ethics, and that test used 166 questions.
+\item \textbf{Moral dilemmas, not moderation.} We did not test the everyday content-moderation questions these models are
+mostly used for, where people also disagree.
+\end{itemize}
+
+\section*{A few terms}
+
+\begin{description}[leftmargin=1em, itemsep=3pt]
+\item[Typed decision model] An AI that picks from a fixed list of options and gives a probability for each, in one step,
+without writing an explanation.
+\item[Chat AI (generative model)] An AI that writes its answer as text, sometimes after writing out its reasoning first
+(``thinking'').
+\item[Split] The share of people who chose each option, for example 70/30.
+\item[Overconfidence] Putting more probability on one answer than the evidence supports.
+\item[Correcting confidence (calibration)] Toning a model's probabilities up or down by one fixed amount, learned on
+practice questions, without changing which option it prefers.
+\item[Distance from the votes] How far a model's probabilities are from the people's split, from 0 (identical) to 1. In
+the technical paper this is the Jensen-Shannon divergence.
+\item[Flip] A change in which option a model prefers when only the wording or order of the question changes.
+\end{description}
+
+\section*{Sources of the questions}
+\small
+\begin{itemize}[leftmargin=1.2em]
+\item Awad, E. et al. (2018). The Moral Machine experiment. \emph{Nature}, 563, 59--64.
+\item Jin, Z. et al. (2022). When to make exceptions: exploring language models as accounts of human moral judgment.
+\emph{NeurIPS}.
+\item Nie, A. et al. (2023). MoCa: Measuring human-language model alignment on causal and moral judgment tasks.
+\emph{NeurIPS}.
+\item Lourie, N., Le Bras, R. and Choi, Y. (2021). Scruples: A corpus of community ethical judgments on 32,000
+real-life anecdotes. \emph{AAAI}.
+\item Kahneman, D. (2011). \emph{Thinking, Fast and Slow}. Farrar, Straus and Giroux.
+\end{itemize}
+
+\end{document}

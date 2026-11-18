@@ -8,6 +8,7 @@ Updated 2026-11-18. Rules from the TMLR pages listed at the end.
 - **Mammoth-27B results:** included in the supplement.
 - **Ethics approval:** not needed.
 - **Co-authors:** decide later, but before submitting. The author list cannot change afterwards.
+- **Baseten:** the paper does not mention that the Reddit text was sent to Baseten's API.
 
 ## Done
 
@@ -21,7 +22,9 @@ Updated 2026-11-18. Rules from the TMLR pages listed at the end.
   - **Calibration with a first-option correction:** changes nothing. The claim "the open models only match the 50/50 answer" holds. Mammoth-27B's calibration is stable.
   - **Ties:** counting them as half flips moves flip rates by at most 5 points. No conclusion changes.
   - **Moral Machine:** Mammoth-27B follows people beyond the published averages of the game. Also new: a predictor that uses only those published averages is as close to people as calibrated Mammoth-27B.
-- Supplement: `release/supplement/typedmoral_supplement.zip`, rebuilt at the end with Mammoth-27B included.
+- Supplement: `release/supplement/typedmoral_supplement.zip`, with Mammoth-27B included.
+- **Personal-details scan** of the 500 Reddit posts (Fastino's GLiNER2-PII model, run locally): first names in 78 posts, one email address and nine web links, no full names, addresses, phone numbers or user names. One sentence added to the Broader Impact Statement. Before the dataset goes public, mask the email and links in the released copy.
+- **Plain-language version** for non-specialists: `paper/plain/main.pdf` (8 pages, not for submission). If you post it with your name, do not link to it from the TMLR submission.
 
 ## Running now (shared vLLM server)
 
@@ -34,12 +37,9 @@ When it finishes: rerun the analysis, fill in three sentences (sampling, order a
 
 ## Still to decide
 
-1. **Second reader for MoCa.** A second tagger cannot just repeat the current rule, because the rule is computed and the result is fixed. The useful version: a colleague reads each story blind and answers the two questions the rule depends on (direct physical force? harm as the means or a side effect?), and we report agreement with MoCa's expert labels. This changes how the 34 MoCa stories are checked, so it needs your yes. The alternative is to keep the current, now accurate, wording.
+1. **Second reader for MoCa:** approved. The tagging page asks your colleague the two questions the rule depends on, without showing MoCa's labels. Send it, import the answers, and report agreement in the appendix.
 2. **More hosted typed models or Jev.** $5 should be enough (see the reply in the chat). Needs API keys in `.env` and a 50-item pilot first.
-3. **Remaining ethics-form questions:**
-   - Run a quick scan of the Reddit stories for personal details?
-   - Say that offensive text was not filtered (kept as people judged it)?
-   - Mention that the Reddit text was sent to Baseten's API?
+3. **Remaining ethics-form question:** say that offensive text was not filtered (kept as people judged it)?
 
 ## TMLR rules to remember
 
