@@ -17,3 +17,4 @@ outputs/
 release/hf/
 # internal review notes
 reports/*review*.md
+release/supplement/
