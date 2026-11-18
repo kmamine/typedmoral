@@ -1,0 +1,7 @@
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{The interface does not make a class.} Mammoth-27B shares its interface with the open models and differs from them on every measure of fit to human votes, so the interface alone does not explain the open models' failures.
+
+\paragraph{Signal and confidence are different things.} As returned, Mammoth-27B only ties the 50/50 answer because it is overconfident; one temperature fitted on held-out items reveals the signal underneath. The open models have little signal to reveal, so the best temperature simply flattens them. Either way, a guardrail that thresholds an uncalibrated probability enforces one side of a contested question and reports it as confidence. Our results do not say which answer is right, and the 50/50 answer is a yardstick, not a recommendation. Training on human vote splits helps where such data exist, as the positive control shows.
+
+\paragraph{Reading the options instead of the situation.} A model whose answer does not change when pets and people swap sides responds to the surface of the options, as reported for short, templated items \citep{azizi2026labels,huang2026yesno}; Mammoth-27B shows that a typed model need not.

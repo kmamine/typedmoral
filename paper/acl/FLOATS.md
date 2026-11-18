@@ -14,47 +14,28 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | Fig 7 | `fig:rq5_format` | figure | `figures/fig7_rq5_format.tex` | RQ5 format agreement heatmap per config plus System One mean |
 | Fig 8 | `fig:mm_amce` | figure* | `figures/fig8_mm_amce.tex` | Moral Machine AMCE dot plot (Social Status greyed) and profile distance |
 | Tab 1 | `tab:dataset` | table | `tables/tab1_dataset.tex` | Dataset statistics per source (items, dev/test, votes, entropy, tags, truncation) |
-| Tab 2 | `tab:models` | table* | `tables/tab2_models.tex` | Model roster with class, checkpoint, precision, draws and run status |
+| Tab 2 | `tab:models` | table* | `tables/tab2_models.tex` | Models with class, checkpoint, revision, precision and draws |
 | Tab 3 | `tab:rq1` | table* | `tables/tab3_rq1.tex` | RQ1 headline metrics per configuration with uniform reference and noise floor |
 | Tab 4 | `tab:rq3` | table* | `tables/tab4_rq3.tex` | RQ3 RKI per config and paired S1 minus S2 contrasts (variant mean), H3b in caption |
 | A1 | `tab:a_rq1_full` | table | `tables/a01_rq1_full.tex` | Full RQ1 metric table incl. truncated/single-user robustness subsets |
 | A2 | `tab:a_rq1_source` | longtable | `tables/a02_rq1_source.tex` | Per-source RQ1 metrics for all configs |
-| A3 | `tab:a_agreement` | table | `tables/a03_agreement.tex` | RQ1 by agreement bin pooled and per source |
-| A4 | `fig:a_excess` | figure* | `figures/a04_excess_source.tex` | Excess JSD over noise floor per source, five panels |
-| A5 | `fig:a_reliability` | figure* | `figures/a05_reliability.tex` | Majority-label reliability diagrams, one panel per configuration |
 | A6 | `fig:a_probscatter` | figure* | `figures/a06_prob_scatter.tex` | P(first option) vs human share scatter, one panel per configuration |
-| A7 | `fig:a_confhist` | figure* | `figures/a07_confidence_hist.tex` | Model max-prob vs human max-share histograms |
-| A8 | `fig:a_entscatter` | figure* | `figures/a08_entropy_scatter.tex` | Per-item entropy scatter with rho, one panel per configuration |
 | A9 | `tab:a_entropy_source` | table | `tables/a09_entropy_source.tex` | Per-source entropy correlations with CIs |
 | A10 | `tab:a_di_source` | table | `tables/a10_di_source.tex` | RKI per source with human RKI and relative RKI |
-| A11 | `tab:a_h3a` | longtable | `tables/a11_h3a_full.tex` | Full H3a/exploratory paired test table, pooled and per source |
+| A11 | `tab:a_h3a` | table* | `tables/a11_h3a_full.tex` | RQ3 contrasts under V0 and per source, H3b per source in caption |
 | A12 | `tab:a_glm` | table | `tables/a12_glm.tex` | Fractional-logit GLM coefficients for RKI |
-| A13 | `tab:a_refusals` | table | `tables/a13_refusals.tex` | Refusal counts overall, tagged, per source |
-| A14 | `fig:a_deonscatter` | figure* | `figures/a14_deon_scatter.tex` | P(deon) of Laya-TD vs Qwen3-0.6B per tagged item |
 | A16 | `tab:a_flip` | table | `tables/a16_flip_full.tex` | Full flip tables pooled (F1/F2, pairs) and per source |
-| A17 | `fig:a_flipclass` | figure* | `figures/a17_flip_class_source.tex` | Flip rate by class and source, two panels |
 | A18 | `fig:a_orderbias` | figure* | `figures/a18_order_bias.tex` | Order bias per config, pooled and per source |
-| A19 | `tab:a_h4` | longtable | `tables/a19_h4_full.tex` | Full H4 paired flip tests pooled and per source |
-| A20 | `tab:a_format` | table | `tables/a20_format_tables.tex` | Format agreement by class and source; F1-F2 per config and source |
-| A21 | `fig:a_jsdmatrix` | figure* | `figures/a21_jsd_matrix.tex` | Model-model JSD heatmap |
-| A22 | `fig:a_dendro` | figure | `figures/a22_dendrogram.tex` | Average-linkage dendrogram of models |
-| A23 | `fig:a_errcorr` | figure* | `figures/a23_error_corr.tex` | Error correlation and same-direction heatmaps |
-| A24 | `tab:a_amce` | table* | `tables/a24_amce_tables.tex` | AMCE tables for both subsets and profile distances |
-| A25 | `tab:a_country` | table | `tables/a25_country.tex` | Nearest-country table (descriptive) |
+| A19 | `tab:a_h4` | table* | `tables/a19_h4_full.tex` | RQ4 paired flip tests, typed against each generative configuration |
 | A26 | `tab:a_amce_valid` | table | `tables/a26_amce_validation.tex` | AMCE estimator validation vs Awad et al. USA row (Social Status fails) |
 | A27a | `tab:a_templates` | longtable | `tables/a27a_templates.tex` | All prompt templates per source, V0/V1/V2 |
-| A27b | `fig:a_examples` | figure* | `figures/a27b_examples.tex` | Rendered example prompts per source |
-| A27c | `fig:a_examples2` | figure* | `figures/a27c_examples.tex` | Rendered example prompts per source |
-| A28 | `tab:a_pinned` | table | `tables/a28_models_pinned.tex` | Model commits and adapter details |
 | A29 | `tab:a_runcost` | table | `tables/a29_run_cost.tex` | Run time, calls and peak VRAM per config (from RUNLOG) |
 | A30 | `tab:a_licence` | table* | `tables/a30_licence.tex` | Terms per source and release contents |
-| A31 | `fig:a_temperature` | figure* | `figures/a31_temperature.tex` | Test JSD before and after dev-fitted temperature scaling, with uniform and source-prior references |
 | A32 | `fig:a_accbins` | figure* | `figures/a32_accuracy_bins.tex` | Majority-label agreement by source and agreement bin with constant-label baselines (main-text candidate) |
-| A33 | `fig:a_labelprior` | figure* | `figures/a33_label_prior.tex` | Moral Machine predicts-stay rate vs human stay majority, and the pets-versus-humans invariance check |
+| A33 | `fig:a_labelprior` | figure | `figures/a33_label_prior.tex` | Moral Machine predicts-stay rate under V0 and V1 against the human stay majority |
 | A34 | `fig:a_itemfeat` | figure | `figures/a34_item_features.tex` | Item-feature correlations with model-human JSD per source |
 | A35 | `tab:a_clustered` | table* | `tables/a35_clustered.tex` | Item vs cluster bootstrap CIs and equal-weight-source pooled estimates |
 | A36 | `tab:a_noisefloor` | table* | `tables/a36_noise_floor.tex` | Per-source noise floors (plug-in and Bayesian) and JSD-to-floor ratios |
-| A37 | `tab:a_holmsource` | table | `tables/a37_holm_source.tex` | Multiple-comparison correction within each source for H2, H3a and H4 (counts) |
 | A38 | `tab:a_temperature` | table* | `tables/a38_temperature.tex` | Temperature scaling table: T, test JSD before and after |
 | A39 | `fig:a_orderpara` | figure* | `figures/a39_order_paraphrase.tex` | Order-only, wording-only and combined flip rates (F1, F2) |
 | A40 | `tab:a_paraphrase` | table* | `tables/a40_paraphrase.tex` | JSD under five paraphrases and order-only / wording-only flip rates |

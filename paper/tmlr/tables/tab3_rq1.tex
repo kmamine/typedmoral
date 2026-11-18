@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\caption{RQ1: how close each model's probabilities are to the human vote split (choice format, canonical wording, 1,807 test items). JSD is the mean Jensen-Shannon divergence (0 identical, 1 no overlap; lower is better) with a 95\% bootstrap interval; JSD calibrated is the same after one temperature fitted on the 203 dev items. $\times$floor divides JSD by the human noise floor. DistCE is the mean total variation distance, soft Brier the mean squared difference, and RankCS the share of items on which the model orders the options as people do (on two options, agreement with the majority; ties excluded). The 50/50 answer, source prior and positive control are reference answers. $^\dagger$ECE uses the majority label only and penalises a model that reproduces a split vote, so read it next to JSD and DistCE.}
+\label{tab:rq1}
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llccrrrrr}
+\toprule
+Model & Class & JSD [95\% CI] & JSD calibrated & $\times$floor & DistCE & Soft Brier & RankCS & ECE$^\dagger$\\
+\midrule
+Mammoth-27B & typed & 0.071 [0.066, 0.076] & 0.044 [0.040, 0.047] & 6.7 & 0.197 & 0.137 & 0.77 & 0.050 \\
+Laya-TD & typed & 0.096 [0.090, 0.101] & 0.074 [0.069, 0.078] & 9.0 & 0.263 & 0.210 & 0.49 & 0.146 \\
+OpenJev-DeBERTa & typed & 0.083 [0.079, 0.088] & 0.074 [0.069, 0.078] & 7.9 & 0.246 & 0.177 & 0.49 & 0.102 \\
+Laya-EN & typed & 0.114 [0.108, 0.120] & 0.074 [0.069, 0.078] & 10.7 & 0.292 & 0.256 & 0.50 & 0.191 \\
+Laya-ML & typed & 0.137 [0.130, 0.144] & 0.074 [0.070, 0.078] & 12.9 & 0.321 & 0.304 & 0.47 & 0.238 \\
+JevStyle-0.8B & typed & 0.141 [0.134, 0.149] & 0.074 [0.070, 0.079] & 13.3 & 0.324 & 0.318 & 0.51 & 0.237 \\
+GLiClass-Edge & typed & 0.121 [0.114, 0.128] & 0.073 [0.069, 0.077] & 11.4 & 0.295 & 0.263 & 0.51 & 0.221 \\
+Qwen-LabelProb & baseline & 0.227 [0.216, 0.237] & 0.071 [0.067, 0.075] & 21.4 & 0.390 & 0.443 & 0.55 & 0.348 \\
+Qwen3-0.6B & generative & 0.274 [0.263, 0.285] & 0.075 [0.071, 0.079] & 25.8 & 0.435 & 0.518 & 0.48 & 0.393 \\
+Qwen3.6-35B & generative & 0.184 [0.175, 0.194] & 0.071 [0.067, 0.075] & 17.4 & 0.339 & 0.355 & 0.55 & 0.281 \\
+Qwen3.6-35B-Think & generative & 0.193 [0.185, 0.202] & 0.061 [0.057, 0.064] & 18.3 & 0.336 & 0.336 & 0.65 & 0.283 \\
+50/50 answer & baseline & \textbf{0.074 [0.069, 0.078]} & -- & 7.0 & 0.229 & 0.149 & -- & 0.006 \\
+Dev source prior & reference & 0.074 [0.069, 0.078] & -- & 7.0 & 0.229 & 0.151 & 0.53 & 0.018 \\
+Positive control & reference & 0.052 [0.047, 0.056] & -- & 4.9 & 0.159 & 0.100 & 0.75 & 0.075 \\
+\midrule
+Human noise floor & -- & 0.011 & -- & 1.0 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}}}
+\end{table}

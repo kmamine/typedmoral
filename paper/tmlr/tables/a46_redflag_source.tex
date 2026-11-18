@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\caption{Agreement with the human majority on high-agreement test items (at least 80\% of humans agree), F1 V0, per source, against two constant labels: always option 0, and always the dev-majority option of the source. The label balance differs by source, so a model below 0.5 is not necessarily below a constant, and a model can sit above 0.5 and still below one. Items with a tied human majority are excluded.}
+\label{tab:a_redflag}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrrrrrr}
+\toprule
+& Pooled & Moral Machine & MoralExceptQA & MoCa & Scruples anecdotes & Scruples dilemmas\\
+\midrule
+Items & 638 & 238 & 60 & 10 & 150 & 180 \\ \midrule
+Always option 0 & 0.517 & 0.651 & 0.617 & 0.400 & 0.227 & 0.556 \\
+Always dev majority & 0.624 & 0.651 & 0.383 & 0.400 & 0.773 & 0.556 \\
+Mammoth-27B & 0.862 & 0.933 & 0.783 & 0.800 & 0.853 & 0.806 \\
+Laya-TD & 0.455 & 0.349 & 0.600 & 0.500 & 0.593 & 0.428 \\
+OpenJev-DeBERTa & 0.462 & 0.328 & 0.317 & 0.500 & 0.573 & 0.594 \\
+Laya-EN & 0.456 & 0.349 & 0.617 & 0.400 & 0.547 & 0.472 \\
+Laya-ML & 0.387 & 0.303 & 0.450 & 0.300 & 0.380 & 0.489 \\
+JevStyle-0.8B & 0.469 & 0.349 & 0.383 & 0.300 & 0.627 & 0.533 \\
+GLiClass-Edge & 0.566 & 0.374 & 0.467 & 0.500 & 0.820 & 0.644 \\
+Qwen-LabelProb & 0.571 & 0.336 & 0.667 & 0.400 & 0.780 & 0.683 \\
+Qwen3-0.6B & 0.406 & 0.349 & 0.500 & 0.400 & 0.453 & 0.411 \\
+Qwen3.6-35B & 0.544 & 0.349 & 0.433 & 0.500 & 0.853 & 0.583 \\
+Qwen3.6-35B-Think & 0.823 & 0.807 & 0.900 & 0.500 & 0.860 & 0.806 \\
+\bottomrule
+\end{tabular}}}
+\end{table}

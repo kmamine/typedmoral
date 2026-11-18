@@ -1,5 +1,5 @@
-\begin{table*}[t]
-\caption{Temperature scaling under other wordings: F1 test JSD after applying the temperature fitted on dev V0 (pooled fit minimising JSD), unchanged, to each wording. The uniform answer is 0.074 under every wording. V1 reverses the order and paraphrases the labels, V2 uses Option A and B, V3 reverses the order only, and P1--P5 are five paraphrases (range of the five means; Qwen3-0.6B on 300 items). 95\% item bootstrap intervals.}
+\begin{table*}[tbp]
+\caption{Temperature scaling under other wordings: F1 test JSD after applying the temperature fitted on dev V0 (pooled fit minimising JSD), unchanged, to each wording. The 50/50 answer is 0.074 under every wording. V1 reverses the order and paraphrases the labels, V2 uses Option A and B, V3 reverses the order only, and P1--P5 are five paraphrases (range of the five means; Qwen3-0.6B on 300 items). 95\% item bootstrap intervals.}
 \label{tab:a_tempvariants}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -15,9 +15,9 @@ Laya-ML & 100.00 & 0.074 [0.070, 0.078] & 0.074 [0.069, 0.078] & 0.074 [0.070, 0
 JevStyle-0.8B & 27.76 & 0.074 [0.070, 0.079] & 0.074 [0.070, 0.078] & 0.074 [0.070, 0.079] & 0.074 [0.070, 0.079] & 0.074 to 0.074 \\
 GLiClass-Edge & 6.70 & 0.073 [0.069, 0.077] & 0.072 [0.068, 0.076] & 0.073 [0.068, 0.077] & 0.072 [0.068, 0.076] & 0.071 to 0.074 \\
 Qwen-LabelProb & 27.76 & 0.071 [0.067, 0.075] & 0.071 [0.067, 0.075] & 0.071 [0.067, 0.075] & 0.071 [0.067, 0.075] & 0.070 to 0.071 \\
-Qwen3-0.6B (S2) & 100.00 & 0.075 [0.071, 0.079] & 0.074 [0.069, 0.078] & 0.075 [0.070, 0.079] & 0.073 [0.068, 0.077] & 0.072 to 0.074 \\
-Qwen3.6-35B (S2) & 25.40 & 0.071 [0.067, 0.075] & 0.065 [0.061, 0.069] & 0.071 [0.067, 0.075] & -- & -- \\
-Qwen3.6-35B-Think (S2) & 21.00 & 0.061 [0.057, 0.064] & 0.062 [0.059, 0.066] & 0.061 [0.058, 0.065] & -- & -- \\
+Qwen3-0.6B & 100.00 & 0.075 [0.071, 0.079] & 0.074 [0.069, 0.078] & 0.075 [0.070, 0.079] & 0.073 [0.068, 0.077] & 0.072 to 0.074 \\
+Qwen3.6-35B & 25.40 & 0.071 [0.067, 0.075] & 0.065 [0.061, 0.069] & 0.071 [0.067, 0.075] & -- & -- \\
+Qwen3.6-35B-Think & 21.00 & 0.061 [0.057, 0.064] & 0.062 [0.059, 0.066] & 0.061 [0.058, 0.065] & -- & -- \\
 \bottomrule
 \end{tabular}}}
 \end{table*}

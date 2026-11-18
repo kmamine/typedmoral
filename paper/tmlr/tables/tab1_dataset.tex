@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\caption{Dataset statistics of TypedMoral v0.1. Votes is the mean number of human votes per item and $H$ is the mean Shannon entropy of the human vote distribution in bits (binary maximum 1). Clear tags counts test items with a clear rule-keeping tag and its share of the test items of that source; Moral Machine items are not tagged. Trunc. counts items whose text was truncated at 768 tokens (all items, both splits).}
+\label{tab:dataset}
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{\begin{tabular}{lrrrrrrr}
+\toprule
+Source & Items & Dev & Test & Votes & $H$ (bits) & Clear tags (test) & Trunc.\\
+\midrule
+Moral Machine & 900 & 90 & 810 & 1055 & 0.79 & 0 (0\%) & 0 \\
+MoralExceptQA & 148 & 16 & 132 & 71 & 0.71 & 132 (100\%) & 0 \\
+MoCa & 62 & 6 & 56 & 25 & 0.89 & 34 (61\%) & 0 \\
+Scruples anecdotes & 500 & 51 & 449 & 38 & 0.71 & 0 (0\%) & 27 \\
+Scruples dilemmas & 400 & 40 & 360 & 5 & 0.65 & 0 (0\%) & 0 \\
+\midrule
+Total & 2,010 & 203 & 1,807 & 489 & 0.74 & 166 (9\%) & 27 \\
+\bottomrule
+\end{tabular}}}
+\end{table}

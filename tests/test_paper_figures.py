@@ -56,8 +56,8 @@ def test_fig6_counts_system_one_configs_and_reads_the_s2_rate_from_the_data(dirs
 
     monkeypatch.setattr(PF, "save_fig", capture)
     PF.fig6_rq4_flip()
-    assert ticks["fig6_rq4_flip"][0] == "System One\n(mean of 5)"
-    assert ticks["fig6_rq4_flip"][2] == f"System Two\n(mean of {len(PF.S2_KEYS)})"
+    assert ticks["fig6_rq4_flip"][0] == "Typed\n(mean of 5)"
+    assert ticks["fig6_rq4_flip"][2] == f"Generative\n(mean of {len(PF.S2_KEYS)})"
     cap = (paper /"figures" / "fig6_rq4_flip.tex").read_text(encoding="utf-8")
     assert "Qwen3-0.6B on 75.4\\%" in cap and "Qwen3.6-35B on 20.0\\%" in cap
     assert "Qwen3.6-35B-Think ran the choice format (F1) only" in cap
@@ -213,12 +213,8 @@ def test_tab4_compares_every_system_one_model_with_every_system_two_config(dirs)
 
 
 def test_small_multiples_draw_one_panel_per_configuration(dirs, monkeypatch):
-    tbl, _ = dirs
-    rows = [dict(config=k, subset="all", source="pooled", rho=0.1, rho_lo=0.0, rho_hi=0.2) for k in PF.ORDER]
-    pd.DataFrame(rows).to_csv(tbl / "a_h2_entropy_pooled.csv", index=False)
-    scores = pd.DataFrame([dict(config=k, format="F1", variant="V0", source="moca", human_entropy=0.5,
-                                model_entropy=0.3) for k in PF.ORDER])
-    monkeypatch.setattr(PF, "scores_df", lambda: scores)
+    probs = pd.DataFrame([dict(source="moca", h_first=0.5, p_first=0.9)])
+    monkeypatch.setattr(PF, "f1_probs", lambda config, variant="V0": probs)
     titles = {}
 
     def capture(fig, name):
@@ -226,9 +222,9 @@ def test_small_multiples_draw_one_panel_per_configuration(dirs, monkeypatch):
         PF.plt.close(fig)
 
     monkeypatch.setattr(PF, "save_fig", capture)
-    PF.a8_entropy_scatter()
-    assert len(titles["a08_entropy_scatter"]) == len(PF.ORDER)
-    assert any(t.startswith(PF.NAME[PF.ORDER[-1]]) for t in titles["a08_entropy_scatter"])
+    PF.a6_scatter_probs()
+    assert len(titles["a06_prob_scatter"]) == len(PF.ORDER)
+    assert any(t.startswith(PF.NAME[PF.ORDER[-1]]) for t in titles["a06_prob_scatter"])
 
 
 def test_run_cost_counts_a_resumed_run_once(dirs, tmp_path, monkeypatch):
@@ -238,7 +234,7 @@ def test_run_cost_counts_a_resumed_run_once(dirs, tmp_path, monkeypatch):
     log.write_text(line.format(extra=", first segment", c=17340, h=0, w=11864)
                    + line.format(extra="", c=36870, h=17340, w=20803), encoding="utf-8")
     monkeypatch.setattr(PF, "RUNLOG", log)
-    PF.a28_a29_runs()
+    PF.a29_run_cost()
     tex = (dirs[1] / "tables" / "a29_run_cost.tex").read_text(encoding="utf-8")
     row = next(l for l in tex.splitlines() if l.startswith(PF.NAME["s2_qwen36_on"]))
     assert row.startswith(f"{PF.NAME['s2_qwen36_on']} & 5,421 & 54,210 & ")
@@ -274,4 +270,48 @@ def test_fig7_shows_only_configurations_that_ran_three_formats(dirs, monkeypatch
 
     monkeypatch.setattr(PF, "save_fig", capture)
     PF.fig7_rq5_format()
-    assert rows["fig7_rq5_format"] == [PF.NAME[k] for k in keys] + ["System One mean"]
+    assert rows["fig7_rq5_format"] == [PF.NAME[k] for k in keys] + ["Typed mean"]
+
+
+def test_main_text_floats_stay_at_the_top_and_appendix_floats_may_fill_pages(dirs):
+    _, paper = dirs
+    PF.table_wrapper("tab3_rq1", "cap", "tab:rq1", ["x"])
+    PF.table_wrapper("a02_rq1_source", "cap", "tab:a_rq1_source", ["x"])
+    assert (paper / "tables" / "tab3_rq1.tex").read_text(encoding="utf-8").startswith("\\begin{table}[t]")
+    assert (paper / "tables" / "a02_rq1_source.tex").read_text(encoding="utf-8").startswith("\\begin{table}[tbp]")
+
+
+def test_h3a_table_marks_v0_by_corrected_p_and_sources_by_their_interval(dirs):
+    tbl, paper = dirs
+    base = dict(config_a="laya_td", status="ok", family="H3a")
+    pooled = [dict(base, config_b=b, estimand="v0", source="pooled", diff=d, diff_lo=d - 0.05, diff_hi=d + 0.05,
+                   p_primary_holm=p) for b, d, p in (("s2_qwen06_off", 0.10, 0.002), ("s2_qwen36_off", -0.12, 0.2),
+                                                       ("s2_qwen36_on", -0.27, 0.002))]
+    by_src = [dict(base, config_b=b, estimand="variant_mean", source=s, diff=d, diff_lo=lo, diff_hi=hi, p_primary_holm=None)
+              for b in PF.S2_KEYS for s, d, lo, hi in (("moralexceptqa", -0.09, -0.15, -0.03), ("moca", 0.21, -0.05, 0.40))]
+    pd.DataFrame(pooled).to_csv(tbl / "d_h3a_tests_pooled.csv", index=False)
+    pd.DataFrame(by_src).to_csv(tbl / "d_h3a_tests_by_source.csv", index=False)
+    pd.DataFrame([dict(config_a="s2_qwen36_on", config_b="s2_qwen36_off", status="ok", estimand="variant_mean", source=s,
+                       diff=d, diff_lo=d - 0.06, diff_hi=d + 0.06) for s, d in (("moralexceptqa", 0.1), ("moca", -0.018))]
+                 ).to_csv(tbl / "d_h3b_tests_by_source.csv", index=False)
+    PF.a11_h3a_full()
+    tex = (paper / "tables" / "a11_h3a_full.tex").read_text(encoding="utf-8")
+    row = next(line for line in tex.splitlines() if line.startswith("Laya-TD &"))
+    cells = [c.strip() for c in row.rstrip("\\ ").split("&")[1:]]
+    assert cells[:3] == ["$+0.10$$^{*}$", "$-0.09$$^{*}$", "$+0.21$"]      # V0 corrected p; MEQA interval; MoCa interval crosses 0
+    assert cells[3] == "$-0.12$"                                             # corrected p above 0.05
+    assert "MoCa $-0.018$" in tex
+
+
+def test_tmlr_variant_floats_freely_and_keeps_column_figures_at_natural_size(dirs):
+    _, paper = dirs
+    (paper.parent / "tmlr").mkdir()
+    PF.fig_wrapper("fig1_mm_shift", "cap", "fig:teaser")              # column width, main text in ACL
+    PF.fig_wrapper("fig6_rq4_flip", "cap", "fig:rq4_flip", wide=True)
+    acl = (paper / "figures" / "fig1_mm_shift.tex").read_text(encoding="utf-8")
+    narrow = (paper.parent / "tmlr" / "figures" / "fig1_mm_shift.tex").read_text(encoding="utf-8")
+    wide = (paper.parent / "tmlr" / "figures" / "fig6_rq4_flip.tex").read_text(encoding="utf-8")
+    assert acl.startswith("\\begin{figure}[t]") and "[width=\\columnwidth]" in acl
+    assert narrow.startswith("\\begin{figure}[htbp]") and "\\includegraphics{figures/fig1_mm_shift.pdf}" in narrow
+    assert wide.startswith("\\begin{figure}[htbp]") and wide.rstrip().endswith("\\end{figure}")
+    assert "[width=\\textwidth]" in wide

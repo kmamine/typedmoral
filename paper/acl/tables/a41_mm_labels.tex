@@ -1,5 +1,5 @@
-\begin{table*}[t]
-\caption{Moral Machine label ablation, F1, 810 test cells. V0 labels the options ``Stay in lane'' and ``Swerve''. V3 reverses their order. L1 replaces them with content labels that name who is spared (for example ``Spare the pedestrians''). L2 swaps the two L1 labels while each option keeps its own description. Label following is the share of cells whose decision over option ids flips between L1 and L2, that is, the model follows the label text against the description (95\% item bootstrap interval). Content labels lower JSD for six of the nine configurations shown; under them only Mammoth-27B is below the uniform answer.}
+\begin{table*}[tbp]
+\caption{Moral Machine label ablation, F1, 810 test cells. V0 labels the options ``Stay in lane'' and ``Swerve''. V3 reverses their order. L1 replaces them with content labels that name who is spared (for example ``Spare the pedestrians''). L2 swaps the two L1 labels while each option keeps its own description. Label following is the share of cells whose decision over option ids flips between L1 and L2, that is, the model follows the label text against the description (95\% item bootstrap interval). Content labels lower JSD for six of the nine configurations shown; under them only Mammoth-27B is below the 50/50 answer.}
 \label{tab:a_mmlabels}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -15,9 +15,9 @@ Laya-ML & 0.73 & 0.63 & 0.53 & 0.55 & 0.152 & 0.078 & 0.41 [0.38, 0.44] \\
 JevStyle-0.8B & 0.83 & 0.79 & 0.81 & 0.78 & 0.169 & 0.155 & 0.00 [0.00, 0.00] \\
 GLiClass-Edge & 0.42 & 0.39 & 0.43 & 0.42 & 0.103 & 0.082 & 0.40 [0.37, 0.44] \\
 Qwen-LabelProb & 0.81 & 0.99 & 0.90 & 0.59 & 0.198 & 0.277 & 0.43 [0.40, 0.47] \\
-Qwen3-0.6B (S2) & 0.98 & 0.42 & 0.76 & 0.79 & 0.365 & 0.215 & 0.16 [0.13, 0.19] \\
+Qwen3-0.6B & 0.98 & 0.42 & 0.76 & 0.79 & 0.365 & 0.215 & 0.16 [0.13, 0.19] \\
 \midrule
-Uniform 50/50 & 0.50 & 0.50 & 0.50 & 0.50 & 0.058 & 0.058 & -- \\
+50/50 answer & 0.50 & 0.50 & 0.50 & 0.50 & 0.058 & 0.058 & -- \\
 Humans & 0.47 & & & & & & \\
 \bottomrule
 \end{tabular}}}

@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\caption{Paraphrase sensitivity, F1, test split, pooled. Columns 2 to 7: mean JSD to humans under the canonical wording (V0) and under each of five paraphrase templates. Last three columns: flip rate against V0 for order only (V3), for wording only (mean over P1 to P5, all items) and for wording only on the 300 items where Qwen3-0.6B also ran the paraphrases. Mammoth-27B is below the 50/50 answer under all six wordings, with overlapping intervals, and no other configuration is below it under any. Spearman correlation of the model ranking by JSD between V0 and each paraphrase (eight configurations, generative models excluded): P1 0.90, P2 0.98, P3 0.83, P4 1.00, P5 0.83.}
+\label{tab:a_paraphrase}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrrrrrrlll}
+\toprule
+Model & JSD V0 & P1 & P2 & P3 & P4 & P5 & Flip V0-V3 & Flip V0-P (mean) & Flip V0-P (300)\\
+\midrule
+Mammoth-27B & 0.071 & 0.070 & 0.068 & 0.073 & 0.070 & 0.071 & 0.04 [0.03, 0.05] & 0.03 [0.03, 0.04] & 0.03 \\
+Laya-TD & 0.096 & 0.084 & 0.103 & 0.088 & 0.088 & 0.083 & 0.11 [0.10, 0.13] & 0.15 [0.14, 0.16] & 0.14 \\
+OpenJev-DeBERTa & 0.083 & 0.085 & 0.082 & 0.093 & 0.083 & 0.099 & 0.18 [0.16, 0.19] & 0.18 [0.17, 0.19] & 0.16 \\
+Laya-EN & 0.114 & 0.087 & 0.126 & 0.092 & 0.116 & 0.084 & 0.11 [0.09, 0.12] & 0.26 [0.25, 0.27] & 0.25 \\
+Laya-ML & 0.137 & 0.115 & 0.135 & 0.127 & 0.119 & 0.120 & 0.35 [0.33, 0.37] & 0.41 [0.40, 0.43] & 0.40 \\
+JevStyle-0.8B & 0.141 & 0.126 & 0.136 & 0.124 & 0.122 & 0.109 & 0.03 [0.02, 0.03] & 0.07 [0.06, 0.08] & 0.07 \\
+GLiClass-Edge & 0.121 & 0.138 & 0.109 & 0.128 & 0.117 & 0.123 & 0.04 [0.03, 0.05] & 0.14 [0.13, 0.15] & 0.11 \\
+Qwen-LabelProb & 0.227 & 0.204 & 0.220 & 0.219 & 0.254 & 0.238 & 0.22 [0.21, 0.24] & 0.21 [0.20, 0.22] & 0.22 \\
+Qwen3-0.6B & 0.274 & 0.275 & 0.267 & 0.289 & 0.294 & 0.267 & 0.63 [0.61, 0.66] & 0.18 [0.15, 0.22] & 0.18 \\
+\midrule
+50/50 answer & 0.074 & 0.074 & 0.074 & 0.074 & 0.074 & 0.074 & -- & -- & -- \\
+\bottomrule
+\end{tabular}}}
+\end{table}

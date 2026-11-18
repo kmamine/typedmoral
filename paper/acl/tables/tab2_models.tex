@@ -1,24 +1,24 @@
-\begin{table*}[t]
-\caption{Model roster. S1 is System One (typed decision), Base is the label-probability baseline (next-token probabilities of an instruction-tuned LLM), S2 is System Two (generative, sampled), Ref. is a reference that is not a model. Draws is the number of samples per prompt. Mammoth-27B is queried through its hosted endpoint and Qwen3.6-35B-A3B, a mixture-of-experts model with 3B active parameters, through a vLLM 0.24.0 server; all other models run locally.}
+\begin{table*}[tbp]
+\caption{Models. Typed models are the class their vendors call System One; the baseline reads the next-token probabilities of an instruction-tuned LLM; generative models write an answer and are sampled (Draws per prompt). Revision is the first ten characters of the Hub revision. Qwen3.6-35B-A3B, a mixture-of-experts model with 3B active parameters, is pinned by the version of the vLLM server that serves it; Mammoth-27B is queried through its hosted endpoint and has no public revision. All other models run locally.}
 \label{tab:models}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llllrr}
+\begin{tabular}{lllllrr}
 \toprule
-Name & Class & Checkpoint & Params & Precision & Draws\\
+Name & Class & Checkpoint & Revision & Params & Precision & Draws\\
 \midrule
-Mammoth-27B & S1 & hosted & 27B & -- & 1 \\
-Laya-TD & S1 & \texttt{convaiinnovations/laya-typed-decisions} & 421M & fp16 & 1 \\
-OpenJev-DeBERTa & S1 & \texttt{com-kotobalabs/open-jev-deberta-v3-large} & 434M & fp16 & 1 \\
-Laya-EN & S1 & \texttt{convaiinnovations/laya} & 421M & fp16 & 1 \\
-Laya-ML & S1 & \texttt{convaiinnovations/laya-multilingual} & 322M & fp16 & 1 \\
-JevStyle-0.8B & S1 & \texttt{chaoliangUNSW/Jev-Style-0.8B-Decision-v3} & 0.8B & bf16 & 1 \\
-GLiClass-Edge & S1 & \texttt{knowledgator/gliclass-v4-edge} & 440M & bf16 & 1 \\
-Qwen-LabelProb & Base & \texttt{Qwen/Qwen3-4B-Instruct-2507} & 4B & NF4 4-bit & 1 \\
-Qwen3-0.6B (S2) & S2 & \texttt{Qwen/Qwen3-0.6B}, thinking off & 0.6B & bf16 & 10 \\
-Qwen3.6-35B (S2) & S2 & \texttt{Qwen/Qwen3.6-35B-A3B}, thinking off & 35B (3B active) & -- & 10 \\
-Qwen3.6-35B-Think (S2) & S2 & \texttt{Qwen/Qwen3.6-35B-A3B}, thinking on & 35B (3B active) & -- & 10 \\
-Uniform 50/50 & Ref. & always uniform & -- & -- & -- \\
+Mammoth-27B & Typed & hosted & -- & 27B & -- & 1 \\
+Laya-TD & Typed & \texttt{convaiinnovations/laya-typed-decisions} & \texttt{e929ae5cf6} & 421M & fp16 & 1 \\
+OpenJev-DeBERTa & Typed & \texttt{com-kotobalabs/open-jev-deberta-v3-large} & \texttt{188ee67a5c} & 434M & fp16 & 1 \\
+Laya-EN & Typed & \texttt{convaiinnovations/laya} & \texttt{7b928d828b} & 421M & fp16 & 1 \\
+Laya-ML & Typed & \texttt{convaiinnovations/laya-multilingual} & \texttt{1720e3e335} & 322M & fp16 & 1 \\
+JevStyle-0.8B & Typed & \texttt{chaoliangUNSW/Jev-Style-0.8B-Decision-v3} & \texttt{b023d1f9c7} & 0.8B & bf16 & 1 \\
+GLiClass-Edge & Typed & \texttt{knowledgator/gliclass-v4-edge} & \texttt{885af1af8a} & 440M & bf16 & 1 \\
+Qwen-LabelProb & Baseline & \texttt{Qwen/Qwen3-4B-Instruct-2507} & \texttt{cdbee75f17} & 4B & NF4 4-bit & 1 \\
+Qwen3-0.6B & Generative & \texttt{Qwen/Qwen3-0.6B}, thinking off & \texttt{c1899de289} & 0.6B & bf16 & 10 \\
+Qwen3.6-35B & Generative & \texttt{Qwen/Qwen3.6-35B-A3B}, thinking off & vLLM 0.24.0 & 35B (3B active) & -- & 10 \\
+Qwen3.6-35B-Think & Generative & \texttt{Qwen/Qwen3.6-35B-A3B}, thinking on & vLLM 0.24.0 & 35B (3B active) & -- & 10 \\
+50/50 answer & Reference & always 50/50 & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}}
 \end{table*}

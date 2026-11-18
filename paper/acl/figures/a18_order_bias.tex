@@ -1,6 +1,6 @@
-\begin{figure*}[t]
+\begin{figure*}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/a18_order_bias.pdf}
-\caption{Order bias, the mean probability given to the first-listed option minus 0.5, averaged over F1 V0 and V1 (which list the options in opposite orders), per configuration, pooled and per source, with 95\% bootstrap intervals. Zero means no preference for the first position. Qwen3-0.6B (S2) favours the second-listed option strongly ($-0.27$ pooled), while the label-probability baseline favours the first; pooled, Qwen3.6-35B $-0.16$ and Qwen3.6-35B-Think $-0.03$. Because V1 also rewords the labels, this mixes position with label wording; the order-only variant V3 separates them (\cref{fig:a_orderpara}).}
+\caption{Order bias, the mean probability given to the first-listed option minus 0.5, averaged over F1 V0 and V1 (which list the options in opposite orders), per configuration, pooled and per source, with 95\% bootstrap intervals. Zero means no preference for the first position. Qwen3-0.6B favours the second-listed option strongly ($-0.27$ pooled), while Qwen-LabelProb favours the first; pooled, Qwen3.6-35B $-0.16$ and Qwen3.6-35B-Think $-0.03$. Because V1 also rewords the labels, this mixes position with label wording; the order-only variant V3 separates them (\cref{fig:a_orderpara}).}
 \label{fig:a_orderbias}
 \end{figure*}

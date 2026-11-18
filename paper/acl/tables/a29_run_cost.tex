@@ -1,5 +1,5 @@
-\begin{table}[t]
-\caption{Compute for the test-split runs, summed over every variant of each configuration. All models ran on one RTX 2050 (4 GB) except Mammoth-27B, which was queried through its hosted endpoint, and Qwen3.6-35B-A3B, served by vLLM with all 10 samples of a prompt in one request, one prompt at a time without thinking and 8 at a time with it (no VRAM figure for either). System Two sampled 10 draws per prompt, which accounts for most of the time; for the served model, s per call is wall time per sample.}
+\begin{table}[tbp]
+\caption{Compute for the test-split runs, summed over every variant of each configuration. All models ran on one RTX 2050 (4 GB) except Mammoth-27B, which was queried through its hosted endpoint, and Qwen3.6-35B-A3B, served by vLLM with all 10 samples of a prompt in one request, one prompt at a time without thinking and 8 at a time with it (no VRAM figure for either). Generative models sampled 10 draws per prompt, which accounts for most of the time; for the served model, s per call is wall time per sample.}
 \label{tab:a_runcost}
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}
@@ -15,9 +15,9 @@ Laya-ML & 44,178 & 43,914 & 1.02 & 0.084 & 1.59 \\
 JevStyle-0.8B & 44,178 & 43,914 & 3.39 & 0.278 & 1.65 \\
 GLiClass-Edge & 44,178 & 43,914 & 1.81 & 0.148 & 1.07 \\
 Qwen-LabelProb & 44,178 & 43,914 & 6.00 & 0.491 & 3.27 \\
-Qwen3-0.6B (S2) & 20,576 & 205,720 & 34.69 & 0.607 & 2.38 \\
-Qwen3.6-35B (S2) & 12,649 & 126,450 & 0.74 & 0.021 & -- \\
-Qwen3.6-35B-Think (S2) & 5,421 & 54,210 & 9.07 & 0.603 & -- \\
+Qwen3-0.6B & 20,576 & 205,720 & 34.69 & 0.607 & 2.38 \\
+Qwen3.6-35B & 12,649 & 126,450 & 0.74 & 0.021 & -- \\
+Qwen3.6-35B-Think & 5,421 & 54,210 & 9.07 & 0.603 & -- \\
 \midrule
 Total & -- & 738,699 & 64.8 & -- & -- \\
 \bottomrule

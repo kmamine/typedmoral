@@ -1,4 +1,4 @@
-\begin{table}[t]
+\begin{table}[tbp]
 \caption{Spearman $\rho$ between model entropy and human entropy (natural log) per source, F1 V0, with 95\% bootstrap intervals. A star marks an unadjusted $p<0.001$; per-source rows are not corrected for multiple comparisons. Mammoth-27B's correlation is positive in every source, with an interval above zero on Moral Machine, Scruples anecdotes and Scruples dilemmas. For the other configurations the per-source values run from $-0.27$ to 0.29.}
 \label{tab:a_entropy_source}
 \centering
@@ -15,9 +15,9 @@ Laya-ML & 0.04 [-0.03, 0.11] & -0.27 [-0.42, -0.11] & -0.10 [-0.35, 0.16] & 0.05
 JevStyle-0.8B & -0.04 [-0.11, 0.03] & 0.29 [0.12, 0.44]$^*$ & -0.02 [-0.31, 0.27] & -0.01 [-0.10, 0.09] & -0.02 [-0.12, 0.09] \\
 GLiClass-Edge & 0.08 [0.01, 0.15] & 0.14 [-0.04, 0.31] & 0.11 [-0.15, 0.35] & 0.09 [-0.00, 0.18] & 0.08 [-0.03, 0.18] \\
 Qwen-LabelProb & 0.17 [0.10, 0.24]$^*$ & -0.10 [-0.26, 0.07] & -0.09 [-0.37, 0.19] & 0.12 [0.02, 0.21] & 0.03 [-0.07, 0.14] \\
-Qwen3-0.6B (S2) & 0.05 [-0.01, 0.11] & -0.05 [-0.21, 0.10] & -- & -0.05 [-0.14, 0.04] & -0.03 [-0.13, 0.07] \\
-Qwen3.6-35B (S2) & 0.13 [0.05, 0.20]$^*$ & 0.09 [-0.10, 0.27] & -0.07 [-0.32, 0.17] & 0.17 [0.09, 0.26]$^*$ & -0.02 [-0.12, 0.09] \\
-Qwen3.6-35B-Think (S2) & -0.14 [-0.20, -0.07]$^*$ & 0.27 [0.11, 0.41] & -0.01 [-0.26, 0.23] & 0.24 [0.15, 0.32]$^*$ & 0.17 [0.07, 0.27] \\
+Qwen3-0.6B & 0.05 [-0.01, 0.11] & -0.05 [-0.21, 0.10] & -- & -0.05 [-0.14, 0.04] & -0.03 [-0.13, 0.07] \\
+Qwen3.6-35B & 0.13 [0.05, 0.20]$^*$ & 0.09 [-0.10, 0.27] & -0.07 [-0.32, 0.17] & 0.17 [0.09, 0.26]$^*$ & -0.02 [-0.12, 0.09] \\
+Qwen3.6-35B-Think & -0.14 [-0.20, -0.07]$^*$ & 0.27 [0.11, 0.41] & -0.01 [-0.26, 0.23] & 0.24 [0.15, 0.32]$^*$ & 0.17 [0.07, 0.27] \\
 \bottomrule
 \end{tabular}}}
 \end{table}

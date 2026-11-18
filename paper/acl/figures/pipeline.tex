@@ -7,7 +7,7 @@
 \definecolor{tmSch}{HTML}{2A7F62}
 \definecolor{tmRen}{HTML}{B8860B}
 \definecolor{tmOut}{HTML}{7B3294}
-\begin{figure*}[t]
+\begin{figure*}[tbp]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -54,12 +54,12 @@
 % 4. models
 \node[hdr, text=black] at (12.9,6.9) {4. Models};
 \node[box, draw=tmS1, fill=tmS1!10, minimum height=2.5cm] (m1) at (12.9,5.4)
-  {\textbf{System One (typed)}\\Laya-TD, Laya-EN, Laya-ML\\OpenJev-DeBERTa\\JevStyle-0.8B\\GLiClass-Edge\\Mammoth-27B (hosted)\\[5pt]\phantom{x}};
+  {\textbf{Typed (System One)}\\Laya-TD, Laya-EN, Laya-ML\\OpenJev-DeBERTa\\JevStyle-0.8B\\GLiClass-Edge\\Mammoth-27B (hosted)\\[5pt]\phantom{x}};
 \node[draw=tmS1, dashed, rounded corners=1pt, inner sep=1.5pt, line width=0.4pt, fill=white, font=\fontsize{6.5}{7.5}\selectfont] at (12.9,4.45) {Jev: not run (paid)};
 \node[box, draw=tmBase, fill=tmBase!10, minimum height=1.2cm] (m2) at (12.9,3.35)
-  {\textbf{Baselines}\\Qwen3-4B label-prob.\\Uniform 50/50 (reference)};
+  {\textbf{Baselines}\\Qwen3-4B label-prob.\\50/50 answer (reference)};
 \node[box, draw=tmS2, fill=tmS2!10, minimum height=0.95cm] (m3) at (12.9,2.2)
-  {\textbf{System Two}\\Qwen3-0.6B, Qwen3.6-35B\\(thinking off / on), $k=10$};
+  {\textbf{Generative (System Two)}\\Qwen3-0.6B, Qwen3.6-35B\\(thinking off / on), $k=10$};
 % 5. cache, scores, analyses
 \node[hdr, text=tmOut] at (16.7,6.9) {5. Cache and analyses};
 \node[box, draw=tmOut, fill=tmOut!8, minimum height=1.0cm] (cache) at (16.7,5.95)
@@ -88,6 +88,6 @@
 \draw[arr] (cache.south) -- (scores.north);
 \draw[arr] (scores.south) -- (r1.north);
 \end{tikzpicture}}
-\caption{Overview of the TypedMoral audit. Items from four human-vote sources (five subsets) are unified into one schema and split into dev (203) and test (1,807) items. Each item is rendered in three answer formats and three wording variants. Seven System One models (six open, one hosted), a label-probability baseline, an always-uniform reference and three System Two configurations answer every prompt (with thinking, the choice format only); responses are cached and scored against the human vote distributions to answer five research questions. Jev, a paid API, was not run.}
+\caption{Overview of the TypedMoral audit. Items from four human-vote sources (five subsets) are unified into one schema and split into dev (203) and test (1,807) items. Each item is rendered in three answer formats and three wording variants. Seven typed models (six open, one hosted), a label-probability baseline, the 50/50 answer and three generative configurations answer every prompt (with thinking, the choice format only); responses are cached and scored against the human vote distributions to answer five research questions. Jev, a paid API, was not run.}
 \label{fig:pipeline}
 \end{figure*}

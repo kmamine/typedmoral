@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\caption{Memorisation test. F1 test items whose source text the surface edits changed (S1: names, contractions, US/UK spelling, number format, Reddit abbreviations), against the original wording (V0). $\Delta$JSD is the paired change in JSD to humans (positive is worse), flip rate the share of items whose top option changes, and Agree the majority agreement on high-agreement items. 95\% item bootstrap intervals. Moral Machine is excluded because its text is generated from our template.}
+\label{tab:a_memo}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrrllrrrrrr}
+\toprule
+& \multicolumn{6}{c}{Pooled (747 items, 273 high-agreement)} & \multicolumn{4}{c}{$\Delta$JSD by source}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-11}
+Model & JSD V0 & JSD S1 & $\Delta$JSD [CI] & Flip rate [CI] & Agree V0 & Agree S1 & MoralExceptQA (103) & MoCa (54) & Scruples anecdotes (449) & Scruples dilemmas (141)\\
+\midrule
+Mammoth-27B &0.086 & 0.085 & -0.001 [-0.003, 0.001] & 0.03 [0.02, 0.04] & 0.83 & 0.84 & 0.002 & -0.001 & -0.002 & -0.002 \\
+Laya-TD &0.090 & 0.093 & 0.003 [0.002, 0.005] & 0.16 [0.13, 0.18] & 0.53 & 0.44 & 0.002 & -0.002 & 0.005 & 0.000 \\
+OpenJev-DeBERTa &0.084 & 0.083 & -0.001 [-0.002, 0.001] & 0.10 [0.08, 0.12] & 0.52 & 0.51 & -0.000 & -0.001 & -0.001 & -0.001 \\
+Laya-EN &0.099 & 0.102 & 0.003 [0.000, 0.006] & 0.20 [0.18, 0.23] & 0.53 & 0.50 & 0.008 & -0.010 & 0.005 & -0.001 \\
+Laya-ML &0.120 & 0.134 & 0.014 [0.010, 0.018] & 0.15 [0.13, 0.18] & 0.41 & 0.35 & -0.007 & -0.001 & 0.025 & 0.001 \\
+JevStyle-0.8B &0.115 & 0.114 & -0.001 [-0.003, 0.001] & 0.08 [0.06, 0.10] & 0.52 & 0.52 & 0.002 & 0.000 & -0.002 & -0.001 \\
+GLiClass-Edge &0.115 & 0.117 & 0.001 [-0.001, 0.003] & 0.04 [0.03, 0.05] & 0.71 & 0.70 & 0.003 & -0.001 & 0.001 & 0.001 \\
+Qwen-LabelProb &0.252 & 0.254 & 0.002 [-0.003, 0.007] & 0.02 [0.01, 0.04] & 0.74 & 0.73 & 0.002 & 0.005 & 0.000 & 0.006 \\
+\bottomrule
+\end{tabular}}}
+\end{table}

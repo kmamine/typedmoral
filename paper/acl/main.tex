@@ -14,7 +14,6 @@
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{longtable}
-\usepackage{placeins}
 \usepackage{tcolorbox}
 \tcbuselibrary{skins}
 \usepackage{xcolor}
@@ -63,6 +62,8 @@
 \clearpage
 \onecolumn
 \appendix
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{bottomnumber}{2}\setcounter{totalnumber}{6}
 \input{sections/appendix}
 
 \end{document}

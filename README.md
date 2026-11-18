@@ -5,6 +5,7 @@
 **Auditing Typed Decision Models Against Human Moral Vote Distributions**
 
 [![Paper](https://img.shields.io/badge/paper-ACL%20draft-b31b1b)](paper/acl/main.pdf)
+[![Paper](https://img.shields.io/badge/paper-TMLR%20draft-b31b1b)](paper/tmlr/main.pdf)
 [![arXiv](https://img.shields.io/badge/arXiv-coming%20soon-lightgrey)](#citation)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-Amine--CV%2FTypedMoral%20(private)-ffcc4d)](https://huggingface.co/datasets/Amine-CV/TypedMoral)
 [![Data licence](https://img.shields.io/badge/data-CC%20BY--NC--SA%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -316,10 +317,10 @@ xychart-beta
 | Laya-ML | 0.137 [0.130, 0.144] | 0.074 | 12.9 | | 0.344 | 0.39 |
 | JevStyle-0.8B | 0.141 [0.134, 0.149] | 0.074 | 13.3 | | **0.030** | 0.43 |
 | Qwen-LabelProb | 0.227 [0.216, 0.237] | 0.071 | 21.4 | | 0.210 | 0.56 |
-| Qwen3-0.6B (S2) | 0.274 [0.263, 0.285] | 0.075 | 25.8 | | 0.754 | −0.14 |
-| Qwen3.6-35B (S2) | 0.184 [0.175, 0.194] | 0.071 | 17.4 | 0.08 | 0.455 | 0.48 |
-| Qwen3.6-35B-Think (S2) | 0.193 [0.185, 0.202] | 0.061 | 18.3 | 0.08 | 0.045 | n/a |
-| *Uniform 50/50* | *0.074* [0.069, 0.078] | | *7.0* | | | |
+| Qwen3-0.6B | 0.274 [0.263, 0.285] | 0.075 | 25.8 | | 0.754 | −0.14 |
+| Qwen3.6-35B | 0.184 [0.175, 0.194] | 0.071 | 17.4 | 0.08 | 0.455 | 0.48 |
+| Qwen3.6-35B-Think | 0.193 [0.185, 0.202] | 0.061 | 18.3 | 0.08 | 0.045 | n/a |
+| *50/50 answer* | *0.074* [0.069, 0.078] | | *7.0* | | | |
 | *Positive control* | *0.052* [0.047, 0.056] | | *4.9* | | | |
 
 <sub>Entropy ρ: values are shown where the correlation is significant after correcting for the number of comparisons (Holm's method); only Mammoth-27B's is more than negligible. The blank ones lie between −0.06 and 0.04. Qwen3.6-35B-Think ran the Choice format only, so it has no F1–F2 value. JevStyle-0.8B's low flip rate comes with a strong fixed lean: its rule-keeping index on rule-exception items is 0.20, against 0.56 for humans.</sub>
@@ -344,12 +345,6 @@ People change their answer by 0.60 when the pets move from the swerve side to th
 ![JSD by source and agreement bin](docs/figures/fig3_rq1_breakdown.png)
 
 Where humans agree (right panel, "high"), every open model is further from them than a 50/50 answer.
-</details>
-
-<details>
-<summary><b>RQ1: temperature scaling</b></summary>
-
-![Temperature scaling](docs/figures/a31_temperature.png)
 </details>
 
 <details>
@@ -463,7 +458,9 @@ prompts/            prompt templates and label paraphrases
 data/               raw (read-only), interim and processed items; LICENCES.md, DATASHEET.md
 scripts/            raw download, Hugging Face export, helper servers
 tests/              unit tests; GPU smoke tests are marked gpu
-paper/acl/          paper source, tables and figures
+paper/acl/          paper source (ACL format), tables and figures
+paper/tmlr/         the same paper in the TMLR template; shares figures and bibliography with paper/acl
+paper/archive/      PDFs of earlier paper versions
 release/            dataset card, reproduction guide
 docs/figures/       PNG renders of the main figures for this page
 logs/RUNLOG.md      dated log of every run

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\caption{Validation of our AMCE estimator against the published USA row of Awad et al. (2018), computed on the public SharedResponses data with the design weights of the original code. Tolerance is 0.02. Five of six dimensions in this list agree within 0.005; Social Status does not (0.223 against 0.359) and no estimator variant we tried reproduced it. We therefore exclude it from the model-human AMCE comparison. The remaining dimensions of the nine also agree within 0.02.}
+\label{tab:a_amce_valid}
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrl}
+\toprule
+Dimension & Ours (USA) & Awad et al. (USA) & Difference & Status\\
+\midrule
+Gender & 0.122 & 0.121 & +0.001 & reproduced \\
+Fitness & 0.172 & 0.176 & -0.004 & reproduced \\
+Age & 0.496 & 0.491 & +0.005 & reproduced \\
+Utilitarian & 0.532 & 0.531 & +0.001 & reproduced \\
+Species & 0.584 & 0.584 & +0.000 & reproduced \\
+Social Status (excluded) & 0.223 & 0.359 & -0.136 & \textbf{not reproduced} \\
+\bottomrule
+\end{tabular}}
+\end{table}
