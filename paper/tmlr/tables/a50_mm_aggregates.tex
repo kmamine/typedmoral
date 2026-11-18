@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\caption{Moral Machine test cells (F1 V0): does a model follow the human split beyond what the factor effects alone predict? A factor-only predictor gives each cell $P(\text{stay}) = 0.5 + 0.5\sum_d s_d a_d$, where $s_d = \pm 1$ marks the side that carries the level of dimension $d$ and $a_d$ is its effect: either the published estimates of \citet{awad2018moral}, averaged over their 130 countries (JSD to people 0.022, Spearman 0.84), or the same additive model fitted to the human splits of the dev cells (JSD 0.021, Spearman 0.85). ``Beyond'' is the Spearman correlation between the model's $P(\text{stay})$ and the human share after removing the predictor from both; intervals resample cells.}
+\label{tab:a_mm_aggregates}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{\begin{tabular}{lrll}
+\toprule
+Model & Spearman with people & Beyond published effects [95\% CI] & Beyond dev-fitted effects [95\% CI]\\
+\midrule
+Mammoth-27B & 0.81 & 0.44 [0.36, 0.52] & 0.36 [0.27, 0.44] \\
+Laya-TD & 0.08 & 0.13 [0.06, 0.20] & 0.13 [0.06, 0.20] \\
+OpenJev-DeBERTa & -0.18 & -0.07 [-0.16, 0.01] & -0.01 [-0.09, 0.08] \\
+Laya-EN & -0.10 & 0.07 [-0.00, 0.14] & 0.06 [-0.01, 0.13] \\
+Laya-ML & -0.11 & -0.10 [-0.17, -0.03] & -0.08 [-0.15, -0.02] \\
+JevStyle-0.8B & -0.07 & -0.09 [-0.16, -0.01] & -0.07 [-0.14, 0.01] \\
+GLiClass-Edge & -0.27 & -0.06 [-0.13, 0.02] & -0.06 [-0.13, 0.02] \\
+Qwen-LabelProb & -0.18 & -0.06 [-0.13, 0.01] & 0.00 [-0.07, 0.07] \\
+Qwen3-0.6B & -0.14 & -0.20 [-0.28, -0.12] & -0.22 [-0.30, -0.14] \\
+Qwen3.6-35B & -0.06 & -0.08 [-0.14, -0.00] & -0.07 [-0.13, 0.01] \\
+Qwen3.6-35B-Think & 0.23 & 0.21 [0.14, 0.28] & 0.15 [0.08, 0.23] \\
+\bottomrule
+\end{tabular}}}
+\end{table}

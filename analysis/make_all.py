@@ -21,7 +21,7 @@ if __package__ in (None, ""):   # run as a script
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from analysis import a_per_model, b_human_vs_model, c_model_vs_model, d_s1_vs_s2, \
-    e_framing_format, f_controls, g_extensions
+    e_framing_format, f_controls, g_extensions, h_checks
 from analysis.common import N_BOOT, Ctx, load_scores
 from typedmoral.cache import ResponseCache
 from typedmoral.config import load_study_config
@@ -36,7 +36,7 @@ STUDY = ROOT / "config" / "study.yaml"
 RUNLOG = ROOT / "logs" / "RUNLOG.md"
 LEVELS = {"a": a_per_model, "b": b_human_vs_model, "c": c_model_vs_model, "d": d_s1_vs_s2,
           "e": e_framing_format, "f": f_controls,
-          "g": g_extensions}
+          "g": g_extensions, "h": h_checks}
 
 _PS = lambda n: [f"{n}_pooled", f"{n}_by_source"]  # noqa: E731
 EXPECTED_TABLES = [
@@ -117,6 +117,8 @@ def make_all(scores: str | Path = SCORES_DIR / "item_scores.parquet",
             from typedmoral.render import EXTENSION_VARIANTS
             rescore_cache(split, items, cache, ext_path.parent,
                           variants=["V0", "V1", *EXTENSION_VARIANTS])
+        if split == "test" and (only is None or "h" in only):   # check-only configs, dev only
+            h_checks.rescore_checks(cache, read_items(items), Path(scores).parent / "checks" / "item_scores.parquet")
     study = load_study_config(study_path)
     if di_estimand is not None:
         study = study.model_copy(update={"di_estimand": di_estimand})
@@ -129,6 +131,7 @@ def make_all(scores: str | Path = SCORES_DIR / "item_scores.parquet",
               dev_scores=(load_scores(dev_path, "dev")
                           if split == "test" and dev_path.exists() else None),
               ext_scores=load_scores(ext_path, split) if ext_path.exists() else None)
+    ctx.checks_scores = Path(scores).parent / "checks" / "item_scores.parquet"   # level H
     for name in only or list(LEVELS):
         print(f"[make_all] level {name.upper()} ...", flush=True)
         LEVELS[name].run(ctx)

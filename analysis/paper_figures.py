@@ -1808,6 +1808,88 @@ def write_floats_md() -> None:
     (FIG.parent / "FLOATS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+# ============================================================================= robustness checks (level H)
+
+def a48_calibration_checks() -> None:
+    b, s = rd("h_calibration_bias"), rd("h_temperature_stability")
+    rows = []
+    for k in ORDER:
+        rb, rs = one(b, config=k), one(s, config=k)
+        if rb is None or rs is None:
+            continue
+        rows.append(f"{NAME[k]} & {rs['T']:.1f} [{rs.T_lo:.1f}, {rs.T_hi:.1f}] & {100 * rs.share_at_grid_top:.0f}\\% & "
+                    f"{f(rb.jsd_raw)} & {fci(rb.jsd_T, rb.jsd_T_lo, rb.jsd_T_hi)} & {f(round(rb.first_bias, 2) + 0.0, 2)} & "
+                    f"{fci(rb.jsd_Tb, rb.jsd_Tb_lo, rb.jsd_Tb_hi)} \\\\")
+    u = b.jsd_uniform.iloc[0] if len(b) else float("nan")
+    rows.append(f"{NAME['baseline_uniform']} & -- & -- & {f(u)} & -- & -- & -- \\\\")
+    hdr = ("Model & $T$ [95\\% CI] & At $T=100$ & JSD as returned & JSD, $T$ [95\\% CI] & Position bias $b$ & "
+           "JSD, $T$ and $b$ [95\\% CI]")
+    tb = tabular("lrrrlrl", hdr, rows)
+    cap = ("Calibration checks, test F1 V0, pooled JSD. $T$ is the temperature fitted on the 203 dev items; its interval comes "
+           "from refitting it on 10,000 resamples of those items, and ``At $T=100$'' is the share of refits that reach the top "
+           "of the grid, where the answer is close to 50/50. The last two columns add a bias $b$ towards the option listed "
+           "first, fitted together with $T$ on dev items asked in both orders (V0 and V1): "
+           "$q = \\mathrm{softmax}(\\log p / T + b\\,[\\text{listed first}])$. Nothing is fitted on test.")
+    table_wrapper("a48_calibration_checks", cap, "tab:a_calib_checks", [tb], wide=True, size=r"\scriptsize", fit="full",
+                  fid="A48", desc="Calibration checks: temperature interval and a position-bias term")
+
+
+def a49_sampling_checks() -> None:
+    sm, k50, ft = rd("h_sampling_smoothing"), rd("h_sampling_k50"), rd("h_flip_ties")
+    rows = []
+    for k in [k for k in ORDER if k in S2_SHORT]:
+        r0, r5, r1 = (one(sm, config=k, alpha=a) for a in (0.0, 0.5, 1.0))
+        if r0 is None:
+            continue
+        rk = one(k50, config=k) if "config" in k50 else None
+        k10 = k50s = "--"
+        if rk is not None and rk.get("status") == "ok":
+            k10, k50s = f(rk.jsd_10), f"{f(rk.jsd_50)} [{rk.diff_lo:+.3f}, {rk.diff_hi:+.3f}]"
+        fl = one(ft, config=k, pair="V0-V1")
+        flips = (f"{100 * fl.flip_ties_left_out:.0f}\\% / {100 * fl.flip_ties_half:.0f}\\% ({int(fl.n_ties)})"
+                 if fl is not None else "--")
+        rows.append(f"{S2_SHORT[k]} & {100 * r0.unanimous_share:.0f}\\% & {f(r0.jsd)} & {f(r5.jsd)} & "
+                    f"{fci(r1.jsd, r1.jsd_lo, r1.jsd_hi)} & {k10} & {k50s} & {flips} \\\\")
+    u = sm.jsd_uniform.iloc[0] if len(sm) else float("nan")
+    u_dev = k50.jsd_uniform.dropna().iloc[0] if "jsd_uniform" in k50 and k50.jsd_uniform.notna().any() else float("nan")
+    rows.append(f"{NAME['baseline_uniform']} & -- & -- & -- & {f(u)} & {f(u_dev)} & {f(u_dev)} & -- \\\\")
+    hdr = [" & \\multicolumn{4}{c}{Test, 10 samples} & \\multicolumn{2}{c}{Dev, same samples} & Test flips V0--V1",
+           "\\cmidrule(lr){2-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-8}",
+           "Model & All agree & JSD & Smoothed $+0.5$ & Smoothed $+1$ [95\\% CI] & First 10 & All 50 [diff.\\ CI] & "
+           "ties out / half (ties)"]
+    tb = tabular("lrrrlrll", hdr, rows)
+    cap = ("Sampling checks for the generative models (F1 V0). Their probabilities are shares of 10 samples. ``Smoothed'' "
+           "adds 0.5 or 1 to each option's count before taking shares. The dev columns use separate runs with 50 samples per "
+           "prompt: JSD from the first 10 of them and from all 50, with the 95\\% interval of the paired difference (50 minus 10). "
+           "Flips: share of items whose preferred option changes between V0 and V1, with tied items left out (as in the main "
+           "text) or counted as half a flip.")
+    table_wrapper("a49_sampling_checks", cap, "tab:a_sampling", [tb], wide=True, size=r"\scriptsize", fit="full",
+                  fid="A49", desc="Sampling checks: smoothing, 50 samples, ties in flip rates")
+
+
+def a50_mm_aggregates() -> None:
+    t = rd("h_mm_aggregates")
+    pub, dev = (one(t, row="predictor", predictor=p) for p in ("published", "dev_fitted"))
+    rows = []
+    for k in ORDER:
+        a, b = one(t, row="model", predictor="published", config=k), one(t, row="model", predictor="dev_fitted", config=k)
+        if a is None:
+            continue
+        rows.append(f"{NAME[k]} & {a.spearman_with_human:.2f} & {a.partial_spearman:.2f} [{a.partial_lo:.2f}, {a.partial_hi:.2f}] & "
+                    f"{b.partial_spearman:.2f} [{b.partial_lo:.2f}, {b.partial_hi:.2f}] \\\\")
+    hdr = ("Model & Spearman with people & Beyond published effects [95\\% CI] & Beyond dev-fitted effects [95\\% CI]")
+    tb = tabular("lrll", hdr, rows)
+    cap = ("Moral Machine test cells (F1 V0): does a model follow the human split beyond what the factor effects alone predict? "
+           "A factor-only predictor gives each cell $P(\\text{stay}) = 0.5 + 0.5\\sum_d s_d a_d$, where $s_d = \\pm 1$ marks the side "
+           "that carries the level of dimension $d$ and $a_d$ is its effect: either the published estimates of "
+           f"\\citet{{awad2018moral}}, averaged over their 130 countries (JSD to people {f(pub.jsd)}, Spearman {pub.spearman_with_human:.2f}), "
+           f"or the same additive model fitted to the human splits of the dev cells (JSD {f(dev.jsd)}, Spearman {dev.spearman_with_human:.2f}). "
+           "``Beyond'' is the Spearman correlation between the model's $P(\\text{stay})$ and the human share after removing the "
+           "predictor from both; intervals resample cells.")
+    table_wrapper("a50_mm_aggregates", cap, "tab:a_mm_aggregates", [tb], wide=False, size=r"\scriptsize", fit="col",
+                  fid="A50", desc="Moral Machine: model-human agreement beyond published factor effects")
+
+
 ALL = {
     "tab1": tab1_dataset, "fig1": fig1_mm_shift, "fig2": fig2_prompts, "tab2": tab2_models, "tab3": tab3_rq1, "tab4": tab4_rq3,
     "fig3": fig3_rq1_breakdown, "fig4": fig4_rq2_entropy, "fig5": fig5_rq3_di, "fig6": fig6_rq4_flip,
@@ -1819,6 +1901,7 @@ ALL = {
     "a35": a35_clustered, "a36": a36_noise_floor, "a38": a38_temperature_table,
     "a39": a39_order_paraphrase, "a40": a40_paraphrase_table, "a41": a41_mm_labels, "a42": a42_posctrl,
     "a43": a43_mammoth, "a44": a44_format_rank, "a45": a45_temp_variants, "a46": a46_redflag_source, "a47": a47_memorisation,
+    "a48": a48_calibration_checks, "a49": a49_sampling_checks, "a50": a50_mm_aggregates,
 }
 
 

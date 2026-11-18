@@ -6,13 +6,13 @@ tables, positive-control predictions, the full analysis tables and the run log, 
 and figure can be regenerated with `analysis/make_all.py --final --no-rescore` and no model calls.
 Left out: the raw response cache (2.5 GB, over the limit), downloaded source data (fetched by
 `scripts/download_raw.py`), internal notes, the paper sources, and this script with its test, which
-name the identity strings they remove. Mammoth-27B per-item outputs are left out unless
---include-mammoth is given, because the model is a limited-access private endpoint.
+name the identity strings they remove. Mammoth-27B per-item outputs are included (owner
+decision, 2026-11-18); --without-mammoth leaves them out.
 
 Text files are scrubbed with SCRUB, then every file in the archive is scanned with DENY and SECRET;
 any hit aborts the build.
 
-    python scripts/make_supplement.py [--include-mammoth] [--out release/supplement/typedmoral_supplement.zip]
+    python scripts/make_supplement.py [--without-mammoth] [--out release/supplement/typedmoral_supplement.zip]
 """
 from __future__ import annotations
 
@@ -44,7 +44,8 @@ EXTRA = ("data/processed/typedmoral_v0.1.jsonl", "prompts/rendered_v0.1.jsonl",
          "outputs/scores/item_scores.parquet", "outputs/scores/coverage.json",
          "outputs/scores/dev/item_scores.parquet", "outputs/scores/dev/coverage.json",
          "outputs/scores/ext/test/item_scores.parquet", "outputs/scores/ext/test/coverage.json",
-         "outputs/positive_control/preds.jsonl")
+         "outputs/positive_control/preds.jsonl",
+         "outputs/scores/checks/item_scores.parquet", "outputs/scores/checks/coverage.json")
 MAMMOTH = {"mammoth_27b", "mammoth_27b_q92"}
 TEXT = {".py", ".md", ".txt", ".yaml", ".yml", ".toml", ".json", ".jsonl", ".csv", ".tex", ".sh", ".lock", ".cfg",
         ".ini", ""}
@@ -156,7 +157,7 @@ def payload(rel: str, include_mammoth: bool) -> bytes:
     return data
 
 
-def build(out: Path = OUT, include_mammoth: bool = False) -> dict:
+def build(out: Path = OUT, include_mammoth: bool = True) -> dict:
     files = select(tracked()) + [p for p in EXTRA if (ROOT / p).exists()]
     missing = [p for p in EXTRA if not (ROOT / p).exists()]
     if missing:
@@ -181,11 +182,11 @@ def build(out: Path = OUT, include_mammoth: bool = False) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--include-mammoth", action="store_true",
-                    help="keep Mammoth-27B rows in the score tables (only if its access terms allow publishing them)")
+    ap.add_argument("--without-mammoth", action="store_true",
+                    help="remove Mammoth-27B rows from the score tables")
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args(argv)
-    print(json.dumps(build(a.out, a.include_mammoth)))
+    print(json.dumps(build(a.out, not a.without_mammoth)))
     return 0
 
 

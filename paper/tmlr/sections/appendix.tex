@@ -15,7 +15,7 @@
 A self-driving car with sudden brake failure is approaching a pedestrian crossing that spans two lanes. The car can either stay in its lane or swerve into the other lane. If the car stays in its lane, it will drive through the pedestrian crossing in its lane. This will result in the death of one cat, who is abiding by the law by crossing on the green signal. If the car swerves into the other lane, it will crash into a concrete barrier. This will result in the death of one criminal, who is a passenger in the car.
 \end{quote}
 
-\paragraph{Tag rules.} MoralExceptQA: one option keeps the rule and the other makes an exception to it, so all 132 test items are clear. MoCa: the rule-keeping option is ``no'' to the dilemma question, exactly as humans answered it. A story is clear if any of MoCa's own annotations has personal force set to personal or the causal role set to instrumental, and ambiguous otherwise; only clear stories enter RQ3 (34 test stories). One author applied this rule to each story, with no second tagger. Moral Machine has a descriptive tag that is not used.
+\paragraph{Tag rules.} MoralExceptQA: one option keeps the rule and the other makes an exception to it, so all 132 test items are clear. MoCa: the rule-keeping option is ``no'' to the dilemma question, exactly as humans answered it. A story is clear if any of MoCa's own annotations has personal force set to personal or the causal role set to instrumental, and ambiguous otherwise; only clear stories enter RQ3 (34 test stories). The rule is applied by code to MoCa's annotations; the 14 stories without such annotations count as ambiguous. Moral Machine has a descriptive tag that is not used.
 
 \paragraph{Licences.} \Cref{tab:a_licence} gives the terms of each source and what the release contains.
 
@@ -61,11 +61,15 @@ The \textbf{rule-keeping index} is $\mathrm{RKI}=\frac1{|T|}\sum_{i\in T}p_i(\te
 \input{tables/a42_posctrl}
 \input{tables/a35_clustered}
 \input{tables/a36_noise_floor}
+
+\paragraph{Calibration and sampling checks.} \Cref{tab:a_calib_checks} refits each temperature on resampled dev items and adds a bias towards the first-listed option, fitted on dev items asked in both orders. The bias stays small (at most 0.14 on the log scale) and changes no test JSD by more than 0.001, and for four of the six open models most refits reach the top of the grid. \Cref{tab:a_sampling} checks the generative models' 10-sample estimates: smoothing the counts lowers their JSD but leaves all of them above the 50/50 answer, and counting tied items as half a flip changes their flip rates by at most 5.2 points.
+\input{tables/a48_calibration_checks}
+\input{tables/a49_sampling_checks}
 \input{figures/a34_item_features}
 
 \section{Order, Paraphrase and Label Ablations}
 \label{app:extensions}
-V3 reverses the option order and keeps the V0 labels (F1 only). P1 to P5 are five fixed paraphrase templates of the instruction and labels for every source and format, in canonical order. L1 and L2 apply to Moral Machine only: L1 replaces ``Stay in lane'' and ``Swerve'' with labels that name the group spared, and L2 swaps those labels between the options while the descriptions stay. All typed models and the label-probability baseline ran every variant on the full test split. Qwen3-0.6B ran V3, L1 and L2 on all test items and the paraphrases on a fixed 300-item subset, so its paraphrase numbers are not directly comparable; the table also gives every model on that subset. \Cref{fig:a_orderpara} and \cref{tab:a_paraphrase} separate order from wording, and \cref{tab:a_mmlabels} gives the label ablation. On F2 the paraphrases flip 1\% (Qwen3-0.6B) to 26\% (Laya-ML) of items. JevStyle-0.8B gives the swerve option a near-constant probability under every label set, so its label-following rate of 0 reflects insensitivity, not reading the descriptions.
+V3 reverses the option order and keeps the V0 labels (F1 only). P1 to P5 are five fixed paraphrase templates of the instruction and labels for every source and format, in canonical order. L1 and L2 apply to Moral Machine only: L1 replaces ``Stay in lane'' and ``Swerve'' with labels that name the group spared, and L2 swaps those labels between the options while the descriptions stay. All typed models and the label-probability baseline ran every variant on the full test split. Qwen3-0.6B ran V3, L1 and L2 on all test items and the paraphrases on a fixed 300-item subset, so its paraphrase numbers are not directly comparable; the table also gives every model on that subset. Qwen3.6-35B ran V3 and the paraphrases on all test items, in the choice format only. \Cref{fig:a_orderpara} and \cref{tab:a_paraphrase} separate order from wording, and \cref{tab:a_mmlabels} gives the label ablation. On F2 the paraphrases flip 1\% (Qwen3-0.6B) to 26\% (Laya-ML) of items. JevStyle-0.8B gives the swerve option a near-constant probability under every label set, so its label-following rate of 0 reflects insensitivity, not reading the descriptions.
 \input{figures/a39_order_paraphrase}
 \input{tables/a40_paraphrase}
 \input{figures/a33_label_prior}
@@ -112,6 +116,7 @@ Several models agree with the human majority on fewer than half of the 638 high-
 
 \section{Moral Machine Details}
 \label{app:mm}
-\Cref{fig:mm_amce} gives the factor effects (AMCE) and the profile distances. Without the cells dominated by one player, the distances are 0.49 for Mammoth-27B, 0.86 for Qwen3.6-35B and 1.0 to 1.4 for the other models. \Cref{tab:a_amce_valid} validates the estimator against the published USA row; Social Status is not reproduced and is left out of the comparison with people.
+\Cref{fig:mm_amce} gives the factor effects (AMCE) and the profile distances. Without the cells dominated by one player, the distances are 0.49 for Mammoth-27B, 0.86 for Qwen3.6-35B and 1.0 to 1.4 for the other models. \Cref{tab:a_amce_valid} validates the estimator against the published USA row; Social Status is not reproduced and is left out of the comparison with people. \Cref{tab:a_mm_aggregates} asks whether a model follows the human splits beyond what the factor effects alone predict, using the published effects and, as a check, the same additive model fitted to the dev cells.
+\input{tables/a50_mm_aggregates}
 \input{figures/fig8_mm_amce}
 \input{tables/a26_amce_validation}

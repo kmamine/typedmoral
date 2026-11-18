@@ -677,6 +677,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-paid", action="store_true")
     ap.add_argument("--workers", type=int, default=1,
                     help="prompts requested at once (API adapters with sample_all only)")
+    ap.add_argument("--models-path", type=Path, default=MODELS_PATH,
+                    help="model registry (config/models_checks.yaml holds check-only configs that "
+                         "the main analysis never scores)")
     a = ap.parse_args(argv)
     keys = list(LOCAL_KEYS) if a.all_models else (a.models or "").split(",")
     keys = [k for k in keys if k]
@@ -694,7 +697,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             s = run(key, a.split, a.items, split(a.formats), split(a.variants), a.draws,
                     allow_test=a.allow_test, allow_paid=a.allow_paid, tagged_only=a.tagged,
-                    sources=split(a.sources), workers=a.workers)
+                    sources=split(a.sources), workers=a.workers, models_path=a.models_path)
         except Exception as e:  # noqa: BLE001 - next model still runs; RUNLOG has the line
             print(f"[run] {key} FAILED: {type(e).__name__}: {e}", flush=True)
             failed.append(key)

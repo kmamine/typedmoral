@@ -1,0 +1,3 @@
+config,status,n_items,unanimous_10,unanimous_50,jsd_10,jsd_10_lo,jsd_10_hi,jsd_50,jsd_50_lo,jsd_50_hi,diff_50_minus_10,diff_lo,diff_hi,jsd_uniform,jsd_main_run
+s2_qwen36_off,ok,203,0.458128,0.418719,0.183496,0.153184,0.216406,0.167465,0.138572,0.199941,-0.0160305,-0.0243583,-0.00809812,0.0865813,0.182366
+s2_qwen36_on,incomplete,22,,,,,,,,,,,,,
