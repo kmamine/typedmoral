@@ -444,7 +444,7 @@ The slow tests include one expected failure, a known gap: the Moral Machine effe
 
 ### Hardware
 
-All local runs used one 4 GB laptop GPU. The local typed models run in fp16 or bf16 with peak memory from 1.1 to 2.5 GB, and the 4B baseline runs in 4-bit at 3.3 GB. Qwen3.6-35B-A3B was served by a vLLM 0.24.0 server, which returns all ten samples of a prompt from one request. Total compute for the paper was 64.8 GPU, server and API hours, of which Qwen3-0.6B's ten draws took about 35 and Qwen3.6-35B-A3B about 10.
+All local runs used one 4 GB laptop GPU. The local typed models run in fp16 or bf16 with peak memory from 1.1 to 2.5 GB, and the 4B baseline runs in 4-bit at 3.3 GB. Qwen3.6-35B-A3B was served by a vLLM 0.24.0 server, which returns all ten samples of a prompt from one request. Total compute for the paper was 68.3 GPU, server and API hours, of which Qwen3-0.6B's ten draws took about 35 and Qwen3.6-35B-A3B about 13.
 
 ---
 

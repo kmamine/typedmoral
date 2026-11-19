@@ -22,28 +22,25 @@ Updated 2026-11-18. Rules from the TMLR pages listed at the end.
   - **Calibration with a first-option correction:** changes nothing. The claim "the open models only match the 50/50 answer" holds. Mammoth-27B's calibration is stable.
   - **Ties:** counting them as half flips moves flip rates by at most 5 points. No conclusion changes.
   - **Moral Machine:** Mammoth-27B follows people beyond the published averages of the game. Also new: a predictor that uses only those published averages is as close to people as calibrated Mammoth-27B.
-- Supplement: `release/supplement/typedmoral_supplement.zip`, with Mammoth-27B included.
-- **Personal-details scan** of the 500 Reddit posts (Fastino's GLiNER2-PII model, run locally): first names in 78 posts, one email address and nine web links, no full names, addresses, phone numbers or user names. One sentence added to the Broader Impact Statement. Before the dataset goes public, mask the email and links in the released copy.
+- **Personal details in the Reddit posts** (Fastino's GLiNER2-PII model, run locally): first names of private people in 48 posts and one email address; no full names, addresses, phone numbers or user names. The Hugging Face export now replaces those names and the email with placeholders, in the posts and in the released copy of the model answers; web links are kept. The Broader Impact Statement says so.
+- **Offensive content:** the Broader Impact Statement says the posts are kept as released, without filtering.
+- **AI-use footnote** on page 1, which the TMLR FAQ requires. Edit the wording if you like.
+- **Thinking runs finished** (2026-11-18, no errors) and are in the paper. With thinking, Qwen3.6-35B flips 3.5% of decisions when only the order changes and 3% under paraphrases; 50 samples instead of 10 barely change its error. Compute total is now 68.3 hours.
 - **Plain-language version** for non-specialists: `paper/plain/main.pdf` (8 pages, not for submission). If you post it with your name, do not link to it from the TMLR submission.
-
-## Running now (shared vLLM server)
-
-Started 2026-11-18 at 15:22 UTC, log in `logs/qwen36_checks.log`. Without thinking, it finishes in about 20 minutes. With thinking, it takes about 9 hours more.
-
-- 50 answers per question instead of 10, on the dev items, with and without thinking. This measures the effect of using only 10 samples directly.
-- Order-only and paraphrase runs for Qwen3.6-35B, with and without thinking.
-
-When it finishes: rerun the analysis, fill in three sentences (sampling, order and paraphrase results), rebuild the paper and the supplement.
+- Supplement: `release/supplement/typedmoral_supplement.zip`, with Mammoth-27B included.
 
 ## Still to decide
 
-1. **Second reader for MoCa:** the page is ready at `release/tagging/moca_tagging.html` (one file, works offline). Email it to your colleague with the short note in the chat. When the answers come back: `PYTHONPATH=src python scripts/make_tagging_page.py --import <answers.csv>`, then `PYTHONPATH=src python scripts/factor_agreement.py`, and I add the result to the appendix.
-2. **More hosted typed models or Jev.** $5 should be enough (see the reply in the chat). Needs API keys in `.env` and a 50-item pilot first.
-3. **Remaining ethics-form question:** say that offensive text was not filtered (kept as people judged it)?
+1. **Second reader for MoCa:** the page is `release/tagging/moca_tagging.html` (one file, works offline). On your computer, download it from VS Code (right-click, Download) and double-click it. At the end your colleague clicks "Download my answers"; then run `PYTHONPATH=src python scripts/make_tagging_page.py --import <answers.csv>` and `PYTHONPATH=src python scripts/factor_agreement.py`, and I add the result to the appendix. An online version that saves answers on claude.ai is ready (`--artifact`) but needs your OK to publish.
+2. **More hosted typed models or Jev:** about $5.40 for every experiment on the five OpenRouter models (budget $10). Decide the Jev version (the project pins 1.13.0; OpenRouter has 1.14), then add the API key to `.env`; pilots come first.
 
 ## TMLR rules to remember
 
-- AI tools are allowed and need not be declared, but you are responsible for every sentence. Read the whole paper before submitting.
+- AI tools are allowed, but the FAQ requires a footnote on the first page saying they were used (added; edit the wording if you like). Ideas, claims and results must be the authors' own, and you are responsible for every sentence. Read the whole paper before submitting.
+- Rejected papers stay public on OpenReview (only desk-rejected ones are hidden).
+- Reply to the reviews, with any revised PDF, within 2 weeks of the third review. Do not count on deadline extensions.
+- The camera-ready version is final: no changes after it is accepted, except by request to the editors.
+- Code of Conduct: keep exchanges with reviewers and editors respectful; breaches can lead to a ban from submitting.
 - arXiv is fine, but the submission must not link to a version with your name. Do not link the Hugging Face dataset either.
 - The decision is accept, accept with small changes, or reject. There is no "major revision", so finish the runs before you submit.
 - The paper is published under CC BY 4.0, and you keep the copyright.
@@ -58,4 +55,4 @@ When it finishes: rerun the analysis, fill in three sentences (sampling, order a
 
 ## Sources
 
-TMLR [editorial policies](https://jmlr.org/tmlr/editorial-policies.html), [acceptance criteria](https://jmlr.org/tmlr/acceptance-criteria.html), [author guide](https://jmlr.org/tmlr/author-guide.html), [reviewer guide](https://jmlr.org/tmlr/reviewer-guide.html), [action editor guide](https://jmlr.org/tmlr/ae-guide.html), [ethics guidelines](https://jmlr.org/tmlr/ethics.html). Not yet read: the Code of Conduct and the FAQ.
+TMLR [editorial policies](https://jmlr.org/tmlr/editorial-policies.html), [acceptance criteria](https://jmlr.org/tmlr/acceptance-criteria.html), [author guide](https://jmlr.org/tmlr/author-guide.html), [reviewer guide](https://jmlr.org/tmlr/reviewer-guide.html), [action editor guide](https://jmlr.org/tmlr/ae-guide.html), [ethics guidelines](https://jmlr.org/tmlr/ethics.html). Also read: [Code of Conduct](https://jmlr.org/tmlr/code.html), [FAQ](https://jmlr.org/tmlr/faq.html).

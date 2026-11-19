@@ -273,3 +273,17 @@ def test_agreement_script_only_reads(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "personal_force: stories with one expert level 6" in out
     assert "WARNING moca-007 is not a MoCa item" in out           # not in the synthetic items
+
+
+@needs_frozen
+def test_artifact_page_is_blind_and_has_no_document_skeleton():
+    MTP = _load("make_tagging_page")
+    items = read_items(FROZEN)
+    html = MTP.render_artifact_page(items)
+    assert not html.lstrip().lower().startswith(("<!doctype", "<html"))
+    assert "<title>MoCa Story Tagging</title>" in html
+    ids = {it.item_id for it in MTP.moca_items(items)}
+    assert all(i in html for i in ids)
+    for leak in ("tagger_a", "deon_option", "tag_confidence", "ambiguous"):
+        assert leak not in html
+    assert 'db.doc("answers/" + id)' in html

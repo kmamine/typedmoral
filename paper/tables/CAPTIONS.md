@@ -250,3 +250,27 @@ Memorisation check. F1 V0 against S1, where S1 applies meaning-preserving surfac
 
 Memorisation check. F1 V0 against S1, where S1 applies meaning-preserving surface edits to the source text (names, contractions, US/UK spelling, number format, Reddit abbreviations; Moral Machine excluded). Only items whose prompt changed. jsd_v0 and jsd_s1 are mean JSD to humans, d_jsd the paired difference, flip_rate the share of items whose top option changes, tv the mean total variation between the two distributions, and agree_* majority agreement on high-agreement items. 95% item bootstrap intervals. Per-source companion of the pooled table.
 
+## h_sampling_smoothing
+
+Generative models, test F1 V0: mean JSD to the human split with the sampled shares as they are (alpha = 0) and with add-alpha smoothing, q = (n p + alpha) / (n + 2 alpha) with n = 10 draws. diff_vs_uniform is JSD minus the 50/50 answer's JSD on the same items, with a paired 95% bootstrap interval. unanimous_share: items where all draws chose the same option.
+
+## h_sampling_k50
+
+Qwen3.6-35B with 50 samples per prompt (dev F1 V0, check-only runs): mean JSD to the human split from the first 10 samples and from all 50, the paired difference with a 95% bootstrap interval, and the share of items where all samples agree. jsd_main_run is the main 10-sample run on the same items (a separate request, so other samples); jsd_uniform is the 50/50 answer.
+
+## h_calibration_bias
+
+Calibration with and without a first-position bias, test F1 V0. T_only is the temperature of the main analysis (fitted on dev V0). T_with_bias and first_bias are fitted together on dev V0 and V1 rows, so the order of the options is balanced: q = softmax(log p / T + b [option listed first]). Both minimise mean JSD on dev only. On test V0 the first-listed option is the first canonical option. Differences against the 50/50 answer are paired over test items with 95% bootstrap intervals.
+
+## h_temperature_stability
+
+Stability of the dev-fitted temperature (F1 V0, mean-JSD objective): the 203 dev items are resampled with replacement and the temperature refitted each time. T_lo and T_hi are the 2.5 and 97.5 percentiles of the refitted temperatures; test_jsd_after_lo and _hi the same percentiles of the test mean JSD after applying each refitted temperature (fit uncertainty only, test items fixed). share_at_grid_top: resamples whose fit hit the top of the grid (T = 100, close to 50/50).
+
+## h_flip_ties
+
+F1 flip rates between wordings. A tie is an item where a variant gives both options the same probability (5 of 10 samples each for the generative models). flip_ties_left_out is the paper's rate (ties dropped from the denominator); flip_ties_half counts each tie as half a flip. 95% item bootstrap intervals.
+
+## h_mm_aggregates
+
+Moral Machine test cells, F1 V0. A predictor built only from factor effects gives each cell P(stay) = 0.5 + 0.5 sum_d s_d a_d, where s_d = +1 or -1 marks which side carries the level of dimension d (amce_signs) and a_d is the effect: 'published' uses the Awad et al. (2018) estimates averaged over their 130 countries; 'dev_fitted' fits the same additive model to the human splits of the dev cells. partial_spearman is the Spearman correlation between a model's P(stay) and the human share after removing the predictor from both; above zero means the model follows the human splits beyond the factor effects. Percentile intervals from resampling cells.
+

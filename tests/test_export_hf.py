@@ -66,9 +66,12 @@ def test_checksums_and_upload_cover_only_the_release_files(tmp_path, monkeypatch
     for p in stray:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("")
+    pii = tmp_path / "pii_matches.jsonl"   # the scan found nothing in this post
+    pii.write_text("")
     monkeypatch.setattr(E, "ITEMS", items)
     monkeypatch.setattr(E, "OUT", out)
     monkeypatch.setattr(E, "OUTPUTS", outputs)
+    monkeypatch.setattr(E, "PII_MATCHES", pii)
     E.build(with_cache=False)
     listed = [line.split("  ", 1)[1] for line in (out / "SHA256SUMS").read_text().splitlines()]
     assert sorted(listed) == sorted(["README.md", "data/dev.parquet", *E.OUTPUTS])

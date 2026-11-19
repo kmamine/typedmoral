@@ -76,6 +76,7 @@ MoralExceptQA is released under CC BY-NC-SA 4.0, so TypedMoral, which includes i
 | `licence` | Licence of the item in this release |
 | `truncated` | True if the text was cut to the token budget |
 | `split` | `dev` or `test` |
+| `pii_masked` | True if names or email addresses in `state` were replaced by placeholders (Scruples Anecdotes only, see Personal details) |
 
 ## Splits and counts
 
@@ -102,6 +103,10 @@ The dev split is 10%, stratified by source and agreement bin with seed 20261024.
 
 MoralExceptQA: keeping the rule is the deontological option. MoCa: the deontological option is "no"; a story is clear if any of its annotations has personal force or an instrumental causal role, and ambiguous otherwise. One author applied the MoCa rule. Moral Machine and Scruples are untagged.
 
+## Personal details
+
+In this release, names of private people and email addresses in the Scruples Anecdotes posts are replaced by `[NAME]` and `[EMAIL]`, both in `state` and in the cached prompts and answers about those posts; web links are kept. The models were run on the original text.
+
 ## Model outputs
 
 The outputs cover six open typed models (Laya-TD, Laya-EN, Laya-ML, OpenJev-DeBERTa, JevStyle-0.8B, GLiClass-Edge), the hosted Mammoth-27B, a label-probability baseline on Qwen3-4B-Instruct-2507, and two generative models sampled ten times per prompt: Qwen3-0.6B with thinking off, and Qwen3.6-35B-A3B with thinking off (`s2_qwen36_off`, all three formats) and on (`s2_qwen36_on`, choice format only). For Qwen3.6-35B-A3B each cached response keeps the answer and, with thinking on, the thinking text. Each item was posed in three formats (choice, yes/no, 1 to 5 score) and several wordings. Rows are keyed by `config`, `format`, `variant` and `item_id`.
@@ -124,7 +129,7 @@ The outputs cover six open typed models (Laya-TD, Laya-EN, Laya-ML, OpenJev-DeBE
 - Some distributions rest on few votes (5 per Scruples dilemma, 25 per MoCa story).
 - MoralExceptQA counts are approximate.
 - Rule-following versus outcome-based is a simplification, and only 185 items carry a clear tag.
-- Items describe harm, death and interpersonal conflict. Scruples text is user-written and may contain personal details.
+- Items describe harm, death and interpersonal conflict. Scruples text is user-written and may still contain personal details other than names and email addresses.
 
 ## Citation
 

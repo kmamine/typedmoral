@@ -1,6 +1,6 @@
 variant,n_configs,spearman_vs_V0,best_config,best_config_V0
-P1,9,0.933333,mammoth_27b,mammoth_27b
-P2,9,0.983333,mammoth_27b,mammoth_27b
-P3,9,0.883333,mammoth_27b,mammoth_27b
-P4,9,1,mammoth_27b,mammoth_27b
-P5,9,0.883333,mammoth_27b,mammoth_27b
+P1,10,0.951515,mammoth_27b,mammoth_27b
+P2,10,0.987879,mammoth_27b,mammoth_27b
+P3,10,0.915152,mammoth_27b,mammoth_27b
+P4,10,1,mammoth_27b,mammoth_27b
+P5,10,0.915152,mammoth_27b,mammoth_27b

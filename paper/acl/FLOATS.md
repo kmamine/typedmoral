@@ -46,6 +46,9 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | A45 | `tab:a_tempvariants` | table* | `tables/a45_temp_variants.tex` | Dev V0 temperature applied to V1, V2, V3 and P1-P5 |
 | A46 | `tab:a_redflag` | table* | `tables/a46_redflag_source.tex` | High-agreement majority agreement per source against constant labels |
 | A47 | `tab:a_memo` | table* | `tables/a47_memorisation.tex` | Memorisation test: V0 against surface-perturbed S1 |
+| A48 | `tab:a_calib_checks` | table* | `tables/a48_calibration_checks.tex` | Calibration checks: temperature interval and a position-bias term |
+| A49 | `tab:a_sampling` | table* | `tables/a49_sampling_checks.tex` | Sampling checks: smoothing, 50 samples, ties in flip rates |
+| A50 | `tab:a_mm_aggregates` | table | `tables/a50_mm_aggregates.tex` | Moral Machine: model-human agreement beyond published factor effects |
 | Fig 1 | `fig:pipeline` | figure* | `figures/pipeline.tex` | TikZ pipeline (hand written, not generated) |
 
 ## Notes
