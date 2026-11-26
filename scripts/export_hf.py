@@ -42,6 +42,7 @@ OUTPUTS = {
     "model_outputs/item_scores_dev.parquet": ROOT / "outputs/scores/dev/item_scores.parquet",
     "model_outputs/item_scores_test_ablations.parquet": ROOT / "outputs/scores/ext/test/item_scores.parquet",
     "model_outputs/positive_control_preds.jsonl": ROOT / "outputs/positive_control/preds.jsonl",
+    "model_outputs/item_scores_dev_checks.parquet": ROOT / "outputs/scores/checks/item_scores.parquet",
 }
 CACHE = ROOT / "outputs/cache/responses.sqlite"
 SIDE_FILES = (".sqlite-shm", ".sqlite-wal")   # SQLite opens these next to a database it reads
