@@ -32,7 +32,9 @@ Updated 2026-11-18. Rules from the TMLR pages listed at the end.
 ## Still to decide
 
 1. **Second reader for MoCa:** the page runs on the server (`node scripts/tagging_server.mjs 8765`; address in `release/tagging/server.log`). Open it on your computer through VS Code's port forwarding (Ports tab, port 8765). Answers are saved on the server as they are picked, in `release/tagging/answers/`. When he is done: `PYTHONPATH=src python scripts/make_tagging_page.py --import release/tagging/answers/moca_factor_answers.csv`, then `PYTHONPATH=src python scripts/factor_agreement.py`, and I add the result to the appendix. Stop the server afterwards with `kill $(cat release/tagging/server.pid)`.
-2. **More hosted typed models or Jev:** about $5.40 for every experiment on the five OpenRouter models (budget $10). Decide the Jev version (the project pins 1.13.0; OpenRouter has 1.14), then add the API key to `.env`; pilots come first.
+2. **More typed models** (plan in `reports/openrouter_handoff.md`):
+   - Five hosted models on OpenRouter: about $5.40 for every experiment (budget $10). OpenRouter has Jev 1.13 as well as 1.14, so the 1.13.0 pin can stay. Add the API key to `.env`; pilots come first.
+   - Five open-weights vLLM-SR models (d3-edge, d3-lite, d3-nano, d3-mini, d3-flash): no fees, but they need a GPU with at least 24 GB for the three larger ones. Decide where they run.
 
 ## TMLR rules to remember
 

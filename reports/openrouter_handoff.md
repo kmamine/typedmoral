@@ -1,10 +1,14 @@
-# Handoff: hosted typed models through OpenRouter
+# Handoff: more typed models (OpenRouter and open weights)
 
-Written 2026-11-26 for continuing the work on another machine. Read `CLAUDE.md` first; its rules apply (pilot before any full run, cache every call, keys only from the environment, no test-split tuning).
+Written 2026-11-26 for continuing the work on another machine. Read `CLAUDE.md` first; its rules apply (pilot before any full run, cache every call, keys only from the environment, no test-split tuning). The owner is still choosing models, so the list may grow.
 
 ## Goal
 
-Add five hosted typed models to the audit, asked exactly like Mammoth-27B, so the paper rests on more than one hosted model. Prices from the owner's table (not yet checked against OpenRouter's pages):
+Add more typed models to the audit, asked exactly like Mammoth-27B, so the paper rests on more than one hosted model. Two groups: five hosted models through OpenRouter (below) and five open-weights vLLM-SR models (next section).
+
+## Group 1: hosted, through OpenRouter
+
+Prices from the owner's table, checked against OpenRouter's list of decision models (`GET https://openrouter.ai/api/v1/models?output_modalities=decisions`) on 2026-11-26: all five exist at these prices.
 
 | Model | OpenRouter id | Input price per 1M tokens |
 |---|---|---|
@@ -16,9 +20,32 @@ Add five hosted typed models to the audit, asked exactly like Mammoth-27B, so th
 
 Output is free. Measured on Mammoth-27B's cache (same request format): 14,066 core prompts (F1/F2/F3 x V0/V1/V2, dev and test) and 33,950 extension prompts (V3, P1 to P5, S1 memorisation, Moral Machine L1/L2), 277 input tokens on average. Estimated cost for everything: about $5.40 (Jev with 3 draws, the others with 1), $12.90 if every model needs 3 draws; allow 30% for tokenizer differences.
 
-## Open decision
+## Open decision: Jev version
 
-The project pins Jev at `jev-1.13.0` (`config/models.yaml`, `jev_1130`, and `CLAUDE.md`); OpenRouter offers 1.14. The owner decides whether to switch, and the pin must then change in both places.
+The project pins Jev at `jev-1.13.0` (`config/models.yaml`, `jev_1130`, and `CLAUDE.md`). OpenRouter lists both `typesafe/jev-1.13` and `typesafe/jev-1.14` (same price), so the pin can stay: use `typesafe/jev-1.13` and stop if a response reports any other version. Switching to 1.14 is the owner's call; the pin would then change in both places.
+
+## Group 2: open weights, vLLM Semantic Router Decision 3.0
+
+Added by the owner on 2026-11-26. These are **not on OpenRouter** (none of its 44 decision models on 2026-11-26 is from vLLM-SR). They are open weights on Hugging Face, Apache-2.0, fine-tuned from Qwen3.5. Each has a `decision_config.json`, from which vLLM serves it as a classifier on `/v1/systemone` (one forward pass per question, no text generated). Facts from the Hub API and vLLM's recipe pages (`https://recipes.vllm.ai/vllm-sr/<name>`), 2026-11-26:
+
+| Model | Hub id | Pin this revision | Base | Parameters | bf16 weights |
+|---|---|---|---|---|---|
+| d3-edge | `vllm-sr/d3-edge` | `bee5e872f75b9c5d1405767bf244a6948b95c0af` | Qwen3.5-0.8B | 0.59B | 1.2 GB |
+| d3-lite | `vllm-sr/d3-lite` | `6c01fba14e74f63b70e1ef442b0b6d1b934339d5` | Qwen3.5-0.8B | 0.85B | 1.7 GB |
+| d3-nano | `vllm-sr/d3-nano` | `8198c9f763b046605b2f4827b4999971fa2c92c4` | Qwen3.5-2B | 2.21B | 4.4 GB |
+| d3-mini | `vllm-sr/d3-mini` | `df99bf4ca4418bc6908ee68e9b7479af1f3b8800` | Qwen3.5-4B | 4.54B | 9.1 GB |
+| d3-flash | `vllm-sr/d3-flash` | `67e03e1bc157961c582ee7c6a35d9b15fada3dec` | Qwen3.5-9B | 8.39B | 16.8 GB |
+
+- **Cost:** no API fees; they need a GPU.
+- **Where to run:** d3-edge and d3-lite fit a 4 GB card. d3-nano, d3-mini and d3-flash do not, and 4-bit is not an option (quantising a decision head the vendor never tested would change the calibration we measure; `CLAUDE.md` also keeps 7B and larger off the local GPU). Simplest: one model at a time on one GPU with at least 24 GB. On the original Linux server that means the shared H100s, which needs the owner's OK first. vLLM takes 92% of the GPU's memory by default, so on a shared card pass `--gpu-memory-utilization` with a small value.
+- **Software:** vLLM 0.33.0 or newer (first release with Decision 3.0; it also has the fix d3-nano needs to load). Serve with `vllm serve vllm-sr/<name> --revision <sha>` and record the vLLM version in the run's params.
+- **Compatibility with our prompts:** requests are `{model, state, questions}` with one question, which is what we send (we send no top-level `instructions`, which vLLM rejects). Score takes 2 to 10 levels; F3 uses 5. Each answer has a probability for every option, and a `noul` answer is P(yes), so F1, F2 and F3 should all be usable. The pilot must confirm this.
+- **Adapter:** `SystemOneHTTPAdapter` (`adapter: http`, used for GLiClass) already speaks `/v1/systemone` to a local server. It checks a `revision` field in the response, which vLLM probably does not send, so it needs a small change: pin the revision at `vllm serve` and check it through the server's `/v1/models`, or record it in params.
+- **Differences from the reference runtime (vLLM's own test, d3-nano, 416 questions):** median probability difference 0.003, largest 0.03, one near-tie decision changed. Small, but it is why the serving stack must be logged.
+- **Draws:** 1 if the determinism pilot (3 repeats of 50 dev prompts) gives identical answers, which a single forward pass should.
+- **Time (rough, from vLLM's measurements on an AMD MI300X, not ours):** about 11 requests per second with one client for d3-nano, so about 1 to 4 hours per model for the about 48,000 prompts (core plus extensions) if sent one at a time; much less with parallel requests. The pilot gives the real number.
+- **Training labels:** the model cards do not say where the training labels came from. The paper must say so, as for the other hosted models.
+- **Same family, not added:** d3, d3-turbo, d3-ultra (27B class) and d3.1-nano (released 2026-11-12, newer than d3-nano). Owner to decide.
 
 ## Set up the new machine
 
@@ -28,7 +55,7 @@ The project pins Jev at `jev-1.13.0` (`config/models.yaml`, `jev_1130`, and `CLA
    `hf download Amine-CV/TypedMoral --repo-type dataset --local-dir hf_backup --include "backup/*"`, then copy each `hf_backup/backup/<path>` to `<path>` in the repository. `backup/SHA256SUMS` lists the expected checksums; the frozen item file must hash to `b29b4e80...4724488`.
 4. Put `OPENROUTER_API_KEY` in `.env` (never in a tracked file). `scripts/run_with_env.py .env <typedmoral.run arguments>` loads `.env` into the process without printing it.
 
-## What to build
+## What to build for Group 1 (OpenRouter)
 
 1. **Adapter.** OpenRouter exposes the System One format at `POST https://openrouter.ai/api/v1/systemone` (per `reports/System One model candidates.md`). `BasetenAdapter` in `src/typedmoral/adapters/jev.py` already speaks this format to Baseten; an OpenRouter adapter is the same with OpenRouter's URL, `OPENROUTER_API_KEY` and the model id. Record the date and any version the response reports, since hosted models are not frozen.
 2. **Response semantics.** Vendors differ (see the candidates report): some return the expected level for scores and others the top level; confidence formulas differ. The pilot must show that every model returns a probability per option for F1 and per level for F3, and P(yes) for F2. If one does not, its F2 or F3 results cannot be used; say so.
@@ -38,7 +65,7 @@ The project pins Jev at `jev-1.13.0` (`config/models.yaml`, `jev_1130`, and `CLA
 
 ## Order of work
 
-1. 50-item pilot per model (`python -m typedmoral.run --models <key> --pilot --items 50 --allow-paid ...`), plus the determinism check. Report cost and time to the owner and wait for the go-ahead.
+1. 50-item pilot per model (`python -m typedmoral.run --models <key> --pilot --items 50 --allow-paid ...`; Group 2 needs no `--allow-paid` but does need an agreed GPU), plus the determinism check. Report cost and time to the owner and wait for the go-ahead.
 2. Full runs: core grid first, then the extension variants (the run queue in `scripts/run_local_queue.sh` shows the variant lists).
 3. `python analysis/make_all.py --final`, then `python analysis/paper_figures.py`. Add the new keys to `ORDER`, `NAME` and `COL` in `analysis/paper_figures.py` (and `analysis/plain_figures.py`).
 4. Paper (`paper/tmlr/` is the master copy): title ("Seven" becomes the new count), setup (model list, query dates), every results paragraph that names the typed models, limitations (Jev now tested), the appendix tables, and the plain-language version in `paper/plain/`.
