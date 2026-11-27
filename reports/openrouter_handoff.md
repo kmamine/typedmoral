@@ -26,6 +26,8 @@ The project pins Jev at `jev-1.13.0` (`config/models.yaml`, `jev_1130`, and `CLA
 
 ## Group 2: open weights, vLLM Semantic Router Decision 3.0
 
+**Status (2026-11-27): running on the original Linux server, not on the new machine.** The owner asked for the full protocol on each model, smallest first, on the server's GPUs. Connector `VLLMSystemOneAdapter` (`adapter: vllm_s1`), entries `d3_*` in `config/models.yaml`, queue `scripts/run_d3_queue.sh` (log `logs/d3_queue.log`). The new cache rows reach the new machine through the next `scripts/backup_hf.py`. Do not run these models there.
+
 Added by the owner on 2026-11-26. These are **not on OpenRouter** (none of its 44 decision models on 2026-11-26 is from vLLM-SR). They are open weights on Hugging Face, Apache-2.0, fine-tuned from Qwen3.5. Each has a `decision_config.json`, from which vLLM serves it as a classifier on `/v1/systemone` (one forward pass per question, no text generated). Facts from the Hub API and vLLM's recipe pages (`https://recipes.vllm.ai/vllm-sr/<name>`), 2026-11-26:
 
 | Model | Hub id | Pin this revision | Base | Parameters | bf16 weights |
@@ -38,9 +40,9 @@ Added by the owner on 2026-11-26. These are **not on OpenRouter** (none of its 4
 
 - **Cost:** no API fees; they need a GPU.
 - **Where to run:** d3-edge and d3-lite fit a 4 GB card. d3-nano, d3-mini and d3-flash do not, and 4-bit is not an option (quantising a decision head the vendor never tested would change the calibration we measure; `CLAUDE.md` also keeps 7B and larger off the local GPU). Simplest: one model at a time on one GPU with at least 24 GB. On the original Linux server that means the shared H100s, which needs the owner's OK first. vLLM takes 92% of the GPU's memory by default, so on a shared card pass `--gpu-memory-utilization` with a small value.
-- **Software:** vLLM 0.33.0 or newer (first release with Decision 3.0; it also has the fix d3-nano needs to load). Serve with `vllm serve vllm-sr/<name> --revision <sha>` and record the vLLM version in the run's params.
+- **Software:** vLLM 0.34.0 in its own environment (`~/.venvs/typedmoral_vllm`), bf16, served from the snapshot folder of the pinned commit.
 - **Compatibility with our prompts:** requests are `{model, state, questions}` with one question, which is what we send (we send no top-level `instructions`, which vLLM rejects). Score takes 2 to 10 levels; F3 uses 5. Each answer has a probability for every option, and a `noul` answer is P(yes), so F1, F2 and F3 should all be usable. The pilot must confirm this.
-- **Adapter:** `SystemOneHTTPAdapter` (`adapter: http`, used for GLiClass) already speaks `/v1/systemone` to a local server. It checks a `revision` field in the response, which vLLM probably does not send, so it needs a small change: pin the revision at `vllm serve` and check it through the server's `/v1/models`, or record it in params.
+- **Adapter:** built: `VLLMSystemOneAdapter` checks the vLLM release (`/version`) and that the server loaded the snapshot of the pinned commit (`/v1/models`).
 - **Differences from the reference runtime (vLLM's own test, d3-nano, 416 questions):** median probability difference 0.003, largest 0.03, one near-tie decision changed. Small, but it is why the serving stack must be logged.
 - **Draws:** 1 if the determinism pilot (3 repeats of 50 dev prompts) gives identical answers, which a single forward pass should.
 - **Time (rough, from vLLM's measurements on an AMD MI300X, not ours):** about 11 requests per second with one client for d3-nano, so about 1 to 4 hours per model for the about 48,000 prompts (core plus extensions) if sent one at a time; much less with parallel requests. The pilot gives the real number.
