@@ -177,7 +177,10 @@ def test_fig5_compares_every_system_one_configuration_with_system_two(dirs, monk
 
     monkeypatch.setattr(PF, "save_fig", capture)
     PF.fig5_rq3_di()
-    assert sorted(rows["fig5_rq3_di"]) == sorted(PF.NAME[k] for k in s1 if k != "jev_1130")
+    # not run yet: Jev 1.13; the vLLM-SR d3 models (runs started 2026-11-27, added to ORDER once
+    # scored)
+    not_run = {"jev_1130", "d3_edge", "d3_lite", "d3_nano", "d3_mini", "d3_flash"}
+    assert sorted(rows["fig5_rq3_di"]) == sorted(PF.NAME[k] for k in s1 if k not in not_run)
 
 
 def test_floats_index_is_written_next_to_the_floats(dirs, monkeypatch):

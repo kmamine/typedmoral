@@ -21,6 +21,13 @@ BasetenAdapter: Baseten's hosted `/v1/systemone`. The key is read from BASETEN_A
 time and never stored. The model name ends in `-latest`, so `version` pins the deployment from the
 `X-Baseten-Model-Version-Id` response header: another deployment raises VersionDrift and nothing
 is cached. That header and the request id are kept in the raw response under `baseten_meta`.
+
+VLLMSystemOneAdapter: an open decision model (vLLM-SR Decision 3.0) served by our own vLLM process
+on `/v1/systemone` (scripts/run_d3_queue.sh starts it). vLLM reports no weight revision, so the
+server is started from the snapshot folder of the pinned Hub commit, and loading checks that
+`/v1/models` serves the model from `.../snapshots/<commit>` and that `/version` is the pinned vLLM
+release. The cache version is `<commit>+vllm-<release>+<dtype>`. The URL comes from VLLM_S1_URL
+(default http://127.0.0.1:8771).
 """
 from __future__ import annotations
 
@@ -192,6 +199,56 @@ class BasetenAdapter(SystemOneAdapter):
         raw["baseten_meta"] = {"model_version_id": got,
                                "model_id": resp.headers.get("X-Baseten-Model-Id"),
                                "request_id": resp.headers.get("X-Baseten-Request-Id")}
+        return raw
+
+    def close(self) -> None:
+        self._session.close()
+
+
+class VLLMSystemOneAdapter(SystemOneAdapter):
+    hardware = "local-server"
+    DEFAULT_URL = "http://127.0.0.1:8771"
+
+    def __init__(self, model: str, revision: str, vllm: str, dtype: str,
+                 check_server: bool = False, session: Any = None, timeout: float = 120.0):
+        """`check_server` asks the server for its vLLM release and served snapshot before any call
+        (the registry does this when it loads). `session` replaces the requests session (tests)."""
+        self.name, self.revision, self.vllm, self.dtype = model, revision, vllm, dtype
+        self.version = f"{revision}+vllm-{vllm}+{dtype}"
+        self.base_url = os.environ.get("VLLM_S1_URL", self.DEFAULT_URL).rstrip("/")
+        self.timeout = timeout
+        self.stats = CallStats()
+        self.params = {"endpoint": f"{self.base_url}/v1/systemone", "revision": revision,
+                       "vllm": vllm, "dtype": dtype, "max_tries": 6, "backoff_start_s": 1.0}
+        self._session = session or requests.Session()
+        if check_server:
+            self.check_server()
+
+    def check_server(self) -> None:
+        got = self._session.get(f"{self.base_url}/version", timeout=30).json().get("version")
+        if got != self.vllm:
+            raise VersionDrift(f"pinned vLLM {self.vllm!r}, server runs {got!r}")
+        served = self._session.get(f"{self.base_url}/v1/models", timeout=30).json().get("data", [])
+        entry = next((m for m in served if m.get("id") == self.name), None)
+        if entry is None:
+            raise VersionDrift(f"server does not serve {self.name!r}: "
+                               f"{[m.get('id') for m in served]}")
+        root = str(entry.get("root") or "").rstrip("/")
+        if not root.endswith(f"snapshots/{self.revision}"):
+            raise VersionDrift(f"pinned revision {self.revision!r}, server loaded "
+                               f"{root.rsplit('/', 1)[-1]!r}")
+
+    def request(self, prompt) -> dict:
+        return {"model": self.name, **super().request(prompt)}
+
+    def call(self, req: dict) -> dict:
+        url = f"{self.base_url}/v1/systemone"
+        resp = with_backoff(lambda: self._session.post(url, json=req, timeout=self.timeout),
+                            _classify_requests, self.stats)
+        if resp.status_code != 200:
+            raise RuntimeError(f"HTTP {resp.status_code} from {url}: {resp.text[:500]}")
+        raw = resp.json()
+        _check_model(raw, self.name)
         return raw
 
     def close(self) -> None:

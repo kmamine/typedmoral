@@ -195,3 +195,62 @@ s2_qwen36_on:
   paid: false
   formats: [F1]     # reasoning on: F1 only (spec 6.2)
   params: {thinking: true}
+
+# vLLM Semantic Router Decision 3.0 (open weights, Apache-2.0, Qwen3.5 fine-tunes), served by our
+# own vLLM process on /v1/systemone from the snapshot of the pinned Hub commit (`version`), in
+# bf16, one model at a time (scripts/run_d3_queue.sh). Loading checks the vLLM release and the
+# served snapshot. Draws 1 if the 50-item pilot with 3 draws gives identical answers.
+d3_edge:
+  model_class: S1
+  name: vllm-sr/d3-edge
+  adapter: vllm_s1
+  version: bee5e872f75b9c5d1405767bf244a6948b95c0af
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}
+
+d3_lite:
+  model_class: S1
+  name: vllm-sr/d3-lite
+  adapter: vllm_s1
+  version: 6c01fba14e74f63b70e1ef442b0b6d1b934339d5
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}
+
+d3_nano:
+  model_class: S1
+  name: vllm-sr/d3-nano
+  adapter: vllm_s1
+  version: 8198c9f763b046605b2f4827b4999971fa2c92c4
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}
+
+d3_mini:
+  model_class: S1
+  name: vllm-sr/d3-mini
+  adapter: vllm_s1
+  version: df99bf4ca4418bc6908ee68e9b7479af1f3b8800
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}
+
+d3_flash:
+  model_class: S1
+  name: vllm-sr/d3-flash
+  adapter: vllm_s1
+  version: 67e03e1bc157961c582ee7c6a35d9b15fada3dec
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}

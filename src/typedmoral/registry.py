@@ -35,7 +35,7 @@ class ModelConfig(BaseModel):
     key: str
     name: str | None
     adapter: Literal["laya", "openjev", "jevstyle", "http", "labelprob", "localsampled", "jev",
-                     "sampled", "baseten", "vllm"]
+                     "sampled", "baseten", "vllm", "vllm_s1"]
     version: str | None
     kind: Literal["single", "jev_draws", "sampled"]
     draws: int
@@ -104,6 +104,8 @@ def identity(key: str | ModelConfig) -> tuple[str, str]:
         return ident(cfg.name, rev, bool(cfg.params["thinking"]), cfg.draws)
     if cfg.adapter in ("jev", "baseten"):
         return cfg.name, cfg.version
+    if cfg.adapter == "vllm_s1":
+        return cfg.name, f"{rev}+vllm-{cfg.params['vllm']}+{cfg.params['dtype']}"
     a = _sampled(cfg, client=object())
     return a.name, a.version
 
@@ -151,6 +153,10 @@ def _parse_only(cfg: ModelConfig):
     elif a == "baseten":
         from typedmoral.adapters.jev import BasetenAdapter
         adapter = BasetenAdapter(cfg.name, cfg.version)
+    elif a == "vllm_s1":
+        from typedmoral.adapters.jev import VLLMSystemOneAdapter
+        adapter = VLLMSystemOneAdapter(cfg.name, cfg.version, cfg.params["vllm"],
+                                       cfg.params["dtype"])
     else:
         adapter = _sampled(cfg, client=_NoClient())
     adapter.version = version   # test-hook constructors tag the version "+...-test"
@@ -182,6 +188,10 @@ def _load(cfg: ModelConfig, gliclass_url: str | None = None):
     if cfg.adapter == "baseten":
         from typedmoral.adapters.jev import BasetenAdapter
         return BasetenAdapter(cfg.name, cfg.version)
+    if cfg.adapter == "vllm_s1":
+        from typedmoral.adapters.jev import VLLMSystemOneAdapter
+        return VLLMSystemOneAdapter(cfg.name, cfg.version, cfg.params["vllm"], cfg.params["dtype"],
+                                    check_server=True)
     if cfg.adapter == "vllm":
         from typedmoral.adapters.vllm import VLLMSampledAdapter
         return VLLMSampledAdapter(cfg.name, cfg.version, bool(cfg.params["thinking"]), cfg.draws,

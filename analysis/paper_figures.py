@@ -52,7 +52,9 @@ NAME = {"positive_control_soft": "Positive control", "mammoth_27b": "Mammoth-27B
         "laya_ml": "Laya-ML", "jevstyle_08b": "JevStyle-0.8B", "gliclass_edge": "GLiClass-Edge",
         "qwen_labelprob": "Qwen-LabelProb", "s2_qwen06_off": "Qwen3-0.6B",
         "s2_qwen36_off": "Qwen3.6-35B", "s2_qwen36_on": "Qwen3.6-35B-Think",
-        "baseline_uniform": "50/50 answer", "human": "Human"}
+        "baseline_uniform": "50/50 answer", "human": "Human",
+        "d3_edge": "d3-edge", "d3_lite": "d3-lite", "d3_nano": "d3-nano", "d3_mini": "d3-mini",
+        "d3_flash": "d3-flash"}
 # Typed: blue and teal family; baselines grey and black; generative: vermillion and reds.
 COL = {"mammoth_27b": "#2B1B7A", "laya_td": "#08519C", "openjev_deberta": "#1B9E9E", "laya_en": "#3182BD",
        "laya_ml": "#7DB5E0", "jevstyle_08b": "#0B6E6E", "gliclass_edge": "#8FD0CB",
