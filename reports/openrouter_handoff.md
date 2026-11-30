@@ -26,7 +26,7 @@ The project pins Jev at `jev-1.13.0` (`config/models.yaml`, `jev_1130`, and `CLA
 
 ## Group 2: open weights, vLLM Semantic Router Decision 3.0
 
-**Status (2026-11-27): running on the original Linux server, not on the new machine.** The owner asked for the full protocol on each model, smallest first, on the server's GPUs. Connector `VLLMSystemOneAdapter` (`adapter: vllm_s1`), entries `d3_*` in `config/models.yaml`, queue `scripts/run_d3_queue.sh` (log `logs/d3_queue.log`). The new cache rows reach the new machine through the next `scripts/backup_hf.py`. Do not run these models there.
+**Status: done (2026-11-27), on the original Linux server, and in the analysis and both papers (2026-11-30).** The owner asked for the full protocol on each model, smallest first, on the server's GPUs. Connector `VLLMSystemOneAdapter` (`adapter: vllm_s1`), entries `d3_*` in `config/models.yaml`, queue `scripts/run_d3_queue.sh` (log `logs/d3_queue.log`). The new cache rows reach the new machine through the next `scripts/backup_hf.py`. Do not run these models there.
 
 Added by the owner on 2026-11-26. These are **not on OpenRouter** (none of its 44 decision models on 2026-11-26 is from vLLM-SR). They are open weights on Hugging Face, Apache-2.0, fine-tuned from Qwen3.5. Each has a `decision_config.json`, from which vLLM serves it as a classifier on `/v1/systemone` (one forward pass per question, no text generated). Facts from the Hub API and vLLM's recipe pages (`https://recipes.vllm.ai/vllm-sr/<name>`), 2026-11-26:
 
@@ -67,11 +67,12 @@ Added by the owner on 2026-11-26. These are **not on OpenRouter** (none of its 4
 
 ## Order of work
 
-1. 50-item pilot per model (`python -m typedmoral.run --models <key> --pilot --items 50 --allow-paid ...`; Group 2 needs no `--allow-paid` but does need an agreed GPU), plus the determinism check. Report cost and time to the owner and wait for the go-ahead.
-2. Full runs: core grid first, then the extension variants (the run queue in `scripts/run_local_queue.sh` shows the variant lists).
-3. `python analysis/make_all.py --final`, then `python analysis/paper_figures.py`. Add the new keys to `ORDER`, `NAME` and `COL` in `analysis/paper_figures.py` (and `analysis/plain_figures.py`).
-4. Paper (`paper/tmlr/` is the master copy): title ("Seven" becomes the new count), setup (model list, query dates), every results paragraph that names the typed models, limitations (Jev now tested), the appendix tables, and the plain-language version in `paper/plain/`.
-5. Rebuild the supplement (`scripts/make_supplement.py`) and back up the new cache (`scripts/backup_hf.py`, private repository only).
+1. 50-item pilot per model: `python -m typedmoral.run --models <key> --split dev --items 50 --draws 3 --allow-paid` (do not use `--pilot`: it overwrites `logs/pilot_summaries.json`), then `python scripts/draw_agreement.py <key> --draws 3` for the determinism check (1 draw if the largest difference is at most 0.05). Report cost and time to the owner and wait for the go-ahead.
+2. Full runs, the same steps as for Mammoth-27B and the d3 models (see `protocol()` in `scripts/run_d3_queue.sh`): dev and test core grid; V3, L1/L2 (Moral Machine only) and P1-P5 on dev and test; S1 on test without Moral Machine.
+3. Analysis: `python analysis/make_all.py --final` (about 35 minutes), then `python analysis/paper_figures.py`. In `analysis/paper_figures.py` add each new key to `ORDER` (and a new key list like `D3_KEYS` if it is a family), `NAME`, `COL`, `PARAMS` ("--" when the size is not public) and, only if the size is public, `SIZE_B` (the size figure, Fig 9). Hosted models get their own colour family; past about eight series, give a family one hue in steps instead of new colours. Check the crowded figures (Fig 3, Fig 6, A18, A32, A39) after rendering. Do the same in `analysis/plain_figures.py`.
+4. Paper: `paper/tmlr_v2/` is the new version, written on 2026-11-30 (`paper/tmlr/` is the previous one). The main line is that the typed models fall into two groups (three that carry signal about human votes, nine that do not), and new models may change it: re-read every claim with "only", "every", "none", counts ("twelve", "sixteen", "nine of") and ranges. With more typed models the Holm groups grow (RQ2: all configurations; RQ3 and RQ4: typed x generative), so earlier significant results can become non-significant (this happened to OpenJev-DeBERTa vs Qwen3.6-35B under V0 when the d3 models were added). Keep the main text within 12 pages (the conclusion ends on page 12 now).
+5. Check every hand-written number against `paper/tables/*.csv` before calling the paper done (an independent pass found 15 slips in the 2026-11-30 rewrite).
+6. Rebuild the supplement (`scripts/make_supplement.py`; it still points at `paper/tmlr`) and back up the new cache (`scripts/backup_hf.py`, private repository only).
 
 ## Still open, independent of this
 
