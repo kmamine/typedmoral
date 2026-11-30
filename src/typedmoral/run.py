@@ -253,7 +253,7 @@ def run(model_key: str, split: Literal["dev", "test"], item_limit: int | None,
                                         path=models_path, allow_paid=allow_paid)
         s.model, s.version = adapter.name, adapter.version
         s.load_s = round(time.perf_counter() - t_start, 2)
-        if workers > 1 and not (hasattr(adapter, "sample_all")
+        if workers > 1 and not ((hasattr(adapter, "sample_all") or hasattr(adapter, "sample_draws"))
                                 and getattr(adapter, "max_concurrency", 1) > 1):
             raise ValueError(f"{model_key}: its adapter cannot send requests in parallel "
                              f"(workers={workers})")
@@ -358,15 +358,17 @@ def _run_parallel(adapter: Any, work: list, draws: int, cache: ResponseCache,
         if missing:
             todo.append((p, missing))
 
-    def fetch(p):
+    def fetch(p, missing):
         t0 = time.perf_counter()
+        if hasattr(adapter, "sample_draws"):   # one request per missing draw; cached draws are not asked again
+            return adapter.sample_draws(p, missing), time.perf_counter() - t0
         return adapter.sample_all(p), time.perf_counter() - t0
 
     hardware = getattr(adapter, "hardware", None)
     consecutive = 0
     ex = ThreadPoolExecutor(max_workers=s.workers, thread_name_prefix="typedmoral-run")
     try:
-        futures = {ex.submit(fetch, p): (p, missing) for p, missing in todo}
+        futures = {ex.submit(fetch, p, missing): (p, missing) for p, missing in todo}
         for fut in as_completed(futures):
             p, missing = futures.pop(fut)
             try:

@@ -254,3 +254,19 @@ d3_flash:
   paid: false
   formats: [F1, F2, F3]
   params: {vllm: "0.34.0", dtype: bf16}
+
+# Jev 1.14 through OpenRouter's System One endpoint (owner decision 2026-11-30: the latest Jev
+# instead of the earlier jev-1.13.0 plan, which was never run). `version` is the dated build the
+# response reports; any other build raises VersionDrift and nothing is cached. Jev is not
+# deterministic, so 3 draws per prompt (scored as their mean); probabilities come rounded to 2
+# decimals. Up to 8 requests at once.
+jev_114:
+  model_class: S1
+  name: typesafe/jev-1.14
+  adapter: openrouter
+  version: typesafe/jev-1.14-20261014
+  kind: jev_draws
+  draws: 3          # spec 8.5: raise to 5 if the pilot's run-to-run difference exceeds 0.05 on average
+  paid: true
+  formats: [F1, F2, F3]
+  params: {decimals: 2, max_concurrency: 8}

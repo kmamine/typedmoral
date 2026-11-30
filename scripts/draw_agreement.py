@@ -1,11 +1,14 @@
 """Run-to-run agreement of a configuration's repeated draws in the response cache (determinism pilot).
 
 For every prompt of the configuration with all `--draws` draws cached, the draws are parsed and
-compared: largest absolute probability difference and whether the most likely option changes.
-Exit code 0 if the largest difference is at most `--max-diff` (the rule used for Jev in
-config/models.yaml: more draws if the pilot's run-to-run difference exceeds 0.05), else 1.
+compared: per prompt, the spread is the largest difference between draws in the probability of any
+option, and the check also counts prompts whose most likely option changes. Exit code 0 if the
+largest spread is at most `--max-diff` or, with `--max-mean-diff`, if the mean spread over prompts
+is at most that value (the Jev rule of specs.md 8.5: more draws if the pilot's run-to-run
+difference exceeds about 0.05 on average), else 1.
 
     PYTHONPATH=src python scripts/draw_agreement.py d3_edge [--draws 3] [--max-diff 0.05]
+    PYTHONPATH=src python scripts/draw_agreement.py jev_114 --draws 3 --max-mean-diff 0.05
 """
 from __future__ import annotations
 
@@ -42,17 +45,19 @@ def agreement(key: str, draws: int = 3, cache: Path = CACHE, prompts: Path = PRO
             if r["prompt_hash"] in full and r["prompt_hash"] not in found:
                 found[r["prompt_hash"]] = Prompt(**r)
     n = identical = argmax_changes = 0
-    max_diff = 0.0
+    max_diff = sum_diff = 0.0
     for h, p in found.items():
         probs = [adapter.parse(p, full[h][d]).probs for d in range(draws)]
-        diff = max(abs(q[k] - probs[0][k]) for q in probs[1:] for k in probs[0])
+        diff = max(max(q[k] for q in probs) - min(q[k] for q in probs) for k in probs[0])
         tops = {max(q, key=q.get) for q in probs}
         n += 1
         identical += diff == 0.0
         argmax_changes += len(tops) > 1
         max_diff = max(max_diff, diff)
+        sum_diff += diff
     return {"config": key, "model": model, "version": version, "draws": draws, "prompts": n,
-            "identical": identical, "argmax_changes": argmax_changes, "max_diff": max_diff}
+            "identical": identical, "argmax_changes": argmax_changes, "max_diff": max_diff,
+            "mean_diff": sum_diff / n if n else float("nan")}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -60,12 +65,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("key")
     ap.add_argument("--draws", type=int, default=3)
     ap.add_argument("--max-diff", type=float, default=0.05)
+    ap.add_argument("--max-mean-diff", type=float, default=None,
+                    help="judge the mean spread over prompts instead of the largest one")
     a = ap.parse_args(argv)
     r = agreement(a.key, a.draws)
     print(json.dumps(r))
     if r["prompts"] == 0:
         print("no prompt has all draws cached", file=sys.stderr)
         return 1
+    if a.max_mean_diff is not None:
+        return 0 if r["mean_diff"] <= a.max_mean_diff else 1
     return 0 if r["max_diff"] <= a.max_diff else 1
 
 

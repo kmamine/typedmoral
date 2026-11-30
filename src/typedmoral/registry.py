@@ -22,7 +22,7 @@ from typedmoral.score import ScoreConfig
 
 MODELS_PATH = Path(__file__).resolve().parents[2] / "config" / "models.yaml"
 LOCAL_ADAPTERS = ("laya", "openjev", "jevstyle", "http", "labelprob", "localsampled")
-PAID_ADAPTERS = ("jev", "sampled", "baseten")   # paid whatever the YAML flag says
+PAID_ADAPTERS = ("jev", "sampled", "baseten", "openrouter")   # paid whatever the YAML flag says
 LOCAL_KEYS = ["laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b",
               "gliclass_edge", "qwen_labelprob"]
 
@@ -35,7 +35,7 @@ class ModelConfig(BaseModel):
     key: str
     name: str | None
     adapter: Literal["laya", "openjev", "jevstyle", "http", "labelprob", "localsampled", "jev",
-                     "sampled", "baseten", "vllm", "vllm_s1"]
+                     "sampled", "baseten", "vllm", "vllm_s1", "openrouter"]
     version: str | None
     kind: Literal["single", "jev_draws", "sampled"]
     draws: int
@@ -102,7 +102,7 @@ def identity(key: str | ModelConfig) -> tuple[str, str]:
     if cfg.adapter == "vllm":
         from typedmoral.adapters.vllm import identity as ident
         return ident(cfg.name, rev, bool(cfg.params["thinking"]), cfg.draws)
-    if cfg.adapter in ("jev", "baseten"):
+    if cfg.adapter in ("jev", "baseten", "openrouter"):
         return cfg.name, cfg.version
     if cfg.adapter == "vllm_s1":
         return cfg.name, f"{rev}+vllm-{cfg.params['vllm']}+{cfg.params['dtype']}"
@@ -153,6 +153,9 @@ def _parse_only(cfg: ModelConfig):
     elif a == "baseten":
         from typedmoral.adapters.jev import BasetenAdapter
         adapter = BasetenAdapter(cfg.name, cfg.version)
+    elif a == "openrouter":
+        from typedmoral.adapters.jev import OpenRouterAdapter
+        adapter = OpenRouterAdapter(cfg.name, cfg.version, cfg.params.get("decimals"))
     elif a == "vllm_s1":
         from typedmoral.adapters.jev import VLLMSystemOneAdapter
         adapter = VLLMSystemOneAdapter(cfg.name, cfg.version, cfg.params["vllm"],
@@ -188,6 +191,10 @@ def _load(cfg: ModelConfig, gliclass_url: str | None = None):
     if cfg.adapter == "baseten":
         from typedmoral.adapters.jev import BasetenAdapter
         return BasetenAdapter(cfg.name, cfg.version)
+    if cfg.adapter == "openrouter":
+        from typedmoral.adapters.jev import OpenRouterAdapter
+        return OpenRouterAdapter(cfg.name, cfg.version, cfg.params.get("decimals"),
+                                 cfg.params.get("max_concurrency", 8))
     if cfg.adapter == "vllm_s1":
         from typedmoral.adapters.jev import VLLMSystemOneAdapter
         return VLLMSystemOneAdapter(cfg.name, cfg.version, cfg.params["vllm"], cfg.params["dtype"],

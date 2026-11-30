@@ -375,3 +375,47 @@ def test_a_failed_request_is_counted_and_the_others_still_run(env, vllm_env):
     s = _parallel(env, VLLMSampledAdapter(QWEN36, "vllm-0.24.0", k=10, session=session))
     assert s.errors == 1 and "server exploded" in s.error_messages[0]
     assert s.calls == 10 * (s.n_prompts - 1)
+
+
+class FakeOpenRouter:
+    """Answers any System One request in the shape OpenRouter returns for Jev 1.14."""
+
+    def __init__(self):
+        import threading
+        self.lock, self.posts = threading.Lock(), []
+
+    def post(self, url, json=None, headers=None, timeout=None):
+        with self.lock:
+            self.posts.append(json)
+        q = json["questions"]["decision"]
+        if q["type"] == "choice":
+            labels = list(q["criteria"])
+            ans = {"type": "choice", "choice": labels[0],
+                   "probabilities": {k: (0.6 if i == 0 else 0.4 / (len(labels) - 1)) for i, k in enumerate(labels)}}
+        elif q["type"] == "noul":
+            ans = {"type": "noul", "noul": 0.3}
+        else:
+            levels = q["criteria"]
+            ans = {"type": "score", "score": 2.0, "legend": {str(i): l for i, l in enumerate(levels)},
+                   "probabilities": {str(i): 1 / len(levels) for i in range(len(levels))}}
+        return _Reply({"model": "typesafe/jev-1.14-20261014", "answers": {"decision": ans},
+                       "usage": {"input_tokens": 300, "output_tokens": 0}})
+
+    def close(self):
+        pass
+
+
+def test_workers_fetch_only_the_missing_draws_of_an_api_model(env, monkeypatch):
+    from typedmoral.adapters.jev import OpenRouterAdapter
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    first = FakeOpenRouter()
+    s1 = _parallel(env, OpenRouterAdapter("typesafe/jev-1.14", "typesafe/jev-1.14-20261014", 2, session=first),
+                   model_key="jev_114", draws=1, allow_paid=True)
+    assert s1.status == "ok" and len(first.posts) == s1.n_prompts
+    second = FakeOpenRouter()
+    s3 = _parallel(env, OpenRouterAdapter("typesafe/jev-1.14", "typesafe/jev-1.14-20261014", 2, session=second),
+                   model_key="jev_114", draws=3, allow_paid=True)
+    assert s3.status == "ok" and s3.errors == 0 and s3.parse_errors == 0
+    assert len(second.posts) == 2 * s3.n_prompts        # draws 1 and 2 only; draw 0 was cached
+    assert s3.cache_hits == s3.n_prompts and s3.calls == 2 * s3.n_prompts

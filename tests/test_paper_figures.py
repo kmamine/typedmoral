@@ -177,7 +177,7 @@ def test_fig5_compares_every_system_one_configuration_with_system_two(dirs, monk
 
     monkeypatch.setattr(PF, "save_fig", capture)
     PF.fig5_rq3_di()
-    not_run = {"jev_1130"}   # configured, not run
+    not_run = {"jev_1130", "jev_114"}   # configured, not run yet (jev_114: run started 2026-11-30)
     assert sorted(rows["fig5_rq3_di"]) == sorted(PF.NAME[k] for k in s1 if k not in not_run)
 
 

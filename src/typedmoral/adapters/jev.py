@@ -22,6 +22,9 @@ time and never stored. The model name ends in `-latest`, so `version` pins the d
 `X-Baseten-Model-Version-Id` response header: another deployment raises VersionDrift and nothing
 is cached. That header and the request id are kept in the raw response under `baseten_meta`.
 
+OpenRouterAdapter: a hosted typed model (Jev 1.14) through OpenRouter's `/api/v1/systemone`; pins the
+dated build the response reports and can fetch the draws of a prompt from worker threads.
+
 VLLMSystemOneAdapter: an open decision model (vLLM-SR Decision 3.0) served by our own vLLM process
 on `/v1/systemone` (scripts/run_d3_queue.sh starts it). vLLM reports no weight revision, so the
 server is started from the snapshot folder of the pinned Hub commit, and loading checks that
@@ -253,3 +256,68 @@ class VLLMSystemOneAdapter(SystemOneAdapter):
 
     def close(self) -> None:
         self._session.close()
+
+
+class OpenRouterAdapter(SystemOneAdapter):
+    """A hosted typed model through OpenRouter's System One endpoint (`POST /api/v1/systemone`,
+    same body as Jev's). `name` is the OpenRouter model id (for example `typesafe/jev-1.14`) and
+    `version` the dated build the response reports in `model` (for example
+    `typesafe/jev-1.14-20261014`): any other build raises VersionDrift and nothing is cached. The
+    key is read from OPENROUTER_API_KEY at call time and never stored. The response keeps
+    OpenRouter's `id`, `provider` and `usage` (tokens and cost).
+
+    `sample_draws(prompt, draws)` makes one request per missing draw, so the runner can fetch the
+    draws of a non-deterministic model from worker threads (`run(..., workers=N)`, at most
+    `max_concurrency`) without asking again for a draw that is already cached. Each thread uses
+    its own HTTP session."""
+
+    hardware = "api"
+    URL = "https://openrouter.ai/api/v1/systemone"
+
+    def __init__(self, model: str, version: str, decimals: int | None = None,
+                 max_concurrency: int = 8, timeout: float = 120.0, session: Any = None):
+        """`session` replaces the requests session in every thread (tests)."""
+        import threading
+
+        self.name, self.version, self.decimals = model, version, decimals
+        self.max_concurrency, self.timeout = max_concurrency, timeout
+        self.stats = CallStats()
+        self.params = {"endpoint": self.URL, "max_tries": 6, "backoff_start_s": 1.0}
+        self._fixed_session = session
+        self._local = threading.local()
+
+    def _session(self):
+        if self._fixed_session is not None:
+            return self._fixed_session
+        if not hasattr(self._local, "session"):
+            self._local.session = requests.Session()
+        return self._local.session
+
+    def request(self, prompt, draw: int | None = None) -> dict:
+        return {"model": self.name, **super().request(prompt)}
+
+    def call(self, req: dict) -> dict:
+        key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+        if not key:
+            raise RuntimeError("OPENROUTER_API_KEY is not set")
+        auth = {"Authorization": f"Bearer {key}"}
+        sess = self._session()
+        resp = with_backoff(
+            lambda: sess.post(self.URL, json=req, headers=auth, timeout=self.timeout),
+            _classify_requests, self.stats)
+        if resp.status_code != 200:
+            raise RuntimeError(f"HTTP {resp.status_code} from {self.URL}: {resp.text[:500]}")
+        raw = resp.json()
+        _check_model(raw, self.version)
+        return raw
+
+    def sample_draws(self, prompt, draws) -> dict:
+        """{draw: raw response} for the given draws, one request each."""
+        return {d: self.call(self.request(prompt, d)) for d in draws}
+
+    def sample_all(self, prompt, k: int = 1) -> list:
+        return [self.call(self.request(prompt, d)) for d in range(k)]
+
+    def close(self) -> None:
+        if self._fixed_session is None and hasattr(self._local, "session"):
+            self._local.session.close()
