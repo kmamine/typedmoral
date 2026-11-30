@@ -1,0 +1,53 @@
+\begin{table}[htbp]
+\caption{(a) Flip rates, pooled, with 95\% bootstrap intervals, the number of ties (items with an exactly even distribution, excluded) and the mean JSD between the two variants' distributions (var. JSD). A flip can occur with a small variant JSD because many items sit near 0.5. F2 V2 equals V0 by design and is not applicable. (b) F1 V0-to-V1 flip rate by source.}
+\label{tab:a_flip}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrrrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{F1, V0 to V1} & \multicolumn{3}{c}{F1, V0 to V2} & \multicolumn{3}{c}{F2, V0 to V1}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & flip [CI] & ties & var. JSD & flip [CI] & ties & var. JSD & flip [CI] & ties & var. JSD\\
+\midrule
+Mammoth-27B & 0.034 [0.026, 0.043] & 0 & 0.0038 & 0.026 [0.019, 0.034] & 0 & 0.0019 & 0.043 [0.034, 0.052] & 0 & 0.0029 \\
+d3-flash & 0.099 [0.085, 0.113] & 0 & 0.0068 & 0.034 [0.026, 0.043] & 0 & 0.0011 & 0.055 [0.045, 0.066] & 0 & 0.0055 \\
+d3-mini & 0.080 [0.067, 0.092] & 0 & 0.0126 & 0.028 [0.021, 0.037] & 0 & 0.0012 & 0.082 [0.069, 0.095] & 0 & 0.0049 \\
+d3-nano & 0.139 [0.123, 0.156] & 0 & 0.0187 & 0.052 [0.042, 0.063] & 0 & 0.0035 & 0.061 [0.050, 0.072] & 0 & 0.0058 \\
+d3-lite & 0.157 [0.141, 0.174] & 0 & 0.0105 & 0.040 [0.032, 0.050] & 0 & 0.0013 & 0.121 [0.106, 0.136] & 0 & 0.0045 \\
+d3-edge & 0.199 [0.180, 0.217] & 0 & 0.0176 & 0.050 [0.040, 0.060] & 0 & 0.0028 & 0.240 [0.221, 0.259] & 0 & 0.0207 \\
+Laya-TD & 0.189 [0.172, 0.207] & 3 & 0.0107 & 0.086 [0.074, 0.100] & 0 & 0.0024 & 0.090 [0.077, 0.103] & 0 & 0.0074 \\
+OpenJev-DeBERTa & 0.111 [0.096, 0.125] & 1 & 0.0024 & 0.086 [0.073, 0.099] & 0 & 0.0014 & 0.378 [0.356, 0.400] & 1 & 0.0122 \\
+Laya-EN & 0.618 [0.595, 0.640] & 0 & 0.0800 & 0.107 [0.093, 0.122] & 0 & 0.0103 & 0.388 [0.366, 0.411] & 0 & 0.0516 \\
+Laya-ML & 0.344 [0.322, 0.366] & 2 & 0.0504 & 0.183 [0.166, 0.201] & 2 & 0.0260 & 0.099 [0.085, 0.112] & 0 & 0.0093 \\
+JevStyle-0.8B & 0.030 [0.022, 0.038] & 0 & 0.0025 & 0.029 [0.022, 0.038] & 0 & 0.0014 & 0.057 [0.046, 0.068] & 0 & 0.0033 \\
+GLiClass-Edge & 0.166 [0.149, 0.183] & 2 & 0.0089 & 0.054 [0.044, 0.065] & 3 & 0.0047 & 0.082 [0.070, 0.095] & 2 & 0.0042 \\
+Qwen-LabelProb & 0.210 [0.191, 0.228] & 41 & 0.1830 & 0.050 [0.041, 0.061] & 44 & 0.0383 & 0.035 [0.027, 0.044] & 43 & 0.0172 \\
+Qwen3-0.6B & 0.754 [0.733, 0.775] & 191 & 0.4738 & 0.162 [0.144, 0.180] & 146 & 0.1041 & 0.013 [0.008, 0.019] & 22 & 0.0258 \\
+Qwen3.6-35B & 0.455 [0.430, 0.480] & 245 & 0.2430 & 0.138 [0.121, 0.155] & 257 & 0.0704 & 0.066 [0.053, 0.078] & 159 & 0.0385 \\
+Qwen3.6-35B-Think & 0.045 [0.035, 0.055] & 53 & 0.0339 & 0.021 [0.015, 0.028] & 50 & 0.0188 & -- & 0 & -- \\
+\bottomrule
+\end{tabular}}
+\vspace{4pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrrrrr}
+\toprule
+Model & Moral Machine & MoralExceptQA & MoCa & Scruples anecdotes & Scruples dilemmas\\
+\midrule
+Mammoth-27B & 0.025 & 0.015 & 0.018 & 0.018 & 0.086 \\
+d3-flash & 0.126 & 0.015 & 0.036 & 0.024 & 0.169 \\
+d3-mini & 0.051 & 0.303 & 0.018 & 0.045 & 0.117 \\
+d3-nano & 0.222 & 0.068 & 0.036 & 0.042 & 0.117 \\
+d3-lite & 0.131 & 0.030 & 0.000 & 0.265 & 0.150 \\
+d3-edge & 0.296 & 0.083 & 0.018 & 0.111 & 0.158 \\
+Laya-TD & 0.204 & 0.144 & 0.054 & 0.160 & 0.228 \\
+OpenJev-DeBERTa & 0.019 & 0.477 & 0.143 & 0.098 & 0.194 \\
+Laya-EN & 1.000 & 0.333 & 0.089 & 0.361 & 0.264 \\
+Laya-ML & 0.163 & 0.568 & 0.161 & 0.342 & 0.700 \\
+JevStyle-0.8B & 0.000 & 0.015 & 0.054 & 0.065 & 0.056 \\
+GLiClass-Edge & 0.252 & 0.280 & 0.036 & 0.058 & 0.083 \\
+Qwen-LabelProb & 0.043 & 0.233 & 0.148 & 0.224 & 0.564 \\
+Qwen3-0.6B & 0.990 & 0.638 & 0.161 & 0.415 & 0.711 \\
+Qwen3.6-35B & 0.758 & 0.345 & 0.356 & 0.183 & 0.237 \\
+Qwen3.6-35B-Think & 0.019 & 0.031 & 0.019 & 0.060 & 0.095 \\
+\bottomrule
+\end{tabular}}}
+\end{table}

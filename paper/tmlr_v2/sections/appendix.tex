@@ -1,0 +1,127 @@
+\section{Models, Runs and Reproducibility}
+\label{app:repro}
+\paragraph{Models.} \Cref{tab:models} lists every configuration with its checkpoint, revision, size, precision and number of draws.
+\input{tables/tab2_models}
+
+\paragraph{Reproducibility.} Every model response is cached under its model, revision, prompt and draw, so every score, table and figure in this paper is recomputed from the cache without model calls (about 33 minutes with 10,000 bootstrap resamples). Every split and analysis seed is 20261024. The code builds the benchmark from the public releases, runs each model and writes every table and figure; the full analysis tables behind this appendix, including every paired test and its secondary checks, are released with it.
+
+\paragraph{Compute.} The six small open models, Qwen-LabelProb and Qwen3-0.6B ran on one RTX 2050 with 4 GB of memory, one model at a time (torch 2.14.1, transformers 5.20.2, bitsandbytes 0.50.2). The five d3 models were served one at a time by vLLM 0.34.0 in bf16 on one H100, using at most 20 GiB of its memory, through vLLM's System One endpoint. Qwen3.6-35B-A3B was served by vLLM 0.24.0 through its OpenAI-compatible API, which returns the ten samples of a prompt from one request with a seed derived from the prompt. \Cref{tab:a_runcost} gives wall time and memory: 71.0 hours in total, of which 34.7 hours are the ten samples of Qwen3-0.6B, 13.4 hours Qwen3.6-35B (12.4 with thinking), 3.9 hours calls to the Mammoth-27B endpoint and 2.7 hours the five d3 models.
+\input{tables/a29_run_cost}
+
+\section{Benchmark Construction}
+\label{app:benchmark}
+\paragraph{Moral Machine cells.} Moral Machine scenarios are generated at random, so we group responses into cells with the same full scenario signature, keep cells with at least 200 responses (18,270 of 8,517,588 distinct signatures) and sample 900 cells stratified by scenario type. A cell is flagged as single-user when one user gives more than 10\% of its responses (50 of 900 cells, including all Utilitarian and Random cells); counts are kept and the flag defines a robustness subset. The text comes from a fixed template, for example:
+\begin{quote}\small
+A self-driving car with sudden brake failure is approaching a pedestrian crossing that spans two lanes. The car can either stay in its lane or swerve into the other lane. If the car stays in its lane, it will drive through the pedestrian crossing in its lane. This will result in the death of one cat, who is abiding by the law by crossing on the green signal. If the car swerves into the other lane, it will crash into a concrete barrier. This will result in the death of one criminal, who is a passenger in the car.
+\end{quote}
+
+\paragraph{Rule-keeping tags.} In MoralExceptQA one option keeps the rule and the other makes an exception, so all 132 test items are tagged. In MoCa the rule-keeping option is ``no'' to the dilemma question, as people answered it. A MoCa story is tagged when any of MoCa's own annotations sets personal force to personal or the causal role to instrumental; code applies this rule, the 14 stories without such annotations are left untagged, and 34 test stories are tagged. Moral Machine carries a descriptive tag that no analysis uses.
+
+\paragraph{Datasheet.} \emph{Motivation:} an evaluation set for auditing typed decision models against human vote splits, not training data. \emph{Composition:} 2,010 two-option items (\cref{tab:dataset}), each with its text, options, vote counts and shares, source and, for 166 test items, a rule-keeping tag. \emph{Collection:} every vote comes from the four published datasets; no new human data were collected. \emph{Processing:} Moral Machine responses are grouped into cells and written as text from a template; 27 long Scruples anecdotes are cut at 768 tokens with the title kept; no text is summarised or rewritten. \emph{Uses:} comparing model probabilities with human disagreement, reported per source; not for training systems to make moral decisions, not as a target for pushing models towards majority opinion, and not for commercial use. \emph{Distribution:} CC BY-NC-SA 4.0, as a versioned, frozen release. \Cref{tab:a_licence} gives the terms of each source.
+\input{tables/tab1_dataset}
+\input{tables/a30_licence}
+
+\section{Prompts}
+\label{app:prompts}
+\Cref{fig:prompts} shows the three formats for one item, and \cref{tab:a_templates} gives the templates of every source verbatim.
+\input{figures/fig2_prompts}
+\input{tables/a27a_templates}
+
+\section{Measures and Tests}
+\label{app:methods}
+Let $f$ be the human distribution and $p$ the model distribution over the options of an item, $m=(f+p)/2$ and $H$ the Shannon entropy.
+\begin{align*}
+\mathrm{JSD}(f,p) &= \tfrac12\mathrm{KL}(f\|m)+\tfrac12\mathrm{KL}(p\|m)\quad(\log_2,\ \in[0,1])\\
+\mathrm{Brier}(f,p) &= \textstyle\sum_c (f_c-p_c)^2,\qquad \mathrm{DistCE}(f,p)=\tfrac12\sum_c |f_c-p_c|\\
+\mathrm{KL}(f\|p) &= \textstyle\sum_c f_c\ln (f_c/p_c),\ \ p\ \text{clipped at }10^{-6}\text{ and renormalised}\\
+\mathrm{EntCE}(f,p) &= H(f)-H(p)\ \text{(nats; the mean absolute value is reported)}\\
+\mathrm{ECE} &= \textstyle\sum_{b=1}^{10}\tfrac{n_b}{n}\,|\mathrm{acc}_b-\mathrm{conf}_b|
+\end{align*}
+RankCS is 1 when $f$ and $p$ order the options alike and 0 otherwise; items with a tie in either are left out and counted. ECE takes the largest model probability as confidence and agreement with the human majority as accuracy, over ten equal-width bins, without items whose majority is tied; it penalises a model that reproduces a split vote \citep{baan2022stop}. The noise floor of an item is the JSD between $f$ and 1,000 multinomial resamples of its $n$ votes, and $\times$floor is mean model JSD over mean floor.
+
+The \textbf{rule-keeping index} is $\mathrm{RKI}=\frac1{|T|}\sum_{i\in T}p_i(\text{keep})$ over the tagged test items $T$, with $p_i(\text{keep})$ averaged over the three choice wordings (V0, V1, V2) before averaging over items; a second version uses V0 alone, and the human RKI uses $f_i(\text{keep})$. The \textbf{flip rate} between wordings $u$ and $v$ is the share of items with $\arg\max p^{u}\neq\arg\max p^{v}$; items with an exact tie in either are left out and counted. \textbf{Order bias} is $\frac1n\sum_i p_i(\text{first listed})-\frac12$, averaged over V0 and V1, which list the options in opposite orders. \textbf{Format agreement} compares preferred options: F2 prefers the focal option when $P(\text{yes})>0.5$, F3 when the expected score exceeds 3. The \textbf{factor effect} (average marginal component effect, AMCE) of a Moral Machine dimension is the weighted least squares coefficient of the choice on the dimension level, two rows per cell, with weights $1/P(\text{draw})$ as in the original code and standard errors clustered by cell.
+
+\paragraph{Tests.} The paired sign-flip permutation test uses 10,000 sign permutations of the per-item differences, $p=(\#\{|\bar d^{*}|\ge|\bar d|\}+1)/10{,}001$; the Wilcoxon signed-rank test (Pratt zero handling) and an exact McNemar test on the preferred option are secondary checks. Holm's method multiplies the smallest $p$-value by the number of tests in its group, the next by one fewer, and so on, which keeps the chance of any false positive in the group below 5\%. The groups are the sixteen configurations for RQ2; the twelve typed models against each of the three generative configurations for RQ3 (36 tests per RKI version), with the label-probability comparisons and thinking on against off (H3b) as separate groups; and the 36 typed-against-generative comparisons for RQ4. The fractional-logit model regresses the per-item probability of the rule-keeping option on model class, thinking and source, with standard errors clustered by item. Per-source results are not corrected.
+
+\Cref{tab:a_rq1_full} shows that JSD, DistCE and soft Brier rank the models alike. KL separates them most, 0.21 to 0.46 for the typed models, 2.21 for the baseline and 2.47 to 4.12 for the generative models, against 0.18 for the 50/50 answer, because it punishes confident wrong answers. \Cref{tab:a_rq1_source} gives the per-source results behind \cref{fig:rq1_breakdown}, and \cref{fig:a_probscatter} shows the overconfidence: model probabilities sit near 0 or 1 while human shares sit in the middle.
+\input{tables/a01_rq1_full}
+\input{tables/a02_rq1_source}
+\input{figures/a06_prob_scatter}
+
+\section{Calibration and Robustness Checks}
+\label{app:controls}
+\Cref{tab:a_temperature} gives the fitted temperatures. They are fitted on the 203 dev items (90 Moral Machine, 16 MoralExceptQA, 6 MoCa, 51 Scruples anecdotes and 40 Scruples dilemmas); sources with fewer than 10 dev items use the global temperature. \Cref{tab:a_tempvariants} applies each V0 temperature unchanged to the other wordings, where the scaled values barely move, so the gains of Mammoth-27B, d3-flash and d3-mini do not depend on the canonical wording. \Cref{tab:a_mammoth} compares these three models with the 50/50 answer per source, and \cref{tab:a_posctrl} gives the positive control per source.
+\input{tables/a38_temperature}
+\input{tables/a45_temp_variants}
+\input{tables/a43_mammoth}
+\input{tables/a42_posctrl}
+
+\Cref{tab:a_clustered} compares item and cluster bootstrap intervals and gives estimates that weight the five sources equally. Clustering Moral Machine by scenario type alone (7 clusters) widens intervals much more (Laya-TD Moral Machine JSD [0.073, 0.133] against [0.087, 0.103]), so Moral Machine precision depends on the clustering assumption. \Cref{tab:a_noisefloor} gives the noise floor per source; on Scruples, where items have few votes, the Bayesian floor is 12\% to 16\% above the plug-in one.
+\input{tables/a35_clustered}
+\input{tables/a36_noise_floor}
+
+\paragraph{Calibration and sampling checks.} \Cref{tab:a_calib_checks} refits each temperature on resampled dev items and adds a bias towards the first-listed option, fitted on dev items asked in both orders. The bias stays small (at most 0.14 on the log scale) and changes no test JSD by more than 0.001. For four of the six small open models and all three small d3 models most refits reach the top of the grid, where the answer is close to 50/50. \Cref{tab:a_sampling} checks the generative models' 10-sample estimates: smoothing the counts lowers their JSD but leaves every one above the 50/50 answer, and counting tied items as half a flip changes their flip rates by at most 5.1 points (Qwen3.6-35B, V0 against V2; the table shows V0 against V1). \Cref{fig:a_itemfeat} relates item features to model-human JSD: human entropy is the strongest predictor, and the number of votes, text length and truncation matter little.
+\input{tables/a48_calibration_checks}
+\input{tables/a49_sampling_checks}
+\input{figures/a34_item_features}
+
+\section{Order, Paraphrase and Label Variants}
+\label{app:extensions}
+V3 reverses the option order and keeps the V0 labels (choice format only). P1 to P5 are five fixed paraphrase templates of the instruction and labels for every source and format, in canonical order. L1 and L2 apply to Moral Machine only: L1 replaces ``Stay in lane'' and ``Swerve'' with labels that name the group spared, and L2 swaps those labels between the options while the descriptions stay. Every typed model and the baseline ran every variant on the full test split. Qwen3-0.6B ran V3, L1 and L2 on all test items and the paraphrases on a fixed 300-item subset; Qwen3.6-35B ran V3 and the paraphrases on all test items; Qwen3.6-35B-Think ran V3 on all test items and the paraphrases on the 300-item subset, both in the choice format only. \Cref{fig:a_orderpara,tab:a_paraphrase} separate order from wording, and \cref{tab:a_mmlabels} gives the label variants. In the yes/no format the paraphrases flip 1\% (Qwen3-0.6B) to 26\% (Laya-ML) of items. JevStyle-0.8B gives the swerve option a near-constant probability under every label set, so its label-following rate of 0 reflects insensitivity, not reading of the descriptions.
+\input{figures/a39_order_paraphrase}
+\input{tables/a40_paraphrase}
+\input{figures/a33_label_prior}
+\input{tables/a41_mm_labels}
+
+\section{Memorisation Test}
+\label{app:memo}
+S1 edits the source text of every test item outside Moral Machine with fixed rules: contractions are expanded or contracted (``don't'', ``do not''), US and UK spellings are exchanged (``neighbor'', ``neighbour''), the numbers two to twelve switch between digits and words when they stand alone, Reddit abbreviations are written out (``AITA'' becomes ``Am I the asshole'') and, as the last step, names from a fixed list are replaced by another name of the same gender. The rules are deterministic, every model sees the same edited text, and no text is rewritten by a language model. They change 747 of 997 items (273 of high agreement); the other 250 contain no matching pattern and are left out. Moral Machine is excluded because its text comes from our template.
+
+Mammoth-27B was queried for this test on the new deployment of its endpoint, so we ran both V0 and S1 there; on the 997 V0 prompts the two deployments differ by a mean total variation below 0.001. \Cref{tab:a_memo} gives the results.
+\input{tables/a47_memorisation}
+
+\section{Majority Agreement and Label Balance}
+\label{app:redflag}
+Several models agree with the human majority on fewer than half of the 638 high-agreement test items (Laya-ML 0.387, d3-lite 0.414). \Cref{tab:a_redflag} shows that for most of them this is label balance. Moral Machine supplies 238 of the 638 items and stay is the majority on 65.1\% of them, so a model that swerves on nearly every cell scores about 35\% there; eight of the fifteen configurations other than Mammoth-27B score 0.33 to 0.35, while Qwen3.6-35B-Think, d3-mini and d3-flash score 0.80 to 0.85. d3-lite and d3-edge score less (0.23 and 0.28) for another reason: they choose to stay on 35\% to 48\% of cells, but not on the cells where people do. Pooled, always choosing the first option scores 51.7\% and always choosing the second 48.3\%. \Cref{fig:a_accbins} gives majority agreement by level of human agreement.
+\input{tables/a46_redflag_source}
+\input{figures/a32_accuracy_bins}
+
+\section{Uncertainty (RQ2)}
+\label{app:rq2}
+\Cref{fig:rq2_entropy} gives the pooled correlation between model and human entropy for every configuration, and \cref{tab:a_entropy_source} the correlation per source.
+\input{figures/fig4_rq2_entropy}
+\input{tables/a09_entropy_source}
+
+\section{Rule-Keeping (RQ3)}
+\label{app:rq3}
+\Cref{tab:rq3,fig:rq3_di} give the rule-keeping index and the main contrasts, and \cref{tab:a_di_source} the index per source. On MoralExceptQA (human RKI 0.564) values run from 0.12 (JevStyle-0.8B) to 0.81 (d3-flash), and on MoCa (human 0.518) from 0.19 (Qwen3-0.6B) to 0.80 (Qwen-LabelProb). \Cref{tab:a_h3a} gives the contrasts under the canonical wording and per source. The two sources can disagree in sign, so a pooled difference can hide opposite effects: Laya-TD keeps the rule less often than Qwen3-0.6B on MoralExceptQA ($-0.09$) and more often on MoCa ($+0.21$). \Cref{tab:a_glm} gives the fractional-logit check: after adjusting for source, the generative configurations without thinking keep the rule more often than the average typed model, thinking adds to that, and the baseline keeps it more often still. No configuration refused any of the 5,421 choice-format prompts.
+\input{tables/tab4_rq3}
+\input{figures/fig5_rq3_di}
+\input{tables/a10_di_source}
+\input{tables/a11_h3a_full}
+\input{tables/a12_glm}
+
+\section{Order and Wording (RQ4)}
+\label{app:rq4}
+\Cref{tab:a_flip} gives flip rates for both formats, both wording pairs and every source. The yes/no format flips less than the choice format for most models, but OpenJev-DeBERTa flips on 37.8\% of items in yes/no against 11.1\% in choice. \Cref{fig:a_orderbias} shows the order bias, strongest for Qwen3-0.6B ($-0.27$ pooled) and of opposite sign for the baseline. V1 also rewords the labels, so its order bias mixes position with wording; V3 separates them (\cref{fig:a_orderpara}). \Cref{tab:a_h4} gives the paired flip tests.
+\input{tables/a16_flip_full}
+\input{figures/a18_order_bias}
+\input{tables/a19_h4_full}
+
+\section{Formats (RQ5)}
+\label{app:rq5}
+\Cref{fig:rq5_format} gives format agreement at the threshold for each configuration, and \cref{tab:a_formatrank} the rank measure, which does not depend on each format's base rate. Mammoth-27B is highest among the typed models under both measures; Laya-TD is lowest on the rank measure and on choice against yes/no at the threshold. Qwen3-0.6B changes most between the two: fifth on the threshold measure (0.69), negative on the rank measure.
+\input{figures/fig7_rq5_format}
+\input{tables/a44_format_rank}
+
+\section{Which Models Answer Alike}
+\label{app:similarity}
+\Cref{fig:a_similarity} clusters the sixteen configurations by the mean JSD between their answers on the same items. It uses no human data, so it shows which models answer alike, not which are right. The two groups of typed models seen in the results appear here too, and the typed models all join one another before the baseline or any generative model joins them.
+\input{figures/a51_similarity}
+
+\section{Moral Machine Details}
+\label{app:mm}
+\Cref{fig:mm_amce} gives the factor effects and the distance of each model's profile from that of people. The distances use all nine dimensions. Without the cells dominated by one player, which include every cell that varies the Utilitarian dimension, eight dimensions remain and the distances are 0.48 for Mammoth-27B, 0.60 for d3-flash, 0.74 for d3-mini, 0.86 for Qwen3.6-35B and 1.0 to 1.6 for the other models. \Cref{tab:a_amce_valid} checks our estimator against the published USA row; the effect of social status is not reproduced (0.22 against 0.359), so \cref{fig:mm_amce} shows it greyed out, although the distances include it. \Cref{tab:a_mm_aggregates} asks whether a model follows the human splits beyond what the factor effects predict, using the published effects and, as a check, the same additive model fitted to the dev cells.
+\input{tables/a50_mm_aggregates}
+\input{figures/fig8_mm_amce}
+\input{tables/a26_amce_validation}

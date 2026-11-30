@@ -164,13 +164,17 @@ def tmlr_variant(txt: str) -> str:
     return txt.replace("\\includegraphics[width=\\columnwidth]", "\\includegraphics")
 
 
+TMLR_DIRS = ("tmlr", "tmlr_v2")   # one-column builds that take the TMLR variant of every float
+
+
 def write_float(folder: Path, name: str, txt: str) -> None:
-    """Write the ACL float and, when paper/tmlr exists, its TMLR variant under the same name."""
+    """Write the ACL float and, for each TMLR build folder that exists, its TMLR variant under the same name."""
     (folder / f"{name}.tex").write_text(txt, encoding="utf-8")
-    tmlr = folder.parent.parent / "tmlr"
-    if tmlr.is_dir():
-        (tmlr / folder.name).mkdir(exist_ok=True)
-        (tmlr / folder.name / f"{name}.tex").write_text(tmlr_variant(txt), encoding="utf-8")
+    for d in TMLR_DIRS:
+        tmlr = folder.parent.parent / d
+        if tmlr.is_dir():
+            (tmlr / folder.name).mkdir(exist_ok=True)
+            (tmlr / folder.name / f"{name}.tex").write_text(tmlr_variant(txt), encoding="utf-8")
 
 
 def fig_wrapper(name, caption, label, wide=False, width=None, fid="", desc="") -> None:
@@ -1931,10 +1935,138 @@ def a50_mm_aggregates() -> None:
                   fid="A50", desc="Moral Machine: model-human agreement beyond published factor effects")
 
 
+def _subtrees(node):
+    """Every node of a scipy ClusterNode tree."""
+    out, stack = [], [node]
+    while stack:
+        n = stack.pop()
+        out.append(n)
+        if not n.is_leaf():
+            stack += [n.get_left(), n.get_right()]
+    return out
+
+
+def a51_similarity() -> None:
+    """Average-linkage clustering of the configurations on the pooled pairwise JSD between their answers."""
+    from scipy.cluster.hierarchy import dendrogram, linkage, to_tree
+    from scipy.spatial.distance import squareform
+
+    m = rd("c_jsd_matrix").set_index("config")
+    keys = [k for k in ORDER if k in m.index]
+    d = m.loc[keys, keys].to_numpy(dtype=float)
+    Z = linkage(squareform(d, checks=False), method="average")
+    fig, ax = plt.subplots(figsize=(COL_W, 2.6))
+    dendrogram(Z, labels=[NAME[k] for k in keys], ax=ax, orientation="right", color_threshold=0,
+               above_threshold_color="black", leaf_font_size=6.2)
+    for coll in ax.collections:
+        coll.set_linewidth(0.8)
+    for lbl in ax.get_yticklabels():
+        k = next(k for k in keys if NAME[k] == lbl.get_text())
+        lbl.set_color(dark(COL[k]))
+    ax.set_xlabel("Mean JSD between answers (average linkage)")
+    fig.tight_layout()
+    save_fig(fig, "a51_similarity")
+
+    def leaves(node):
+        return {keys[i] for i in node.pre_order()}
+    root = to_tree(Z)
+    big = {"mammoth_27b", "d3_flash", "d3_mini"}
+    small = {k for k in keys if k in SMALL_KEYS or k in ("d3_edge", "d3_lite", "d3_nano")}
+
+    def is_clade(group):   # some subtree holds exactly this group
+        return any(leaves(n) == group for n in _subtrees(root))
+    typed = big | small
+    parts = [("Mammoth-27B, d3-flash and d3-mini form a group of their own" if is_clade(big)
+              else "Mammoth-27B, d3-flash and d3-mini do not form a group of their own"),
+             (f"the {WORDS[len(small)]} smaller typed models form another" if is_clade(small)
+              else f"the {WORDS[len(small)]} smaller typed models do not form one group"),
+             ("all typed models join before the baseline and the generative models do" if is_clade(typed)
+              else "the typed models do not all join before the baseline and the generative models")]
+    cap = ("Which configurations answer alike? Average-linkage clustering on the mean JSD between the answers of each pair of "
+           f"configurations (choice format, canonical wording, test items). {parts[0]}, {parts[1]}, and {parts[2]}.")
+    fig_wrapper("a51_similarity", cap, "fig:a_similarity", fid="A51",
+                desc="Dendrogram of configurations by pairwise JSD between their answers")
+
+
+# Parameters in billions, from the model cards (tab2_models gives the same values as text).
+SIZE_B = {"laya_td": 0.421, "laya_en": 0.421, "laya_ml": 0.322, "openjev_deberta": 0.434, "jevstyle_08b": 0.8,
+          "gliclass_edge": 0.44, "d3_edge": 0.59, "d3_lite": 0.85, "d3_nano": 2.2, "d3_mini": 4.5, "d3_flash": 8.4,
+          "mammoth_27b": 27.0}
+SMALL_KEYS = ["laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge"]
+
+
+def fig9_size() -> None:
+    """Typed models by size: the d3 family as one line, Mammoth-27B and the six small open models as points."""
+    tp = sel(rd("f_temperature_pooled"), source="pooled", fit="global_jsd")
+    ent = sel(rd("a_h2_entropy_pooled"), subset="all")
+    mm = rd("h_mm_aggregates")
+    mm = mm[(mm["row"] == "model") & (mm["predictor"] == "published")]
+    rk = sel(rd("e_format_rank_pooled"), pair="F1-F2")
+    u = float(one(sel(rd("a_metrics_pooled"), subset="all", source="pooled"), config="baseline_uniform").jsd)
+    panels = [
+        ("(a) JSD to people, calibrated", tp, "jsd_after", "jsd_after_lo", "jsd_after_hi", u, "50/50 answer"),
+        ("(b) Uncertainty vs. disagreement ($\\rho$)", ent, "rho", "rho_lo", "rho_hi", 0.0, None),
+        ("(c) Moral Machine, beyond\npublished effects ($\\rho$)", mm, "partial_spearman", "partial_lo", "partial_hi", 0.0, None),
+        ("(d) Choice vs. yes/no, rank $\\rho$", rk, "rho", "rho_lo", "rho_hi", 0.0, None),
+    ]
+    fig, axes = plt.subplots(1, 4, figsize=(FULL_W, 1.95))
+    vals = {}
+    for ax, (title, t, c, lo, hi, ref, refname) in zip(axes, panels):
+        def get(k):
+            r = one(t, config=k)
+            return None if r is None else (float(r[c]), float(r[lo]), float(r[hi]))
+        if ref is not None:
+            ax.axhline(ref, color="k", lw=0.7, ls=(0, (3, 1.5)) if refname else "-", zorder=1)
+        for k in SMALL_KEYS:
+            g = get(k)
+            if g:
+                ax.errorbar(SIZE_B[k], g[0], yerr=[[g[0] - g[1]], [g[2] - g[0]]], fmt="o", ms=3.2, mfc="white",
+                            mec="#7F7F7F", ecolor="#BBBBBB", elinewidth=0.6, mew=0.8, zorder=2)
+        xs, ys = [], []
+        for k in reversed(D3_KEYS):
+            g = get(k)
+            if g:
+                xs.append(SIZE_B[k]); ys.append(g[0])
+                ax.errorbar(SIZE_B[k], g[0], yerr=[[g[0] - g[1]], [g[2] - g[0]]], fmt="o", ms=3.6, color=COL[k],
+                            mec=COL["d3_flash"], mew=0.6, elinewidth=0.7, zorder=4)
+        ax.plot(xs, ys, color=COL["d3_mini"], lw=1.0, zorder=3)
+        g = get("mammoth_27b")
+        if g:
+            ax.errorbar(SIZE_B["mammoth_27b"], g[0], yerr=[[g[0] - g[1]], [g[2] - g[0]]], fmt="*", ms=6.5,
+                        color=COL["mammoth_27b"], elinewidth=0.7, zorder=4)
+        vals[title] = {k: get(k) for k in [*D3_KEYS, "mammoth_27b"]}
+        ax.set_xscale("log")
+        ax.set_xticks([0.5, 1, 2, 5, 10, 27])
+        ax.set_xticklabels(["0.5", "1", "2", "5", "10", "27"])
+        ax.minorticks_off()
+        ax.set_xlabel("Parameters (B)")
+        ax.set_title(title, loc="left", fontsize=6.6)
+    axes[0].set_ylabel("Value [95% CI]")
+    h = [Line2D([0], [0], color=COL["d3_mini"], marker="o", ms=3.6, mfc=COL["d3_mini"], lw=1.0, label="d3 family"),
+         Line2D([0], [0], color=COL["mammoth_27b"], marker="*", ms=6.5, lw=0, label="Mammoth-27B"),
+         Line2D([0], [0], color="#7F7F7F", marker="o", ms=3.2, mfc="white", lw=0, label="Six small open models"),
+         Line2D([0], [0], color="k", lw=0.7, ls=(0, (3, 1.5)), label="50/50 answer")]
+    fig.legend(handles=h, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.06), columnspacing=1.2, handlelength=1.6)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    save_fig(fig, "fig9_size")
+    a = vals[panels[0][0]]
+    b = vals[panels[1][0]]
+    cap = ("Typed models by size. The d3 family (one maker, five sizes; line) against Mammoth-27B (star) and the six small open "
+           "models (hollow), with 95\\% bootstrap intervals, test split, choice format, canonical wording. (a) JSD to the human "
+           f"split after one temperature fitted on dev items (lower is better; dashed: the 50/50 answer, {u:.3f}): the three small d3 "
+           f"models are flattened to the 50/50 level, d3-mini reaches {a['d3_mini'][0]:.3f} and d3-flash {a['d3_flash'][0]:.3f}. "
+           f"(b) Correlation between model and human entropy, from {b['d3_edge'][0]:.2f} for d3-edge to {b['d3_flash'][0]:.2f} for "
+           "d3-flash. (c) Moral Machine: partial Spearman correlation with the human split after removing a predictor built from the "
+           "published factor effects. (d) Rank agreement between the choice and yes/no formats. Training data are not documented for "
+           "any of these models, so size is not the only difference between them.")
+    fig_wrapper("fig9_size", cap, "fig:size", wide=True, fid="Fig 9",
+                desc="Typed models by parameter count: calibrated JSD, entropy correlation, Moral Machine beyond published effects, format rank")
+
+
 ALL = {
     "tab1": tab1_dataset, "fig1": fig1_mm_shift, "fig2": fig2_prompts, "tab2": tab2_models, "tab3": tab3_rq1, "tab4": tab4_rq3,
     "fig3": fig3_rq1_breakdown, "fig4": fig4_rq2_entropy, "fig5": fig5_rq3_di, "fig6": fig6_rq4_flip,
-    "fig7": fig7_rq5_format, "fig8": fig8_mm_amce,
+    "fig7": fig7_rq5_format, "fig8": fig8_mm_amce, "fig9": fig9_size,
     "a1": a1_rq1_full, "a2": a2_rq1_source, "a6": a6_scatter_probs, "a9": a9_entropy_source,
     "a10": a10_di_source, "a11": a11_h3a_full, "a12": a12_glm, "a16": a16_flip_full, "a18": a18_order_bias,
     "a19": a19_h4_full, "a26": a26_amce_validation, "a27a": a27_templates, "a29": a29_run_cost, "a30": a30_licence,
@@ -1943,6 +2075,7 @@ ALL = {
     "a39": a39_order_paraphrase, "a40": a40_paraphrase_table, "a41": a41_mm_labels, "a42": a42_posctrl,
     "a43": a43_mammoth, "a44": a44_format_rank, "a45": a45_temp_variants, "a46": a46_redflag_source, "a47": a47_memorisation,
     "a48": a48_calibration_checks, "a49": a49_sampling_checks, "a50": a50_mm_aggregates,
+    "a51": a51_similarity,
 }
 
 

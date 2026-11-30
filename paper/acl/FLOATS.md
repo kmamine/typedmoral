@@ -13,6 +13,7 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | Fig 6 | `fig:rq4_flip` | figure* | `figures/fig6_rq4_flip.tex` | RQ4 flip rates per config (V0-V1, V0-V2) and by class |
 | Fig 7 | `fig:rq5_format` | figure | `figures/fig7_rq5_format.tex` | RQ5 format agreement heatmap per config plus System One mean |
 | Fig 8 | `fig:mm_amce` | figure* | `figures/fig8_mm_amce.tex` | Moral Machine AMCE dot plot (Social Status greyed) and profile distance |
+| Fig 9 | `fig:size` | figure* | `figures/fig9_size.tex` | Typed models by parameter count: calibrated JSD, entropy correlation, Moral Machine beyond published effects, format rank |
 | Tab 1 | `tab:dataset` | table | `tables/tab1_dataset.tex` | Dataset statistics per source (items, dev/test, votes, entropy, tags, truncation) |
 | Tab 2 | `tab:models` | table* | `tables/tab2_models.tex` | Models with class, checkpoint, revision, precision and draws |
 | Tab 3 | `tab:rq1` | table* | `tables/tab3_rq1.tex` | RQ1 headline metrics per configuration with uniform reference and noise floor |

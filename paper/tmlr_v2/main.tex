@@ -1,0 +1,72 @@
+\documentclass[10pt]{article} % For LaTeX2e
+% TMLR paper, fresh version (paper/tmlr_v2). Style files from github.com/JmlrOrg/tmlr-style-file
+% (Apache 2.0, see LICENSE-tmlr-style), unchanged.
+% Anonymous submission: \usepackage{tmlr}; arXiv preprint: \usepackage[preprint]{tmlr}.
+\usepackage{tmlr}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+% Float tables and figure wrappers in tables/ and figures/ are written by
+% analysis/paper_figures.py; the figure PDFs are shared with the ACL build.
+\graphicspath{{../acl/}}
+
+\newcommand{\TM}{TypedMoral}
+\newcommand{\sone}{System~One}
+\newcommand{\stwo}{System~Two}
+\title{Typed Decision Models and Moral Disagreement:\\An Audit Against Human Vote Distributions}
+
+\author{\name Anonymous authors}
+
+\def\month{MM}  % camera-ready only
+\def\year{YYYY} % camera-ready only
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}} % camera-ready only
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/benchmark}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/discussion}
+
+\section{Limitations}
+\label{sec:limitations}
+\input{sections/limitations}
+
+\input{sections/conclusion}
+
+\subsubsection*{Broader Impact Statement}
+\input{sections/ethics}
+
+\bibliography{../acl/refs}
+\bibliographystyle{tmlr}
+
+\clearpage
+\appendix
+\input{sections/appendix}
+
+\end{document}
