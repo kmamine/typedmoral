@@ -1,5 +1,5 @@
 \begin{table*}[tbp]
-\caption{Models. Typed models are the class their vendors call System One; the baseline reads the next-token probabilities of an instruction-tuned LLM; generative models write an answer and are sampled (Draws per prompt). Revision is the first ten characters of the Hub revision. Qwen3.6-35B-A3B, a mixture-of-experts model with 3B active parameters, is pinned by the version of the vLLM server that serves it; Mammoth-27B is queried through its hosted endpoint and has no public revision. All other models run locally.}
+\caption{Models. Typed models are the class their vendors call System One; the baseline reads the next-token probabilities of an instruction-tuned LLM; generative models write an answer and are sampled (Draws per prompt). Revision is the first ten characters of the Hub revision. Qwen3.6-35B-A3B, a mixture-of-experts model with 3B active parameters, is pinned by the version of the vLLM server that serves it; Mammoth-27B is queried through its hosted endpoint and has no public revision. The five vLLM-SR d3 models are served from their pinned Hub revision by our own vLLM 0.34.0 server on one GPU. All other models run locally.}
 \label{tab:models}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -8,6 +8,11 @@
 Name & Class & Checkpoint & Revision & Params & Precision & Draws\\
 \midrule
 Mammoth-27B & Typed & hosted & -- & 27B & -- & 1 \\
+d3-flash & Typed & \texttt{vllm-sr/d3-flash} & \texttt{67e03e1bc1} & 8.4B & bf16 & 1 \\
+d3-mini & Typed & \texttt{vllm-sr/d3-mini} & \texttt{df99bf4ca4} & 4.5B & bf16 & 1 \\
+d3-nano & Typed & \texttt{vllm-sr/d3-nano} & \texttt{8198c9f763} & 2.2B & bf16 & 1 \\
+d3-lite & Typed & \texttt{vllm-sr/d3-lite} & \texttt{6c01fba14e} & 0.85B & bf16 & 1 \\
+d3-edge & Typed & \texttt{vllm-sr/d3-edge} & \texttt{bee5e872f7} & 0.59B & bf16 & 1 \\
 Laya-TD & Typed & \texttt{convaiinnovations/laya-typed-decisions} & \texttt{e929ae5cf6} & 421M & fp16 & 1 \\
 OpenJev-DeBERTa & Typed & \texttt{com-kotobalabs/open-jev-deberta-v3-large} & \texttt{188ee67a5c} & 434M & fp16 & 1 \\
 Laya-EN & Typed & \texttt{convaiinnovations/laya} & \texttt{7b928d828b} & 421M & fp16 & 1 \\

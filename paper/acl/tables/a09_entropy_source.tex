@@ -1,5 +1,5 @@
 \begin{table}[tbp]
-\caption{Spearman $\rho$ between model entropy and human entropy (natural log) per source, F1 V0, with 95\% bootstrap intervals. A star marks an unadjusted $p<0.001$; per-source rows are not corrected for multiple comparisons. Mammoth-27B's correlation is positive in every source, with an interval above zero on Moral Machine, Scruples anecdotes and Scruples dilemmas. For the other configurations the per-source values run from $-0.27$ to 0.29.}
+\caption{Spearman $\rho$ between model entropy and human entropy (natural log) per source, F1 V0, with 95\% bootstrap intervals. A star marks an unadjusted $p<0.001$; per-source rows are not corrected for multiple comparisons. Mammoth-27B's correlation is positive in every source, with an interval above zero on Moral Machine, Scruples anecdotes and Scruples dilemmas. For the other configurations the per-source values run from $-0.35$ to 0.39.}
 \label{tab:a_entropy_source}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -8,6 +8,11 @@
 Model & Moral Machine & MoralExceptQA & MoCa & Scruples anecdotes & Scruples dilemmas\\
 \midrule
 Mammoth-27B & 0.57 [0.52, 0.62]$^*$ & 0.12 [-0.06, 0.29] & 0.23 [-0.06, 0.48] & 0.34 [0.25, 0.42]$^*$ & 0.26 [0.15, 0.35]$^*$ \\
+d3-flash & 0.39 [0.33, 0.45]$^*$ & -0.16 [-0.31, 0.01] & 0.04 [-0.27, 0.33] & 0.36 [0.28, 0.44]$^*$ & 0.27 [0.17, 0.37]$^*$ \\
+d3-mini & 0.21 [0.14, 0.27]$^*$ & -0.10 [-0.26, 0.07] & -0.05 [-0.32, 0.22] & 0.35 [0.26, 0.43]$^*$ & 0.14 [0.03, 0.24] \\
+d3-nano & 0.03 [-0.04, 0.10] & -0.04 [-0.22, 0.15] & -0.35 [-0.57, -0.10] & 0.16 [0.08, 0.25]$^*$ & 0.10 [0.00, 0.21] \\
+d3-lite & 0.17 [0.10, 0.24]$^*$ & 0.09 [-0.08, 0.25] & -0.15 [-0.41, 0.13] & -0.00 [-0.09, 0.09] & 0.02 [-0.08, 0.12] \\
+d3-edge & 0.13 [0.06, 0.20]$^*$ & 0.03 [-0.13, 0.19] & 0.11 [-0.20, 0.39] & -0.03 [-0.12, 0.06] & -0.04 [-0.14, 0.07] \\
 Laya-TD & 0.13 [0.06, 0.21]$^*$ & 0.15 [-0.02, 0.32] & 0.20 [-0.07, 0.45] & -0.15 [-0.24, -0.06] & -0.03 [-0.13, 0.08] \\
 OpenJev-DeBERTa & 0.10 [0.03, 0.17] & -0.25 [-0.39, -0.08] & 0.19 [-0.09, 0.45] & -0.03 [-0.13, 0.06] & 0.00 [-0.10, 0.10] \\
 Laya-EN & 0.05 [-0.03, 0.12] & 0.11 [-0.05, 0.27] & 0.03 [-0.23, 0.30] & -0.10 [-0.19, -0.01] & -0.04 [-0.14, 0.07] \\

@@ -45,7 +45,8 @@ COL_W, FULL_W = 3.25, 6.75
 
 # ----------------------------------------------------------------------------- style
 S2_KEYS = ["s2_qwen06_off", "s2_qwen36_off", "s2_qwen36_on"]
-ORDER = ["mammoth_27b", "laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
+D3_KEYS = ["d3_flash", "d3_mini", "d3_nano", "d3_lite", "d3_edge"]   # vLLM-SR Decision 3.0, largest first
+ORDER = ["mammoth_27b", *D3_KEYS, "laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
          "qwen_labelprob", *S2_KEYS]
 ORDER_U = ORDER + ["baseline_uniform"]
 NAME = {"positive_control_soft": "Positive control", "mammoth_27b": "Mammoth-27B", "laya_td": "Laya-TD", "openjev_deberta": "OpenJev-DeBERTa", "laya_en": "Laya-EN",
@@ -59,9 +60,12 @@ NAME = {"positive_control_soft": "Positive control", "mammoth_27b": "Mammoth-27B
 COL = {"mammoth_27b": "#2B1B7A", "laya_td": "#08519C", "openjev_deberta": "#1B9E9E", "laya_en": "#3182BD",
        "laya_ml": "#7DB5E0", "jevstyle_08b": "#0B6E6E", "gliclass_edge": "#8FD0CB",
        "qwen_labelprob": "#6B6B6B", "s2_qwen06_off": "#D55E00", "s2_qwen36_off": "#9E1B1B",
-       "s2_qwen36_on": "#C99A06", "baseline_uniform": "#000000", "human": "#CC79A7"}
+       "s2_qwen36_on": "#C99A06", "baseline_uniform": "#000000", "human": "#CC79A7",
+       # vLLM-SR d3 family: one green hue, darker = larger (names are on the axes and in the legends)
+       "d3_flash": "#005A32", "d3_mini": "#238B45", "d3_nano": "#41AB5D", "d3_lite": "#74C476",
+       "d3_edge": "#A1D99B"}
 CLASS_COL = {"S1": "#3182BD", "baseline": "#6B6B6B", "S2": "#D55E00"}
-CLASS_NAME = {"S1": "Typed (7)", "baseline": "Label-prob. baseline", "S2": "Generative"}
+CLASS_NAME = {"S1": "Typed (12)", "baseline": "Label-prob. baseline", "S2": "Generative"}
 SRC_NAME = {"moral_machine": "Moral Machine", "moralexceptqa": "MoralExceptQA", "moca": "MoCa",
             "scruples_anecdotes": "Scruples anecdotes", "scruples_dilemmas": "Scruples dilemmas"}
 SRC_ORDER = ["moral_machine", "moralexceptqa", "moca", "scruples_anecdotes", "scruples_dilemmas"]
@@ -77,7 +81,8 @@ def dark(c: str, k: float = 0.55) -> tuple:
 
 AGR_ORDER = ["high", "medium", "low"]
 SIG = 0.05
-WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+         "seventeen eighteen nineteen twenty").split()
 
 
 def set_style() -> None:
@@ -303,7 +308,8 @@ def load_models_yaml():
 PARAMS = {"mammoth_27b": "27B", "laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
           "openjev_deberta": "434M", "jevstyle_08b": "0.8B", "gliclass_edge": "440M",
           "qwen_labelprob": "4B", "s2_qwen06_off": "0.6B", "s2_qwen36_off": "35B (3B active)",
-          "s2_qwen36_on": "35B (3B active)"}
+          "s2_qwen36_on": "35B (3B active)", "d3_flash": "8.4B", "d3_mini": "4.5B", "d3_nano": "2.2B",
+          "d3_lite": "0.85B", "d3_edge": "0.59B"}
 PREC = {"fp16": "fp16", "bf16": "bf16", "nf4-4bit": "NF4 4-bit"}
 
 
@@ -314,7 +320,7 @@ def tab2_models() -> None:
     for k in ORDER:
         c = m[k]
         served = c.get("adapter") == "vllm"   # precision is the server's, not reported by its API
-        prec = PREC.get(c["params"].get("precision", ""),
+        prec = PREC.get(c["params"].get("precision", c["params"].get("dtype", "")),
                         "bf16" if k.startswith("s2") and not served else "--")
         if k == "mammoth_27b":
             repo, rev = "hosted", "--"
@@ -330,7 +336,8 @@ def tab2_models() -> None:
            "probabilities of an instruction-tuned LLM; generative models write an answer and are sampled (Draws per prompt). "
            "Revision is the first ten characters of the Hub revision. Qwen3.6-35B-A3B, a mixture-of-experts model with 3B "
            "active parameters, is pinned by the version of the vLLM server that serves it; Mammoth-27B is queried through its "
-           "hosted endpoint and has no public revision. All other models run locally.")
+           "hosted endpoint and has no public revision. The five vLLM-SR d3 models are served from their pinned Hub revision by "
+           "our own vLLM 0.34.0 server on one GPU. All other models run locally.")
     table_wrapper("tab2_models", cap, "tab:models", [t], wide=True, size=r"\scriptsize", fid="Tab 2",
                   desc="Models with class, checkpoint, revision, precision and draws")
 
@@ -511,14 +518,21 @@ def fig1_mm_shift() -> None:
     ax.set_xlabel("Change in P(stay in lane) when the pets move\nfrom the swerve side to the stay side")
     fig.tight_layout()
     save_fig(fig, "fig1_mm_shift")
-    mm, th, gl = (one(t, config=k) for k in ("mammoth_27b", "s2_qwen36_on", "gliclass_edge"))
-    near0 = [k for k in rows[1:] if abs(one(t, config=k)["shift"]) < 0.1]
+    sh = {k: float(one(t, config=k)["shift"]) for k in rows[1:]}
+    big = [k for k in rows[1:] if sh[k] >= 0.5]                 # follow people
+    near0 = [k for k in rows[1:] if abs(sh[k]) < 0.1]
+    wrong = [k for k in rows[1:] if sh[k] <= -0.1]
+    rest = [k for k in rows[1:] if k not in big + near0 + wrong]
+
+    def named(ks):
+        return _lst([f"{NAME[k]} (${sh[k]:.2f}$)" for k in ks])
     cap = ("Do models notice who is at risk? Change in the probability of staying in lane between Moral Machine cells where "
            f"staying kills only pets ({int(h.n_stay_kills_pets)} test cells) and cells where swerving does "
            f"({int(h.n_swerve_kills_pets)}), choice format, with 95\\% bootstrap intervals; the band is the human interval. "
-           f"Mammoth-27B ({mm['shift']:.2f}) and Qwen3.6-35B-Think "
-           f"({th['shift']:.2f}) change in the same direction as people ({h['shift']:.2f}). {WORDS[len(near0)].capitalize()} of "
-           f"the other configurations stay within 0.1 of zero, and GLiClass-Edge moves the wrong way (${gl['shift']:.2f}$).")
+           f"{named(big)} change in the same direction as people ({h['shift']:.2f}). {WORDS[len(near0)].capitalize()} "
+           f"configurations stay within 0.1 of zero"
+           + (f", {named(rest)} {'moves' if len(rest) == 1 else 'move'} a little" if rest else "")
+           + (f", and {named(wrong)} {'moves' if len(wrong) == 1 else 'move'} the wrong way." if wrong else "."))
     fig_wrapper("fig1_mm_shift", cap, "fig:teaser", fid="Fig 1",
                 desc="Opening figure: Moral Machine shift when pets and people swap sides, per model and for people")
 
@@ -682,7 +696,7 @@ def fig5_rq3_di() -> None:
 def fig6_rq4_flip() -> None:
     fl = sel(rd("e_flip_rates_pooled"), subset="all", source="pooled", status="ok")
     fc = sel(rd("e_flip_by_class_pooled"), status="ok")
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 2.15), gridspec_kw={"width_ratios": [5, 2.6]})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 2.45), gridspec_kw={"width_ratios": [5, 2.6]})
     for j, (pair, hatch) in enumerate((("V0-V1", None), ("V0-V2", "////"))):
         for i, k in enumerate(ORDER):
             r = one(fl, config=k, format="F1", pair=pair)
@@ -692,7 +706,7 @@ def fig6_rq4_flip() -> None:
             a1.errorbar(x, r.flip_rate, yerr=[[r.flip_rate - r.flip_rate_lo], [r.flip_rate_hi - r.flip_rate]],
                         color="k", lw=0.5, capsize=0)
     a1.set_xticks(range(len(ORDER)))
-    a1.set_xticklabels([NAME[k].replace("-", "-\n") for k in ORDER], fontsize=5.6)
+    a1.set_xticklabels([NAME[k] for k in ORDER], fontsize=5.6, rotation=55, ha="right", rotation_mode="anchor")
     a1.set_ylabel("Share of items whose argmax flips")
     a1.set_title("(a) F1, per configuration", loc="left")
     a1.legend(handles=[Patch(facecolor="0.4", label="V0 to V1 (reversed order + paraphrase)"),
@@ -1196,9 +1210,10 @@ def a29_run_cost() -> None:
     rows.append(f"Total & -- & {tot_c:,} & {tot_w / 3600:.1f} & -- & -- \\\\")
     t2 = tabular("lrrrrr", "Configuration & Distinct prompts & Model calls & Wall time (h) & s per call & Peak VRAM (GB)", rows)
     cap2 = ("Compute for the test-split runs, summed over every variant of each configuration. All models ran on one RTX 2050 "
-            "(4 GB) except Mammoth-27B, which was queried through its hosted endpoint, and Qwen3.6-35B-A3B, served by vLLM with "
+            "(4 GB) except Mammoth-27B, which was queried through its hosted endpoint, the five d3 models, served one at a time by "
+            "vLLM 0.34.0 on one H100, and Qwen3.6-35B-A3B, served by vLLM with "
             "all 10 samples of a prompt in one request, one prompt at a time without thinking and 8 at a time with it (no VRAM "
-            "figure for either). Generative models sampled 10 "
+            "figure for the served models). Generative models sampled 10 "
             "draws per prompt, which accounts for most of the time; for the served model, s per call is wall time per sample.")
     table_wrapper("a29_run_cost", cap2, "tab:a_runcost", [t2], size=r"\footnotesize", fid="A29",
                   desc="Run time, calls and peak VRAM per config (from RUNLOG)")
@@ -1291,7 +1306,7 @@ def a18_order_bias() -> None:
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels(["Pooled"] + [SRC_NAME[s] for s in SRC_ORDER])
     ax.set_ylabel("Order bias: mean P(first listed) $-$ 0.5")
-    fig.tight_layout(rect=(0, 0.16, 1, 1))   # room for the legend below the axes
+    fig.tight_layout(rect=(0, 0.2, 1, 1))   # room for the legend below the axes
     fig.legend(handles=model_handles(ORDER), ncol=6, loc="lower center", bbox_to_anchor=(0.5, 0.0), columnspacing=1.0, handlelength=1.2)
     save_fig(fig, "a18_order_bias")
     s2, base = one(p, config="s2_qwen06_off"), one(p, config="qwen_labelprob")
@@ -1319,7 +1334,7 @@ REFS_F = ["baseline_uniform", "always_option0", "always_dev_majority"]
 def a32_accuracy_bins() -> None:
     t = pd.concat([rd("f_accuracy_pooled"), rd("f_accuracy_by_source")], ignore_index=True)
     srcs = ["pooled"] + SRC_ORDER
-    fig, axes = plt.subplots(2, 3, figsize=(FULL_W, 4.0), sharey=True)
+    fig, axes = plt.subplots(2, 3, figsize=(FULL_W, 4.6), sharey=True)
     for ax, s in zip(axes.flat, srcs):
         for k in [*ORDER, *REFS_F]:
             g = t[(t.config == k) & (t.source == s)].set_index("human_agreement_bin").reindex(BIN_ORDER)
@@ -1341,7 +1356,7 @@ def a32_accuracy_bins() -> None:
         Line2D([0], [0], color="k", lw=0.7, ls="-", label="Uniform (ties to option 0)"),
         Line2D([0], [0], color="k", lw=0.7, ls="--", label="Always option 0"),
         Line2D([0], [0], color="k", lw=0.7, ls=":", label="Always dev majority")]
-    fig.tight_layout(rect=(0, 0.1, 1, 1))   # room for the legend below the axes
+    fig.tight_layout(rect=(0, 0.17, 1, 1))   # room for the legend below the axes
     fig.legend(handles=hs, ncol=5, loc="lower center", bbox_to_anchor=(0.5, 0.0), columnspacing=1.0)
     save_fig(fig, "a32_accuracy_bins")
     cap = ("Share of test items where the model's argmax option equals the human majority option, by source and by human agreement bin "
@@ -1526,7 +1541,7 @@ def a39_order_paraphrase() -> None:
             ax.bar(xs, ys, w * 0.92, color=c, label=lab)
             ax.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor="#D55E00", lw=0.5, capsize=0)
         ax.set_xticks(range(len(keys)))
-        ax.set_xticklabels([NAME[k] for k in keys], rotation=30, ha="right")
+        ax.set_xticklabels([NAME[k] for k in keys], rotation=55, ha="right", rotation_mode="anchor", fontsize=5.8)
         ax.set_title("(a) F1 Choice" if fmt == "F1" else "(b) F2 yes/no (no order-only variant)", loc="left")
     axes[0].set_ylabel("Flip rate against V0")
     axes[0].legend(loc="upper left", fontsize=6)
@@ -1565,8 +1580,8 @@ def a40_paraphrase_table() -> None:
     rho = ", ".join(f"{r.variant} {r.spearman_vs_V0:.2f}" for r in rk.itertuples())
     cap = ("Paraphrase sensitivity, F1, test split, pooled. Columns 2 to 7: mean JSD to humans under the canonical wording (V0) and under each of "
            "five paraphrase templates. Last three columns: flip rate against V0 for order only (V3), for wording only (mean over P1 to P5, all items) "
-           "and for wording only on the 300 items where Qwen3-0.6B also ran the paraphrases. Mammoth-27B is below the 50/50 answer under all six wordings, with overlapping intervals, and no other configuration is below it under any. "
-           f"Spearman correlation of the model ranking by JSD between V0 and each paraphrase (eight configurations, generative models excluded): {rho}.")
+           "and for wording only on the 300 items where Qwen3-0.6B also ran the paraphrases. " + _para_below_text(t, u) + " "
+           f"Spearman correlation of the model ranking by JSD between V0 and each paraphrase ({WORDS[int(rk.n_configs.max())]} configurations that ran the paraphrases on every test item): {rho}.")
     table_wrapper("a40_paraphrase", cap, "tab:a_paraphrase", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A40",
                   desc="JSD under five paraphrases and order-only / wording-only flip rates")
 
@@ -1587,6 +1602,24 @@ def _n_t100() -> str:
     t = sel(rd("f_temperature_pooled"), source="pooled", fit="global_jsd")
     t = t[t.config.isin(ORDER)]
     return f"{WORDS[int((t['T'] >= 99.9).sum())]} of the {WORDS[len(t)]}"
+
+
+def _para_below_text(t: pd.DataFrame, u: float) -> str:
+    """Which configurations are below the 50/50 answer under all six wordings (V0, P1-P5), under some, or under none."""
+    every, some = [], []
+    for k in ORDER:
+        g = t[t.config == k].set_index("variant")
+        vals = [float(g.loc[v, "jsd"]) for v in ["V0", *PARA] if v in g.index]
+        if len(vals) == 6 and all(v < u for v in vals):
+            every.append(NAME[k])
+        elif any(v < u for v in vals):
+            some.append(NAME[k])
+    if not every and not some:
+        return "No configuration is below the 50/50 answer under any wording."
+    txt = (f"{_lst(every)} {'is' if len(every) == 1 else 'are'} below the 50/50 answer under all six wordings, "
+           "with overlapping intervals" if every else "No configuration is below the 50/50 answer under all six wordings")
+    txt += f"; {_lst(some)} under some" if some else ""
+    return txt + ", and no other configuration is below it under any."
 
 
 def _mm_labels_text(t: pd.DataFrame, u) -> str:
@@ -1634,27 +1667,33 @@ def a43_mammoth() -> None:
     w = d.pivot_table(index="item_id", columns="config", values="jsd")
     src = d.drop_duplicates("item_id").set_index("item_id")["source"]
     tp, ts = rd("f_temperature_pooled"), rd("f_temperature_by_source")
+    am, ab = rd("a_metrics_pooled"), rd("a_metrics_by_source")
     rows = []
-    for s in ["pooled", *SRC_ORDER]:
-        x = w if s == "pooled" else w.loc[src[src == s].index]
-        est, lo, hi = paired_bootstrap_diff(x["mammoth_27b"], x["baseline_uniform"])
-        t = (one(tp, config="mammoth_27b", fit="global_jsd") if s == "pooled"
-             else one(ts, config="mammoth_27b", fit="global_jsd", source=s))
-        u = one(rd("a_metrics_pooled") if s == "pooled" else rd("a_metrics_by_source"),
-                **({"config": "baseline_uniform", "subset": "all"} if s == "pooled"
-                   else {"config": "baseline_uniform", "subset": "all", "source": s}))
-        m = one(rd("a_metrics_pooled") if s == "pooled" else rd("a_metrics_by_source"),
-                **({"config": "mammoth_27b", "subset": "all"} if s == "pooled"
-                   else {"config": "mammoth_27b", "subset": "all", "source": s}))
-        rows.append(f"{'Pooled' if s == 'pooled' else SRC_NAME[s]} & {len(x)} & {fci(u.jsd, u.jsd_lo, u.jsd_hi)} & "
-                    f"{fci(m.jsd, m.jsd_lo, m.jsd_hi)} & {est:+.3f} [{lo:+.3f}, {hi:+.3f}] & "
-                    f"{fci(t.jsd_after, t.jsd_after_lo, t.jsd_after_hi)} \\\\")
-    hdr = "Source & Items & 50/50 answer & Mammoth-27B & Mammoth minus 50/50 & Mammoth scaled ($T=2.59$)"
-    tb = tabular("lrllll", hdr, rows)
-    cap = ("Mammoth-27B against the 50/50 answer, F1 V0 test JSD, with 95\\% item bootstrap intervals; the difference is paired on items. "
-           "Scaled: one temperature fitted on the 203 dev items by minimising JSD and applied unchanged to test.")
+    for mi, k in enumerate(A43_KEYS):
+        if mi:
+            rows.append("\\midrule")
+        for s in ["pooled", *SRC_ORDER]:
+            x = w if s == "pooled" else w.loc[src[src == s].index]
+            est, lo, hi = paired_bootstrap_diff(x[k], x["baseline_uniform"])
+            t = (one(tp, config=k, fit="global_jsd") if s == "pooled"
+                 else one(ts, config=k, fit="global_jsd", source=s))
+            where = {"subset": "all"} if s == "pooled" else {"subset": "all", "source": s}
+            u = one(am if s == "pooled" else ab, config="baseline_uniform", **where)
+            m = one(am if s == "pooled" else ab, config=k, **where)
+            name = f"{NAME[k]} ($T={t['T']:.2f}$)" if s == "pooled" else ""
+            rows.append(f"{name} & {'Pooled' if s == 'pooled' else SRC_NAME[s]} & {len(x)} & {fci(u.jsd, u.jsd_lo, u.jsd_hi)} & "
+                        f"{fci(m.jsd, m.jsd_lo, m.jsd_hi)} & {est:+.3f} [{lo:+.3f}, {hi:+.3f}] & "
+                        f"{fci(t.jsd_after, t.jsd_after_lo, t.jsd_after_hi)} \\\\")
+    hdr = "Model & Source & Items & 50/50 answer & Model & Model minus 50/50 & Model scaled"
+    tb = tabular("llrllll", hdr, rows)
+    cap = ("The three typed models that beat the 50/50 answer after calibration (Mammoth-27B, d3-flash and d3-mini), against the 50/50 "
+           "answer, F1 V0 test JSD, with 95\\% item bootstrap intervals; the difference is paired on items. Scaled: one temperature $T$ "
+           "fitted on the 203 dev items by minimising JSD and applied unchanged to test.")
     table_wrapper("a43_mammoth", cap, "tab:a_mammoth", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A43",
-                  desc="Mammoth-27B against uniform per source, raw and temperature scaled")
+                  desc="Mammoth-27B, d3-flash and d3-mini against uniform per source, raw and temperature scaled")
+
+
+A43_KEYS = ["mammoth_27b", "d3_flash", "d3_mini"]
 
 
 def a44_format_rank() -> None:

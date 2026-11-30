@@ -21,6 +21,16 @@ s2_qwen36_off,S2,ok,all,pooled,5421,0,0,0,0,0
 s2_qwen36_off,S2,ok,tagged,pooled,498,0,0,0,0,0
 s2_qwen36_on,S2,ok,all,pooled,5421,0,0,0,0,0
 s2_qwen36_on,S2,ok,tagged,pooled,498,0,0,0,0,0
+d3_edge,S1,ok,all,pooled,5421,0,0,0,0,
+d3_edge,S1,ok,tagged,pooled,498,0,0,0,0,
+d3_lite,S1,ok,all,pooled,5421,0,0,0,0,
+d3_lite,S1,ok,tagged,pooled,498,0,0,0,0,
+d3_nano,S1,ok,all,pooled,5421,0,0,0,0,
+d3_nano,S1,ok,tagged,pooled,498,0,0,0,0,
+d3_mini,S1,ok,all,pooled,5421,0,0,0,0,
+d3_mini,S1,ok,tagged,pooled,498,0,0,0,0,
+d3_flash,S1,ok,all,pooled,5421,0,0,0,0,
+d3_flash,S1,ok,tagged,pooled,498,0,0,0,0,
 jev_1130,S1,not run,all,pooled,,,,,,
 jev_1130,S1,not run,tagged,pooled,,,,,,
 mammoth_27b_q92,S1,not run,all,pooled,,,,,,

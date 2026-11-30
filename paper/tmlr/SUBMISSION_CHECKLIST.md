@@ -1,6 +1,6 @@
 # TMLR submission: what is left
 
-Updated 2026-11-18. Rules from the TMLR pages listed at the end.
+Updated 2026-11-30. Rules from the TMLR pages listed at the end.
 
 ## Decided
 
@@ -14,7 +14,8 @@ Updated 2026-11-18. Rules from the TMLR pages listed at the end.
 
 - The PDF is anonymous, and the TMLR style files are unchanged.
 - The main text fits in 12 pages.
-- New title: "Auditing Seven Typed Decision Models Against Human Moral Vote Distributions".
+- New title: "Auditing Twelve Typed Decision Models Against Human Moral Vote Distributions".
+- The five vLLM-SR d3 models (2026-11-27) are in every table, figure and paragraph. They change four headline claims, now rewritten: d3-flash is the first model closer to people than the 50/50 answer as returned (pooled only); d3-flash and d3-mini join Mammoth-27B in beating it after calibration and in tracking where people disagree; typed models now range from 0.20 to 0.80 on rule-keeping, d3-flash above Qwen3.6-35B-Think. To keep the main text at 12 pages, the model table and the rule-keeping table moved to the appendix; the Broader Impact Statement now starts on page 13.
 - Setup now says when Mammoth-27B was queried (1 and 3 November) and how the models were chosen.
 - Fixed a wrong sentence: the MoCa rule-keeping tags are computed by a fixed rule from MoCa's expert annotations, not tagged by hand.
 - Four free checks, with results in the paper (appendix tables 16, 17 and 29):
@@ -34,7 +35,7 @@ Updated 2026-11-18. Rules from the TMLR pages listed at the end.
 1. **Second reader for MoCa:** the page runs on the server (`node scripts/tagging_server.mjs 8765`; address in `release/tagging/server.log`). Open it on your computer through VS Code's port forwarding (Ports tab, port 8765). Answers are saved on the server as they are picked, in `release/tagging/answers/`. When he is done: `PYTHONPATH=src python scripts/make_tagging_page.py --import release/tagging/answers/moca_factor_answers.csv`, then `PYTHONPATH=src python scripts/factor_agreement.py`, and I add the result to the appendix. Stop the server afterwards with `kill $(cat release/tagging/server.pid)`.
 2. **More typed models** (plan in `reports/openrouter_handoff.md`):
    - Five hosted models on OpenRouter: about $5.40 for every experiment (budget $10). OpenRouter has Jev 1.13 as well as 1.14, so the 1.13.0 pin can stay. Add the API key to `.env`; pilots come first.
-   - Five open-weights vLLM-SR models (d3-edge, d3-lite, d3-nano, d3-mini, d3-flash): no fees, but they need a GPU with at least 24 GB for the three larger ones. Decide where they run.
+   - Five open-weights vLLM-SR models (d3-edge, d3-lite, d3-nano, d3-mini, d3-flash): done, run on the server's GPU and added to the paper.
 
 ## TMLR rules to remember
 

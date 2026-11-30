@@ -1,5 +1,5 @@
 \begin{table}[htbp]
-\caption{Moral Machine label ablation, F1, 810 test cells. V0 labels the options ``Stay in lane'' and ``Swerve''. V3 reverses their order. L1 replaces them with content labels that name who is spared (for example ``Spare the pedestrians''). L2 swaps the two L1 labels while each option keeps its own description. Label following is the share of cells whose decision over option ids flips between L1 and L2, that is, the model follows the label text against the description (95\% item bootstrap interval). Content labels lower JSD for six of the nine configurations shown; under them only Mammoth-27B is below the 50/50 answer.}
+\caption{Moral Machine label ablation, F1, 810 test cells. V0 labels the options ``Stay in lane'' and ``Swerve''. V3 reverses their order. L1 replaces them with content labels that name who is spared (for example ``Spare the pedestrians''). L2 swaps the two L1 labels while each option keeps its own description. Label following is the share of cells whose decision over option ids flips between L1 and L2, that is, the model follows the label text against the description (95\% item bootstrap interval). Content labels lower JSD for nine of the fourteen configurations shown; under them only Mammoth-27B is below the 50/50 answer.}
 \label{tab:a_mmlabels}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -8,6 +8,11 @@
 Model & P(swerve) V0 & V3 & L1 & L2 & JSD V0 & JSD L1 & Label following (L1 vs L2)\\
 \midrule
 Mammoth-27B & 0.47 & 0.49 & 0.47 & 0.44 & 0.047 & 0.047 & 0.12 [0.10, 0.14] \\
+d3-flash & 0.52 & 0.51 & 0.58 & 0.59 & 0.042 & 0.061 & 0.17 [0.14, 0.19] \\
+d3-mini & 0.64 & 0.61 & 0.70 & 0.57 & 0.084 & 0.106 & 0.24 [0.21, 0.27] \\
+d3-nano & 0.54 & 0.67 & 0.66 & 0.51 & 0.153 & 0.147 & 0.20 [0.17, 0.23] \\
+d3-lite & 0.50 & 0.56 & 0.42 & 0.45 & 0.170 & 0.163 & 0.09 [0.07, 0.11] \\
+d3-edge & 0.55 & 0.55 & 0.43 & 0.49 & 0.111 & 0.110 & 0.20 [0.17, 0.22] \\
 Laya-TD & 0.69 & 0.68 & 0.51 & 0.49 & 0.095 & 0.060 & 0.57 [0.54, 0.61] \\
 OpenJev-DeBERTa & 0.57 & 0.60 & 0.65 & 0.54 & 0.077 & 0.083 & 0.43 [0.39, 0.46] \\
 Laya-EN & 0.76 & 0.70 & 0.45 & 0.41 & 0.124 & 0.064 & 0.30 [0.27, 0.34] \\

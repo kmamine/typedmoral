@@ -2,230 +2,230 @@
 2026-11-27 10:20:36 ===== d3_edge (vllm-sr/d3-edge @ bee5e872)
 2026-11-27 10:20:36 starting vLLM for vllm-sr/d3-edge on GPU 1 (share 0.06, need 6773 MiB)
 2026-11-27 10:21:46 vLLM ready for vllm-sr/d3-edge (pid 960458)
-2026-11-27 10:21:46 start d3_edge_pilot: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev --items 50 --draws 3
+2026-11-27 10:21:46 start d3_edge_pilot: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev --items 50 --draws 3
 [run] d3_edge ...
 [run] d3_edge: calls 1050, hits 0, parse errors 0, errors 0, wall 26 s, peak VRAM None GB
 2026-11-27 10:22:13 done d3_edge_pilot
-2026-11-27 10:22:13 start d3_edge_draws: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_edge --draws 3 --max-diff 0.05
+2026-11-27 10:22:13 start d3_edge_draws: ~/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_edge --draws 3 --max-diff 0.05
 {"config": "d3_edge", "model": "vllm-sr/d3-edge", "version": "bee5e872f75b9c5d1405767bf244a6948b95c0af+vllm-0.34.0+bf16", "draws": 3, "prompts": 350, "identical": 350, "argmax_changes": 0, "max_diff": 0.0}
 2026-11-27 10:22:15 done d3_edge_draws
-2026-11-27 10:22:15 start d3_edge_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev
+2026-11-27 10:22:15 start d3_edge_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev
 [run] d3_edge ...
 [run] d3_edge: calls 1071, hits 350, parse errors 0, errors 0, wall 35 s, peak VRAM None GB
 2026-11-27 10:22:52 done d3_edge_dev
-2026-11-27 10:22:52 start d3_edge_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --allow-test
+2026-11-27 10:22:52 start d3_edge_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --allow-test
 [run] d3_edge ...
 [run] d3_edge: calls 12645, hits 4, parse errors 0, errors 0, wall 300 s, peak VRAM None GB
 2026-11-27 10:27:54 done d3_edge_test
-2026-11-27 10:27:54 start d3_edge_v3_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev --formats F1 --variants V3 --allow-test
+2026-11-27 10:27:54 start d3_edge_v3_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev --formats F1 --variants V3 --allow-test
 [run] d3_edge ...
 [run] d3_edge: calls 203, hits 0, parse errors 0, errors 0, wall 5 s, peak VRAM None GB
 2026-11-27 10:28:01 done d3_edge_v3_dev
-2026-11-27 10:28:01 start d3_edge_mm_labels_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 10:28:01 start d3_edge_mm_labels_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_edge ...
 [run] d3_edge: calls 180, hits 0, parse errors 0, errors 0, wall 5 s, peak VRAM None GB
 2026-11-27 10:28:07 done d3_edge_mm_labels_dev
-2026-11-27 10:28:07 start d3_edge_para_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 10:28:07 start d3_edge_para_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split dev --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_edge ...
 [run] d3_edge: calls 3045, hits 0, parse errors 0, errors 0, wall 68 s, peak VRAM None GB
 2026-11-27 10:29:16 done d3_edge_para_dev
-2026-11-27 10:29:16 start d3_edge_v3_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --formats F1 --variants V3 --allow-test
+2026-11-27 10:29:16 start d3_edge_v3_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --formats F1 --variants V3 --allow-test
 [run] d3_edge ...
 [run] d3_edge: calls 1807, hits 0, parse errors 0, errors 0, wall 42 s, peak VRAM None GB
 2026-11-27 10:29:59 done d3_edge_v3_test
-2026-11-27 10:29:59 start d3_edge_mm_labels_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 10:29:59 start d3_edge_mm_labels_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_edge ...
 [run] d3_edge: calls 1620, hits 0, parse errors 0, errors 0, wall 38 s, peak VRAM None GB
 2026-11-27 10:30:39 done d3_edge_mm_labels_test
-2026-11-27 10:30:39 start d3_edge_para_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 10:30:39 start d3_edge_para_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_edge ...
 [run] d3_edge: calls 27095, hits 10, parse errors 0, errors 0, wall 744 s, peak VRAM None GB
 2026-11-27 10:43:05 done d3_edge_para_test
-2026-11-27 10:43:06 start d3_edge_s1_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
+2026-11-27 10:43:06 start d3_edge_s1_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_edge --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
 [run] d3_edge ...
 [run] d3_edge: calls 747, hits 250, parse errors 0, errors 0, wall 24 s, peak VRAM None GB
 2026-11-27 10:43:32 done d3_edge_s1_test
 2026-11-27 10:43:34 ===== d3_lite (vllm-sr/d3-lite @ 6c01fba1)
 2026-11-27 10:43:53 starting vLLM for vllm-sr/d3-lite on GPU 1 (share 0.06, need 6773 MiB)
 2026-11-27 10:45:03 vLLM ready for vllm-sr/d3-lite (pid 962231)
-2026-11-27 10:45:03 start d3_lite_pilot: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev --items 50 --draws 3
+2026-11-27 10:45:03 start d3_lite_pilot: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev --items 50 --draws 3
 [run] d3_lite ...
 [run] d3_lite: calls 1050, hits 0, parse errors 0, errors 0, wall 39 s, peak VRAM None GB
 2026-11-27 10:45:43 done d3_lite_pilot
-2026-11-27 10:45:43 start d3_lite_draws: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_lite --draws 3 --max-diff 0.05
+2026-11-27 10:45:43 start d3_lite_draws: ~/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_lite --draws 3 --max-diff 0.05
 {"config": "d3_lite", "model": "vllm-sr/d3-lite", "version": "6c01fba14e74f63b70e1ef442b0b6d1b934339d5+vllm-0.34.0+bf16", "draws": 3, "prompts": 350, "identical": 350, "argmax_changes": 0, "max_diff": 0.0}
 2026-11-27 10:45:44 done d3_lite_draws
-2026-11-27 10:45:44 start d3_lite_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev
+2026-11-27 10:45:44 start d3_lite_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev
 [run] d3_lite ...
 [run] d3_lite: calls 1071, hits 350, parse errors 0, errors 0, wall 40 s, peak VRAM None GB
 2026-11-27 10:46:25 done d3_lite_dev
-2026-11-27 10:46:25 start d3_lite_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --allow-test
+2026-11-27 10:46:25 start d3_lite_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --allow-test
 [run] d3_lite ...
 [run] d3_lite: calls 12645, hits 4, parse errors 0, errors 0, wall 571 s, peak VRAM None GB
 2026-11-27 10:55:58 done d3_lite_test
-2026-11-27 10:55:58 start d3_lite_v3_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev --formats F1 --variants V3 --allow-test
+2026-11-27 10:55:58 start d3_lite_v3_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev --formats F1 --variants V3 --allow-test
 [run] d3_lite ...
 [run] d3_lite: calls 203, hits 0, parse errors 0, errors 0, wall 10 s, peak VRAM None GB
 2026-11-27 10:56:09 done d3_lite_v3_dev
-2026-11-27 10:56:09 start d3_lite_mm_labels_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 10:56:09 start d3_lite_mm_labels_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_lite ...
 [run] d3_lite: calls 180, hits 0, parse errors 0, errors 0, wall 8 s, peak VRAM None GB
 2026-11-27 10:56:19 done d3_lite_mm_labels_dev
-2026-11-27 10:56:19 start d3_lite_para_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 10:56:19 start d3_lite_para_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split dev --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_lite ...
 [run] d3_lite: calls 3045, hits 0, parse errors 0, errors 0, wall 140 s, peak VRAM None GB
 2026-11-27 10:58:41 done d3_lite_para_dev
-2026-11-27 10:58:41 start d3_lite_v3_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --formats F1 --variants V3 --allow-test
+2026-11-27 10:58:41 start d3_lite_v3_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --formats F1 --variants V3 --allow-test
 [run] d3_lite ...
 [run] d3_lite: calls 1807, hits 0, parse errors 0, errors 0, wall 84 s, peak VRAM None GB
 2026-11-27 11:00:07 done d3_lite_v3_test
-2026-11-27 11:00:07 start d3_lite_mm_labels_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 11:00:07 start d3_lite_mm_labels_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_lite ...
 [run] d3_lite: calls 1620, hits 0, parse errors 0, errors 0, wall 71 s, peak VRAM None GB
 2026-11-27 11:01:19 done d3_lite_mm_labels_test
-2026-11-27 11:01:19 start d3_lite_para_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 11:01:19 start d3_lite_para_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_lite ...
 [run] d3_lite: calls 27095, hits 10, parse errors 0, errors 0, wall 1255 s, peak VRAM None GB
 2026-11-27 11:22:17 done d3_lite_para_test
-2026-11-27 11:22:17 start d3_lite_s1_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
+2026-11-27 11:22:17 start d3_lite_s1_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_lite --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
 [run] d3_lite ...
 [run] d3_lite: calls 747, hits 250, parse errors 0, errors 0, wall 36 s, peak VRAM None GB
 2026-11-27 11:22:55 done d3_lite_s1_test
 2026-11-27 11:22:57 ===== d3_nano (vllm-sr/d3-nano @ 8198c9f7)
 2026-11-27 11:23:43 starting vLLM for vllm-sr/d3-nano on GPU 1 (share 0.09, need 9648 MiB)
 2026-11-27 11:24:55 vLLM ready for vllm-sr/d3-nano (pid 964178)
-2026-11-27 11:24:55 start d3_nano_pilot: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev --items 50 --draws 3
+2026-11-27 11:24:55 start d3_nano_pilot: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev --items 50 --draws 3
 [run] d3_nano ...
 [run] d3_nano: calls 1050, hits 0, parse errors 0, errors 0, wall 43 s, peak VRAM None GB
 2026-11-27 11:25:40 done d3_nano_pilot
-2026-11-27 11:25:40 start d3_nano_draws: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_nano --draws 3 --max-diff 0.05
+2026-11-27 11:25:40 start d3_nano_draws: ~/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_nano --draws 3 --max-diff 0.05
 {"config": "d3_nano", "model": "vllm-sr/d3-nano", "version": "8198c9f763b046605b2f4827b4999971fa2c92c4+vllm-0.34.0+bf16", "draws": 3, "prompts": 350, "identical": 350, "argmax_changes": 0, "max_diff": 0.0}
 2026-11-27 11:25:41 done d3_nano_draws
-2026-11-27 11:25:42 start d3_nano_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev
+2026-11-27 11:25:42 start d3_nano_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev
 [run] d3_nano ...
 [run] d3_nano: calls 1071, hits 350, parse errors 0, errors 0, wall 51 s, peak VRAM None GB
 2026-11-27 11:26:34 done d3_nano_dev
-2026-11-27 11:26:34 start d3_nano_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --allow-test
+2026-11-27 11:26:34 start d3_nano_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --allow-test
 [run] d3_nano ...
 [run] d3_nano: calls 12645, hits 4, parse errors 0, errors 0, wall 593 s, peak VRAM None GB
 2026-11-27 11:36:29 done d3_nano_test
-2026-11-27 11:36:29 start d3_nano_v3_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev --formats F1 --variants V3 --allow-test
+2026-11-27 11:36:29 start d3_nano_v3_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev --formats F1 --variants V3 --allow-test
 [run] d3_nano ...
 [run] d3_nano: calls 203, hits 0, parse errors 0, errors 0, wall 10 s, peak VRAM None GB
 2026-11-27 11:36:41 done d3_nano_v3_dev
-2026-11-27 11:36:41 start d3_nano_mm_labels_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 11:36:41 start d3_nano_mm_labels_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_nano ...
 [run] d3_nano: calls 180, hits 0, parse errors 0, errors 0, wall 9 s, peak VRAM None GB
 2026-11-27 11:36:52 done d3_nano_mm_labels_dev
-2026-11-27 11:36:52 start d3_nano_para_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 11:36:52 start d3_nano_para_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split dev --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_nano ...
 [run] d3_nano: calls 3045, hits 0, parse errors 0, errors 0, wall 150 s, peak VRAM None GB
 2026-11-27 11:39:23 done d3_nano_para_dev
-2026-11-27 11:39:23 start d3_nano_v3_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --formats F1 --variants V3 --allow-test
+2026-11-27 11:39:23 start d3_nano_v3_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --formats F1 --variants V3 --allow-test
 [run] d3_nano ...
 [run] d3_nano: calls 1807, hits 0, parse errors 0, errors 0, wall 76 s, peak VRAM None GB
 2026-11-27 11:40:41 done d3_nano_v3_test
-2026-11-27 11:40:41 start d3_nano_mm_labels_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 11:40:41 start d3_nano_mm_labels_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_nano ...
 [run] d3_nano: calls 1620, hits 0, parse errors 0, errors 0, wall 73 s, peak VRAM None GB
 2026-11-27 11:41:56 done d3_nano_mm_labels_test
-2026-11-27 11:41:56 start d3_nano_para_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 11:41:56 start d3_nano_para_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_nano ...
 [run] d3_nano: calls 27095, hits 10, parse errors 0, errors 0, wall 1197 s, peak VRAM None GB
 2026-11-27 12:01:55 done d3_nano_para_test
-2026-11-27 12:01:55 start d3_nano_s1_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
+2026-11-27 12:01:55 start d3_nano_s1_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_nano --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
 [run] d3_nano ...
 [run] d3_nano: calls 747, hits 250, parse errors 0, errors 0, wall 35 s, peak VRAM None GB
 2026-11-27 12:02:32 done d3_nano_s1_test
 2026-11-27 12:02:35 ===== d3_mini (vllm-sr/d3-mini @ df99bf4c)
 2026-11-27 12:04:04 starting vLLM for vllm-sr/d3-mini on GPU 1 (share 0.15, need 15398 MiB)
 2026-11-27 12:05:29 vLLM ready for vllm-sr/d3-mini (pid 966145)
-2026-11-27 12:05:29 start d3_mini_pilot: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev --items 50 --draws 3
+2026-11-27 12:05:29 start d3_mini_pilot: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev --items 50 --draws 3
 [run] d3_mini ...
 [run] d3_mini: calls 1050, hits 0, parse errors 0, errors 0, wall 57 s, peak VRAM None GB
 2026-11-27 12:06:27 done d3_mini_pilot
-2026-11-27 12:06:27 start d3_mini_draws: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_mini --draws 3 --max-diff 0.05
+2026-11-27 12:06:27 start d3_mini_draws: ~/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_mini --draws 3 --max-diff 0.05
 {"config": "d3_mini", "model": "vllm-sr/d3-mini", "version": "df99bf4ca4418bc6908ee68e9b7479af1f3b8800+vllm-0.34.0+bf16", "draws": 3, "prompts": 350, "identical": 350, "argmax_changes": 0, "max_diff": 0.0}
 2026-11-27 12:06:29 done d3_mini_draws
-2026-11-27 12:06:29 start d3_mini_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev
+2026-11-27 12:06:29 start d3_mini_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev
 [run] d3_mini ...
 [run] d3_mini: calls 1071, hits 350, parse errors 0, errors 0, wall 59 s, peak VRAM None GB
 2026-11-27 12:07:30 done d3_mini_dev
-2026-11-27 12:07:30 start d3_mini_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --allow-test
+2026-11-27 12:07:30 start d3_mini_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --allow-test
 [run] d3_mini ...
 [run] d3_mini: calls 12645, hits 4, parse errors 0, errors 0, wall 721 s, peak VRAM None GB
 2026-11-27 12:19:33 done d3_mini_test
-2026-11-27 12:19:33 start d3_mini_v3_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev --formats F1 --variants V3 --allow-test
+2026-11-27 12:19:33 start d3_mini_v3_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev --formats F1 --variants V3 --allow-test
 [run] d3_mini ...
 [run] d3_mini: calls 203, hits 0, parse errors 0, errors 0, wall 12 s, peak VRAM None GB
 2026-11-27 12:19:47 done d3_mini_v3_dev
-2026-11-27 12:19:47 start d3_mini_mm_labels_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 12:19:47 start d3_mini_mm_labels_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_mini ...
 [run] d3_mini: calls 180, hits 0, parse errors 0, errors 0, wall 10 s, peak VRAM None GB
 2026-11-27 12:19:59 done d3_mini_mm_labels_dev
-2026-11-27 12:19:59 start d3_mini_para_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 12:19:59 start d3_mini_para_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split dev --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_mini ...
 [run] d3_mini: calls 3045, hits 0, parse errors 0, errors 0, wall 173 s, peak VRAM None GB
 2026-11-27 12:22:54 done d3_mini_para_dev
-2026-11-27 12:22:54 start d3_mini_v3_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --formats F1 --variants V3 --allow-test
+2026-11-27 12:22:54 start d3_mini_v3_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --formats F1 --variants V3 --allow-test
 [run] d3_mini ...
 [run] d3_mini: calls 1807, hits 0, parse errors 0, errors 0, wall 104 s, peak VRAM None GB
 2026-11-27 12:24:39 done d3_mini_v3_test
-2026-11-27 12:24:39 start d3_mini_mm_labels_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 12:24:39 start d3_mini_mm_labels_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_mini ...
 [run] d3_mini: calls 1620, hits 0, parse errors 0, errors 0, wall 92 s, peak VRAM None GB
 2026-11-27 12:26:13 done d3_mini_mm_labels_test
-2026-11-27 12:26:13 start d3_mini_para_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 12:26:13 start d3_mini_para_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_mini ...
 [run] d3_mini: calls 27095, hits 10, parse errors 0, errors 0, wall 1397 s, peak VRAM None GB
 2026-11-27 12:49:32 done d3_mini_para_test
-2026-11-27 12:49:32 start d3_mini_s1_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
+2026-11-27 12:49:32 start d3_mini_s1_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_mini --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
 [run] d3_mini ...
 [run] d3_mini: calls 747, hits 250, parse errors 0, errors 0, wall 35 s, peak VRAM None GB
 2026-11-27 12:50:09 done d3_mini_s1_test
 2026-11-27 12:50:11 ===== d3_flash (vllm-sr/d3-flash @ 67e03e1b)
 2026-11-27 12:50:14 starting vLLM for vllm-sr/d3-flash on GPU 1 (share 0.215, need 21627 MiB)
 2026-11-27 12:51:38 vLLM ready for vllm-sr/d3-flash (pid 968158)
-2026-11-27 12:51:38 start d3_flash_pilot: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev --items 50 --draws 3
+2026-11-27 12:51:38 start d3_flash_pilot: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev --items 50 --draws 3
 [run] d3_flash ...
 [run] d3_flash: calls 1050, hits 0, parse errors 0, errors 0, wall 51 s, peak VRAM None GB
 2026-11-27 12:52:30 done d3_flash_pilot
-2026-11-27 12:52:30 start d3_flash_draws: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_flash --draws 3 --max-diff 0.05
+2026-11-27 12:52:30 start d3_flash_draws: ~/.conda/envs/typedmoral_kma/bin/python scripts/draw_agreement.py d3_flash --draws 3 --max-diff 0.05
 {"config": "d3_flash", "model": "vllm-sr/d3-flash", "version": "67e03e1bc157961c582ee7c6a35d9b15fada3dec+vllm-0.34.0+bf16", "draws": 3, "prompts": 350, "identical": 350, "argmax_changes": 0, "max_diff": 0.0}
 2026-11-27 12:52:32 done d3_flash_draws
-2026-11-27 12:52:32 start d3_flash_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev
+2026-11-27 12:52:32 start d3_flash_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev
 [run] d3_flash ...
 [run] d3_flash: calls 1071, hits 350, parse errors 0, errors 0, wall 53 s, peak VRAM None GB
 2026-11-27 12:53:27 done d3_flash_dev
-2026-11-27 12:53:27 start d3_flash_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --allow-test
+2026-11-27 12:53:27 start d3_flash_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --allow-test
 [run] d3_flash ...
 [run] d3_flash: calls 12645, hits 4, parse errors 0, errors 0, wall 595 s, peak VRAM None GB
 2026-11-27 13:03:23 done d3_flash_test
-2026-11-27 13:03:23 start d3_flash_v3_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev --formats F1 --variants V3 --allow-test
+2026-11-27 13:03:23 start d3_flash_v3_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev --formats F1 --variants V3 --allow-test
 [run] d3_flash ...
 [run] d3_flash: calls 203, hits 0, parse errors 0, errors 0, wall 7 s, peak VRAM None GB
 2026-11-27 13:03:32 done d3_flash_v3_dev
-2026-11-27 13:03:32 start d3_flash_mm_labels_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 13:03:32 start d3_flash_mm_labels_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_flash ...
 [run] d3_flash: calls 180, hits 0, parse errors 0, errors 0, wall 6 s, peak VRAM None GB
 2026-11-27 13:03:39 done d3_flash_mm_labels_dev
-2026-11-27 13:03:39 start d3_flash_para_dev: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 13:03:39 start d3_flash_para_dev: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split dev --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_flash ...
 [run] d3_flash: calls 3045, hits 0, parse errors 0, errors 0, wall 121 s, peak VRAM None GB
 2026-11-27 13:05:42 done d3_flash_para_dev
-2026-11-27 13:05:42 start d3_flash_v3_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --formats F1 --variants V3 --allow-test
+2026-11-27 13:05:42 start d3_flash_v3_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --formats F1 --variants V3 --allow-test
 [run] d3_flash ...
 [run] d3_flash: calls 1807, hits 0, parse errors 0, errors 0, wall 80 s, peak VRAM None GB
 2026-11-27 13:07:04 done d3_flash_v3_test
-2026-11-27 13:07:04 start d3_flash_mm_labels_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
+2026-11-27 13:07:04 start d3_flash_mm_labels_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --formats F1 --variants L1,L2 --sources moral_machine --allow-test
 [run] d3_flash ...
 [run] d3_flash: calls 1620, hits 0, parse errors 0, errors 0, wall 72 s, peak VRAM None GB
 2026-11-27 13:08:17 done d3_flash_mm_labels_test
-2026-11-27 13:08:17 start d3_flash_para_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --variants P1,P2,P3,P4,P5 --allow-test
+2026-11-27 13:08:17 start d3_flash_para_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --variants P1,P2,P3,P4,P5 --allow-test
 [run] d3_flash ...
 [run] d3_flash: calls 27095, hits 10, parse errors 0, errors 0, wall 1284 s, peak VRAM None GB
 2026-11-27 13:29:44 done d3_flash_para_test
-2026-11-27 13:29:44 start d3_flash_s1_test: /home/m.a.kerkouri/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
+2026-11-27 13:29:44 start d3_flash_s1_test: ~/.conda/envs/typedmoral_kma/bin/python -m typedmoral.run --models d3_flash --split test --formats F1 --variants S1 --allow-test --sources moralexceptqa,moca,scruples_anecdotes,scruples_dilemmas
 [run] d3_flash ...
 [run] d3_flash: calls 747, hits 250, parse errors 0, errors 0, wall 44 s, peak VRAM None GB
 2026-11-27 13:30:30 done d3_flash_s1_test

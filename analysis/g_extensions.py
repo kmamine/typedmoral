@@ -123,8 +123,11 @@ def paraphrase_jsd(ctx: Ctx) -> pd.DataFrame:
         "paraphrase rows cover only its 300-item subset. Reference rows (always uniform, source "
         "prior, positive control) exist for V0 only.")
     rk = []
-    pooled = t[(t["source"] == POOLED) & t["config"].isin(
-        [k for k in ctx.present if k != S2_PARA_KEY])] if len(t) else t
+    pooled = t[(t["source"] == POOLED) & t["config"].isin(ctx.present)] if len(t) else t
+    if len(pooled):   # only configurations whose paraphrase rows cover every item of their V0 row
+        n = pooled.pivot(index="config", columns="variant", values="n")
+        full = [k for k in n.index if "V0" in n and all(p in n and n.loc[k, p] == n.loc[k, "V0"] for p in PARA)]
+        pooled = pooled[pooled["config"].isin(full)]
     if len(pooled):
         piv = pooled.pivot(index="config", columns="variant", values="jsd")
         for p in PARA:

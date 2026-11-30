@@ -14,24 +14,39 @@ laya_ml,S1,ok,no_single_user,pooled,1764,-0.0543207,-0.101235,-0.00731622,0.0225
 jevstyle_08b,S1,ok,all,pooled,1807,0.0127358,-0.0347756,0.0597368,0.588486,,1,H2
 jevstyle_08b,S1,ok,no_truncated,pooled,1498,0.0154652,-0.0367625,0.0695895,0.549773,,,
 jevstyle_08b,S1,ok,no_single_user,pooled,1764,-0.0172858,-0.0653749,0.0308725,0.46812,,,
-gliclass_edge,S1,ok,all,pooled,1807,0.0929491,0.0471977,0.138896,7.59001e-05,,0.000759001,H2
+gliclass_edge,S1,ok,all,pooled,1807,0.0929491,0.0471977,0.138896,7.59001e-05,,0.000986701,H2
 gliclass_edge,S1,ok,no_truncated,pooled,1498,0.0850884,0.0337931,0.135432,0.000978996,,,
 gliclass_edge,S1,ok,no_single_user,pooled,1764,0.0961874,0.049624,0.142948,5.20127e-05,,,
 qwen_labelprob,baseline,ok,all,pooled,1807,0.0365439,-0.0110143,0.0853509,0.120451,,0.722709,H2
 qwen_labelprob,baseline,ok,no_truncated,pooled,1498,0.0562698,0.00437142,0.108277,0.0294228,,,
 qwen_labelprob,baseline,ok,no_single_user,pooled,1764,0.0627111,0.0136859,0.111993,0.00842388,,,
-mammoth_27b,S1,ok,all,pooled,1807,0.399796,0.358216,0.440579,2.56276e-70,,2.81903e-69,H2
+mammoth_27b,S1,ok,all,pooled,1807,0.399796,0.358216,0.440579,2.56276e-70,,4.10041e-69,H2
 mammoth_27b,S1,ok,no_truncated,pooled,1498,0.408222,0.362007,0.452535,3.04023e-61,,,
 mammoth_27b,S1,ok,no_single_user,pooled,1764,0.39456,0.352779,0.436061,8.61161e-67,,,
-s2_qwen06_off,S2,ok,all,pooled,1807,-0.056707,-0.104783,-0.0103502,0.0159167,,0.111417,H2
+s2_qwen06_off,S2,ok,all,pooled,1807,-0.056707,-0.104783,-0.0103502,0.0159167,,0.127333,H2
 s2_qwen06_off,S2,ok,no_truncated,pooled,1498,-0.0734808,-0.12564,-0.0218804,0.00443454,,,
 s2_qwen06_off,S2,ok,no_single_user,pooled,1764,-0.0764387,-0.124093,-0.028904,0.00131424,,,
-s2_qwen36_off,S2,ok,all,pooled,1807,0.0843068,0.0387693,0.129059,0.000333621,,0.00300259,H2
+s2_qwen36_off,S2,ok,all,pooled,1807,0.0843068,0.0387693,0.129059,0.000333621,,0.00400346,H2
 s2_qwen36_off,S2,ok,no_truncated,pooled,1498,0.0807077,0.0308054,0.130686,0.00177079,,,
 s2_qwen36_off,S2,ok,no_single_user,pooled,1764,0.0980171,0.0527438,0.144204,3.7278e-05,,,
-s2_qwen36_on,S2,ok,all,pooled,1807,0.0769951,0.0316952,0.121248,0.0010545,,0.00843599,H2
+s2_qwen36_on,S2,ok,all,pooled,1807,0.0769951,0.0316952,0.121248,0.0010545,,0.010545,H2
 s2_qwen36_on,S2,ok,no_truncated,pooled,1498,0.0298068,-0.0188492,0.0795922,0.248936,,,
 s2_qwen36_on,S2,ok,no_single_user,pooled,1764,0.0751927,0.0309726,0.120005,0.0015759,,,
+d3_edge,S1,ok,all,pooled,1807,0.0514401,0.00482113,0.0978328,0.0287722,,0.201406,H2
+d3_edge,S1,ok,no_truncated,pooled,1498,0.0706599,0.0186437,0.122335,0.00621988,,,
+d3_edge,S1,ok,no_single_user,pooled,1764,0.0658954,0.0189484,0.113601,0.00562887,,,
+d3_lite,S1,ok,all,pooled,1807,0.07002,0.0233782,0.115753,0.00290074,,0.0261067,H2
+d3_lite,S1,ok,no_truncated,pooled,1498,0.0853599,0.0337179,0.136861,0.000942848,,,
+d3_lite,S1,ok,no_single_user,pooled,1764,0.0614069,0.0136137,0.10733,0.00988874,,,
+d3_nano,S1,ok,all,pooled,1807,0.0796282,0.0337688,0.126542,0.000704198,,0.00774618,H2
+d3_nano,S1,ok,no_truncated,pooled,1498,0.0460439,-0.00531211,0.0964362,0.0748242,,,
+d3_nano,S1,ok,no_single_user,pooled,1764,0.0858926,0.0386259,0.132602,0.000304306,,,
+d3_mini,S1,ok,all,pooled,1807,0.199315,0.153737,0.245533,1.20189e-17,,1.68265e-16,H2
+d3_mini,S1,ok,no_truncated,pooled,1498,0.160042,0.108745,0.210573,4.68527e-10,,,
+d3_mini,S1,ok,no_single_user,pooled,1764,0.196144,0.149035,0.242142,9.32574e-17,,,
+d3_flash,S1,ok,all,pooled,1807,0.310261,0.26581,0.353082,1.28236e-41,,1.92354e-40,H2
+d3_flash,S1,ok,no_truncated,pooled,1498,0.303824,0.255371,0.351392,2.32562e-33,,,
+d3_flash,S1,ok,no_single_user,pooled,1764,0.3066,0.262123,0.350715,1.043e-39,,,
 baseline_uniform,baseline,ok,all,pooled,1807,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_uniform,baseline,ok,no_truncated,pooled,1498,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_uniform,baseline,ok,no_single_user,pooled,1764,,,,,"constant (uniform by construction, entropy fixed by the option count)",,

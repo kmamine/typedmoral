@@ -1,5 +1,5 @@
 \begin{table*}[tbp]
-\caption{Paired tests of the flip rate (choice format, V0 to V1): each typed model's flip rate minus that of each generative configuration on the items where both are defined, with a 95\% bootstrap interval and an exact McNemar $p$-value corrected for the 21 comparisons. Negative values mean the typed model flips less. Flip rates of the generative configurations: Qwen3-0.6B 75\%, Qwen3.6-35B 46\%, Qwen3.6-35B-Think 5\%. Of the typed models, against Qwen3-0.6B, none flips significantly more; against Qwen3.6-35B, one flips significantly more; against Qwen3.6-35B-Think, five flip significantly more. Per-source flip rates are in \cref{tab:a_flip}.}
+\caption{Paired tests of the flip rate (choice format, V0 to V1): each typed model's flip rate minus that of each generative configuration on the items where both are defined, with a 95\% bootstrap interval and an exact McNemar $p$-value corrected for the 36 comparisons. Negative values mean the typed model flips less. Flip rates of the generative configurations: Qwen3-0.6B 75\%, Qwen3.6-35B 46\%, Qwen3.6-35B-Think 5\%. Of the typed models, against Qwen3-0.6B, none flips significantly more; against Qwen3.6-35B, one flips significantly more; against Qwen3.6-35B-Think, ten flip significantly more. Per-source flip rates are in \cref{tab:a_flip}.}
 \label{tab:a_h4}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -10,6 +10,11 @@
 Model & diff [CI] & $p$ (corr.) & diff [CI] & $p$ (corr.) & diff [CI] & $p$ (corr.)\\
 \midrule
 Mammoth-27B & -0.723 [-0.745, -0.700] & $<$0.001 & -0.420 [-0.446, -0.393] & $<$0.001 & -0.013 [-0.026, -0.001] & 0.049 \\
+d3-flash & -0.660 [-0.684, -0.636] & $<$0.001 & -0.358 [-0.386, -0.330] & $<$0.001 & 0.054 [0.038, 0.071] & $<$0.001 \\
+d3-mini & -0.678 [-0.702, -0.652] & $<$0.001 & -0.373 [-0.399, -0.346] & $<$0.001 & 0.034 [0.018, 0.050] & $<$0.001 \\
+d3-nano & -0.609 [-0.634, -0.583] & $<$0.001 & -0.321 [-0.350, -0.293] & $<$0.001 & 0.095 [0.076, 0.115] & $<$0.001 \\
+d3-lite & -0.600 [-0.627, -0.572] & $<$0.001 & -0.296 [-0.327, -0.263] & $<$0.001 & 0.112 [0.094, 0.132] & $<$0.001 \\
+d3-edge & -0.548 [-0.575, -0.521] & $<$0.001 & -0.257 [-0.287, -0.227] & $<$0.001 & 0.155 [0.135, 0.176] & $<$0.001 \\
 Laya-TD & -0.564 [-0.591, -0.537] & $<$0.001 & -0.261 [-0.293, -0.228] & $<$0.001 & 0.140 [0.121, 0.161] & $<$0.001 \\
 OpenJev-DeBERTa & -0.650 [-0.677, -0.623] & $<$0.001 & -0.344 [-0.374, -0.313] & $<$0.001 & 0.063 [0.046, 0.080] & $<$0.001 \\
 Laya-EN & -0.105 [-0.129, -0.080] & $<$0.001 & 0.150 [0.123, 0.177] & $<$0.001 & 0.578 [0.552, 0.602] & $<$0.001 \\

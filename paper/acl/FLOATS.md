@@ -41,7 +41,7 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | A40 | `tab:a_paraphrase` | table* | `tables/a40_paraphrase.tex` | JSD under five paraphrases and order-only / wording-only flip rates |
 | A41 | `tab:a_mmlabels` | table* | `tables/a41_mm_labels.tex` | Moral Machine label ablation (V0, V3, L1, L2) and label-following rate |
 | A42 | `tab:a_posctrl` | table* | `tables/a42_posctrl.tex` | Positive control (soft-label DeBERTa-v3-small) JSD per source |
-| A43 | `tab:a_mammoth` | table* | `tables/a43_mammoth.tex` | Mammoth-27B against uniform per source, raw and temperature scaled |
+| A43 | `tab:a_mammoth` | table* | `tables/a43_mammoth.tex` | Mammoth-27B, d3-flash and d3-mini against uniform per source, raw and temperature scaled |
 | A44 | `tab:a_formatrank` | table* | `tables/a44_format_rank.tex` | Format agreement: threshold-based against rank-based (Spearman) |
 | A45 | `tab:a_tempvariants` | table* | `tables/a45_temp_variants.tex` | Dev V0 temperature applied to V1, V2, V3 and P1-P5 |
 | A46 | `tab:a_redflag` | table* | `tables/a46_redflag_source.tex` | High-agreement majority agreement per source against constant labels |

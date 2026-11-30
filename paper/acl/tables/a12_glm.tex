@@ -1,5 +1,5 @@
 \begin{table}[tbp]
-\caption{Fractional-logit model of the per-item probability of the rule-keeping option (variant mean), 1826 observations from 166 items and 11 configurations, with model class, thinking and source as predictors and standard errors clustered by item. The reference level is the typed models on MoCa. The thinking term rests on one configuration (Qwen3.6-35B-Think), so it is that model's thinking effect, not a general one. The generative coefficient is positive: after adjustment for source, the generative configurations without thinking keep the rule more often than the average typed model.}
+\caption{Fractional-logit model of the per-item probability of the rule-keeping option (variant mean), 2656 observations from 166 items and 16 configurations, with model class, thinking and source as predictors and standard errors clustered by item. The reference level is the typed models on MoCa. The thinking term rests on one configuration (Qwen3.6-35B-Think), so it is that model's thinking effect, not a general one. The generative coefficient is positive: after adjustment for source, the generative configurations without thinking keep the rule more often than the average typed model.}
 \label{tab:a_glm}
 \centering
 {\footnotesize\setlength{\tabcolsep}{3pt}
@@ -7,11 +7,11 @@
 \toprule
 Term & Coef. (logit) & SE & $z$ & $p$ & 95\% CI\\
 \midrule
-Intercept (typed, MoCa) & -0.301 & 0.082 & -3.66 & $<$0.001 & [-0.462, -0.140] \\
-Generative (vs typed) & 0.545 & 0.048 & 11.25 & $<$0.001 & [0.450, 0.640] \\
-Label-prob. baseline (vs typed) & 1.592 & 0.133 & 11.96 & $<$0.001 & [1.331, 1.853] \\
-MoralExceptQA (vs MoCa) & -0.078 & 0.095 & -0.82 & 0.412 & [-0.264, 0.108] \\
-Thinking on (vs off; one configuration) & 0.768 & 0.134 & 5.73 & $<$0.001 & [0.505, 1.031] \\
+Intercept (typed, MoCa) & 0.078 & 0.098 & 0.80 & 0.426 & [-0.114, 0.270] \\
+Generative (vs typed) & 0.354 & 0.047 & 7.49 & $<$0.001 & [0.261, 0.447] \\
+Label-prob. baseline (vs typed) & 1.404 & 0.127 & 11.02 & $<$0.001 & [1.155, 1.654] \\
+MoralExceptQA (vs MoCa) & -0.313 & 0.106 & -2.96 & 0.003 & [-0.520, -0.106] \\
+Thinking on (vs off; one configuration) & 0.771 & 0.134 & 5.73 & $<$0.001 & [0.507, 1.034] \\
 \bottomrule
 \end{tabular}}
 \end{table}

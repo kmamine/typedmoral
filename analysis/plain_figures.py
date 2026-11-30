@@ -21,6 +21,8 @@ OUT = ROOT / "paper" / "plain" / "figures"
 
 MODELS = [  # (config, display name, group)
     ("mammoth_27b", "Mammoth-27B", "hosted"),
+    ("d3_flash", "d3-flash", "d3"), ("d3_mini", "d3-mini", "d3"), ("d3_nano", "d3-nano", "d3"),
+    ("d3_lite", "d3-lite", "d3"), ("d3_edge", "d3-edge", "d3"),
     ("laya_td", "Laya-TD", "open"), ("openjev_deberta", "OpenJev-DeBERTa", "open"),
     ("laya_en", "Laya-EN", "open"), ("laya_ml", "Laya-ML", "open"),
     ("jevstyle_08b", "JevStyle-0.8B", "open"), ("gliclass_edge", "GLiClass-Edge", "open"),
@@ -29,6 +31,7 @@ MODELS = [  # (config, display name, group)
     ("s2_qwen36_on", "Qwen3.6-35B (thinking)", "chat"),
 ]
 GROUP = {"people": ("People", "#C2185B"), "hosted": ("Large hosted typed model", "#4B2991"),
+         "d3": ("Open typed models, one family (d3)", "#238B45"),
          "open": ("Small open typed models", "#3B7DBF"), "classifier": ("Chat AI read as a classifier", "#8C8C8C"),
          "chat": ("Chat AIs that write their answer", "#E07B2E")}
 
