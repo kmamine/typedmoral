@@ -21,16 +21,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from typedmoral.registry import build, identity  # noqa: E402
+from typedmoral.registry import MODELS_PATH, build, identity, model_config  # noqa: E402
 from typedmoral.render import Prompt  # noqa: E402
 
 CACHE = ROOT / "outputs" / "cache" / "responses.sqlite"
 PROMPTS = ROOT / "prompts" / "rendered_v0.1.jsonl"
 
 
-def agreement(key: str, draws: int = 3, cache: Path = CACHE, prompts: Path = PROMPTS) -> dict:
-    model, version = identity(key)
-    adapter, _ = build(key, load=False)
+def agreement(key: str, draws: int = 3, cache: Path = CACHE, prompts: Path = PROMPTS,
+              models_path: Path = MODELS_PATH) -> dict:
+    model, version = identity(model_config(key, models_path))
+    adapter, _ = build(key, load=False, path=models_path)
     with sqlite3.connect(f"file:{cache}?mode=ro", uri=True) as c:
         rows = c.execute("select prompt_hash, draw, response_json from responses "
                          "where model = ? and version = ? and draw < ?", (model, version, draws))
@@ -65,10 +66,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("key")
     ap.add_argument("--draws", type=int, default=3)
     ap.add_argument("--max-diff", type=float, default=0.05)
+    ap.add_argument("--models-path", type=Path, default=MODELS_PATH)
     ap.add_argument("--max-mean-diff", type=float, default=None,
                     help="judge the mean spread over prompts instead of the largest one")
     a = ap.parse_args(argv)
-    r = agreement(a.key, a.draws)
+    r = agreement(a.key, a.draws, models_path=a.models_path)
     print(json.dumps(r))
     if r["prompts"] == 0:
         print("no prompt has all draws cached", file=sys.stderr)

@@ -24,3 +24,4 @@ release/tagging/
 # resumable run-queue markers
 logs/d3_done/
 logs/jev_done/
+logs/or_done/
