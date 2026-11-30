@@ -1,0 +1,45 @@
+2026-11-30 16:15:15 queue start: gpt6_luna
+2026-11-30 16:15:15 ===== gpt6_luna
+2026-11-30 16:15:15 start gpt6_luna_pilot
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 1032, hits 0, parse errors 0, errors 6, wall 78 s, peak VRAM None GB
+2026-11-30 16:16:34 done gpt6_luna_pilot
+{"config": "gpt6_luna", "model": "openai/gpt-6-luna-decisions", "version": "openai/gpt-6-luna-decisions-20261006", "draws": 3, "prompts": 344, "identical": 344, "argmax_changes": 0, "max_diff": 0.0, "mean_diff": 0.0}
+2026-11-30 16:16:36 gpt6_luna: draws agree within 0.05, 1 draw
+2026-11-30 16:16:36 start gpt6_luna_dev
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 1063, hits 344, parse errors 0, errors 14, wall 116 s, peak VRAM None GB
+2026-11-30 16:18:33 done gpt6_luna_dev
+2026-11-30 16:18:33 start gpt6_luna_test
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 12483, hits 4, parse errors 0, errors 162, wall 1253 s, peak VRAM None GB
+2026-11-30 16:39:29 done gpt6_luna_test
+2026-11-30 16:39:29 start gpt6_luna_v3_dev
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 203, hits 0, parse errors 0, errors 0, wall 9 s, peak VRAM None GB
+2026-11-30 16:39:39 done gpt6_luna_v3_dev
+2026-11-30 16:39:39 start gpt6_luna_mm_labels_dev
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 180, hits 0, parse errors 0, errors 0, wall 8 s, peak VRAM None GB
+2026-11-30 16:39:48 done gpt6_luna_mm_labels_dev
+2026-11-30 16:39:48 start gpt6_luna_para_dev
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 3045, hits 0, parse errors 0, errors 0, wall 138 s, peak VRAM None GB
+2026-11-30 16:42:08 done gpt6_luna_para_dev
+2026-11-30 16:42:08 start gpt6_luna_v3_test
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 1807, hits 0, parse errors 0, errors 0, wall 82 s, peak VRAM None GB
+2026-11-30 16:43:32 done gpt6_luna_v3_test
+2026-11-30 16:43:32 start gpt6_luna_mm_labels_test
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 1620, hits 0, parse errors 0, errors 0, wall 76 s, peak VRAM None GB
+2026-11-30 16:44:51 done gpt6_luna_mm_labels_test
+2026-11-30 16:44:51 start gpt6_luna_para_test
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 27095, hits 10, parse errors 0, errors 0, wall 1221 s, peak VRAM None GB
+2026-11-30 17:05:14 done gpt6_luna_para_test
+2026-11-30 17:05:14 start gpt6_luna_s1_test
+[run] gpt6_luna ...
+[run] gpt6_luna: calls 753, hits 244, parse errors 0, errors 0, wall 36 s, peak VRAM None GB
+2026-11-30 17:05:52 done gpt6_luna_s1_test
+2026-11-30 17:05:53 queue finished

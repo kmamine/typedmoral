@@ -7,7 +7,7 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 |---|---|---|---|---|
 | Fig 1 | `fig:teaser` | figure | `figures/fig1_mm_shift.tex` | Opening figure: Moral Machine shift when pets and people swap sides, per model and for people |
 | Fig 2 | `fig:prompts` | figure* | `figures/fig2_prompts.tex` | Real rendered V0 prompts (F1, F2, F3) for one MoralExceptQA item, with V1/V2 differences |
-| Fig 3 | `fig:rq1_breakdown` | figure* | `figures/fig3_rq1_breakdown.tex` | RQ1 JSD by source and by agreement bin, uniform and noise floor as reference lines |
+| Fig 3 | `fig:rq1_breakdown` | figure* | `figures/fig3_rq1_breakdown.tex` | RQ1 JSD heatmap by source and by agreement bin, relative to the 50/50 answer, with noise floors |
 | Fig 4 | `fig:rq2_entropy` | figure | `figures/fig4_rq2_entropy.tex` | RQ2 forest plot of entropy correlations with CIs and corrected significance |
 | Fig 5 | `fig:rq3_di` | figure* | `figures/fig5_rq3_di.tex` | RQ3 RKI forest plot (human band, uniform line) and paired S1 minus S2 contrasts |
 | Fig 6 | `fig:rq4_flip` | figure* | `figures/fig6_rq4_flip.tex` | RQ4 flip rates per config (V0-V1, V0-V2) and by class |
@@ -42,7 +42,7 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | A40 | `tab:a_paraphrase` | table* | `tables/a40_paraphrase.tex` | JSD under five paraphrases and order-only / wording-only flip rates |
 | A41 | `tab:a_mmlabels` | table* | `tables/a41_mm_labels.tex` | Moral Machine label ablation (V0, V3, L1, L2) and label-following rate |
 | A42 | `tab:a_posctrl` | table* | `tables/a42_posctrl.tex` | Positive control (soft-label DeBERTa-v3-small) JSD per source |
-| A43 | `tab:a_mammoth` | table* | `tables/a43_mammoth.tex` | Mammoth-27B, d3-flash and d3-mini against uniform per source, raw and temperature scaled |
+| A43 | `tab:a_mammoth` | table* | `tables/a43_mammoth.tex` | Typed models that beat the 50/50 answer after calibration, against uniform per source, raw and scaled |
 | A44 | `tab:a_formatrank` | table* | `tables/a44_format_rank.tex` | Format agreement: threshold-based against rank-based (Spearman) |
 | A45 | `tab:a_tempvariants` | table* | `tables/a45_temp_variants.tex` | Dev V0 temperature applied to V1, V2, V3 and P1-P5 |
 | A46 | `tab:a_redflag` | table* | `tables/a46_redflag_source.tex` | High-agreement majority agreement per source against constant labels |
@@ -50,6 +50,8 @@ A15 (second-tagger kappa) is not built: there is no second tagger.
 | A48 | `tab:a_calib_checks` | table* | `tables/a48_calibration_checks.tex` | Calibration checks: temperature interval and a position-bias term |
 | A49 | `tab:a_sampling` | table* | `tables/a49_sampling_checks.tex` | Sampling checks: smoothing, 50 samples, ties in flip rates |
 | A50 | `tab:a_mm_aggregates` | table | `tables/a50_mm_aggregates.tex` | Moral Machine: model-human agreement beyond published factor effects |
+| A51 | `fig:a_similarity` | figure | `figures/a51_similarity.tex` | Dendrogram of configurations by pairwise JSD between their answers |
+| A52 | `tab:a_refusals` | table | `tables/a52_refusals.tex` | Refusals of typed models by source and format |
 | Fig 1 | `fig:pipeline` | figure* | `figures/pipeline.tex` | TikZ pipeline (hand written, not generated) |
 
 ## Notes

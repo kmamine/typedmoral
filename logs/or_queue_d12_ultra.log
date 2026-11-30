@@ -1,0 +1,40 @@
+2026-11-30 16:15:15 queue start: d12_ultra
+2026-11-30 16:15:15 ===== d12_ultra
+2026-11-30 16:15:15 skip d12_ultra_pilot (done)
+2026-11-30 16:15:15 start d12_ultra_dev
+[run] d12_ultra ...
+[run] d12_ultra: calls 2754, hits 1509, parse errors 0, errors 0, wall 195 s, peak VRAM None GB
+2026-11-30 16:18:31 done d12_ultra_dev
+2026-11-30 16:18:31 start d12_ultra_test
+[run] d12_ultra ...
+[run] d12_ultra: calls 37932, hits 12, parse errors 0, errors 1, wall 2179 s, peak VRAM None GB
+2026-11-30 16:54:52 done d12_ultra_test
+2026-11-30 16:54:52 start d12_ultra_v3_dev
+[run] d12_ultra ...
+[run] d12_ultra: calls 609, hits 0, parse errors 0, errors 0, wall 28 s, peak VRAM None GB
+2026-11-30 16:55:22 done d12_ultra_v3_dev
+2026-11-30 16:55:22 start d12_ultra_mm_labels_dev
+[run] d12_ultra ...
+[run] d12_ultra: calls 540, hits 0, parse errors 0, errors 0, wall 21 s, peak VRAM None GB
+2026-11-30 16:55:45 done d12_ultra_mm_labels_dev
+2026-11-30 16:55:45 start d12_ultra_para_dev
+[run] d12_ultra ...
+[run] d12_ultra: calls 9135, hits 0, parse errors 0, errors 0, wall 399 s, peak VRAM None GB
+2026-11-30 17:02:25 done d12_ultra_para_dev
+2026-11-30 17:02:25 start d12_ultra_v3_test
+[run] d12_ultra ...
+[run] d12_ultra: calls 5421, hits 0, parse errors 0, errors 0, wall 239 s, peak VRAM None GB
+2026-11-30 17:06:27 done d12_ultra_v3_test
+2026-11-30 17:06:27 start d12_ultra_mm_labels_test
+[run] d12_ultra ...
+[run] d12_ultra: calls 4860, hits 0, parse errors 0, errors 0, wall 173 s, peak VRAM None GB
+2026-11-30 17:09:21 done d12_ultra_mm_labels_test
+2026-11-30 17:09:21 start d12_ultra_para_test
+[run] d12_ultra ...
+[run] d12_ultra: calls 81285, hits 30, parse errors 0, errors 0, wall 3425 s, peak VRAM None GB
+2026-11-30 18:06:28 done d12_ultra_para_test
+2026-11-30 18:06:28 start d12_ultra_s1_test
+[run] d12_ultra ...
+[run] d12_ultra: calls 2241, hits 750, parse errors 0, errors 0, wall 79 s, peak VRAM None GB
+2026-11-30 18:07:50 done d12_ultra_s1_test
+2026-11-30 18:07:50 queue finished

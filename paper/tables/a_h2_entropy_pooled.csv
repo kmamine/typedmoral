@@ -20,7 +20,7 @@ gliclass_edge,S1,ok,no_single_user,pooled,1764,0.0961874,0.049624,0.142948,5.201
 qwen_labelprob,baseline,ok,all,pooled,1807,0.0365439,-0.0110143,0.0853509,0.120451,,0.722709,H2
 qwen_labelprob,baseline,ok,no_truncated,pooled,1498,0.0562698,0.00437142,0.108277,0.0294228,,,
 qwen_labelprob,baseline,ok,no_single_user,pooled,1764,0.0627111,0.0136859,0.111993,0.00842388,,,
-mammoth_27b,S1,ok,all,pooled,1807,0.399796,0.358216,0.440579,2.56276e-70,,4.10041e-69,H2
+mammoth_27b,S1,ok,all,pooled,1807,0.399796,0.358216,0.440579,2.56276e-70,,5.38179e-69,H2
 mammoth_27b,S1,ok,no_truncated,pooled,1498,0.408222,0.362007,0.452535,3.04023e-61,,,
 mammoth_27b,S1,ok,no_single_user,pooled,1764,0.39456,0.352779,0.436061,8.61161e-67,,,
 s2_qwen06_off,S2,ok,all,pooled,1807,-0.056707,-0.104783,-0.0103502,0.0159167,,0.127333,H2
@@ -41,12 +41,27 @@ d3_lite,S1,ok,no_single_user,pooled,1764,0.0614069,0.0136137,0.10733,0.00988874,
 d3_nano,S1,ok,all,pooled,1807,0.0796282,0.0337688,0.126542,0.000704198,,0.00774618,H2
 d3_nano,S1,ok,no_truncated,pooled,1498,0.0460439,-0.00531211,0.0964362,0.0748242,,,
 d3_nano,S1,ok,no_single_user,pooled,1764,0.0858926,0.0386259,0.132602,0.000304306,,,
-d3_mini,S1,ok,all,pooled,1807,0.199315,0.153737,0.245533,1.20189e-17,,1.68265e-16,H2
+d3_mini,S1,ok,all,pooled,1807,0.199315,0.153737,0.245533,1.20189e-17,,1.80284e-16,H2
 d3_mini,S1,ok,no_truncated,pooled,1498,0.160042,0.108745,0.210573,4.68527e-10,,,
 d3_mini,S1,ok,no_single_user,pooled,1764,0.196144,0.149035,0.242142,9.32574e-17,,,
-d3_flash,S1,ok,all,pooled,1807,0.310261,0.26581,0.353082,1.28236e-41,,1.92354e-40,H2
+d3_flash,S1,ok,all,pooled,1807,0.310261,0.26581,0.353082,1.28236e-41,,2.18001e-40,H2
 d3_flash,S1,ok,no_truncated,pooled,1498,0.303824,0.255371,0.351392,2.32562e-33,,,
 d3_flash,S1,ok,no_single_user,pooled,1764,0.3066,0.262123,0.350715,1.043e-39,,,
+jev_114,S1,ok,all,pooled,1807,0.266931,0.2219,0.310678,7.44461e-31,,1.19114e-29,H2
+jev_114,S1,ok,no_truncated,pooled,1498,0.25093,0.201006,0.300561,6.07696e-23,,,
+jev_114,S1,ok,no_single_user,pooled,1764,0.250306,0.204721,0.294869,1.32129e-26,,,
+ms_decision_11,S1,ok,all,pooled,1807,0.333327,0.289898,0.37618,3.85079e-48,,6.93142e-47,H2
+ms_decision_11,S1,ok,no_truncated,pooled,1498,0.319683,0.270962,0.366016,6.11567e-37,,,
+ms_decision_11,S1,ok,no_single_user,pooled,1764,0.320242,0.274861,0.363457,2.35037e-43,,,
+gemini_decision_1,S1,ok,all,pooled,1806,0.365187,0.322731,0.406913,4.3616e-58,,8.7232e-57,H2
+gemini_decision_1,S1,ok,no_truncated,pooled,1498,0.35528,0.308324,0.400266,8.49685e-46,,,
+gemini_decision_1,S1,ok,no_single_user,pooled,1763,0.356095,0.311469,0.399541,7.49529e-54,,,
+gpt6_luna,S1,ok,all,pooled,1797,0.139625,0.0915875,0.187376,2.78382e-09,,3.89734e-08,H2
+gpt6_luna,S1,ok,no_truncated,pooled,1488,0.108426,0.0554222,0.160672,2.77328e-05,,,
+gpt6_luna,S1,ok,no_single_user,pooled,1754,0.132532,0.0833704,0.180276,2.5301e-08,,,
+d12_ultra,S1,ok,all,pooled,1807,0.3468,0.304955,0.38791,3.21353e-52,,6.10571e-51,H2
+d12_ultra,S1,ok,no_truncated,pooled,1498,0.364837,0.320205,0.408903,2.23287e-48,,,
+d12_ultra,S1,ok,no_single_user,pooled,1764,0.338156,0.295891,0.380827,1.93231e-48,,,
 baseline_uniform,baseline,ok,all,pooled,1807,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_uniform,baseline,ok,no_truncated,pooled,1498,,,,,"constant (uniform by construction, entropy fixed by the option count)",,
 baseline_uniform,baseline,ok,no_single_user,pooled,1764,,,,,"constant (uniform by construction, entropy fixed by the option count)",,

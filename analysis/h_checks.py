@@ -315,15 +315,21 @@ def mm_aggregates(ctx: Ctx) -> None:
                     | ci_cols("jsd", ctx.ci(j)))
         for key in _fitted(ctx):
             d = mm[mm["config"] == key].set_index("item_id")
-            if not set(ids) <= set(d.index):
+            have = np.array([n for n, i in enumerate(ids) if i in d.index])
+            if len(have) < 0.9 * len(ids):   # too many cells refused or missing to compare
                 continue
-            p = np.array([d.loc[i, "p"][0] for i in ids], float)
-            est = _partial_spearman(p, human, pr)
-            bs = np.array([_partial_spearman(p[b], human[b], pr[b]) for b in boots])
+            p = np.array([d.loc[ids[n], "p"][0] for n in have], float)
+            hu, pp = human[have], pr[have]
+            # a model that answered every cell uses the shared resamples, so its numbers do not change;
+            # a model that refused some cells is resampled over the cells it answered
+            bb = boots if len(have) == len(ids) else np.random.default_rng(SEED).integers(
+                0, len(have), size=boots.shape[:1] + (len(have),))
+            est = _partial_spearman(p, hu, pp)
+            bs = np.array([_partial_spearman(p[b], hu[b], pp[b]) for b in bb])
             rows.append({"row": "model", "predictor": pname, "config": key,
-                         "model_class": ctx.cls(key), "n_items": len(ids),
-                         "spearman_with_human": float(sps.spearmanr(p, human)[0]),
-                         "spearman_with_predictor": float(sps.spearmanr(p, pr)[0]),
+                         "model_class": ctx.cls(key), "n_items": len(have),
+                         "spearman_with_human": float(sps.spearmanr(p, hu)[0]),
+                         "spearman_with_predictor": float(sps.spearmanr(p, pp)[0]),
                          "partial_spearman": est,
                          "partial_lo": float(np.nanpercentile(bs, 2.5)),
                          "partial_hi": float(np.nanpercentile(bs, 97.5)),

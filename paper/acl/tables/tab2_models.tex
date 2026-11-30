@@ -1,12 +1,17 @@
 \begin{table*}[tbp]
-\caption{Models. Typed models are the class their vendors call System One; the baseline reads the next-token probabilities of an instruction-tuned LLM; generative models write an answer and are sampled (Draws per prompt). Revision is the first ten characters of the Hub revision. Qwen3.6-35B-A3B, a mixture-of-experts model with 3B active parameters, is pinned by the version of the vLLM server that serves it; Mammoth-27B is queried through its hosted endpoint and has no public revision. The five vLLM-SR d3 models are served from their pinned Hub revision by our own vLLM 0.34.0 server on one GPU. All other models run locally.}
+\caption{Models. Typed models are the class their vendors call System One; the baseline reads the next-token probabilities of an instruction-tuned LLM; generative models write an answer and are sampled (Draws per prompt). Revision is the first ten characters of the Hub revision. Qwen3.6-35B-A3B, a mixture-of-experts model with 3B active parameters, is pinned by the version of the vLLM server that serves it; Mammoth-27B is queried through its hosted endpoint and has no public revision. Jev-1.14 is queried through OpenRouter and pinned to the dated build its responses report; it is not deterministic, so each prompt is asked three times and the mean is used. The five vLLM-SR d3 models are served from their pinned Hub revision by our own vLLM 0.34.0 server on one GPU. All other models run locally.}
 \label{tab:models}
 \centering
 {\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lllllrr}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lllllrr}
 \toprule
 Name & Class & Checkpoint & Revision & Params & Precision & Draws\\
 \midrule
+Jev-1.14 & Typed & \texttt{typesafe/jev-1.14} (OpenRouter) & \texttt{20261014} & -- & -- & 3 \\
+Gemini-Decision-1 & Typed & \texttt{google/gemini-decision-1} (OpenRouter) & \texttt{20261111} & -- & -- & 1 \\
+GPT-6-Luna & Typed & \texttt{openai/gpt-6-luna-decisions} (OpenRouter) & \texttt{20261006} & -- & -- & 1 \\
+Microsoft-Decision-1.1 & Typed & \texttt{microsoft/microsoft-decision-1.1} (OpenRouter) & \texttt{20261117} & -- & -- & 1 \\
+Liquid-d1.2-ultra & Typed & \texttt{liquid/d1.2-ultra} (OpenRouter) & \texttt{20261116} & -- & -- & 3 \\
 Mammoth-27B & Typed & hosted & -- & 27B & -- & 1 \\
 d3-flash & Typed & \texttt{vllm-sr/d3-flash} & \texttt{67e03e1bc1} & 8.4B & bf16 & 1 \\
 d3-mini & Typed & \texttt{vllm-sr/d3-mini} & \texttt{df99bf4ca4} & 4.5B & bf16 & 1 \\
@@ -25,5 +30,5 @@ Qwen3.6-35B & Generative & \texttt{Qwen/Qwen3.6-35B-A3B}, thinking off & vLLM 0.
 Qwen3.6-35B-Think & Generative & \texttt{Qwen/Qwen3.6-35B-A3B}, thinking on & vLLM 0.24.0 & 35B (3B active) & -- & 10 \\
 50/50 answer & Reference & always 50/50 & -- & -- & -- & -- \\
 \bottomrule
-\end{tabular}}
+\end{tabular}}}
 \end{table*}

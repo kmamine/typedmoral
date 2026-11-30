@@ -47,6 +47,21 @@ d3_mini,S1,ok,no_single_user,pooled,1764,0.00256758,-0.000257311,0.00541264
 d3_flash,S1,ok,all,pooled,1807,0.00153339,-0.000457857,0.00355229
 d3_flash,S1,ok,no_truncated,pooled,1498,0.00337412,0.00103586,0.00581598
 d3_flash,S1,ok,no_single_user,pooled,1764,0.00169651,-0.000327919,0.00377001
+jev_114,S1,ok,all,pooled,1807,0.00441616,0.00265078,0.00619261
+jev_114,S1,ok,no_truncated,pooled,1498,0.00682466,0.00480304,0.00880513
+jev_114,S1,ok,no_single_user,pooled,1764,0.00439531,0.00255761,0.00622357
+ms_decision_11,S1,ok,all,pooled,1807,-0.0101024,-0.0115163,-0.00870676
+ms_decision_11,S1,ok,no_truncated,pooled,1498,-0.0123691,-0.0140665,-0.010718
+ms_decision_11,S1,ok,no_single_user,pooled,1764,-0.00994381,-0.011372,-0.00852071
+gemini_decision_1,S1,ok,all,pooled,1806,-0.00559745,-0.0076044,-0.00360844
+gemini_decision_1,S1,ok,no_truncated,pooled,1498,-0.00619703,-0.00861343,-0.00382695
+gemini_decision_1,S1,ok,no_single_user,pooled,1763,-0.00535635,-0.00739618,-0.00337391
+gpt6_luna,S1,ok,all,pooled,1737,0.0715343,0.0672278,0.0758464
+gpt6_luna,S1,ok,no_truncated,pooled,1428,0.0760504,0.0712885,0.0808859
+gpt6_luna,S1,ok,no_single_user,pooled,1697,0.0721833,0.0678226,0.0766265
+d12_ultra,S1,ok,all,pooled,1807,-0.00304476,-0.00469969,-0.00137275
+d12_ultra,S1,ok,no_truncated,pooled,1498,-0.00162082,-0.00350946,0.000325301
+d12_ultra,S1,ok,no_single_user,pooled,1764,-0.00343406,-0.00509582,-0.00177096
 jev_1130,S1,not run,all,pooled,,,,
 jev_1130,S1,not run,no_truncated,pooled,,,,
 jev_1130,S1,not run,no_single_user,pooled,,,,

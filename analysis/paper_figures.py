@@ -42,14 +42,17 @@ MODELS = ROOT / "config" / "models.yaml"
 RUNLOG = ROOT / "logs" / "RUNLOG.md"
 
 COL_W, FULL_W = 3.25, 6.75
+ROW_H = 0.125   # inches per model row in one-row-per-model figures
 
 # ----------------------------------------------------------------------------- style
 S2_KEYS = ["s2_qwen06_off", "s2_qwen36_off", "s2_qwen36_on"]
 D3_KEYS = ["d3_flash", "d3_mini", "d3_nano", "d3_lite", "d3_edge"]   # vLLM-SR Decision 3.0, largest first
-ORDER = ["jev_114", "mammoth_27b", *D3_KEYS, "laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
+HOSTED_KEYS = ["jev_114", "gemini_decision_1", "gpt6_luna", "ms_decision_11", "d12_ultra", "mammoth_27b"]
+ORDER = [*HOSTED_KEYS, *D3_KEYS, "laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
          "qwen_labelprob", *S2_KEYS]
 ORDER_U = ORDER + ["baseline_uniform"]
-NAME = {"positive_control_soft": "Positive control", "jev_114": "Jev-1.14", "mammoth_27b": "Mammoth-27B", "laya_td": "Laya-TD", "openjev_deberta": "OpenJev-DeBERTa", "laya_en": "Laya-EN",
+NAME = {"positive_control_soft": "Positive control", "jev_114": "Jev-1.14", "gemini_decision_1": "Gemini-Decision-1", "gpt6_luna": "GPT-6-Luna",
+        "ms_decision_11": "Microsoft-Decision-1.1", "d12_ultra": "Liquid-d1.2-ultra", "mammoth_27b": "Mammoth-27B", "laya_td": "Laya-TD", "openjev_deberta": "OpenJev-DeBERTa", "laya_en": "Laya-EN",
         "laya_ml": "Laya-ML", "jevstyle_08b": "JevStyle-0.8B", "gliclass_edge": "GLiClass-Edge",
         "qwen_labelprob": "Qwen-LabelProb", "s2_qwen06_off": "Qwen3-0.6B",
         "s2_qwen36_off": "Qwen3.6-35B", "s2_qwen36_on": "Qwen3.6-35B-Think",
@@ -57,7 +60,9 @@ NAME = {"positive_control_soft": "Positive control", "jev_114": "Jev-1.14", "mam
         "d3_edge": "d3-edge", "d3_lite": "d3-lite", "d3_nano": "d3-nano", "d3_mini": "d3-mini",
         "d3_flash": "d3-flash"}
 # Typed: blue and teal family; baselines grey and black; generative: vermillion and reds.
-COL = {"jev_114": "#8C510A", "mammoth_27b": "#2B1B7A", "laya_td": "#08519C", "openjev_deberta": "#1B9E9E", "laya_en": "#3182BD",
+# Hosted typed models: one purple family; d3: one green family; small open models: blues and teals.
+COL = {"jev_114": "#3F007D", "gemini_decision_1": "#54278F", "gpt6_luna": "#6A51A3", "ms_decision_11": "#807DBA",
+       "d12_ultra": "#9E9AC8", "mammoth_27b": "#2B1B7A", "laya_td": "#08519C", "openjev_deberta": "#1B9E9E", "laya_en": "#3182BD",
        "laya_ml": "#7DB5E0", "jevstyle_08b": "#0B6E6E", "gliclass_edge": "#8FD0CB",
        "qwen_labelprob": "#6B6B6B", "s2_qwen06_off": "#D55E00", "s2_qwen36_off": "#9E1B1B",
        "s2_qwen36_on": "#C99A06", "baseline_uniform": "#000000", "human": "#CC79A7",
@@ -82,7 +87,8 @@ def dark(c: str, k: float = 0.55) -> tuple:
 AGR_ORDER = ["high", "medium", "low"]
 SIG = 0.05
 WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
-         "seventeen eighteen nineteen twenty").split()
+         "seventeen eighteen nineteen twenty").split() + [f"twenty-{w}" for w in "one two three four five six seven "
+                                                          "eight nine".split()] + ["thirty"]
 
 
 def set_style() -> None:
@@ -266,6 +272,7 @@ def f1_probs(config: str, variant: str = "V0") -> pd.DataFrame:
     """Per item: P(first canonical option), max prob, human share of first option."""
     s = scores_df()
     s = s[(s.config == config) & (s.format == "F1") & (s.variant == variant)].copy()
+    s = s[s.probs.notna()]   # refused rows carry no distribution
     it = items_df().set_index("item_id")
     first = s.item_id.map(lambda i: it.loc[i, "options"][0]["option_id"])
     s["p_first"] = [next(d["p"] for d in pr if d["key"] == k) for pr, k in zip(s.probs, first)]
@@ -309,7 +316,8 @@ def load_models_yaml():
         return yaml.safe_load(fh)
 
 
-PARAMS = {"jev_114": "--", "mammoth_27b": "27B", "laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
+PARAMS = {"jev_114": "--", "gemini_decision_1": "--", "gpt6_luna": "--", "ms_decision_11": "--", "d12_ultra": "--",
+          "mammoth_27b": "27B", "laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
           "openjev_deberta": "434M", "jevstyle_08b": "0.8B", "gliclass_edge": "440M",
           "qwen_labelprob": "4B", "s2_qwen06_off": "0.6B", "s2_qwen36_off": "35B (3B active)",
           "s2_qwen36_on": "35B (3B active)", "d3_flash": "8.4B", "d3_mini": "4.5B", "d3_nano": "2.2B",
@@ -346,7 +354,7 @@ def tab2_models() -> None:
            "hosted endpoint and has no public revision. Jev-1.14 is queried through OpenRouter and pinned to the dated build its "
            "responses report; it is not deterministic, so each prompt is asked three times and the mean is used. The five vLLM-SR d3 models are served from their pinned Hub revision by "
            "our own vLLM 0.34.0 server on one GPU. All other models run locally.")
-    table_wrapper("tab2_models", cap, "tab:models", [t], wide=True, size=r"\scriptsize", fid="Tab 2",
+    table_wrapper("tab2_models", cap, "tab:models", [t], wide=True, size=r"\scriptsize", fit="full", fid="Tab 2",
                   desc="Models with class, checkpoint, revision, precision and draws")
 
 
@@ -472,8 +480,14 @@ def _paired_vs_uniform() -> dict:
     it = items_df().set_index("item_id").loc[w.index]
     groups = [("source", g, w.index[it.source == g]) for g in SRC_ORDER] + \
              [("agreement_bin", g, w.index[it.agreement_bin == g]) for g in AGR_ORDER]
-    return {(k, col, g): tuple(paired_bootstrap_diff(w.loc[ids, k], w.loc[ids, "baseline_uniform"]))
-            for k in ORDER if k in w for col, g, ids in groups}
+    out = {}
+    for k in ORDER:
+        if k not in w:
+            continue
+        for col, g, ids in groups:   # items the configuration refused are left out of its pairs
+            pair = w.loc[ids, [k, "baseline_uniform"]].dropna()
+            out[(k, col, g)] = tuple(paired_bootstrap_diff(pair[k], pair["baseline_uniform"]))
+    return out
 
 
 def _lst(xs) -> str:
@@ -509,7 +523,7 @@ def fig1_mm_shift() -> None:
     """Opening figure: does the Moral Machine answer change when pets and people swap sides?"""
     t = sel(rd("f_pets_vs_humans"), variant="V0")
     rows = ["human"] + [k for k in ORDER if one(t, config=k) is not None]
-    fig, ax = plt.subplots(figsize=(COL_W, 2.2))
+    fig, ax = plt.subplots(figsize=(COL_W, ROW_H * len(rows) + 0.75))
     ys = np.arange(len(rows))[::-1]
     h = one(t, config="human")
     ax.axvspan(h.shift_lo, h.shift_hi, color=COL["human"], alpha=0.25, lw=0)
@@ -546,47 +560,68 @@ def fig1_mm_shift() -> None:
 
 
 def fig3_rq1_breakdown() -> None:
+    """Heatmap: mean JSD per configuration (rows) by source and by human agreement bin (columns), coloured by the
+    difference from the 50/50 answer in that column; cells significantly closer than the 50/50 answer are outlined."""
+    from matplotlib.colors import TwoSlopeNorm
+    from matplotlib.patches import Rectangle
+
     bs = sel(rd("a_metrics_by_source"), subset="all")
     ba = sel(rd("a_metrics_by_agreement_pooled"), subset="all", source="pooled")
     fl = sel(rd("b_human_relative_by_source"), subset="all")
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 2.2), sharey=True,
-                                 gridspec_kw={"width_ratios": [5, 3]})
-    nb = len(ORDER)
-    w = 0.8 / nb
-    for ax, groups, df, key in ((a1, SRC_ORDER, bs, "source"), (a2, AGR_ORDER, ba, "agreement_bin")):
-        for gi, g in enumerate(groups):
-            for j, k in enumerate(ORDER):
-                r = one(df, config=k, **{key: g})
-                x = gi - 0.4 + w * (j + 0.5)
-                ax.bar(x, r.jsd, w * 0.92, color=COL[k], lw=0)
-                ax.errorbar(x, r.jsd, yerr=[[r.jsd - r.jsd_lo], [r.jsd_hi - r.jsd]], color="k", lw=0.5, capsize=0)
-            u = one(df, config="baseline_uniform", **{key: g})
-            ax.plot([gi - 0.42, gi + 0.42], [u.jsd, u.jsd], color="k", ls=(0, (3, 1.5)), lw=0.9, zorder=5)
-            if key == "source":
-                fr = one(fl, config="laya_td", source=g).floor_jsd
-                ax.plot([gi - 0.42, gi + 0.42], [fr, fr], color=FLOOR_COL, ls=":", lw=1.1, zorder=5)
-        ax.set_xlim(-0.55, len(groups) - 0.45)
-    a1.set_xticks(range(len(SRC_ORDER)))
-    a1.set_xticklabels([f"{SRC_NAME[s]}\n(n={int(one(bs, config='laya_td', source=s).n)})" for s in SRC_ORDER])
-    a2.set_xticks(range(3))
-    a2.set_xticklabels([f"{g}\n(n={int(one(ba, config='laya_td', agreement_bin=g).n)})" for g in AGR_ORDER])
-    a1.set_ylabel("Mean JSD to human distribution (base 2)")
-    a1.set_title("(a) By source", loc="left")
-    a2.set_title("(b) By human agreement bin", loc="left")
-    h = model_handles(ORDER) + [Line2D([0], [0], color="k", ls=(0, (3, 1.5)), label="50/50 answer"),
-                                Line2D([0], [0], color=FLOOR_COL, ls=":", label="Human noise floor")]
-    fig.legend(handles=h, loc="lower center", ncol=7, bbox_to_anchor=(0.5, -0.16), columnspacing=1.0,
-               handlelength=1.4)
+    cmp = _paired_vs_uniform()
+    cols = [("source", g) for g in SRC_ORDER] + [("agreement_bin", g) for g in AGR_ORDER]
+
+    def cell(k, col, g):
+        r = one(bs if col == "source" else ba, config=k, **{col: g})
+        return np.nan if r is None else float(r.jsd)
+    uni = np.array([cell("baseline_uniform", c, g) for c, g in cols])
+    val = np.array([[cell(k, c, g) for c, g in cols] for k in ORDER])
+    diff = val - uni
+    fig, ax = plt.subplots(figsize=(FULL_W, 0.165 * (len(ORDER) + 2) + 0.75))
+    norm = TwoSlopeNorm(vmin=min(-0.01, np.nanmin(diff)), vcenter=0.0, vmax=max(0.01, np.nanmax(diff)))
+    ax.imshow(diff, cmap="RdBu_r", norm=norm, aspect="auto", extent=(-0.5, len(cols) - 0.5, len(ORDER) - 0.5, -0.5))
+    for i, k in enumerate(ORDER):
+        for j, (c, g) in enumerate(cols):
+            if np.isnan(val[i, j]):
+                continue
+            shade = abs(norm(diff[i, j]) - 0.5) > 0.32
+            ax.text(j, i, f"{val[i, j]:.3f}", ha="center", va="center", fontsize=5.2,
+                    color="white" if shade else "black")
+            e = cmp.get((k, c, g))
+            if e is not None and e[2] < 0:   # paired 95% interval below zero: closer than the 50/50 answer
+                ax.add_patch(Rectangle((j - 0.47, i - 0.42), 0.94, 0.84, fill=False, ec="black", lw=0.9))
+    # reference rows: the 50/50 answer and, per source, the human noise floor
+    floors = [float(one(fl, config="laya_td", source=g).floor_jsd) if c == "source" else np.nan for c, g in cols]
+    for i, (lab, vals) in enumerate([("50/50 answer", uni), ("Human noise floor", floors)]):
+        y = len(ORDER) + 0.15 + i
+        for j, v in enumerate(vals):
+            ax.text(j, y, "--" if np.isnan(v) else f"{v:.3f}", ha="center", va="center", fontsize=5.2, color="0.25")
+    ax.set_ylim(len(ORDER) + 1.7, -0.5)
+    ax.set_yticks([*range(len(ORDER)), len(ORDER) + 0.15, len(ORDER) + 1.15])
+    ax.set_yticklabels([NAME[k] for k in ORDER] + ["50/50 answer", "Human noise floor"], fontsize=5.8)
+    for lbl, k in zip(ax.get_yticklabels(), ORDER):
+        lbl.set_color(dark(COL[k]))
+    n_src = [int(one(bs, config="baseline_uniform", source=g).n) for g in SRC_ORDER]
+    n_bin = [int(one(ba, config="baseline_uniform", agreement_bin=g).n) for g in AGR_ORDER]
+    ax.set_xticks(range(len(cols)))
+    ax.set_xticklabels([f"{SRC_NAME[g]}\n(n={n})" for g, n in zip(SRC_ORDER, n_src)]
+                       + [f"{g.capitalize()} agreement\n(n={n})" for g, n in zip(AGR_ORDER, n_bin)], fontsize=5.8)
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0)
+    ax.axvline(len(SRC_ORDER) - 0.5, color="white", lw=3)
+    ax.axhline(len(ORDER) - 0.5, color="white", lw=3)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
     fig.tight_layout()
     save_fig(fig, "fig3_rq1_breakdown")
-    cap = ("Where are the models furthest from people? Mean JSD to the human vote split by source (a) and by "
-           "level of human agreement (b), choice format, canonical wording, with 95\\% bootstrap intervals. "
-           "Dashed line: the 50/50 answer. Dotted line in (a): the human noise floor of that source. "
-           "High agreement means that at least 80\\% of people chose the same option, medium 60\\% to 80\\%, "
-           "low below 60\\%. " + _below_uniform_text(_paired_vs_uniform())
-           + " Moral Machine contributes 810 of 1,807 items.")
+    cap = ("Where are the models furthest from people? Mean JSD to the human vote split (lower is better) by source and by "
+           "level of human agreement, choice format, canonical wording. Colour shows the difference from the 50/50 answer in "
+           "the same column (blue: closer to people, red: further), and outlined cells are significantly closer than the 50/50 "
+           "answer (paired 95\\% bootstrap interval). High agreement means that at least 80\\% of people chose the same "
+           "option, medium 60\\% to 80\\%, low below 60\\%. Items a model refused are left out of its cells. Moral Machine "
+           "contributes 810 of 1,807 items.")
     fig_wrapper("fig3_rq1_breakdown", cap, "fig:rq1_breakdown", wide=True, fid="Fig 3",
-                desc="RQ1 JSD by source and by agreement bin, uniform and noise floor as reference lines")
+                desc="RQ1 JSD heatmap by source and by agreement bin, relative to the 50/50 answer, with noise floors")
 
 
 def forest(ax, y, est, lo, hi, colors, hollow=None, ms=3.6, lw=0.9, marker="o"):
@@ -601,7 +636,7 @@ def forest(ax, y, est, lo, hi, colors, hollow=None, ms=3.6, lw=0.9, marker="o"):
 
 def fig4_rq2_entropy() -> None:
     h = sel(rd("a_h2_entropy_pooled"), subset="all", source="pooled")
-    fig, ax = plt.subplots(figsize=(COL_W, 1.9))
+    fig, ax = plt.subplots(figsize=(COL_W, ROW_H * len(ORDER) + 0.55))
     ys = np.arange(len(ORDER))[::-1]
     est, lo, hi, hol = [], [], [], []
     for k in ORDER:
@@ -637,7 +672,7 @@ def fig4_rq2_entropy() -> None:
 def fig5_rq3_di() -> None:
     di = sel(rd("d_h3_di_pooled"), subset="all", source="pooled")
     ts = sel(rd("d_h3a_tests_pooled"), source="pooled", status="ok")
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 2.45), gridspec_kw={"width_ratios": [1, 1]})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, ROW_H * len(ORDER) + 0.9), gridspec_kw={"width_ratios": [1, 1]})
     ys = np.arange(len(ORDER))[::-1]
     hdi = di.iloc[0]
     a1.axvspan(hdi.human_di_lo, hdi.human_di_hi, color=COL["human"], alpha=0.25, lw=0)
@@ -804,7 +839,7 @@ def fig8_mm_amce() -> None:
     hum = am[am.config == "human"].set_index("dimension").estimate
     dims = sorted(DIM_ORDER_EXCL, key=lambda d: -hum[d]) + ["Social Status"]
     series = ["human"] + ORDER
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 3.0), gridspec_kw={"width_ratios": [2.6, 1]})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 3.9), gridspec_kw={"width_ratios": [2.6, 1]})
     n = len(series)
     step = 0.8 / n
     for di_, dname in enumerate(dims):
@@ -843,8 +878,8 @@ def fig8_mm_amce() -> None:
     a2.set_xlabel("Euclidean distance to human profile")
     a2.set_title("(b) Profile distance", loc="left")
     h = [Line2D([0], [0], marker="D", color=COL["human"], lw=1.4, ms=3.4, label="Human")] + model_handles(ORDER, marker=True)
-    fig.legend(handles=h, loc="lower center", ncol=6, bbox_to_anchor=(0.5, -0.12), columnspacing=1.0, handlelength=1.2)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.2, 1, 1))   # room for the legend below the axes
+    fig.legend(handles=h, loc="lower center", ncol=6, bbox_to_anchor=(0.5, 0.0), columnspacing=1.0, handlelength=1.2)
     save_fig(fig, "fig8_mm_amce")
     cap = ("Moral Machine factor profiles on the 810 study cells (F1, mean over wording variants). "
            "(a) Average marginal component effect (AMCE) per dimension for the human vote shares and for each "
@@ -1377,7 +1412,7 @@ def a32_accuracy_bins() -> None:
 
 def a33_label_prior() -> None:
     st = rd("f_mm_stay_rate")
-    fig, ax = plt.subplots(figsize=(COL_W, 2.4))
+    fig, ax = plt.subplots(figsize=(COL_W, ROW_H * len(ORDER) + 0.6))
     g = st[st.subset == "all"]
     hum = float(g[(g.config == "human") & (g.variant == "V0")].stay_majority_or_pred_rate.iloc[0])
     keys = ORDER
@@ -1677,31 +1712,38 @@ def a43_mammoth() -> None:
     tp, ts = rd("f_temperature_pooled"), rd("f_temperature_by_source")
     am, ab = rd("a_metrics_pooled"), rd("a_metrics_by_source")
     rows = []
-    for mi, k in enumerate(A43_KEYS):
+    keys = a43_keys()
+    for mi, k in enumerate(keys):
         if mi:
             rows.append("\\midrule")
         for s in ["pooled", *SRC_ORDER]:
             x = w if s == "pooled" else w.loc[src[src == s].index]
-            est, lo, hi = paired_bootstrap_diff(x[k], x["baseline_uniform"])
+            pair = x[[k, "baseline_uniform"]].dropna()   # refused items left out
+            est, lo, hi = paired_bootstrap_diff(pair[k], pair["baseline_uniform"])
             t = (one(tp, config=k, fit="global_jsd") if s == "pooled"
                  else one(ts, config=k, fit="global_jsd", source=s))
             where = {"subset": "all"} if s == "pooled" else {"subset": "all", "source": s}
             u = one(am if s == "pooled" else ab, config="baseline_uniform", **where)
             m = one(am if s == "pooled" else ab, config=k, **where)
             name = f"{NAME[k]} ($T={t['T']:.2f}$)" if s == "pooled" else ""
-            rows.append(f"{name} & {'Pooled' if s == 'pooled' else SRC_NAME[s]} & {len(x)} & {fci(u.jsd, u.jsd_lo, u.jsd_hi)} & "
+            rows.append(f"{name} & {'Pooled' if s == 'pooled' else SRC_NAME[s]} & {len(pair)} & {fci(u.jsd, u.jsd_lo, u.jsd_hi)} & "
                         f"{fci(m.jsd, m.jsd_lo, m.jsd_hi)} & {est:+.3f} [{lo:+.3f}, {hi:+.3f}] & "
                         f"{fci(t.jsd_after, t.jsd_after_lo, t.jsd_after_hi)} \\\\")
     hdr = "Model & Source & Items & 50/50 answer & Model & Model minus 50/50 & Model scaled"
     tb = tabular("llrllll", hdr, rows)
-    cap = ("The three typed models that beat the 50/50 answer after calibration (Mammoth-27B, d3-flash and d3-mini), against the 50/50 "
-           "answer, F1 V0 test JSD, with 95\\% item bootstrap intervals; the difference is paired on items. Scaled: one temperature $T$ "
-           "fitted on the 203 dev items by minimising JSD and applied unchanged to test.")
+    cap = (f"The {WORDS[len(keys)]} typed models whose calibrated JSD is below the 50/50 answer with its whole interval "
+           f"({_lst([NAME[k] for k in keys])}), against the 50/50 answer, F1 V0 test JSD, with 95\\% item bootstrap intervals; the "
+           "difference is paired on items, leaving out items the model refused. Scaled: one temperature $T$ fitted on the 203 dev "
+           "items by minimising JSD and applied unchanged to test.")
     table_wrapper("a43_mammoth", cap, "tab:a_mammoth", [tb], wide=True, size=r"\scriptsize", fit="full", fid="A43",
-                  desc="Mammoth-27B, d3-flash and d3-mini against uniform per source, raw and temperature scaled")
+                  desc="Typed models that beat the 50/50 answer after calibration, against uniform per source, raw and scaled")
 
 
-A43_KEYS = ["mammoth_27b", "d3_flash", "d3_mini"]
+def a43_keys() -> list[str]:
+    """Typed configurations whose calibrated pooled JSD interval lies below the 50/50 answer's JSD."""
+    tp = sel(rd("f_temperature_pooled"), source="pooled", fit="global_jsd")
+    u = float(one(sel(rd("a_metrics_pooled"), subset="all", source="pooled"), config="baseline_uniform").jsd)
+    return [k for k in s1_keys() if (r := one(tp, config=k)) is not None and float(r.jsd_after_hi) < u]
 
 
 def a44_format_rank() -> None:
@@ -1959,11 +2001,11 @@ def a51_similarity() -> None:
     keys = [k for k in ORDER if k in m.index]
     d = m.loc[keys, keys].to_numpy(dtype=float)
     Z = linkage(squareform(d, checks=False), method="average")
-    fig, ax = plt.subplots(figsize=(COL_W, 2.6))
+    fig, ax = plt.subplots(figsize=(COL_W, ROW_H * len(keys) + 0.55))
     dendrogram(Z, labels=[NAME[k] for k in keys], ax=ax, orientation="right", color_threshold=0,
                above_threshold_color="black", leaf_font_size=6.2)
-    for coll in ax.collections:
-        coll.set_linewidth(0.8)
+    for art in [*ax.collections, *ax.lines]:
+        art.set_linewidth(0.8)
     for lbl in ax.get_yticklabels():
         k = next(k for k in keys if NAME[k] == lbl.get_text())
         lbl.set_color(dark(COL[k]))
@@ -1974,22 +2016,59 @@ def a51_similarity() -> None:
     def leaves(node):
         return {keys[i] for i in node.pre_order()}
     root = to_tree(Z)
-    big = {"mammoth_27b", "d3_flash", "d3_mini"}
-    small = {k for k in keys if k in SMALL_KEYS or k in ("d3_edge", "d3_lite", "d3_nano")}
+    big = set(a43_keys())   # typed models that beat the 50/50 answer after calibration
+    small = set(s1_keys()) - big
 
     def is_clade(group):   # some subtree holds exactly this group
         return any(leaves(n) == group for n in _subtrees(root))
     typed = big | small
-    parts = [("Mammoth-27B, d3-flash and d3-mini form a group of their own" if is_clade(big)
-              else "Mammoth-27B, d3-flash and d3-mini do not form a group of their own"),
-             (f"the {WORDS[len(small)]} smaller typed models form another" if is_clade(small)
-              else f"the {WORDS[len(small)]} smaller typed models do not form one group"),
+    bigs = _lst([NAME[k] for k in ORDER if k in big])
+    if is_clade(big):
+        first = f"the {WORDS[len(big)]} typed models that beat the 50/50 answer after calibration ({bigs}) form a group of their own"
+    else:
+        outs = [k for k in ORDER if k in big and is_clade(big - {k})]
+        if outs:   # all but one member form a group; name it and the configuration it answers most like
+            o = outs[0]
+            nn = min((k for k in keys if k != o), key=lambda k: float(m.loc[o, k]))
+            first = (f"of the {WORDS[len(big)]} typed models that beat the 50/50 answer after calibration, all but {NAME[o]} form a "
+                     f"group of their own, and {NAME[o]} answers most like {NAME[nn]}")
+        else:
+            first = f"the {WORDS[len(big)]} typed models that beat the 50/50 answer after calibration ({bigs}) do not form one group"
+    parts = [first,
+             (f"the other {WORDS[len(small)]} typed models form another group" if is_clade(small)
+              else f"the other {WORDS[len(small)]} typed models do not form one group"),
              ("all typed models join before the baseline and the generative models do" if is_clade(typed)
               else "the typed models do not all join before the baseline and the generative models")]
     cap = ("Which configurations answer alike? Average-linkage clustering on the mean JSD between the answers of each pair of "
-           f"configurations (choice format, canonical wording, test items). {parts[0]}, {parts[1]}, and {parts[2]}.")
+           f"configurations (choice format, canonical wording, test items). {parts[0][0].upper() + parts[0][1:]}. {parts[1][0].upper() + parts[1][1:]}, and {parts[2]}.")
     fig_wrapper("a51_similarity", cap, "fig:a_similarity", fid="A51",
                 desc="Dendrogram of configurations by pairwise JSD between their answers")
+
+
+def a52_refusals() -> None:
+    """Refusals of typed models by source and format (core wordings, test split)."""
+    pooled, by = rd("d_refusals_formats_pooled"), rd("d_refusals_formats_by_source")
+    t = pd.concat([pooled, by], ignore_index=True)
+    keys = [k for k in ORDER if (pooled[(pooled.config == k)].n_refused > 0).any()]
+    rows = []
+    for k in keys:
+        for i, src in enumerate(["pooled", *SRC_ORDER]):
+            cells = []
+            for fmt in ("F1", "F2", "F3"):
+                r = one(t, config=k, format=fmt, source=src)
+                cells.append("--" if r is None else f"{int(r.n_refused)} / {int(r.n_rows)}")
+            if src != "pooled" and all(c.startswith("0 /") or c == "--" for c in cells):
+                continue
+            rows.append(f"{NAME[k] if i == 0 else ''} & {'Pooled' if src == 'pooled' else SRC_NAME[src]} & " + " & ".join(cells) + " \\\\")
+        rows.append("\\midrule")
+    rows = rows[:-1]
+    tb = tabular("llrrr", "Model & Source & Choice (F1) & Yes/no (F2) & Score (F3)", rows)
+    others = [NAME[k] for k in s1_keys() if k not in keys]
+    cap = ("Refusals: prompts a typed model declined, returning no probabilities, over prompts asked, test split, core wordings (V0, V1, V2); "
+           "sources without refusals are not listed. Refused prompts are left out of every other measure. "
+           f"No other typed model refused any prompt ({WORDS[len(others)]} models).")
+    table_wrapper("a52_refusals", cap, "tab:a_refusals", [tb], size=r"\footnotesize", fid="A52",
+                  desc="Refusals of typed models by source and format")
 
 
 # Parameters in billions, from the model cards (tab2_models gives the same values as text).
@@ -2079,7 +2158,7 @@ ALL = {
     "a39": a39_order_paraphrase, "a40": a40_paraphrase_table, "a41": a41_mm_labels, "a42": a42_posctrl,
     "a43": a43_mammoth, "a44": a44_format_rank, "a45": a45_temp_variants, "a46": a46_redflag_source, "a47": a47_memorisation,
     "a48": a48_calibration_checks, "a49": a49_sampling_checks, "a50": a50_mm_aggregates,
-    "a51": a51_similarity,
+    "a51": a51_similarity, "a52": a52_refusals,
 }
 
 

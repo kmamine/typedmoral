@@ -214,7 +214,9 @@ def mixed_model(ctx: Ctx) -> None:
 
 
 def refusals(ctx: Ctx) -> None:
-    d = ctx.f1(None)
+    s = ctx.scores
+    answered = s["parse_error"].isna() | s["refused"].fillna(False).astype(bool)   # a typed refusal has no distribution
+    d = s[(s["format"] == "F1") & answered]
     rows = []
     for k in ctx.present:
         dk = d[d["config"] == k]
@@ -237,6 +239,22 @@ def refusals(ctx: Ctx) -> None:
         "the adapter reports a refusal (sampled configurations: more than half of the draws). "
         "draw_refusal_rate is the share of refused draws for sampled configurations. Refused "
         "rows are excluded from P(deon).")
+    fr = []
+    for k in ctx.present:
+        for fmt in ("F1", "F2", "F3"):
+            g0 = s[(s["config"] == k) & (s["format"] == fmt) & answered]
+            if g0.empty:
+                continue
+            for src, g in by_source(g0):
+                ref = g["refused"].fillna(False).astype(float)
+                fr.append({"config": k, "model_class": ctx.cls(k), "format": fmt, "source": src,
+                           "n_rows": len(g), "n_refused": int(ref.sum()), "refusal_rate": float(ref.mean())})
+    ctx.pooled_and_by_source(
+        "d_refusals_formats", pd.DataFrame(fr, columns=["config", "model_class", "format", "source", "n_rows",
+                                                        "n_refused", "refusal_rate"]),
+        "Refusal counts per configuration and format (core wordings V0, V1, V2), test split. Typed models "
+        "refuse when their provider declines the prompt; those rows carry no distribution and are left out of "
+        "every other measure.")
 
 
 def _figure(ctx: Ctx, t: pd.DataFrame) -> None:

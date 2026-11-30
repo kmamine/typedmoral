@@ -11,9 +11,14 @@ H2,moca,s2_qwen36_off,-0.0724209,0.595819,1
 H2,moca,s2_qwen36_on,-0.01154,0.932728,1
 H2,moca,d3_edge,0.109112,0.423421,1
 H2,moca,d3_lite,-0.148608,0.274359,1
-H2,moca,d3_nano,-0.347222,0.00874422,0.131163
+H2,moca,d3_nano,-0.347222,0.00874422,0.174884
 H2,moca,d3_mini,-0.0531431,0.697282,1
 H2,moca,d3_flash,0.0373587,0.784579,1
+H2,moca,jev_114,-0.0557393,0.683256,1
+H2,moca,ms_decision_11,0.188069,0.16512,1
+H2,moca,gemini_decision_1,0.0964641,0.479416,1
+H2,moca,gpt6_luna,0.0529492,0.698334,1
+H2,moca,d12_ultra,0.00820308,0.952154,1
 H2,moral_machine,laya_td,0.134666,0.000120917,0.00120917
 H2,moral_machine,openjev_deberta,0.0996053,0.00454685,0.031828
 H2,moral_machine,laya_en,0.049116,0.162549,0.68872
@@ -21,7 +26,7 @@ H2,moral_machine,laya_ml,0.0380276,0.279695,0.739521
 H2,moral_machine,jevstyle_08b,-0.0407647,0.246507,0.739521
 H2,moral_machine,gliclass_edge,0.0804205,0.0220804,0.132482
 H2,moral_machine,qwen_labelprob,0.174171,6.11617e-07,7.95102e-06
-H2,moral_machine,mammoth_27b,0.570101,5.31942e-71,8.51107e-70
+H2,moral_machine,mammoth_27b,0.570101,5.31942e-71,1.11708e-69
 H2,moral_machine,s2_qwen06_off,0.0521961,0.137744,0.68872
 H2,moral_machine,s2_qwen36_off,0.126408,0.00031028,0.00248224
 H2,moral_machine,s2_qwen36_on,-0.137459,8.68178e-05,0.000954996
@@ -29,23 +34,33 @@ H2,moral_machine,d3_edge,0.133022,0.000146516,0.00131864
 H2,moral_machine,d3_lite,0.172809,7.50176e-07,9.00211e-06
 H2,moral_machine,d3_nano,0.0295494,0.400978,0.739521
 H2,moral_machine,d3_mini,0.205746,3.42221e-09,4.79109e-08
-H2,moral_machine,d3_flash,0.390579,6.47478e-31,9.71217e-30
-H2,moralexceptqa,laya_td,0.151451,0.0830064,0.91307
-H2,moralexceptqa,openjev_deberta,-0.245084,0.00462076,0.0600699
+H2,moral_machine,d3_flash,0.390579,6.47478e-31,1.10071e-29
+H2,moral_machine,jev_114,0.315331,3.7064e-20,5.93024e-19
+H2,moral_machine,ms_decision_11,0.443119,2.78942e-40,5.2999e-39
+H2,moral_machine,gemini_decision_1,0.399526,2.14633e-32,3.86339e-31
+H2,moral_machine,gpt6_luna,0.22552,9.40598e-11,1.4109e-09
+H2,moral_machine,d12_ultra,0.444103,1.79443e-40,3.58886e-39
+H2,moralexceptqa,laya_td,0.151451,0.0830064,1
+H2,moralexceptqa,openjev_deberta,-0.245084,0.00462076,0.0739322
 H2,moralexceptqa,laya_en,0.109748,0.210312,1
-H2,moralexceptqa,laya_ml,-0.27224,0.00158899,0.0238349
-H2,moralexceptqa,jevstyle_08b,0.292658,0.000660961,0.0105754
+H2,moralexceptqa,laya_ml,-0.27224,0.00158899,0.0286018
+H2,moralexceptqa,jevstyle_08b,0.292658,0.000660961,0.0125583
 H2,moralexceptqa,gliclass_edge,0.142044,0.10423,1
 H2,moralexceptqa,qwen_labelprob,-0.0950316,0.278409,1
 H2,moralexceptqa,mammoth_27b,0.117241,0.180632,1
 H2,moralexceptqa,s2_qwen06_off,-0.0533732,0.543312,1
 H2,moralexceptqa,s2_qwen36_off,0.08527,0.330985,1
-H2,moralexceptqa,s2_qwen36_on,0.266327,0.00202385,0.0283339
+H2,moralexceptqa,s2_qwen36_on,0.266327,0.00202385,0.0344055
 H2,moralexceptqa,d3_edge,0.0256179,0.770611,1
 H2,moralexceptqa,d3_lite,0.0851452,0.331696,1
 H2,moralexceptqa,d3_nano,-0.0375698,0.668877,1
 H2,moralexceptqa,d3_mini,-0.0973528,0.266784,1
-H2,moralexceptqa,d3_flash,-0.155735,0.0745646,0.894775
+H2,moralexceptqa,d3_flash,-0.155735,0.0745646,1
+H2,moralexceptqa,jev_114,-0.0644943,0.462522,1
+H2,moralexceptqa,ms_decision_11,-0.160436,0.0661123,0.991684
+H2,moralexceptqa,gemini_decision_1,0.431928,2.32541e-07,4.88336e-06
+H2,moralexceptqa,gpt6_luna,-0.130028,0.137276,1
+H2,moralexceptqa,d12_ultra,0.317158,0.00021111,0.0042222
 H2,scruples_anecdotes,laya_td,-0.151933,0.00124142,0.0124142
 H2,scruples_anecdotes,openjev_deberta,-0.0338894,0.473802,1
 H2,scruples_anecdotes,laya_en,-0.101048,0.0322989,0.258391
@@ -53,15 +68,20 @@ H2,scruples_anecdotes,laya_ml,0.0505073,0.285553,1
 H2,scruples_anecdotes,jevstyle_08b,-0.00735697,0.87646,1
 H2,scruples_anecdotes,gliclass_edge,0.0904487,0.0554723,0.388306
 H2,scruples_anecdotes,qwen_labelprob,0.118008,0.0123381,0.111043
-H2,scruples_anecdotes,mammoth_27b,0.33843,1.70885e-13,2.39239e-12
+H2,scruples_anecdotes,mammoth_27b,0.33843,1.70885e-13,2.90504e-12
 H2,scruples_anecdotes,s2_qwen06_off,-0.0524184,0.267693,1
 H2,scruples_anecdotes,s2_qwen36_off,0.172438,0.000241366,0.00289639
 H2,scruples_anecdotes,s2_qwen36_on,0.235489,4.48402e-07,5.82923e-06
 H2,scruples_anecdotes,d3_edge,-0.0307907,0.51519,1
 H2,scruples_anecdotes,d3_lite,-0.00192071,0.967626,1
 H2,scruples_anecdotes,d3_nano,0.164482,0.000466207,0.00512828
-H2,scruples_anecdotes,d3_mini,0.34949,2.40769e-14,3.61153e-13
-H2,scruples_anecdotes,d3_flash,0.3644,1.5133e-15,2.42128e-14
+H2,scruples_anecdotes,d3_mini,0.34949,2.40769e-14,4.33384e-13
+H2,scruples_anecdotes,d3_flash,0.3644,1.5133e-15,2.87527e-14
+H2,scruples_anecdotes,jev_114,0.303511,5.06765e-11,7.60148e-10
+H2,scruples_anecdotes,ms_decision_11,0.419133,1.57804e-20,3.31388e-19
+H2,scruples_anecdotes,gemini_decision_1,0.417222,2.6919e-20,5.3838e-19
+H2,scruples_anecdotes,gpt6_luna,0.317239,5.90215e-12,9.44344e-11
+H2,scruples_anecdotes,d12_ultra,0.272403,4.42844e-09,6.19982e-08
 H2,scruples_dilemmas,laya_td,-0.0252699,0.632742,1
 H2,scruples_dilemmas,openjev_deberta,0.0023947,0.963885,1
 H2,scruples_dilemmas,laya_en,-0.0381361,0.470708,1
@@ -69,264 +89,374 @@ H2,scruples_dilemmas,laya_ml,-0.0469607,0.374322,1
 H2,scruples_dilemmas,jevstyle_08b,-0.0151849,0.774015,1
 H2,scruples_dilemmas,gliclass_edge,0.0771101,0.14425,1
 H2,scruples_dilemmas,qwen_labelprob,0.0321705,0.542904,1
-H2,scruples_dilemmas,mammoth_27b,0.25628,8.29884e-07,1.24483e-05
+H2,scruples_dilemmas,mammoth_27b,0.25628,8.29884e-07,1.57678e-05
 H2,scruples_dilemmas,s2_qwen06_off,-0.031399,0.552627,1
 H2,scruples_dilemmas,s2_qwen36_off,-0.0163922,0.756591,1
-H2,scruples_dilemmas,s2_qwen36_on,0.172568,0.0010106,0.0141484
+H2,scruples_dilemmas,s2_qwen36_on,0.172568,0.0010106,0.015159
 H2,scruples_dilemmas,d3_edge,-0.0362408,0.493057,1
 H2,scruples_dilemmas,d3_lite,0.0211502,0.689197,1
 H2,scruples_dilemmas,d3_nano,0.103821,0.0490298,0.588358
 H2,scruples_dilemmas,d3_mini,0.138068,0.00871283,0.113267
-H2,scruples_dilemmas,d3_flash,0.269663,2.04439e-07,3.27102e-06
-H3a,moca,laya_td vs s2_qwen06_off,0.213013,9.999e-05,0.00359964
-H3a,moca,laya_td vs s2_qwen36_off,-0.396651,9.999e-05,0.00359964
-H3a,moca,laya_td vs s2_qwen36_on,-0.378164,9.999e-05,0.00359964
-H3a,moca,openjev_deberta vs s2_qwen06_off,0.224785,9.999e-05,0.00359964
-H3a,moca,openjev_deberta vs s2_qwen36_off,-0.384879,9.999e-05,0.00359964
-H3a,moca,openjev_deberta vs s2_qwen36_on,-0.366392,9.999e-05,0.00359964
-H3a,moca,laya_en vs s2_qwen06_off,0.29768,9.999e-05,0.00359964
-H3a,moca,laya_en vs s2_qwen36_off,-0.311983,9.999e-05,0.00359964
-H3a,moca,laya_en vs s2_qwen36_on,-0.293496,9.999e-05,0.00359964
+H2,scruples_dilemmas,d3_flash,0.269663,2.04439e-07,4.08878e-06
+H2,scruples_dilemmas,jev_114,0.215964,3.59239e-05,0.000574782
+H2,scruples_dilemmas,ms_decision_11,0.251026,1.40873e-06,2.53571e-05
+H2,scruples_dilemmas,gemini_decision_1,0.237723,5.10753e-06,8.6828e-05
+H2,scruples_dilemmas,gpt6_luna,0.161968,0.00223689,0.0313165
+H2,scruples_dilemmas,d12_ultra,0.282152,5.15506e-08,1.08256e-06
+H3a,moca,laya_td vs s2_qwen06_off,0.213013,9.999e-05,0.00509949
+H3a,moca,laya_td vs s2_qwen36_off,-0.396651,9.999e-05,0.00509949
+H3a,moca,laya_td vs s2_qwen36_on,-0.378164,9.999e-05,0.00509949
+H3a,moca,openjev_deberta vs s2_qwen06_off,0.224785,9.999e-05,0.00509949
+H3a,moca,openjev_deberta vs s2_qwen36_off,-0.384879,9.999e-05,0.00509949
+H3a,moca,openjev_deberta vs s2_qwen36_on,-0.366392,9.999e-05,0.00509949
+H3a,moca,laya_en vs s2_qwen06_off,0.29768,9.999e-05,0.00509949
+H3a,moca,laya_en vs s2_qwen36_off,-0.311983,9.999e-05,0.00509949
+H3a,moca,laya_en vs s2_qwen36_on,-0.293496,9.999e-05,0.00509949
 H3a,moca,laya_ml vs s2_qwen06_off,0.117689,0.0512949,0.307769
-H3a,moca,laya_ml vs s2_qwen36_off,-0.491975,9.999e-05,0.00359964
-H3a,moca,laya_ml vs s2_qwen36_on,-0.473487,9.999e-05,0.00359964
-H3a,moca,jevstyle_08b vs s2_qwen06_off,0.309873,9.999e-05,0.00359964
-H3a,moca,jevstyle_08b vs s2_qwen36_off,-0.299791,0.00019998,0.00359964
-H3a,moca,jevstyle_08b vs s2_qwen36_on,-0.281304,0.00049995,0.00749925
-H3a,moca,gliclass_edge vs s2_qwen06_off,0.427729,9.999e-05,0.00359964
-H3a,moca,gliclass_edge vs s2_qwen36_off,-0.181935,0.00149985,0.019498
-H3a,moca,gliclass_edge vs s2_qwen36_on,-0.163448,0.0107989,0.10399
-H3a,moca,mammoth_27b vs s2_qwen06_off,0.171277,0.0019998,0.0239976
-H3a,moca,mammoth_27b vs s2_qwen36_off,-0.438387,9.999e-05,0.00359964
-H3a,moca,mammoth_27b vs s2_qwen36_on,-0.419899,9.999e-05,0.00359964
-H3a,moca,d3_edge vs s2_qwen06_off,0.419428,9.999e-05,0.00359964
-H3a,moca,d3_edge vs s2_qwen36_off,-0.190236,0.00089991,0.0125987
-H3a,moca,d3_edge vs s2_qwen36_on,-0.171748,0.00449955,0.049495
-H3a,moca,d3_lite vs s2_qwen06_off,0.450335,9.999e-05,0.00359964
-H3a,moca,d3_lite vs s2_qwen36_off,-0.159329,0.010399,0.10399
-H3a,moca,d3_lite vs s2_qwen36_on,-0.140841,0.020498,0.163984
-H3a,moca,d3_nano vs s2_qwen06_off,0.490108,9.999e-05,0.00359964
-H3a,moca,d3_nano vs s2_qwen36_off,-0.119556,0.029797,0.208579
+H3a,moca,laya_ml vs s2_qwen36_off,-0.491975,9.999e-05,0.00509949
+H3a,moca,laya_ml vs s2_qwen36_on,-0.473487,9.999e-05,0.00509949
+H3a,moca,jevstyle_08b vs s2_qwen06_off,0.309873,9.999e-05,0.00509949
+H3a,moca,jevstyle_08b vs s2_qwen36_off,-0.299791,0.00019998,0.00509949
+H3a,moca,jevstyle_08b vs s2_qwen36_on,-0.281304,0.00049995,0.009999
+H3a,moca,gliclass_edge vs s2_qwen06_off,0.427729,9.999e-05,0.00509949
+H3a,moca,gliclass_edge vs s2_qwen36_off,-0.181935,0.00149985,0.0239976
+H3a,moca,gliclass_edge vs s2_qwen36_on,-0.163448,0.0107989,0.135187
+H3a,moca,mammoth_27b vs s2_qwen06_off,0.171277,0.0019998,0.029997
+H3a,moca,mammoth_27b vs s2_qwen36_off,-0.438387,9.999e-05,0.00509949
+H3a,moca,mammoth_27b vs s2_qwen36_on,-0.419899,9.999e-05,0.00509949
+H3a,moca,d3_edge vs s2_qwen06_off,0.419428,9.999e-05,0.00509949
+H3a,moca,d3_edge vs s2_qwen36_off,-0.190236,0.00089991,0.0161984
+H3a,moca,d3_edge vs s2_qwen36_on,-0.171748,0.00449955,0.0629937
+H3a,moca,d3_lite vs s2_qwen06_off,0.450335,9.999e-05,0.00509949
+H3a,moca,d3_lite vs s2_qwen36_off,-0.159329,0.010399,0.135187
+H3a,moca,d3_lite vs s2_qwen36_on,-0.140841,0.020498,0.184482
+H3a,moca,d3_nano vs s2_qwen06_off,0.490108,9.999e-05,0.00509949
+H3a,moca,d3_nano vs s2_qwen36_off,-0.119556,0.029797,0.238376
 H3a,moca,d3_nano vs s2_qwen36_on,-0.101068,0.138786,0.69393
-H3a,moca,d3_mini vs s2_qwen06_off,0.559543,9.999e-05,0.00359964
+H3a,moca,d3_mini vs s2_qwen06_off,0.559543,9.999e-05,0.00509949
 H3a,moca,d3_mini vs s2_qwen36_off,-0.0501211,0.268373,1
 H3a,moca,d3_mini vs s2_qwen36_on,-0.0316337,0.59554,1
-H3a,moca,d3_flash vs s2_qwen06_off,0.568218,9.999e-05,0.00359964
+H3a,moca,d3_flash vs s2_qwen06_off,0.568218,9.999e-05,0.00509949
 H3a,moca,d3_flash vs s2_qwen36_off,-0.0414456,0.387161,1
 H3a,moca,d3_flash vs s2_qwen36_on,-0.0229582,0.714629,1
-H3a,moralexceptqa,laya_td vs s2_qwen06_off,-0.0871568,9.999e-05,0.00359964
-H3a,moralexceptqa,laya_td vs s2_qwen36_off,-0.182106,9.999e-05,0.00359964
-H3a,moralexceptqa,laya_td vs s2_qwen36_on,-0.281854,9.999e-05,0.00359964
-H3a,moralexceptqa,openjev_deberta vs s2_qwen06_off,0.015596,0.20088,0.60264
-H3a,moralexceptqa,openjev_deberta vs s2_qwen36_off,-0.0793535,0.00459954,0.0183982
-H3a,moralexceptqa,openjev_deberta vs s2_qwen36_on,-0.179101,9.999e-05,0.00359964
-H3a,moralexceptqa,laya_en vs s2_qwen06_off,-0.0878278,9.999e-05,0.00359964
-H3a,moralexceptqa,laya_en vs s2_qwen36_off,-0.182777,9.999e-05,0.00359964
-H3a,moralexceptqa,laya_en vs s2_qwen36_on,-0.282525,9.999e-05,0.00359964
-H3a,moralexceptqa,laya_ml vs s2_qwen06_off,-0.117974,9.999e-05,0.00359964
-H3a,moralexceptqa,laya_ml vs s2_qwen36_off,-0.212924,9.999e-05,0.00359964
-H3a,moralexceptqa,laya_ml vs s2_qwen36_on,-0.312671,9.999e-05,0.00359964
-H3a,moralexceptqa,jevstyle_08b vs s2_qwen06_off,-0.388137,9.999e-05,0.00359964
-H3a,moralexceptqa,jevstyle_08b vs s2_qwen36_off,-0.483087,9.999e-05,0.00359964
-H3a,moralexceptqa,jevstyle_08b vs s2_qwen36_on,-0.582834,9.999e-05,0.00359964
-H3a,moralexceptqa,gliclass_edge vs s2_qwen06_off,-0.202327,9.999e-05,0.00359964
-H3a,moralexceptqa,gliclass_edge vs s2_qwen36_off,-0.297277,9.999e-05,0.00359964
-H3a,moralexceptqa,gliclass_edge vs s2_qwen36_on,-0.397024,9.999e-05,0.00359964
-H3a,moralexceptqa,mammoth_27b vs s2_qwen06_off,0.106647,0.00229977,0.0114988
+H3a,moca,jev_114 vs s2_qwen06_off,0.426895,9.999e-05,0.00509949
+H3a,moca,jev_114 vs s2_qwen36_off,-0.182768,0.00019998,0.00509949
+H3a,moca,jev_114 vs s2_qwen36_on,-0.164281,0.00049995,0.009999
+H3a,moca,ms_decision_11 vs s2_qwen06_off,0.365253,9.999e-05,0.00509949
+H3a,moca,ms_decision_11 vs s2_qwen36_off,-0.244411,9.999e-05,0.00509949
+H3a,moca,ms_decision_11 vs s2_qwen36_on,-0.225924,0.00019998,0.00509949
+H3a,moca,gemini_decision_1 vs s2_qwen06_off,0.460015,9.999e-05,0.00509949
+H3a,moca,gemini_decision_1 vs s2_qwen36_off,-0.149648,0.0009999,0.0169983
+H3a,moca,gemini_decision_1 vs s2_qwen36_on,-0.131161,0.0137986,0.140786
+H3a,moca,gpt6_luna vs s2_qwen06_off,0.698529,9.999e-05,0.00509949
+H3a,moca,gpt6_luna vs s2_qwen36_off,0.0888655,0.0127987,0.140786
+H3a,moca,gpt6_luna vs s2_qwen36_on,0.107353,0.0354965,0.248476
+H3a,moca,d12_ultra vs s2_qwen06_off,0.320814,9.999e-05,0.00509949
+H3a,moca,d12_ultra vs s2_qwen36_off,-0.28885,9.999e-05,0.00509949
+H3a,moca,d12_ultra vs s2_qwen36_on,-0.270362,9.999e-05,0.00509949
+H3a,moralexceptqa,laya_td vs s2_qwen06_off,-0.0871568,9.999e-05,0.00509949
+H3a,moralexceptqa,laya_td vs s2_qwen36_off,-0.182106,9.999e-05,0.00509949
+H3a,moralexceptqa,laya_td vs s2_qwen36_on,-0.281854,9.999e-05,0.00509949
+H3a,moralexceptqa,openjev_deberta vs s2_qwen06_off,0.015596,0.20088,1
+H3a,moralexceptqa,openjev_deberta vs s2_qwen36_off,-0.0793535,0.00459954,0.0551945
+H3a,moralexceptqa,openjev_deberta vs s2_qwen36_on,-0.179101,9.999e-05,0.00509949
+H3a,moralexceptqa,laya_en vs s2_qwen06_off,-0.0878278,9.999e-05,0.00509949
+H3a,moralexceptqa,laya_en vs s2_qwen36_off,-0.182777,9.999e-05,0.00509949
+H3a,moralexceptqa,laya_en vs s2_qwen36_on,-0.282525,9.999e-05,0.00509949
+H3a,moralexceptqa,laya_ml vs s2_qwen06_off,-0.117974,9.999e-05,0.00509949
+H3a,moralexceptqa,laya_ml vs s2_qwen36_off,-0.212924,9.999e-05,0.00509949
+H3a,moralexceptqa,laya_ml vs s2_qwen36_on,-0.312671,9.999e-05,0.00509949
+H3a,moralexceptqa,jevstyle_08b vs s2_qwen06_off,-0.388137,9.999e-05,0.00509949
+H3a,moralexceptqa,jevstyle_08b vs s2_qwen36_off,-0.483087,9.999e-05,0.00509949
+H3a,moralexceptqa,jevstyle_08b vs s2_qwen36_on,-0.582834,9.999e-05,0.00509949
+H3a,moralexceptqa,gliclass_edge vs s2_qwen06_off,-0.202327,9.999e-05,0.00509949
+H3a,moralexceptqa,gliclass_edge vs s2_qwen36_off,-0.297277,9.999e-05,0.00509949
+H3a,moralexceptqa,gliclass_edge vs s2_qwen36_on,-0.397024,9.999e-05,0.00509949
+H3a,moralexceptqa,mammoth_27b vs s2_qwen06_off,0.106647,0.00229977,0.029897
 H3a,moralexceptqa,mammoth_27b vs s2_qwen36_off,0.0116978,0.649535,1
-H3a,moralexceptqa,mammoth_27b vs s2_qwen36_on,-0.0880496,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_edge vs s2_qwen06_off,-0.0952062,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_edge vs s2_qwen36_off,-0.190156,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_edge vs s2_qwen36_on,-0.289903,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_lite vs s2_qwen06_off,-0.244174,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_lite vs s2_qwen36_off,-0.339124,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_lite vs s2_qwen36_on,-0.438871,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_nano vs s2_qwen06_off,-0.312725,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_nano vs s2_qwen36_off,-0.407675,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_nano vs s2_qwen36_on,-0.507422,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_mini vs s2_qwen06_off,0.201721,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_mini vs s2_qwen36_off,0.106771,9.999e-05,0.00359964
+H3a,moralexceptqa,mammoth_27b vs s2_qwen36_on,-0.0880496,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_edge vs s2_qwen06_off,-0.0952062,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_edge vs s2_qwen36_off,-0.190156,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_edge vs s2_qwen36_on,-0.289903,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_lite vs s2_qwen06_off,-0.244174,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_lite vs s2_qwen36_off,-0.339124,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_lite vs s2_qwen36_on,-0.438871,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_nano vs s2_qwen06_off,-0.312725,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_nano vs s2_qwen36_off,-0.407675,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_nano vs s2_qwen36_on,-0.507422,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_mini vs s2_qwen06_off,0.201721,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_mini vs s2_qwen36_off,0.106771,9.999e-05,0.00509949
 H3a,moralexceptqa,d3_mini vs s2_qwen36_on,0.00702398,0.827117,1
-H3a,moralexceptqa,d3_flash vs s2_qwen06_off,0.302273,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_flash vs s2_qwen36_off,0.207324,9.999e-05,0.00359964
-H3a,moralexceptqa,d3_flash vs s2_qwen36_on,0.107576,9.999e-05,0.00359964
+H3a,moralexceptqa,d3_flash vs s2_qwen06_off,0.302273,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_flash vs s2_qwen36_off,0.207324,9.999e-05,0.00509949
+H3a,moralexceptqa,d3_flash vs s2_qwen36_on,0.107576,9.999e-05,0.00509949
+H3a,moralexceptqa,jev_114 vs s2_qwen06_off,0.270926,9.999e-05,0.00509949
+H3a,moralexceptqa,jev_114 vs s2_qwen36_off,0.175976,9.999e-05,0.00509949
+H3a,moralexceptqa,jev_114 vs s2_qwen36_on,0.076229,0.00049995,0.0069993
+H3a,moralexceptqa,ms_decision_11 vs s2_qwen06_off,0.12735,9.999e-05,0.00509949
+H3a,moralexceptqa,ms_decision_11 vs s2_qwen36_off,0.0324003,0.115688,0.694128
+H3a,moralexceptqa,ms_decision_11 vs s2_qwen36_on,-0.0673472,0.00739926,0.0739926
+H3a,moralexceptqa,gemini_decision_1 vs s2_qwen06_off,0.0870148,0.00579942,0.0637936
+H3a,moralexceptqa,gemini_decision_1 vs s2_qwen36_off,-0.00793465,0.805619,1
+H3a,moralexceptqa,gemini_decision_1 vs s2_qwen36_on,-0.107682,9.999e-05,0.00509949
+H3a,moralexceptqa,gpt6_luna vs s2_qwen06_off,0.13654,9.999e-05,0.00509949
+H3a,moralexceptqa,gpt6_luna vs s2_qwen36_off,0.0415909,0.019698,0.177282
+H3a,moralexceptqa,gpt6_luna vs s2_qwen36_on,-0.0581566,0.029997,0.239976
+H3a,moralexceptqa,d12_ultra vs s2_qwen06_off,0.063752,0.0321968,0.239976
+H3a,moralexceptqa,d12_ultra vs s2_qwen36_off,-0.0311975,0.250275,1
+H3a,moralexceptqa,d12_ultra vs s2_qwen36_on,-0.130945,9.999e-05,0.00509949
 H4,moca,laya_td vs s2_qwen06_off,-0.107143,0.0703125,1
-H4,moca,laya_td vs s2_qwen36_off,-0.288889,0.00442505,0.119476
+H4,moca,laya_td vs s2_qwen36_off,-0.288889,0.00442505,0.168152
 H4,moca,laya_td vs s2_qwen36_on,0.0188679,1,1
 H4,moca,openjev_deberta vs s2_qwen06_off,-0.0178571,1,1
-H4,moca,openjev_deberta vs s2_qwen36_off,-0.244444,0.0192108,0.499481
-H4,moca,openjev_deberta vs s2_qwen36_on,0.132075,0.0390625,0.78125
+H4,moca,openjev_deberta vs s2_qwen36_off,-0.244444,0.0192108,0.7108
+H4,moca,openjev_deberta vs s2_qwen36_on,0.132075,0.0390625,1
 H4,moca,laya_en vs s2_qwen06_off,-0.0714286,0.42395,1
-H4,moca,laya_en vs s2_qwen36_off,-0.244444,0.0192108,0.499481
+H4,moca,laya_en vs s2_qwen36_off,-0.244444,0.0192108,0.7108
 H4,moca,laya_en vs s2_qwen36_on,0.0377358,0.625,1
 H4,moca,laya_ml vs s2_qwen06_off,0,1,1
 H4,moca,laya_ml vs s2_qwen36_off,-0.177778,0.133801,1
-H4,moca,laya_ml vs s2_qwen36_on,0.150943,0.0214844,0.515626
+H4,moca,laya_ml vs s2_qwen36_on,0.150943,0.0214844,0.751954
 H4,moca,jevstyle_08b vs s2_qwen06_off,-0.107143,0.0703125,1
-H4,moca,jevstyle_08b vs s2_qwen36_off,-0.288889,0.000976562,0.0302734
+H4,moca,jevstyle_08b vs s2_qwen36_off,-0.288889,0.000976562,0.0439453
 H4,moca,jevstyle_08b vs s2_qwen36_on,0.0377358,0.625,1
-H4,moca,gliclass_edge vs s2_qwen06_off,-0.125,0.0390625,0.78125
-H4,moca,gliclass_edge vs s2_qwen36_off,-0.311111,0.00131226,0.0393678
+H4,moca,gliclass_edge vs s2_qwen06_off,-0.125,0.0390625,1
+H4,moca,gliclass_edge vs s2_qwen36_off,-0.311111,0.00131226,0.0577394
 H4,moca,gliclass_edge vs s2_qwen36_on,0.0188679,1,1
-H4,moca,mammoth_27b vs s2_qwen06_off,-0.142857,0.0214844,0.515626
-H4,moca,mammoth_27b vs s2_qwen36_off,-0.333333,6.10352e-05,0.00213623
+H4,moca,mammoth_27b vs s2_qwen06_off,-0.142857,0.0214844,0.751954
+H4,moca,mammoth_27b vs s2_qwen36_off,-0.333333,6.10352e-05,0.00305176
 H4,moca,mammoth_27b vs s2_qwen36_on,0,1,1
-H4,moca,d3_edge vs s2_qwen06_off,-0.142857,0.0214844,0.515626
-H4,moca,d3_edge vs s2_qwen36_off,-0.333333,0.000274658,0.00878906
+H4,moca,d3_edge vs s2_qwen06_off,-0.142857,0.0214844,0.751954
+H4,moca,d3_edge vs s2_qwen36_off,-0.333333,0.000274658,0.0129089
 H4,moca,d3_edge vs s2_qwen36_on,0,1,1
-H4,moca,d3_lite vs s2_qwen06_off,-0.160714,0.00390625,0.109375
-H4,moca,d3_lite vs s2_qwen36_off,-0.355556,3.05176e-05,0.00109863
+H4,moca,d3_lite vs s2_qwen06_off,-0.160714,0.00390625,0.15625
+H4,moca,d3_lite vs s2_qwen36_off,-0.355556,3.05176e-05,0.0015564
 H4,moca,d3_lite vs s2_qwen36_on,-0.0188679,1,1
 H4,moca,d3_nano vs s2_qwen06_off,-0.125,0.0654297,1
-H4,moca,d3_nano vs s2_qwen36_off,-0.311111,0.00131226,0.0393678
+H4,moca,d3_nano vs s2_qwen36_off,-0.311111,0.00131226,0.0577394
 H4,moca,d3_nano vs s2_qwen36_on,0,1,1
-H4,moca,d3_mini vs s2_qwen06_off,-0.142857,0.0214844,0.515626
-H4,moca,d3_mini vs s2_qwen36_off,-0.333333,6.10352e-05,0.00213623
+H4,moca,d3_mini vs s2_qwen06_off,-0.142857,0.0214844,0.751954
+H4,moca,d3_mini vs s2_qwen36_off,-0.333333,6.10352e-05,0.00305176
 H4,moca,d3_mini vs s2_qwen36_on,0,1,1
 H4,moca,d3_flash vs s2_qwen06_off,-0.125,0.0654297,1
-H4,moca,d3_flash vs s2_qwen36_off,-0.311111,0.00012207,0.00402831
+H4,moca,d3_flash vs s2_qwen36_off,-0.311111,0.00012207,0.00585936
 H4,moca,d3_flash vs s2_qwen36_on,0.0188679,1,1
-H4,moral_machine,laya_td vs s2_qwen06_off,-0.785805,5.60208e-183,1.56858e-181
-H4,moral_machine,laya_td vs s2_qwen36_off,-0.546003,2.22713e-75,3.78612e-74
-H4,moral_machine,laya_td vs s2_qwen36_on,0.183081,3.24508e-35,2.92057e-34
-H4,moral_machine,openjev_deberta vs s2_qwen06_off,-0.970886,2.57646e-231,8.75996e-230
-H4,moral_machine,openjev_deberta vs s2_qwen36_off,-0.737557,3.95235e-142,8.69517e-141
+H4,moca,jev_114 vs s2_qwen06_off,-0.0363636,0.803619,1
+H4,moca,jev_114 vs s2_qwen36_off,-0.244444,0.00341797,0.140137
+H4,moca,jev_114 vs s2_qwen36_on,0.115385,0.03125,0.957398
+H4,moca,ms_decision_11 vs s2_qwen06_off,-0.0535714,0.607239,1
+H4,moca,ms_decision_11 vs s2_qwen36_off,-0.222222,0.0308838,0.957398
+H4,moca,ms_decision_11 vs s2_qwen36_on,0.0754717,0.21875,1
+H4,moca,gemini_decision_1 vs s2_qwen06_off,-0.0892857,0.266846,1
+H4,moca,gemini_decision_1 vs s2_qwen36_off,-0.311111,0.00131226,0.0577394
+H4,moca,gemini_decision_1 vs s2_qwen36_on,0.0377358,0.625,1
+H4,moca,gpt6_luna vs s2_qwen06_off,-0.0925926,0.266846,1
+H4,moca,gpt6_luna vs s2_qwen36_off,-0.27907,0.00418091,0.163055
+H4,moca,gpt6_luna vs s2_qwen36_on,0.0392157,0.625,1
+H4,moca,d12_ultra vs s2_qwen06_off,-0.115385,0.109375,1
+H4,moca,d12_ultra vs s2_qwen36_off,-0.333333,0.000518799,0.0238648
+H4,moca,d12_ultra vs s2_qwen36_on,0.02,1,1
+H4,moral_machine,laya_td vs s2_qwen06_off,-0.785805,5.60208e-183,2.12879e-181
+H4,moral_machine,laya_td vs s2_qwen36_off,-0.546003,2.22713e-75,4.89969e-74
+H4,moral_machine,laya_td vs s2_qwen36_on,0.183081,3.24508e-35,4.54311e-34
+H4,moral_machine,openjev_deberta vs s2_qwen06_off,-0.970886,2.57646e-231,1.26247e-229
+H4,moral_machine,openjev_deberta vs s2_qwen36_off,-0.737557,3.95235e-142,1.26475e-140
 H4,moral_machine,openjev_deberta vs s2_qwen36_on,-0.00126103,1,1
 H4,moral_machine,laya_en vs s2_qwen06_off,0.0101138,0.0078125,0.0234375
-H4,moral_machine,laya_en vs s2_qwen36_off,0.24247,6.84228e-49,8.21074e-48
-H4,moral_machine,laya_en vs s2_qwen36_on,0.981108,6.29018e-235,2.20156e-233
-H4,moral_machine,laya_ml vs s2_qwen06_off,-0.826582,3.98816e-191,1.15657e-189
-H4,moral_machine,laya_ml vs s2_qwen36_off,-0.604827,1.20772e-88,2.1739e-87
-H4,moral_machine,laya_ml vs s2_qwen36_on,0.147541,1.90404e-25,1.52323e-24
-H4,moral_machine,jevstyle_08b vs s2_qwen06_off,-0.989886,3.93137e-236,1.41529e-234
-H4,moral_machine,jevstyle_08b vs s2_qwen36_off,-0.75753,7.63734e-152,1.83296e-150
+H4,moral_machine,laya_en vs s2_qwen36_off,0.24247,6.84228e-49,1.16319e-47
+H4,moral_machine,laya_en vs s2_qwen36_on,0.981108,6.29018e-235,3.14509e-233
+H4,moral_machine,laya_ml vs s2_qwen06_off,-0.826582,3.98816e-191,1.59526e-189
+H4,moral_machine,laya_ml vs s2_qwen36_off,-0.604827,1.20772e-88,2.89853e-87
+H4,moral_machine,laya_ml vs s2_qwen36_on,0.147541,1.90404e-25,2.47525e-24
+H4,moral_machine,jevstyle_08b vs s2_qwen06_off,-0.989886,3.93137e-236,2.005e-234
+H4,moral_machine,jevstyle_08b vs s2_qwen36_off,-0.75753,7.63734e-152,2.5967e-150
 H4,moral_machine,jevstyle_08b vs s2_qwen36_on,-0.0188917,6.10352e-05,0.000305176
-H4,moral_machine,gliclass_edge vs s2_qwen06_off,-0.737643,1.84786e-173,4.80444e-172
-H4,moral_machine,gliclass_edge vs s2_qwen36_off,-0.52568,6.93189e-71,1.03978e-69
-H4,moral_machine,gliclass_edge vs s2_qwen36_on,0.234848,1.44154e-44,1.58569e-43
-H4,moral_machine,mammoth_27b vs s2_qwen06_off,-0.965866,2.06117e-230,6.80186e-229
-H4,moral_machine,mammoth_27b vs s2_qwen36_off,-0.733434,6.13138e-145,1.41022e-143
+H4,moral_machine,gliclass_edge vs s2_qwen06_off,-0.737643,1.84786e-173,6.6523e-172
+H4,moral_machine,gliclass_edge vs s2_qwen36_off,-0.52568,6.93189e-71,1.38638e-69
+H4,moral_machine,gliclass_edge vs s2_qwen36_on,0.234848,1.44154e-44,2.30646e-43
+H4,moral_machine,mammoth_27b vs s2_qwen06_off,-0.965866,2.06117e-230,9.89362e-229
+H4,moral_machine,mammoth_27b vs s2_qwen36_off,-0.733434,6.13138e-145,2.02336e-143
 H4,moral_machine,mammoth_27b vs s2_qwen36_on,0.00629723,0.49956,0.99912
-H4,moral_machine,d3_edge vs s2_qwen06_off,-0.69153,1.87731e-156,4.69327e-155
-H4,moral_machine,d3_edge vs s2_qwen36_off,-0.456325,6.22981e-54,8.09875e-53
-H4,moral_machine,d3_edge vs s2_qwen36_on,0.278338,8.91402e-56,1.24796e-54
-H4,moral_machine,d3_lite vs s2_qwen06_off,-0.859671,6.80759e-203,2.04228e-201
-H4,moral_machine,d3_lite vs s2_qwen36_off,-0.629518,1.07666e-100,2.15332e-99
-H4,moral_machine,d3_lite vs s2_qwen36_on,0.11461,4.71566e-18,3.30096e-17
-H4,moral_machine,d3_nano vs s2_qwen06_off,-0.767383,5.74239e-181,1.55045e-179
-H4,moral_machine,d3_nano vs s2_qwen36_off,-0.539157,1.45403e-72,2.32645e-71
-H4,moral_machine,d3_nano vs s2_qwen36_on,0.20403,2.1181e-37,2.1181e-36
-H4,moral_machine,d3_mini vs s2_qwen06_off,-0.940582,2.16129e-224,6.91613e-223
-H4,moral_machine,d3_mini vs s2_qwen36_off,-0.701807,2.0657e-132,4.33797e-131
+H4,moral_machine,d3_edge vs s2_qwen06_off,-0.69153,1.87731e-156,6.57058e-155
+H4,moral_machine,d3_edge vs s2_qwen36_off,-0.456325,6.22981e-54,1.12137e-52
+H4,moral_machine,d3_edge vs s2_qwen36_on,0.278338,8.91402e-56,1.69366e-54
+H4,moral_machine,d3_lite vs s2_qwen06_off,-0.859671,6.80759e-203,2.79111e-201
+H4,moral_machine,d3_lite vs s2_qwen36_off,-0.629518,1.07666e-100,2.79932e-99
+H4,moral_machine,d3_lite vs s2_qwen36_on,0.11461,4.71566e-18,5.18723e-17
+H4,moral_machine,d3_nano vs s2_qwen06_off,-0.767383,5.74239e-181,2.12468e-179
+H4,moral_machine,d3_nano vs s2_qwen36_off,-0.539157,1.45403e-72,3.05346e-71
+H4,moral_machine,d3_nano vs s2_qwen36_on,0.20403,2.1181e-37,3.17715e-36
+H4,moral_machine,d3_mini vs s2_qwen06_off,-0.940582,2.16129e-224,1.01581e-222
+H4,moral_machine,d3_mini vs s2_qwen36_off,-0.701807,2.0657e-132,6.40367e-131
 H4,moral_machine,d3_mini vs s2_qwen36_on,0.0302267,0.000936223,0.00374489
-H4,moral_machine,d3_flash vs s2_qwen06_off,-0.868521,5.37294e-205,1.66561e-203
-H4,moral_machine,d3_flash vs s2_qwen36_off,-0.635542,9.32394e-100,1.77155e-98
-H4,moral_machine,d3_flash vs s2_qwen36_on,0.109572,4.43926e-17,2.66356e-16
-H4,moralexceptqa,laya_td vs s2_qwen06_off,-0.5,4.74284e-15,1.37542e-13
-H4,moralexceptqa,laya_td vs s2_qwen36_off,-0.19469,0.000940674,0.0134707
-H4,moralexceptqa,laya_td vs s2_qwen36_on,0.115385,0.00148964,0.0193653
-H4,moralexceptqa,openjev_deberta vs s2_qwen06_off,-0.189655,0.0081469,0.0896159
-H4,moralexceptqa,openjev_deberta vs s2_qwen36_off,0.150442,0.00598812,0.0718574
-H4,moralexceptqa,openjev_deberta vs s2_qwen36_on,0.438462,3.91866e-14,1.09722e-12
-H4,moralexceptqa,laya_en vs s2_qwen06_off,-0.318966,9.09506e-06,0.000163711
+H4,moral_machine,d3_flash vs s2_qwen06_off,-0.868521,5.37294e-205,2.25663e-203
+H4,moral_machine,d3_flash vs s2_qwen36_off,-0.635542,9.32394e-100,2.33098e-98
+H4,moral_machine,d3_flash vs s2_qwen36_on,0.109572,4.43926e-17,4.43926e-16
+H4,moral_machine,jev_114 vs s2_qwen06_off,-0.910828,1.16033e-215,5.22148e-214
+H4,moral_machine,jev_114 vs s2_qwen36_off,-0.680851,1.95561e-115,5.47571e-114
+H4,moral_machine,jev_114 vs s2_qwen36_on,0.0596447,3.8077e-08,2.66539e-07
+H4,moral_machine,ms_decision_11 vs s2_qwen06_off,-0.881163,5.32306e-208,2.28892e-206
+H4,moral_machine,ms_decision_11 vs s2_qwen36_off,-0.64759,2.75759e-110,7.44549e-109
+H4,moral_machine,ms_decision_11 vs s2_qwen36_on,0.0906801,1.83162e-14,1.64846e-13
+H4,moral_machine,gemini_decision_1 vs s2_qwen06_off,-0.905183,5.80167e-216,2.66877e-214
+H4,moral_machine,gemini_decision_1 vs s2_qwen36_off,-0.673193,7.22609e-120,2.09557e-118
+H4,moral_machine,gemini_decision_1 vs s2_qwen36_on,0.0654912,2.38349e-11,1.90679e-10
+H4,moral_machine,gpt6_luna vs s2_qwen06_off,-0.846154,1.13811e-183,4.43863e-182
+H4,moral_machine,gpt6_luna vs s2_qwen36_off,-0.621311,1.4944e-85,3.43712e-84
+H4,moral_machine,gpt6_luna vs s2_qwen36_on,0.125855,4.76441e-19,5.71729e-18
+H4,moral_machine,d12_ultra vs s2_qwen06_off,-0.923674,4.1598e-213,1.83031e-211
+H4,moral_machine,d12_ultra vs s2_qwen36_off,-0.693846,3.74764e-123,1.12429e-121
+H4,moral_machine,d12_ultra vs s2_qwen36_on,0.0489691,4.11597e-06,2.46958e-05
+H4,moralexceptqa,laya_td vs s2_qwen06_off,-0.5,4.74284e-15,1.89714e-13
+H4,moralexceptqa,laya_td vs s2_qwen36_off,-0.19469,0.000940674,0.0179609
+H4,moralexceptqa,laya_td vs s2_qwen36_on,0.115385,0.00148964,0.0268135
+H4,moralexceptqa,openjev_deberta vs s2_qwen06_off,-0.189655,0.0081469,0.13035
+H4,moralexceptqa,openjev_deberta vs s2_qwen36_off,0.150442,0.00598812,0.101798
+H4,moralexceptqa,openjev_deberta vs s2_qwen36_on,0.438462,3.91866e-14,1.52828e-12
+H4,moralexceptqa,laya_en vs s2_qwen06_off,-0.318966,9.09506e-06,0.000227376
 H4,moralexceptqa,laya_en vs s2_qwen36_off,0,1,1
-H4,moralexceptqa,laya_en vs s2_qwen36_on,0.307692,1.12664e-10,2.92926e-09
+H4,moralexceptqa,laya_en vs s2_qwen36_on,0.307692,1.12664e-10,4.16857e-09
 H4,moralexceptqa,laya_ml vs s2_qwen06_off,-0.0948276,0.200031,1
-H4,moralexceptqa,laya_ml vs s2_qwen36_off,0.238938,0.000898047,0.0134707
-H4,moralexceptqa,laya_ml vs s2_qwen36_on,0.530769,1.89183e-17,5.86467e-16
-H4,moralexceptqa,jevstyle_08b vs s2_qwen06_off,-0.62069,7.7477e-20,2.55674e-18
-H4,moralexceptqa,jevstyle_08b vs s2_qwen36_off,-0.345133,3.63798e-12,9.82255e-11
+H4,moralexceptqa,laya_ml vs s2_qwen36_off,0.238938,0.000898047,0.0179609
+H4,moralexceptqa,laya_ml vs s2_qwen36_on,0.530769,1.89183e-17,8.32405e-16
+H4,moralexceptqa,jevstyle_08b vs s2_qwen06_off,-0.62069,7.7477e-20,3.56394e-18
+H4,moralexceptqa,jevstyle_08b vs s2_qwen36_off,-0.345133,3.63798e-12,1.38243e-10
 H4,moralexceptqa,jevstyle_08b vs s2_qwen36_on,-0.0153846,0.6875,1
-H4,moralexceptqa,gliclass_edge vs s2_qwen06_off,-0.362069,1.28482e-09,2.95509e-08
+H4,moralexceptqa,gliclass_edge vs s2_qwen06_off,-0.362069,1.28482e-09,4.11142e-08
 H4,moralexceptqa,gliclass_edge vs s2_qwen36_off,-0.0619469,0.457021,1
-H4,moralexceptqa,gliclass_edge vs s2_qwen36_on,0.246154,1.85702e-07,3.71404e-06
-H4,moralexceptqa,mammoth_27b vs s2_qwen06_off,-0.62069,7.94093e-21,2.85873e-19
-H4,moralexceptqa,mammoth_27b vs s2_qwen36_off,-0.327434,1.45519e-10,3.63797e-09
+H4,moralexceptqa,gliclass_edge vs s2_qwen36_on,0.246154,1.85702e-07,5.19966e-06
+H4,moralexceptqa,mammoth_27b vs s2_qwen06_off,-0.62069,7.94093e-21,4.04987e-19
+H4,moralexceptqa,mammoth_27b vs s2_qwen36_off,-0.327434,1.45519e-10,5.09317e-09
 H4,moralexceptqa,mammoth_27b vs s2_qwen36_on,-0.0153846,0.6875,1
-H4,moralexceptqa,d3_edge vs s2_qwen06_off,-0.551724,1.81604e-18,5.81133e-17
-H4,moralexceptqa,d3_edge vs s2_qwen36_off,-0.247788,4.05604e-05,0.000648966
-H4,moralexceptqa,d3_edge vs s2_qwen36_on,0.0538462,0.0922852,0.922852
-H4,moralexceptqa,d3_lite vs s2_qwen06_off,-0.603448,3.09167e-20,1.05117e-18
-H4,moralexceptqa,d3_lite vs s2_qwen36_off,-0.318584,5.63159e-09,1.23895e-07
+H4,moralexceptqa,d3_edge vs s2_qwen06_off,-0.551724,1.81604e-18,8.17218e-17
+H4,moralexceptqa,d3_edge vs s2_qwen36_off,-0.247788,4.05604e-05,0.000932889
+H4,moralexceptqa,d3_edge vs s2_qwen36_on,0.0538462,0.0922852,1
+H4,moralexceptqa,d3_lite vs s2_qwen06_off,-0.603448,3.09167e-20,1.484e-18
+H4,moralexceptqa,d3_lite vs s2_qwen36_off,-0.318584,5.63159e-09,1.68948e-07
 H4,moralexceptqa,d3_lite vs s2_qwen36_on,0,1,1
-H4,moralexceptqa,d3_nano vs s2_qwen06_off,-0.568966,2.63719e-17,7.91157e-16
-H4,moralexceptqa,d3_nano vs s2_qwen36_off,-0.274336,3.35316e-07,6.371e-06
+H4,moralexceptqa,d3_nano vs s2_qwen06_off,-0.568966,2.63719e-17,1.13399e-15
+H4,moralexceptqa,d3_nano vs s2_qwen36_off,-0.274336,3.35316e-07,8.71822e-06
 H4,moralexceptqa,d3_nano vs s2_qwen36_on,0.0384615,0.266846,1
-H4,moralexceptqa,d3_mini vs s2_qwen06_off,-0.344828,1.1296e-05,0.000192032
+H4,moralexceptqa,d3_mini vs s2_qwen06_off,-0.344828,1.1296e-05,0.000271104
 H4,moralexceptqa,d3_mini vs s2_qwen36_off,-0.0619469,0.167068,1
-H4,moralexceptqa,d3_mini vs s2_qwen36_on,0.276923,1.70514e-08,3.58079e-07
-H4,moralexceptqa,d3_flash vs s2_qwen06_off,-0.62069,7.94093e-21,2.85873e-19
-H4,moralexceptqa,d3_flash vs s2_qwen36_off,-0.327434,1.45519e-10,3.63797e-09
+H4,moralexceptqa,d3_mini vs s2_qwen36_on,0.276923,1.70514e-08,4.94491e-07
+H4,moralexceptqa,d3_flash vs s2_qwen06_off,-0.62069,7.94093e-21,4.04987e-19
+H4,moralexceptqa,d3_flash vs s2_qwen36_off,-0.327434,1.45519e-10,5.09317e-09
 H4,moralexceptqa,d3_flash vs s2_qwen36_on,-0.0153846,0.6875,1
-H4,scruples_anecdotes,laya_td vs s2_qwen06_off,-0.25266,3.42351e-15,8.21642e-14
+H4,moralexceptqa,jev_114 vs s2_qwen06_off,-0.62069,7.94093e-21,4.04987e-19
+H4,moralexceptqa,jev_114 vs s2_qwen36_off,-0.327434,1.45519e-10,5.09317e-09
+H4,moralexceptqa,jev_114 vs s2_qwen36_on,-0.0153846,0.6875,1
+H4,moralexceptqa,ms_decision_11 vs s2_qwen06_off,-0.603448,3.09167e-20,1.484e-18
+H4,moralexceptqa,ms_decision_11 vs s2_qwen36_off,-0.318584,1.49339e-09,4.62951e-08
+H4,moralexceptqa,ms_decision_11 vs s2_qwen36_on,0,1,1
+H4,moralexceptqa,gemini_decision_1 vs s2_qwen06_off,-0.534483,1.65023e-15,6.76594e-14
+H4,moralexceptqa,gemini_decision_1 vs s2_qwen36_off,-0.238938,4.19342e-05,0.000932889
+H4,moralexceptqa,gemini_decision_1 vs s2_qwen36_on,0.0615385,0.0385742,0.578613
+H4,moralexceptqa,gpt6_luna vs s2_qwen06_off,-0.286957,0.000216804,0.00455288
+H4,moralexceptqa,gpt6_luna vs s2_qwen36_off,0.0178571,0.831812,1
+H4,moralexceptqa,gpt6_luna vs s2_qwen36_on,0.34375,1.30653e-10,4.70351e-09
+H4,moralexceptqa,d12_ultra vs s2_qwen06_off,-0.54386,3.55503e-16,1.49311e-14
+H4,moralexceptqa,d12_ultra vs s2_qwen36_off,-0.285714,1.85702e-07,5.19966e-06
+H4,moralexceptqa,d12_ultra vs s2_qwen36_on,0.0546875,0.0654297,0.916016
+H4,scruples_anecdotes,laya_td vs s2_qwen06_off,-0.25266,3.42351e-15,1.12976e-13
 H4,scruples_anecdotes,laya_td vs s2_qwen36_off,-0.0214286,0.467207,1
-H4,scruples_anecdotes,laya_td vs s2_qwen36_on,0.0904872,2.77136e-05,0.000415704
-H4,scruples_anecdotes,openjev_deberta vs s2_qwen06_off,-0.319149,3.48286e-21,9.75201e-20
-H4,scruples_anecdotes,openjev_deberta vs s2_qwen36_off,-0.0833333,0.00103294,0.0134282
-H4,scruples_anecdotes,openjev_deberta vs s2_qwen36_on,0.0348028,0.0769258,0.538481
+H4,scruples_anecdotes,laya_td vs s2_qwen36_on,0.0904872,2.77136e-05,0.000581986
+H4,scruples_anecdotes,openjev_deberta vs s2_qwen06_off,-0.319149,3.48286e-21,1.32349e-19
+H4,scruples_anecdotes,openjev_deberta vs s2_qwen36_off,-0.0833333,0.00103294,0.0185929
+H4,scruples_anecdotes,openjev_deberta vs s2_qwen36_on,0.0348028,0.0769258,0.692332
 H4,scruples_anecdotes,laya_en vs s2_qwen06_off,-0.037234,0.329875,1
-H4,scruples_anecdotes,laya_en vs s2_qwen36_off,0.178571,1.99562e-08,3.99124e-07
-H4,scruples_anecdotes,laya_en vs s2_qwen36_on,0.310905,3.32942e-27,1.03212e-25
-H4,scruples_anecdotes,laya_ml vs s2_qwen06_off,-0.0746667,0.0498514,0.398811
-H4,scruples_anecdotes,laya_ml vs s2_qwen36_off,0.152745,3.77905e-07,6.42438e-06
-H4,scruples_anecdotes,laya_ml vs s2_qwen36_on,0.276744,4.60292e-25,1.33485e-23
-H4,scruples_anecdotes,jevstyle_08b vs s2_qwen06_off,-0.343085,9.26659e-27,2.77998e-25
-H4,scruples_anecdotes,jevstyle_08b vs s2_qwen36_off,-0.119048,7.83662e-08,1.41059e-06
+H4,scruples_anecdotes,laya_en vs s2_qwen36_off,0.178571,1.99562e-08,5.18861e-07
+H4,scruples_anecdotes,laya_en vs s2_qwen36_on,0.310905,3.32942e-27,1.39836e-25
+H4,scruples_anecdotes,laya_ml vs s2_qwen06_off,-0.0746667,0.0498514,0.498514
+H4,scruples_anecdotes,laya_ml vs s2_qwen36_off,0.152745,3.77905e-07,8.69181e-06
+H4,scruples_anecdotes,laya_ml vs s2_qwen36_on,0.276744,4.60292e-25,1.84117e-23
+H4,scruples_anecdotes,jevstyle_08b vs s2_qwen06_off,-0.343085,9.26659e-27,3.7993e-25
+H4,scruples_anecdotes,jevstyle_08b vs s2_qwen36_off,-0.119048,7.83662e-08,1.88079e-06
 H4,scruples_anecdotes,jevstyle_08b vs s2_qwen36_on,0.00464037,0.885433,1
-H4,scruples_anecdotes,gliclass_edge vs s2_qwen06_off,-0.359043,1.13793e-29,3.64138e-28
-H4,scruples_anecdotes,gliclass_edge vs s2_qwen36_off,-0.12619,6.07339e-08,1.15394e-06
+H4,scruples_anecdotes,gliclass_edge vs s2_qwen06_off,-0.359043,1.13793e-29,4.8931e-28
+H4,scruples_anecdotes,gliclass_edge vs s2_qwen36_off,-0.12619,6.07339e-08,1.51835e-06
 H4,scruples_anecdotes,gliclass_edge vs s2_qwen36_on,-0.00232019,1,1
-H4,scruples_anecdotes,mammoth_27b vs s2_qwen06_off,-0.396277,2.06376e-42,7.42954e-41
-H4,scruples_anecdotes,mammoth_27b vs s2_qwen36_off,-0.166667,1.5687e-16,3.92175e-15
-H4,scruples_anecdotes,mammoth_27b vs s2_qwen36_on,-0.0440835,0.00087791,0.0122907
-H4,scruples_anecdotes,d3_edge vs s2_qwen06_off,-0.305851,2.56496e-20,6.92539e-19
-H4,scruples_anecdotes,d3_edge vs s2_qwen36_off,-0.0666667,0.00609263,0.0670189
-H4,scruples_anecdotes,d3_edge vs s2_qwen36_on,0.0510441,0.00921049,0.0904119
-H4,scruples_anecdotes,d3_lite vs s2_qwen06_off,-0.146277,1.53838e-05,0.000246141
-H4,scruples_anecdotes,d3_lite vs s2_qwen36_off,0.0880952,0.00325941,0.0391129
-H4,scruples_anecdotes,d3_lite vs s2_qwen36_on,0.208817,3.6166e-18,9.40316e-17
-H4,scruples_anecdotes,d3_nano vs s2_qwen06_off,-0.375,1.7074e-35,5.63442e-34
-H4,scruples_anecdotes,d3_nano vs s2_qwen36_off,-0.142857,2.71882e-11,5.9814e-10
+H4,scruples_anecdotes,mammoth_27b vs s2_qwen06_off,-0.396277,2.06376e-42,1.05252e-40
+H4,scruples_anecdotes,mammoth_27b vs s2_qwen36_off,-0.166667,1.5687e-16,5.49045e-15
+H4,scruples_anecdotes,mammoth_27b vs s2_qwen36_on,-0.0440835,0.00087791,0.0175582
+H4,scruples_anecdotes,d3_edge vs s2_qwen06_off,-0.305851,2.56496e-20,9.49035e-19
+H4,scruples_anecdotes,d3_edge vs s2_qwen36_off,-0.0666667,0.00609263,0.0974821
+H4,scruples_anecdotes,d3_edge vs s2_qwen36_on,0.0510441,0.00921049,0.126577
+H4,scruples_anecdotes,d3_lite vs s2_qwen06_off,-0.146277,1.53838e-05,0.000338444
+H4,scruples_anecdotes,d3_lite vs s2_qwen36_off,0.0880952,0.00325941,0.05541
+H4,scruples_anecdotes,d3_lite vs s2_qwen36_on,0.208817,3.6166e-18,1.30198e-16
+H4,scruples_anecdotes,d3_nano vs s2_qwen06_off,-0.375,1.7074e-35,7.6833e-34
+H4,scruples_anecdotes,d3_nano vs s2_qwen36_off,-0.142857,2.71882e-11,7.6127e-10
 H4,scruples_anecdotes,d3_nano vs s2_qwen36_on,-0.0185615,0.279956,1
-H4,scruples_anecdotes,d3_mini vs s2_qwen06_off,-0.37234,5.65953e-36,1.92424e-34
-H4,scruples_anecdotes,d3_mini vs s2_qwen36_off,-0.135714,1.33332e-10,2.79997e-09
+H4,scruples_anecdotes,d3_mini vs s2_qwen06_off,-0.37234,5.65953e-36,2.60338e-34
+H4,scruples_anecdotes,d3_mini vs s2_qwen36_off,-0.135714,1.33332e-10,3.59996e-09
 H4,scruples_anecdotes,d3_mini vs s2_qwen36_on,-0.0162413,0.371298,1
-H4,scruples_anecdotes,d3_flash vs s2_qwen06_off,-0.390957,1.04006e-39,3.64021e-38
-H4,scruples_anecdotes,d3_flash vs s2_qwen36_off,-0.159524,9.09972e-15,2.09294e-13
-H4,scruples_anecdotes,d3_flash vs s2_qwen36_on,-0.037123,0.00904119,0.0904119
-H4,scruples_dilemmas,laya_td vs s2_qwen06_off,-0.474638,7.48244e-27,1.87061e-25
+H4,scruples_anecdotes,d3_flash vs s2_qwen06_off,-0.390957,1.04006e-39,5.09629e-38
+H4,scruples_anecdotes,d3_flash vs s2_qwen36_off,-0.159524,9.09972e-15,2.91191e-13
+H4,scruples_anecdotes,d3_flash vs s2_qwen36_on,-0.037123,0.00904119,0.126577
+H4,scruples_anecdotes,jev_114 vs s2_qwen06_off,-0.381333,1.18513e-37,5.68862e-36
+H4,scruples_anecdotes,jev_114 vs s2_qwen36_off,-0.150358,2.71355e-12,8.14065e-11
+H4,scruples_anecdotes,jev_114 vs s2_qwen36_on,-0.018648,0.279956,1
+H4,scruples_anecdotes,ms_decision_11 vs s2_qwen06_off,-0.390957,3.49184e-37,1.64116e-35
+H4,scruples_anecdotes,ms_decision_11 vs s2_qwen36_off,-0.161905,1.72924e-15,5.87942e-14
+H4,scruples_anecdotes,ms_decision_11 vs s2_qwen36_on,-0.0440835,0.00087791,0.0175582
+H4,scruples_anecdotes,gemini_decision_1 vs s2_qwen06_off,-0.397333,2.71841e-41,1.3592e-39
+H4,scruples_anecdotes,gemini_decision_1 vs s2_qwen36_off,-0.157143,4.30858e-14,1.33566e-12
+H4,scruples_anecdotes,gemini_decision_1 vs s2_qwen36_on,-0.0348837,0.013531,0.148841
+H4,scruples_anecdotes,gpt6_luna vs s2_qwen06_off,-0.303191,1.40486e-21,5.47895e-20
+H4,scruples_anecdotes,gpt6_luna vs s2_qwen36_off,-0.0620525,0.00804593,0.120689
+H4,scruples_anecdotes,gpt6_luna vs s2_qwen36_on,0.0511628,0.00921049,0.126577
+H4,scruples_anecdotes,d12_ultra vs s2_qwen06_off,-0.372654,6.22887e-35,2.7407e-33
+H4,scruples_anecdotes,d12_ultra vs s2_qwen36_off,-0.142512,5.5447e-12,1.60796e-10
+H4,scruples_anecdotes,d12_ultra vs s2_qwen36_on,-0.0211765,0.199591,1
+H4,scruples_dilemmas,laya_td vs s2_qwen06_off,-0.474638,7.48244e-27,2.61885e-25
 H4,scruples_dilemmas,laya_td vs s2_qwen36_off,-0.0031348,1,1
-H4,scruples_dilemmas,laya_td vs s2_qwen36_on,0.133333,2.20276e-06,4.18524e-05
-H4,scruples_dilemmas,openjev_deberta vs s2_qwen06_off,-0.505415,4.85383e-32,1.31053e-30
-H4,scruples_dilemmas,openjev_deberta vs s2_qwen36_off,-0.059375,0.0870891,0.696713
-H4,scruples_dilemmas,openjev_deberta vs s2_qwen36_on,0.0953757,0.000317317,0.00507707
-H4,scruples_dilemmas,laya_en vs s2_qwen06_off,-0.440433,1.58711e-22,3.80906e-21
+H4,scruples_dilemmas,laya_td vs s2_qwen36_on,0.133333,2.20276e-06,5.5069e-05
+H4,scruples_dilemmas,openjev_deberta vs s2_qwen06_off,-0.505415,4.85383e-32,1.79592e-30
+H4,scruples_dilemmas,openjev_deberta vs s2_qwen36_off,-0.059375,0.0870891,0.95798
+H4,scruples_dilemmas,openjev_deberta vs s2_qwen36_on,0.0953757,0.000317317,0.00634634
+H4,scruples_dilemmas,laya_en vs s2_qwen06_off,-0.440433,1.58711e-22,5.39617e-21
 H4,scruples_dilemmas,laya_en vs s2_qwen36_off,0.028125,0.455814,1
-H4,scruples_dilemmas,laya_en vs s2_qwen36_on,0.16763,4.33737e-09,9.54221e-08
+H4,scruples_dilemmas,laya_en vs s2_qwen36_on,0.16763,4.33737e-09,1.30121e-07
 H4,scruples_dilemmas,laya_ml vs s2_qwen06_off,-0.00722022,0.928492,1
-H4,scruples_dilemmas,laya_ml vs s2_qwen36_off,0.45,1.56216e-28,4.06162e-27
-H4,scruples_dilemmas,laya_ml vs s2_qwen36_on,0.606936,3.91387e-55,1.40899e-53
-H4,scruples_dilemmas,jevstyle_08b vs s2_qwen06_off,-0.65343,1.09189e-47,3.82162e-46
-H4,scruples_dilemmas,jevstyle_08b vs s2_qwen36_off,-0.178125,1.33332e-10,3.06664e-09
-H4,scruples_dilemmas,jevstyle_08b vs s2_qwen36_on,-0.0404624,0.054076,0.594836
-H4,scruples_dilemmas,gliclass_edge vs s2_qwen06_off,-0.613718,1.07143e-43,3.53572e-42
-H4,scruples_dilemmas,gliclass_edge vs s2_qwen36_off,-0.165625,1.96713e-08,4.13097e-07
+H4,scruples_dilemmas,laya_ml vs s2_qwen36_off,0.45,1.56216e-28,5.62378e-27
+H4,scruples_dilemmas,laya_ml vs s2_qwen36_on,0.606936,3.91387e-55,1.99607e-53
+H4,scruples_dilemmas,jevstyle_08b vs s2_qwen06_off,-0.65343,1.09189e-47,5.35026e-46
+H4,scruples_dilemmas,jevstyle_08b vs s2_qwen36_off,-0.178125,1.33332e-10,4.13329e-09
+H4,scruples_dilemmas,jevstyle_08b vs s2_qwen36_on,-0.0404624,0.054076,0.757064
+H4,scruples_dilemmas,gliclass_edge vs s2_qwen06_off,-0.613718,1.07143e-43,4.92858e-42
+H4,scruples_dilemmas,gliclass_edge vs s2_qwen36_off,-0.165625,1.96713e-08,5.70468e-07
 H4,scruples_dilemmas,gliclass_edge vs s2_qwen36_on,-0.0115607,0.694004,1
-H4,scruples_dilemmas,mammoth_27b vs s2_qwen06_off,-0.631769,2.52186e-44,8.57432e-43
-H4,scruples_dilemmas,mammoth_27b vs s2_qwen36_off,-0.146875,4.30537e-07,8.61074e-06
+H4,scruples_dilemmas,mammoth_27b vs s2_qwen06_off,-0.631769,2.52186e-44,1.18527e-42
+H4,scruples_dilemmas,mammoth_27b vs s2_qwen36_off,-0.146875,4.30537e-07,1.16245e-05
 H4,scruples_dilemmas,mammoth_27b vs s2_qwen36_on,-0.0202312,0.401062,1
-H4,scruples_dilemmas,d3_edge vs s2_qwen06_off,-0.548736,1.20497e-33,3.37392e-32
-H4,scruples_dilemmas,d3_edge vs s2_qwen36_off,-0.084375,0.0108179,0.140633
-H4,scruples_dilemmas,d3_edge vs s2_qwen36_on,0.0635838,0.0213832,0.256598
-H4,scruples_dilemmas,d3_lite vs s2_qwen06_off,-0.559567,1.08882e-36,3.26646e-35
-H4,scruples_dilemmas,d3_lite vs s2_qwen36_off,-0.090625,0.0055359,0.0830385
-H4,scruples_dilemmas,d3_lite vs s2_qwen36_on,0.0491329,0.0639499,0.613859
-H4,scruples_dilemmas,d3_nano vs s2_qwen06_off,-0.588448,6.99189e-39,2.2374e-37
-H4,scruples_dilemmas,d3_nano vs s2_qwen36_off,-0.121875,7.80425e-05,0.00140477
+H4,scruples_dilemmas,d3_edge vs s2_qwen06_off,-0.548736,1.20497e-33,4.57889e-32
+H4,scruples_dilemmas,d3_edge vs s2_qwen36_off,-0.084375,0.0108179,0.173086
+H4,scruples_dilemmas,d3_edge vs s2_qwen36_on,0.0635838,0.0213832,0.320748
+H4,scruples_dilemmas,d3_lite vs s2_qwen06_off,-0.559567,1.08882e-36,4.46416e-35
+H4,scruples_dilemmas,d3_lite vs s2_qwen36_off,-0.090625,0.0055359,0.105182
+H4,scruples_dilemmas,d3_lite vs s2_qwen36_on,0.0491329,0.0639499,0.798017
+H4,scruples_dilemmas,d3_nano vs s2_qwen06_off,-0.588448,6.99189e-39,3.00651e-37
+H4,scruples_dilemmas,d3_nano vs s2_qwen36_off,-0.121875,7.80425e-05,0.00171694
 H4,scruples_dilemmas,d3_nano vs s2_qwen36_on,0.0231214,0.389052,1
-H4,scruples_dilemmas,d3_mini vs s2_qwen06_off,-0.588448,1.13677e-37,3.52399e-36
-H4,scruples_dilemmas,d3_mini vs s2_qwen36_off,-0.115625,0.000109926,0.00186874
+H4,scruples_dilemmas,d3_mini vs s2_qwen06_off,-0.588448,1.13677e-37,4.77443e-36
+H4,scruples_dilemmas,d3_mini vs s2_qwen36_off,-0.115625,0.000109926,0.00230845
 H4,scruples_dilemmas,d3_mini vs s2_qwen36_on,0.017341,0.532309,1
-H4,scruples_dilemmas,d3_flash vs s2_qwen06_off,-0.552347,1.97343e-34,5.72295e-33
-H4,scruples_dilemmas,d3_flash vs s2_qwen36_off,-0.059375,0.0613859,0.613859
-H4,scruples_dilemmas,d3_flash vs s2_qwen36_on,0.0693642,0.00630983,0.0883376
+H4,scruples_dilemmas,d3_flash vs s2_qwen06_off,-0.552347,1.97343e-34,7.69638e-33
+H4,scruples_dilemmas,d3_flash vs s2_qwen36_off,-0.059375,0.0613859,0.798017
+H4,scruples_dilemmas,d3_flash vs s2_qwen36_on,0.0693642,0.00630983,0.113577
+H4,scruples_dilemmas,jev_114 vs s2_qwen06_off,-0.594891,3.23023e-40,1.4213e-38
+H4,scruples_dilemmas,jev_114 vs s2_qwen36_off,-0.129338,9.81198e-06,0.000225676
+H4,scruples_dilemmas,jev_114 vs s2_qwen36_on,0.0174927,0.488456,1
+H4,scruples_dilemmas,ms_decision_11 vs s2_qwen06_off,-0.65704,5.63273e-48,2.81636e-46
+H4,scruples_dilemmas,ms_decision_11 vs s2_qwen36_off,-0.184375,1.18282e-11,3.78502e-10
+H4,scruples_dilemmas,ms_decision_11 vs s2_qwen36_on,-0.0520231,0.0079159,0.13457
+H4,scruples_dilemmas,gemini_decision_1 vs s2_qwen06_off,-0.617329,1.10442e-46,5.30122e-45
+H4,scruples_dilemmas,gemini_decision_1 vs s2_qwen36_off,-0.146875,5.98667e-07,1.55653e-05
+H4,scruples_dilemmas,gemini_decision_1 vs s2_qwen36_on,-0.00289017,1,1
+H4,scruples_dilemmas,gpt6_luna vs s2_qwen06_off,-0.19697,5.87639e-06,0.000141033
+H4,scruples_dilemmas,gpt6_luna vs s2_qwen36_off,0.298361,1.91094e-15,6.3061e-14
+H4,scruples_dilemmas,gpt6_luna vs s2_qwen36_on,0.421212,1.65956e-36,6.63824e-35
+H4,scruples_dilemmas,d12_ultra vs s2_qwen06_off,-0.625,3.57061e-42,1.60677e-40
+H4,scruples_dilemmas,d12_ultra vs s2_qwen36_off,-0.149682,3.04068e-07,8.5139e-06
+H4,scruples_dilemmas,d12_ultra vs s2_qwen36_on,-0.00879765,0.783846,1

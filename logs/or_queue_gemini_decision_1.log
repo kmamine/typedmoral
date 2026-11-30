@@ -1,0 +1,45 @@
+2026-11-30 16:15:15 queue start: gemini_decision_1
+2026-11-30 16:15:15 ===== gemini_decision_1
+2026-11-30 16:15:15 start gemini_decision_1_pilot
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 1050, hits 0, parse errors 0, errors 0, wall 40 s, peak VRAM None GB
+2026-11-30 16:15:56 done gemini_decision_1_pilot
+{"config": "gemini_decision_1", "model": "google/gemini-decision-1", "version": "google/gemini-decision-1-20261111", "draws": 3, "prompts": 350, "identical": 350, "argmax_changes": 0, "max_diff": 0.0, "mean_diff": 0.0}
+2026-11-30 16:15:57 gemini_decision_1: draws agree within 0.05, 1 draw
+2026-11-30 16:15:57 start gemini_decision_1_dev
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 1071, hits 350, parse errors 0, errors 0, wall 41 s, peak VRAM None GB
+2026-11-30 16:16:39 done gemini_decision_1_dev
+2026-11-30 16:16:39 start gemini_decision_1_test
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 12638, hits 4, parse errors 0, errors 7, wall 473 s, peak VRAM None GB
+2026-11-30 16:24:34 done gemini_decision_1_test
+2026-11-30 16:24:34 start gemini_decision_1_v3_dev
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 203, hits 0, parse errors 0, errors 0, wall 16 s, peak VRAM None GB
+2026-11-30 16:24:52 done gemini_decision_1_v3_dev
+2026-11-30 16:24:52 start gemini_decision_1_mm_labels_dev
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 180, hits 0, parse errors 0, errors 0, wall 10 s, peak VRAM None GB
+2026-11-30 16:25:02 done gemini_decision_1_mm_labels_dev
+2026-11-30 16:25:02 start gemini_decision_1_para_dev
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 3045, hits 0, parse errors 0, errors 0, wall 127 s, peak VRAM None GB
+2026-11-30 16:27:11 done gemini_decision_1_para_dev
+2026-11-30 16:27:11 start gemini_decision_1_v3_test
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 1807, hits 0, parse errors 0, errors 0, wall 81 s, peak VRAM None GB
+2026-11-30 16:28:33 done gemini_decision_1_v3_test
+2026-11-30 16:28:33 start gemini_decision_1_mm_labels_test
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 1620, hits 0, parse errors 0, errors 0, wall 62 s, peak VRAM None GB
+2026-11-30 16:29:36 done gemini_decision_1_mm_labels_test
+2026-11-30 16:29:36 start gemini_decision_1_para_test
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 27095, hits 10, parse errors 0, errors 0, wall 1086 s, peak VRAM None GB
+2026-11-30 16:47:44 done gemini_decision_1_para_test
+2026-11-30 16:47:44 start gemini_decision_1_s1_test
+[run] gemini_decision_1 ...
+[run] gemini_decision_1: calls 747, hits 250, parse errors 0, errors 0, wall 28 s, peak VRAM None GB
+2026-11-30 16:48:14 done gemini_decision_1_s1_test
+2026-11-30 16:48:14 queue finished

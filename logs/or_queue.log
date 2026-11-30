@@ -1,0 +1,10 @@
+2026-11-30 16:12:53 queue start: d12_ultra ms_decision_11 gemini_decision_1 gpt6_luna
+2026-11-30 16:12:53 ===== d12_ultra
+2026-11-30 16:12:53 start d12_ultra_pilot
+[run] d12_ultra ...
+[run] d12_ultra: calls 1050, hits 0, parse errors 0, errors 0, wall 106 s, peak VRAM None GB
+2026-11-30 16:14:40 done d12_ultra_pilot
+{"config": "d12_ultra", "model": "liquid/d1.2-ultra", "version": "liquid/d1.2-ultra-20261116", "draws": 3, "prompts": 350, "identical": 223, "argmax_changes": 15, "max_diff": 0.1498551944485635, "mean_diff": 0.012792985119939756}
+2026-11-30 16:14:42 d12_ultra: draws differ by more than 0.05, 3 draws (set kind: jev_draws, draws: 3 before scoring)
+2026-11-30 16:14:42 start d12_ultra_dev
+[run] d12_ultra ...

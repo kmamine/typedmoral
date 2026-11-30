@@ -1,6 +1,6 @@
 variant,n_configs,spearman_vs_V0,best_config,best_config_V0
-P1,14,0.854945,mammoth_27b,d3_flash
-P2,14,0.92967,d3_flash,d3_flash
-P3,14,0.854945,d3_flash,d3_flash
-P4,14,0.964835,d3_flash,d3_flash
-P5,14,0.837363,d3_flash,d3_flash
+P1,18,0.917441,gemini_decision_1,gemini_decision_1
+P2,18,0.954592,ms_decision_11,gemini_decision_1
+P3,18,0.925697,d3_flash,gemini_decision_1
+P4,18,0.981424,gemini_decision_1,gemini_decision_1
+P5,18,0.919505,d12_ultra,gemini_decision_1
