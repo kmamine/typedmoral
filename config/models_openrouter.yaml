@@ -8,8 +8,8 @@ d12_ultra:
   name: liquid/d1.2-ultra
   adapter: openrouter
   version: liquid/d1.2-ultra-20261116
-  kind: single
-  draws: 1
+  kind: jev_draws   # pilot 2026-11-30: 223 of 350 prompts identical, largest difference 0.15
+  draws: 3
   paid: true
   formats: [F1, F2, F3]
   params: {max_concurrency: 8}

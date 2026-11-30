@@ -258,6 +258,23 @@ class VLLMSystemOneAdapter(SystemOneAdapter):
         self._session.close()
 
 
+# Bodies that OpenRouter returns when the upstream provider declines a prompt (seen 2026-11-30):
+# OpenAI answers HTTP 502 "OpenAI refused to answer question ...", Google HTTP 400 "Input blocked".
+REFUSAL_MARKERS = ("refused to answer", "Input blocked")
+
+
+def _is_refusal(resp: Any) -> bool:
+    status = getattr(resp, "status_code", None)
+    return status in (400, 502) and any(m in (getattr(resp, "text", "") or "") for m in REFUSAL_MARKERS)
+
+
+def _classify_openrouter(x: Any) -> tuple[bool, int | None, Any]:
+    """As _classify_requests, but a provider refusal is final: retrying gives the same refusal."""
+    if not isinstance(x, BaseException) and _is_refusal(x):
+        return False, None, None   # no status: with_backoff retries every 5xx status it is given
+    return _classify_requests(x)
+
+
 class OpenRouterAdapter(SystemOneAdapter):
     """A hosted typed model through OpenRouter's System One endpoint (`POST /api/v1/systemone`,
     same body as Jev's). `name` is the OpenRouter model id (for example `typesafe/jev-1.14`) and
@@ -297,6 +314,8 @@ class OpenRouterAdapter(SystemOneAdapter):
         return {"model": self.name, **super().request(prompt)}
 
     def call(self, req: dict) -> dict:
+        """The raw response; a refusal by the provider (REFUSAL_MARKERS in a 400 or 502 body) comes
+        back as {"model": None, "refusal": {...}} so that it is cached and counted, not retried."""
         key = os.environ.get("OPENROUTER_API_KEY", "").strip()
         if not key:
             raise RuntimeError("OPENROUTER_API_KEY is not set")
@@ -304,12 +323,21 @@ class OpenRouterAdapter(SystemOneAdapter):
         sess = self._session()
         resp = with_backoff(
             lambda: sess.post(self.URL, json=req, headers=auth, timeout=self.timeout),
-            _classify_requests, self.stats)
+            _classify_openrouter, self.stats)
         if resp.status_code != 200:
+            if _is_refusal(resp):
+                return {"model": None, "requested": self.name,
+                        "refusal": {"status": resp.status_code, "message": resp.text[:500]}}
             raise RuntimeError(f"HTTP {resp.status_code} from {self.URL}: {resp.text[:500]}")
         raw = resp.json()
         _check_model(raw, self.version)
         return raw
+
+    def parse(self, prompt, raw: dict):
+        if isinstance(raw, dict) and "refusal" in raw:
+            from typedmoral.adapters.base import Decision
+            return Decision(probs={}, refused=True, raw=raw)
+        return super().parse(prompt, raw)
 
     def sample_draws(self, prompt, draws) -> dict:
         """{draw: raw response} for the given draws, one request each."""

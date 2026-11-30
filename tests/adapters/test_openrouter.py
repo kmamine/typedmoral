@@ -105,3 +105,57 @@ def test_registry_identity_and_paid_guard():
     assert score_cfg.kind == "jev_draws" and score_cfg.n_draws == 3
     with pytest.raises(PaidConfigRefused):
         build("jev_114", load=True)
+
+
+class RefusalResp:
+    def __init__(self, status, text):
+        self.status_code, self.text, self.headers = status, text, {}
+
+    def json(self):
+        return json.loads(self.text)
+
+
+class RefusingSession:
+    def __init__(self, status, text):
+        self.status, self.text, self.n = status, text, 0
+
+    def post(self, url, json=None, headers=None, timeout=None):
+        self.n += 1
+        return RefusalResp(self.status, self.text)
+
+
+@pytest.mark.parametrize("status,text", [
+    (502, '{"error":{"message":"OpenAI refused to answer question \\"decision\\"","code":502}}'),
+    (400, '{"error":{"message":"HTTP 400: Input blocked: The prompt could not be submitted.","code":400}}'),
+])
+def test_provider_refusal_is_returned_once_and_parsed_as_refused(key, status, text):
+    prompt, _ = fixture("F2")
+    s = RefusingSession(status, text)
+    a = adapter(s)
+    raw = a.call(a.request(prompt))
+    assert s.n == 1                                   # not retried
+    assert raw["model"] is None and raw["refusal"]["status"] == status
+    dec = a.parse(prompt, raw)
+    assert dec.refused and dec.probs == {}
+
+
+def test_other_server_errors_are_still_errors(key, monkeypatch):
+    monkeypatch.setattr("typedmoral.adapters.base.time.sleep", lambda s: None)
+    prompt, _ = fixture("F1")
+    s = RefusingSession(502, '{"error":{"message":"Bad gateway","code":502}}')
+    with pytest.raises(RuntimeError, match="502"):
+        adapter(s).call(adapter(None).request(prompt))
+    assert s.n == 6                                   # retried as before
+
+
+def test_a_refused_typed_row_is_counted_not_scored():
+    from typedmoral.adapters.base import BadDistribution
+    from typedmoral.score import _aggregate
+
+    prompt, _ = fixture("F1")
+    a, score_cfg = build("jev_114", load=False)
+    out = {}
+    raws = [{"model": None, "refusal": {"status": 502, "message": "refused to answer"}}] * 3
+    with pytest.raises(BadDistribution, match="refused"):
+        _aggregate(score_cfg, a, prompt, raws, out)
+    assert out["refused"] is True

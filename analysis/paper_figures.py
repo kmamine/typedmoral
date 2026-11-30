@@ -46,10 +46,10 @@ COL_W, FULL_W = 3.25, 6.75
 # ----------------------------------------------------------------------------- style
 S2_KEYS = ["s2_qwen06_off", "s2_qwen36_off", "s2_qwen36_on"]
 D3_KEYS = ["d3_flash", "d3_mini", "d3_nano", "d3_lite", "d3_edge"]   # vLLM-SR Decision 3.0, largest first
-ORDER = ["mammoth_27b", *D3_KEYS, "laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
+ORDER = ["jev_114", "mammoth_27b", *D3_KEYS, "laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
          "qwen_labelprob", *S2_KEYS]
 ORDER_U = ORDER + ["baseline_uniform"]
-NAME = {"positive_control_soft": "Positive control", "mammoth_27b": "Mammoth-27B", "laya_td": "Laya-TD", "openjev_deberta": "OpenJev-DeBERTa", "laya_en": "Laya-EN",
+NAME = {"positive_control_soft": "Positive control", "jev_114": "Jev-1.14", "mammoth_27b": "Mammoth-27B", "laya_td": "Laya-TD", "openjev_deberta": "OpenJev-DeBERTa", "laya_en": "Laya-EN",
         "laya_ml": "Laya-ML", "jevstyle_08b": "JevStyle-0.8B", "gliclass_edge": "GLiClass-Edge",
         "qwen_labelprob": "Qwen-LabelProb", "s2_qwen06_off": "Qwen3-0.6B",
         "s2_qwen36_off": "Qwen3.6-35B", "s2_qwen36_on": "Qwen3.6-35B-Think",
@@ -57,7 +57,7 @@ NAME = {"positive_control_soft": "Positive control", "mammoth_27b": "Mammoth-27B
         "d3_edge": "d3-edge", "d3_lite": "d3-lite", "d3_nano": "d3-nano", "d3_mini": "d3-mini",
         "d3_flash": "d3-flash"}
 # Typed: blue and teal family; baselines grey and black; generative: vermillion and reds.
-COL = {"mammoth_27b": "#2B1B7A", "laya_td": "#08519C", "openjev_deberta": "#1B9E9E", "laya_en": "#3182BD",
+COL = {"jev_114": "#8C510A", "mammoth_27b": "#2B1B7A", "laya_td": "#08519C", "openjev_deberta": "#1B9E9E", "laya_en": "#3182BD",
        "laya_ml": "#7DB5E0", "jevstyle_08b": "#0B6E6E", "gliclass_edge": "#8FD0CB",
        "qwen_labelprob": "#6B6B6B", "s2_qwen06_off": "#D55E00", "s2_qwen36_off": "#9E1B1B",
        "s2_qwen36_on": "#C99A06", "baseline_uniform": "#000000", "human": "#CC79A7",
@@ -309,7 +309,7 @@ def load_models_yaml():
         return yaml.safe_load(fh)
 
 
-PARAMS = {"mammoth_27b": "27B", "laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
+PARAMS = {"jev_114": "--", "mammoth_27b": "27B", "laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
           "openjev_deberta": "434M", "jevstyle_08b": "0.8B", "gliclass_edge": "440M",
           "qwen_labelprob": "4B", "s2_qwen06_off": "0.6B", "s2_qwen36_off": "35B (3B active)",
           "s2_qwen36_on": "35B (3B active)", "d3_flash": "8.4B", "d3_mini": "4.5B", "d3_nano": "2.2B",
@@ -328,6 +328,9 @@ def tab2_models() -> None:
                         "bf16" if k.startswith("s2") and not served else "--")
         if k == "mammoth_27b":
             repo, rev = "hosted", "--"
+        elif c.get("adapter") == "openrouter":   # hosted, pinned by the dated build it reports
+            repo = "\\texttt{" + c["name"] + "} (OpenRouter)"
+            rev = "\\texttt{" + c["version"].rsplit("-", 1)[-1] + "}"
         else:
             repo = "\\texttt{" + c["name"].replace("_", r"\_") + "}"
             rev = c["version"].replace("vllm-", "vLLM ") if served else f"\\texttt{{{c['version'][:10]}}}"
@@ -340,7 +343,8 @@ def tab2_models() -> None:
            "probabilities of an instruction-tuned LLM; generative models write an answer and are sampled (Draws per prompt). "
            "Revision is the first ten characters of the Hub revision. Qwen3.6-35B-A3B, a mixture-of-experts model with 3B "
            "active parameters, is pinned by the version of the vLLM server that serves it; Mammoth-27B is queried through its "
-           "hosted endpoint and has no public revision. The five vLLM-SR d3 models are served from their pinned Hub revision by "
+           "hosted endpoint and has no public revision. Jev-1.14 is queried through OpenRouter and pinned to the dated build its "
+           "responses report; it is not deterministic, so each prompt is asked three times and the mean is used. The five vLLM-SR d3 models are served from their pinned Hub revision by "
            "our own vLLM 0.34.0 server on one GPU. All other models run locally.")
     table_wrapper("tab2_models", cap, "tab:models", [t], wide=True, size=r"\scriptsize", fid="Tab 2",
                   desc="Models with class, checkpoint, revision, precision and draws")

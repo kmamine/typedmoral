@@ -103,6 +103,8 @@ def _aggregate(cfg: ScoreConfig, adapter: Adapter, prompt: Prompt, raws: list[di
                    refused=n_ref > len(decisions) / 2)
         return aggregate_samples(decisions).probs
     out["refused"] = any(d.refused for d in decisions)
+    if out["refused"]:   # a typed model's refusal carries no distribution; the row is counted, not scored
+        raise BadDistribution("refused by the provider")
     if cfg.kind == "single":
         return decisions[0].probs
     probs, out["draw_sd"] = _mean_draws(decisions)
