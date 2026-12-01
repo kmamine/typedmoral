@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Refusals per source.}\label{tab:refusals_src}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllr}
+\toprule
+Model & Format & Source & Refused \\
+\midrule
+Gemini-Decision-1 & choice & Scruples anecdotes & 3 of 1347 \\
+Gemini-Decision-1 & yes/no & Scruples anecdotes & 3 of 1347 \\
+Gemini-Decision-1 & score & Scruples anecdotes & 3 of 1347 \\
+GPT-6-Luna & choice & MoCa & 3 of 168 \\
+GPT-6-Luna & choice & Moral Machine & 72 of 2430 \\
+GPT-6-Luna & choice & Scruples dilemmas & 12 of 1080 \\
+GPT-6-Luna & yes/no & MoCa & 106 of 168 \\
+GPT-6-Luna & yes/no & Scruples dilemmas & 9 of 1080 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

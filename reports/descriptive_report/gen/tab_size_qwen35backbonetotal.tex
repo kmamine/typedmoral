@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Spearman correlation across models between log parameter count and each measure. Set: Qwen3.5 backbone. Permutation $p$ (10,000 permutations; exact for 8 or fewer models), bootstrap interval over models, Holm correction over the 15 measures within the set.}\label{tab:size_qwen35backbonetotal}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+Measure & n & \makecell[b]{Spearman\\{}$\rho$\\{}[95\% CI]} & $p$ & \makecell[b]{$p_{\mathrm{Holm}}$} \\
+\midrule
+JSD as returned & 11 & $-$0.82 [$-$0.99, $-$0.39] & 0.002 & 0.018 \\
+JSD calibrated & 11 & $-$0.87 [$-$1.00, $-$0.49] & 0.001 & 0.013 \\
+log10 temperature & 11 & $-$0.83 [$-$0.98, $-$0.44] & 0.003 & 0.022 \\
+Mean entropy (bits) & 11 & $-$0.84 [$-$0.99, $-$0.45] & 0.002 & 0.017 \\
+Entropy correlation & 11 & +0.91 [+0.58, +1.00] & $<$0.001 & 0.003 \\
+Majority agreement, high & 11 & +0.90 [+0.59, +1.00] & $<$0.001 & 0.007 \\
+Flip: reversed + reworded & 11 & $-$0.57 [$-$0.99, +0.10] & 0.070 & 0.211 \\
+Flip: order only & 11 & $-$0.53 [$-$0.84, +0.09] & 0.094 & 0.211 \\
+Flip: paraphrases & 11 & $-$0.86 [$-$1.00, $-$0.52] & 0.002 & 0.016 \\
+|Order bias| & 11 & $-$0.33 [$-$0.86, +0.50] & 0.321 & 0.321 \\
+Format rank agreement & 11 & +0.81 [+0.33, +0.96] & 0.003 & 0.022 \\
+Rule-keeping index & 11 & +0.61 [+0.00, +0.89] & 0.052 & 0.210 \\
+MM pets shift & 11 & +0.92 [+0.59, +1.00] & $<$0.001 & 0.005 \\
+MM profile distance & 11 & $-$0.93 [$-$1.00, $-$0.69] & $<$0.001 & 0.003 \\
+Flip: text edits & 10 & $-$0.74 [$-$1.00, $-$0.11] & 0.021 & 0.104 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

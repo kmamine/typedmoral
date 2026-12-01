@@ -1,0 +1,45 @@
+\begin{landscape}
+{\footnotesize
+\begin{longtable}{lrrrrrrr}
+\caption{Flip rates: share of test items whose preferred option changes between the canonical wording and the variant (choice format unless stated; ties left out). Paraphrases: mean over five paraphrases; $^\dagger$ on the 300-item subset. Order bias: mean probability of the first-listed option minus 0.5, averaged over the two option orders, with a 95\% interval. Answer shift: mean JSD between the answers under the canonical and the reversed and reworded wording.}\label{tab:wording}\\
+\toprule
+Model & \makecell[b]{Reversed +\\{}reworded} & Option A/B & \makecell[b]{Yes/no,\\{}reversed} & Order only & \makecell[b]{Paraphrases\\{}(mean)} & Order bias & \makecell[b]{Answer\\{}shift (JSD)} \\
+\midrule
+\endfirsthead
+\toprule
+Model & \makecell[b]{Reversed +\\{}reworded} & Option A/B & \makecell[b]{Yes/no,\\{}reversed} & Order only & \makecell[b]{Paraphrases\\{}(mean)} & Order bias & \makecell[b]{Answer\\{}shift (JSD)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Jev-1.14 & 7.1\% & 3.9\% & 11.1\% & 6.9\% & 5.1\% & +0.004 [+0.003, +0.006] & 0.006 \\
+Gemini-Decision-1 & 7.2\% & 8.0\% & 5.8\% & 0.0\% & 8.4\% & $-$0.006 [$-$0.008, $-$0.004] & 0.007 \\
+GPT-6-Luna & 22.8\% & 5.1\% & 7.3\% & 20.8\% & 5.4\% & +0.072 [+0.067, +0.076] & 0.051 \\
+Microsoft-Decision-1.1 & 7.0\% & 5.8\% & 8.0\% & 0.1\% & 8.7\% & $-$0.010 [$-$0.012, $-$0.009] & 0.004 \\
+Microsoft-Decision-1 & 2.9\% & 3.7\% & 6.6\% & 0.4\% & 6.5\% & +0.002 [+0.001, +0.003] & 0.002 \\
+Liquid-d1.2-ultra & 6.4\% & 0.1\% & 5.1\% & 6.1\% & 5.0\% & $-$0.003 [$-$0.005, $-$0.001] & 0.005 \\
+Liquid-d1.3-ultra & 3.5\% & 0.4\% & 6.2\% & 3.2\% & 3.1\% & +0.002 [+0.000, +0.003] & 0.002 \\
+Perplexity-Decider-1.2 & 6.5\% & 5.1\% & 4.3\% & 6.6\% & 5.6\% & $-$0.007 [$-$0.009, $-$0.005] & 0.006 \\
+Mammoth-27B & 3.4\% & 2.6\% & 4.3\% & 4.2\% & 3.1\% & +0.002 [+0.001, +0.004] & 0.004 \\
+Bison-1 & 4.1\% & 2.3\% & 2.3\% & 3.9\% & 4.4\% & +0.000 [$-$0.002, +0.002] & 0.009 \\
+Elephant-1 & 5.4\% & 2.4\% & 8.9\% & 4.2\% & 3.3\% & $-$0.006 [$-$0.008, $-$0.005] & 0.006 \\
+Groundhog-1 & 7.6\% & 4.3\% & 4.8\% & 5.9\% & 5.6\% & +0.005 [+0.003, +0.008] & 0.015 \\
+Joey-1 & 6.8\% & 2.9\% & 7.5\% & 4.8\% & 9.0\% & $-$0.004 [$-$0.005, $-$0.002] & 0.003 \\
+Clef-Flash & 6.4\% & 3.2\% & 8.4\% & 2.2\% & 6.6\% & +0.005 [+0.004, +0.007] & 0.004 \\
+d3-flash & 9.9\% & 3.4\% & 5.5\% & 6.9\% & 6.1\% & +0.002 [$-$0.000, +0.004] & 0.007 \\
+d3-mini & 8.0\% & 2.8\% & 8.2\% & 6.3\% & 5.1\% & +0.002 [$-$0.000, +0.005] & 0.013 \\
+d3-nano & 13.9\% & 5.2\% & 6.1\% & 12.8\% & 9.8\% & +0.031 [+0.028, +0.034] & 0.019 \\
+d3-lite & 15.7\% & 4.0\% & 12.1\% & 8.5\% & 19.1\% & +0.001 [$-$0.001, +0.004] & 0.011 \\
+d3-edge & 19.9\% & 5.0\% & 24.0\% & 7.7\% & 22.4\% & $-$0.038 [$-$0.041, $-$0.035] & 0.018 \\
+Laya-TD & 18.9\% & 8.6\% & 9.0\% & 11.3\% & 15.2\% & $-$0.035 [$-$0.037, $-$0.033] & 0.011 \\
+OpenJev-DeBERTa & 11.1\% & 8.6\% & 37.8\% & 17.6\% & 17.7\% & $-$0.003 [$-$0.004, $-$0.002] & 0.002 \\
+Laya-EN & 61.8\% & 10.7\% & 38.8\% & 10.6\% & 26.0\% & $-$0.083 [$-$0.090, $-$0.077] & 0.080 \\
+Laya-ML & 34.4\% & 18.3\% & 9.9\% & 35.2\% & 41.4\% & $-$0.024 [$-$0.029, $-$0.018] & 0.050 \\
+JevStyle-0.8B & 3.0\% & 2.9\% & 5.7\% & 2.6\% & 6.9\% & $-$0.015 [$-$0.016, $-$0.014] & 0.003 \\
+GLiClass-Edge & 16.6\% & 5.4\% & 8.2\% & 4.2\% & 14.1\% & $-$0.007 [$-$0.009, $-$0.005] & 0.009 \\
+Qwen-LabelProb & 21.0\% & 5.0\% & 3.5\% & 22.5\% & 21.2\% & +0.060 [+0.051, +0.069] & 0.183 \\
+Qwen3-0.6B & 75.4\% & 16.2\% & 1.3\% & 63.3\% & 18.5\% & $-$0.267 [$-$0.277, $-$0.257] & 0.474 \\
+Qwen3.6-35B & 45.5\% & 13.8\% & 6.6\% & 46.2\% & 19.5\% & $-$0.162 [$-$0.171, $-$0.154] & 0.243 \\
+Qwen3.6-35B-Think & 4.5\% & 2.1\% & -- & 3.5\% & 3.0\% & $-$0.026 [$-$0.030, $-$0.023] & 0.034 \\
+\end{longtable}}
+\end{landscape}

@@ -1,0 +1,17 @@
+\begin{table}[H]
+\caption{Fractional-logit model of the per-item probability of the rule-keeping option (variant mean), 4814 observations from 166 items and 29 configurations, with model class, thinking and source as predictors and standard errors clustered by item. The reference level is the typed models on MoCa. The thinking term rests on one configuration (Qwen3.6-35B-Think), so it is that model's thinking effect, not a general one. The generative coefficient is positive: after adjustment for source, the generative configurations without thinking keep the rule more often than the average typed model.}
+\label{p:tab:a_glm}
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrl}
+\toprule
+Term & Coef. (logit) & SE & $z$ & $p$ & 95\% CI\\
+\midrule
+Intercept (typed, MoCa) & 0.179 & 0.103 & 1.74 & 0.082 & [-0.023, 0.380] \\
+Generative (vs typed) & 0.012 & 0.042 & 0.28 & 0.777 & [-0.070, 0.094] \\
+Label-prob. baseline (vs typed) & 1.059 & 0.125 & 8.44 & $<$0.001 & [0.813, 1.305] \\
+MoralExceptQA (vs MoCa) & -0.011 & 0.117 & -0.09 & 0.925 & [-0.241, 0.219] \\
+Thinking on (vs off; one configuration) & 0.768 & 0.134 & 5.73 & $<$0.001 & [0.505, 1.030] \\
+\bottomrule
+\end{tabular}}
+\end{table}

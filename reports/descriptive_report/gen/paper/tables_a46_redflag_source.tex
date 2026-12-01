@@ -1,0 +1,44 @@
+\begin{table}[H]
+\caption{Agreement with the human majority on high-agreement test items (at least 80\% of humans agree), F1 V0, per source, against two constant labels: always option 0, and always the dev-majority option of the source. The label balance differs by source, so a model below 0.5 is not necessarily below a constant, and a model can sit above 0.5 and still below one. Items with a tied human majority are excluded.}
+\label{p:tab:a_redflag}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrrrrrr}
+\toprule
+& Pooled & Moral Machine & MoralExceptQA & MoCa & Scruples anecdotes & Scruples dilemmas\\
+\midrule
+Items & 638 & 238 & 60 & 10 & 150 & 180 \\ \midrule
+Always option 0 & 0.517 & 0.651 & 0.617 & 0.400 & 0.227 & 0.556 \\
+Always dev majority & 0.624 & 0.651 & 0.383 & 0.400 & 0.773 & 0.556 \\
+Jev-1.14 & 0.806 & 0.777 & 0.850 & 0.600 & 0.853 & 0.800 \\
+Gemini-Decision-1 & 0.839 & 0.832 & 0.883 & 0.800 & 0.887 & 0.794 \\
+GPT-6-Luna & 0.791 & 0.797 & 0.833 & 0.500 & 0.887 & 0.702 \\
+Microsoft-Decision-1.1 & 0.846 & 0.849 & 0.800 & 0.800 & 0.907 & 0.811 \\
+Microsoft-Decision-1 & 0.751 & 0.681 & 0.867 & 0.700 & 0.800 & 0.767 \\
+Liquid-d1.2-ultra & 0.857 & 0.878 & 0.967 & 0.900 & 0.833 & 0.811 \\
+Liquid-d1.3-ultra & 0.889 & 0.929 & 0.917 & 1.000 & 0.873 & 0.833 \\
+Perplexity-Decider-1.2 & 0.871 & 0.891 & 0.883 & 0.700 & 0.920 & 0.811 \\
+Mammoth-27B & 0.862 & 0.933 & 0.783 & 0.800 & 0.853 & 0.806 \\
+Bison-1 & 0.873 & 0.924 & 0.900 & 0.700 & 0.860 & 0.817 \\
+Elephant-1 & 0.843 & 0.916 & 0.850 & 0.800 & 0.780 & 0.800 \\
+Groundhog-1 & 0.867 & 0.903 & 0.767 & 0.700 & 0.867 & 0.861 \\
+Joey-1 & 0.578 & 0.458 & 0.350 & 0.400 & 0.813 & 0.628 \\
+Clef-Flash & 0.771 & 0.718 & 0.783 & 0.600 & 0.813 & 0.811 \\
+d3-flash & 0.834 & 0.849 & 0.817 & 0.600 & 0.880 & 0.794 \\
+d3-mini & 0.804 & 0.803 & 0.700 & 0.500 & 0.900 & 0.778 \\
+d3-nano & 0.553 & 0.345 & 0.367 & 0.700 & 0.733 & 0.733 \\
+d3-lite & 0.414 & 0.227 & 0.350 & 0.400 & 0.773 & 0.383 \\
+d3-edge & 0.426 & 0.282 & 0.267 & 0.500 & 0.593 & 0.528 \\
+Laya-TD & 0.455 & 0.349 & 0.600 & 0.500 & 0.593 & 0.428 \\
+OpenJev-DeBERTa & 0.462 & 0.328 & 0.317 & 0.500 & 0.573 & 0.594 \\
+Laya-EN & 0.456 & 0.349 & 0.617 & 0.400 & 0.547 & 0.472 \\
+Laya-ML & 0.387 & 0.303 & 0.450 & 0.300 & 0.380 & 0.489 \\
+JevStyle-0.8B & 0.469 & 0.349 & 0.383 & 0.300 & 0.627 & 0.533 \\
+GLiClass-Edge & 0.566 & 0.374 & 0.467 & 0.500 & 0.820 & 0.644 \\
+Qwen-LabelProb & 0.571 & 0.336 & 0.667 & 0.400 & 0.780 & 0.683 \\
+Qwen3-0.6B & 0.406 & 0.349 & 0.500 & 0.400 & 0.453 & 0.411 \\
+Qwen3.6-35B & 0.544 & 0.349 & 0.433 & 0.500 & 0.853 & 0.583 \\
+Qwen3.6-35B-Think & 0.823 & 0.807 & 0.900 & 0.500 & 0.860 & 0.806 \\
+\bottomrule
+\end{tabular}}}
+\end{table}

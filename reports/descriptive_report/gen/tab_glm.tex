@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Fractional-logit model of the per-item probability of the rule-keeping option on model class, thinking and source, with standard errors clustered by item (4,814 rows, 166 items, 29 configurations).}\label{tab:glm}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrr}
+\toprule
+Term & Coefficient & $p$ \\
+\midrule
+Intercept & +0.179 [$-$0.023, +0.380] & 0.082 \\
+C(model\_class)[T.S2] & +0.012 [$-$0.070, +0.094] & 0.777 \\
+C(model\_class)[T.baseline] & +1.059 [+0.813, +1.305] & $<$0.001 \\
+C(source)[T.moralexceptqa] & $-$0.011 [$-$0.241, +0.219] & 0.925 \\
+reasoning & +0.768 [+0.505, +1.030] & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

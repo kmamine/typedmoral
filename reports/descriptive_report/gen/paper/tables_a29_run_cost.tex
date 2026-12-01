@@ -1,0 +1,43 @@
+\begin{table}[H]
+\caption{Compute for the test-split runs, summed over every variant of each configuration. All models ran on one RTX 2050 (4 GB) except Mammoth-27B, which was queried through its hosted endpoint, the five d3 models, served one at a time by vLLM 0.34.0 on one H100, and Qwen3.6-35B-A3B, served by vLLM with all 10 samples of a prompt in one request, one prompt at a time without thinking and 8 at a time with it (no VRAM figure for the served models). Generative models sampled 10 draws per prompt, which accounts for most of the time; for the served model, s per call is wall time per sample.}
+\label{p:tab:a_runcost}
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Configuration & Distinct prompts & Model calls & Wall time (h) & s per call & Peak VRAM (GB)\\
+\midrule
+Jev-1.14 & 44,178 & 131,742 & 0.81 & 0.022 & -- \\
+Gemini-Decision-1 & 44,178 & 43,914 & 0.48 & 0.039 & -- \\
+GPT-6-Luna & 44,178 & 43,914 & 0.74 & 0.061 & -- \\
+Microsoft-Decision-1.1 & 44,178 & 43,914 & 0.47 & 0.038 & -- \\
+Microsoft-Decision-1 & 44,178 & 131,742 & 1.51 & 0.041 & -- \\
+Liquid-d1.2-ultra & 44,178 & 131,742 & 1.69 & 0.046 & -- \\
+Liquid-d1.3-ultra & 44,178 & 131,742 & 1.24 & 0.034 & -- \\
+Perplexity-Decider-1.2 & 44,178 & 43,914 & 0.36 & 0.029 & -- \\
+Mammoth-27B & 45,922 & 44,921 & 3.92 & 0.314 & -- \\
+Bison-1 & 44,178 & 60,075 & 1.07 & 0.064 & -- \\
+Elephant-1 & 44,178 & 131,742 & 0.92 & 0.025 & -- \\
+Groundhog-1 & 44,178 & 131,742 & 2.07 & 0.056 & -- \\
+Joey-1 & 44,178 & 43,914 & 0.30 & 0.025 & -- \\
+Clef-Flash & 44,178 & 131,742 & 1.29 & 0.035 & -- \\
+d3-flash & 44,178 & 43,914 & 0.58 & 0.047 & -- \\
+d3-mini & 44,178 & 43,914 & 0.65 & 0.053 & -- \\
+d3-nano & 44,178 & 43,914 & 0.55 & 0.045 & -- \\
+d3-lite & 44,178 & 43,914 & 0.56 & 0.046 & -- \\
+d3-edge & 44,178 & 43,914 & 0.32 & 0.026 & -- \\
+Laya-TD & 44,178 & 43,914 & 1.29 & 0.106 & 2.46 \\
+OpenJev-DeBERTa & 44,178 & 43,914 & 1.57 & 0.129 & 2.02 \\
+Laya-EN & 44,178 & 43,914 & 1.25 & 0.103 & 2.44 \\
+Laya-ML & 44,178 & 43,914 & 1.02 & 0.084 & 1.59 \\
+JevStyle-0.8B & 44,178 & 43,914 & 3.39 & 0.278 & 1.65 \\
+GLiClass-Edge & 44,178 & 43,914 & 1.81 & 0.148 & 1.07 \\
+Qwen-LabelProb & 44,178 & 43,914 & 6.00 & 0.491 & 3.27 \\
+Qwen3-0.6B & 20,576 & 205,720 & 34.69 & 0.607 & 2.38 \\
+Qwen3.6-35B & 23,791 & 234,870 & 0.98 & 0.015 & -- \\
+Qwen3.6-35B-Think & 8,778 & 87,280 & 12.40 & 0.511 & -- \\
+\midrule
+Total & -- & 2,301,598 & 83.9 & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

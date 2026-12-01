@@ -1,0 +1,19 @@
+\begin{table}[H]
+\caption{Refusals: prompts a typed model declined, returning no probabilities, over prompts asked, test split, core wordings (V0, V1, V2); sources without refusals are not listed. Refused prompts are left out of every other measure. No other typed model refused any prompt (twenty-three models).}
+\label{p:tab:a_refusals}
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Model & Source & Choice (F1) & Yes/no (F2) & Score (F3)\\
+\midrule
+Gemini-Decision-1 & Pooled & 3 / 5421 & 3 / 5421 & 3 / 5421 \\
+ & Scruples anecdotes & 3 / 1347 & 3 / 1347 & 3 / 1347 \\
+\midrule
+GPT-6-Luna & Pooled & 87 / 5421 & 115 / 5421 & 0 / 5421 \\
+ & Moral Machine & 72 / 2430 & 0 / 2430 & 0 / 2430 \\
+ & MoCa & 3 / 168 & 106 / 168 & 0 / 168 \\
+ & Scruples dilemmas & 12 / 1080 & 9 / 1080 & 0 / 1080 \\
+\bottomrule
+\end{tabular}}
+\end{table}

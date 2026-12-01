@@ -1,0 +1,43 @@
+{\footnotesize
+\begin{longtable}{lrrrrr}
+\caption{Nearest and farthest configuration by mean JSD between answers.}\label{tab:neighbours}\\
+\toprule
+Model & \makecell[b]{Most\\{}similar} & JSD & \makecell[b]{Least\\{}similar} & JSD  & \makecell[b]{Mean to\\{}typed\\{}models} \\
+\midrule
+\endfirsthead
+\toprule
+Model & \makecell[b]{Most\\{}similar} & JSD & \makecell[b]{Least\\{}similar} & JSD  & \makecell[b]{Mean to\\{}typed\\{}models} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Jev-1.14 & Microsoft-Decision-1.1 & 0.035 & Qwen3-0.6B & 0.278 & 0.086 \\
+Gemini-Decision-1 & Microsoft-Decision-1.1 & 0.038 & Qwen3-0.6B & 0.316 & 0.092 \\
+GPT-6-Luna & Gemini-Decision-1 & 0.081 & Qwen3-0.6B & 0.472 & 0.169 \\
+Microsoft-Decision-1.1 & Liquid-d1.2-ultra & 0.032 & Qwen3-0.6B & 0.295 & 0.085 \\
+Microsoft-Decision-1 & d3-flash & 0.034 & Qwen3-0.6B & 0.214 & 0.079 \\
+Liquid-d1.2-ultra & Perplexity-Decider-1.2 & 0.025 & Qwen3-0.6B & 0.286 & 0.084 \\
+Liquid-d1.3-ultra & Liquid-d1.2-ultra & 0.029 & Qwen3-0.6B & 0.290 & 0.101 \\
+Perplexity-Decider-1.2 & Liquid-d1.2-ultra & 0.025 & Qwen3-0.6B & 0.304 & 0.095 \\
+Mammoth-27B & Liquid-d1.2-ultra & 0.027 & Qwen3-0.6B & 0.294 & 0.099 \\
+Bison-1 & Mammoth-27B & 0.032 & Qwen3-0.6B & 0.313 & 0.109 \\
+Elephant-1 & Mammoth-27B & 0.036 & Qwen3-0.6B & 0.262 & 0.094 \\
+Groundhog-1 & Microsoft-Decision-1.1 & 0.035 & Qwen3-0.6B & 0.338 & 0.108 \\
+Joey-1 & OpenJev-DeBERTa & 0.054 & Qwen3.6-35B-Think & 0.253 & 0.105 \\
+Clef-Flash & Microsoft-Decision-1 & 0.036 & Qwen3.6-35B-Think & 0.223 & 0.096 \\
+d3-flash & d3-mini & 0.030 & Qwen3-0.6B & 0.269 & 0.083 \\
+d3-mini & d3-flash & 0.030 & Qwen3-0.6B & 0.230 & 0.098 \\
+d3-nano & Joey-1 & 0.067 & Qwen3.6-35B-Think & 0.260 & 0.125 \\
+d3-lite & d3-edge & 0.048 & Qwen3.6-35B-Think & 0.281 & 0.139 \\
+d3-edge & d3-lite & 0.048 & Qwen3.6-35B-Think & 0.293 & 0.129 \\
+Laya-TD & Laya-EN & 0.007 & Qwen3.6-35B-Think & 0.300 & 0.098 \\
+OpenJev-DeBERTa & Laya-TD & 0.018 & Qwen3.6-35B-Think & 0.264 & 0.090 \\
+Laya-EN & Laya-TD & 0.007 & Qwen3.6-35B-Think & 0.326 & 0.112 \\
+Laya-ML & Laya-TD & 0.038 & Qwen3.6-35B-Think & 0.345 & 0.131 \\
+JevStyle-0.8B & Laya-TD & 0.033 & Qwen3.6-35B-Think & 0.372 & 0.136 \\
+GLiClass-Edge & Joey-1 & 0.080 & Qwen3-0.6B & 0.290 & 0.127 \\
+Qwen-LabelProb & Clef-Flash & 0.145 & Qwen3.6-35B-Think & 0.376 & 0.222 \\
+Qwen3-0.6B & JevStyle-0.8B & 0.118 & Qwen3.6-35B-Think & 0.516 & 0.251 \\
+Qwen3.6-35B & Microsoft-Decision-1 & 0.120 & Qwen3-0.6B & 0.265 & 0.166 \\
+Qwen3.6-35B-Think & GPT-6-Luna & 0.114 & Qwen3-0.6B & 0.516 & 0.218 \\
+\end{longtable}}

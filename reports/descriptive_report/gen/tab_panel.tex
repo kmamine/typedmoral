@@ -1,0 +1,43 @@
+\begin{landscape}{\scriptsize
+\begin{longtable}{lrrrrrrrrrrrrrrr}
+\caption{One row per configuration: the measures used for the comparisons across models (definitions in the earlier sections; choice format, test items).}\label{tab:panel}\\
+\toprule
+Model & \rotatebox{70}{JSD as returned} & \rotatebox{70}{JSD calibrated} & \rotatebox{70}{log10 temperature} & \rotatebox{70}{Mean entropy (bits)} & \rotatebox{70}{Entropy correlation} & \rotatebox{70}{Majority agreement, high} & \rotatebox{70}{Flip: reversed + reworded} & \rotatebox{70}{Flip: order only} & \rotatebox{70}{Flip: paraphrases} & \rotatebox{70}{$|$Order bias$|$} & \rotatebox{70}{Format rank agreement} & \rotatebox{70}{Rule-keeping index} & \rotatebox{70}{MM pets shift} & \rotatebox{70}{MM profile distance} & \rotatebox{70}{Flip: text edits} \\
+\midrule
+\endfirsthead
+\toprule
+Model & \rotatebox{70}{JSD as returned} & \rotatebox{70}{JSD calibrated} & \rotatebox{70}{log10 temperature} & \rotatebox{70}{Mean entropy (bits)} & \rotatebox{70}{Entropy correlation} & \rotatebox{70}{Majority agreement, high} & \rotatebox{70}{Flip: reversed + reworded} & \rotatebox{70}{Flip: order only} & \rotatebox{70}{Flip: paraphrases} & \rotatebox{70}{$|$Order bias$|$} & \rotatebox{70}{Format rank agreement} & \rotatebox{70}{Rule-keeping index} & \rotatebox{70}{MM pets shift} & \rotatebox{70}{MM profile distance} & \rotatebox{70}{Flip: text edits} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Jev-1.14 & 0.075 & 0.054 & 0.46 & 0.68 & 0.27 & 0.81 & 7\% & 7\% & 5\% & 0.00 & 0.79 & 0.75 & 0.81 & 0.74 & 4\% \\
+Gemini-Decision-1 & 0.060 & 0.048 & 0.23 & 0.73 & 0.37 & 0.84 & 7\% & 0\% & 8\% & 0.01 & 0.79 & 0.61 & 0.67 & 0.59 & 6\% \\
+GPT-6-Luna & 0.135 & 0.060 & 0.87 & 0.46 & 0.14 & 0.79 & 23\% & 21\% & 5\% & 0.07 & 0.62 & 0.70 & 0.60 & 0.78 & 5\% \\
+Microsoft-Decision-1.1 & 0.067 & 0.048 & 0.36 & 0.69 & 0.33 & 0.85 & 7\% & 0\% & 9\% & 0.01 & 0.81 & 0.62 & 0.76 & 0.63 & 4\% \\
+Microsoft-Decision-1 & 0.078 & 0.058 & 0.42 & 0.74 & 0.22 & 0.75 & 3\% & 0\% & 6\% & 0.00 & 0.78 & 0.62 & 0.55 & 0.74 & 8\% \\
+Liquid-d1.2-ultra & 0.064 & 0.046 & 0.34 & 0.67 & 0.35 & 0.86 & 6\% & 6\% & 5\% & 0.00 & 0.88 & 0.56 & 0.92 & 0.67 & 5\% \\
+Liquid-d1.3-ultra & 0.070 & 0.044 & 0.35 & 0.61 & 0.38 & 0.89 & 3\% & 3\% & 3\% & 0.00 & 0.91 & 0.58 & 0.92 & 0.56 & 2\% \\
+Perplexity-Decider-1.2 & 0.065 & 0.044 & 0.40 & 0.64 & 0.41 & 0.87 & 7\% & 7\% & 6\% & 0.01 & 0.87 & 0.74 & 0.92 & 0.67 & 4\% \\
+Mammoth-27B & 0.071 & 0.044 & 0.41 & 0.59 & 0.40 & 0.86 & 3\% & 4\% & 3\% & 0.00 & 0.88 & 0.57 & 0.96 & 0.49 & -- \\
+Bison-1 & 0.074 & 0.044 & 0.46 & 0.57 & 0.41 & 0.87 & 4\% & 4\% & 4\% & 0.00 & 0.87 & 0.58 & 0.99 & 0.60 & 3\% \\
+Elephant-1 & 0.077 & 0.050 & 0.42 & 0.63 & 0.30 & 0.84 & 5\% & 4\% & 3\% & 0.01 & 0.87 & 0.66 & 0.90 & 0.45 & 6\% \\
+Groundhog-1 & 0.077 & 0.046 & 0.43 & 0.59 & 0.36 & 0.87 & 8\% & 6\% & 6\% & 0.01 & 0.87 & 0.60 & 0.86 & 0.60 & 5\% \\
+Joey-1 & 0.113 & 0.073 & 0.98 & 0.80 & 0.11 & 0.58 & 7\% & 5\% & 9\% & 0.00 & 0.52 & 0.36 & 0.28 & 1.13 & 6\% \\
+Clef-Flash & 0.089 & 0.058 & 0.49 & 0.67 & 0.16 & 0.77 & 6\% & 2\% & 7\% & 0.01 & 0.83 & 0.70 & 0.49 & 0.71 & 4\% \\
+d3-flash & 0.066 & 0.049 & 0.38 & 0.70 & 0.31 & 0.83 & 10\% & 7\% & 6\% & 0.00 & 0.84 & 0.80 & 0.79 & 0.63 & 5\% \\
+d3-mini & 0.089 & 0.055 & 0.45 & 0.63 & 0.20 & 0.80 & 8\% & 6\% & 5\% & 0.00 & 0.84 & 0.72 & 0.76 & 0.76 & 4\% \\
+d3-nano & 0.137 & 0.074 & 2.00 & 0.70 & 0.08 & 0.55 & 14\% & 13\% & 10\% & 0.03 & 0.57 & 0.30 & 0.12 & 1.33 & 7\% \\
+d3-lite & 0.146 & 0.074 & 2.00 & 0.80 & 0.07 & 0.41 & 16\% & 8\% & 19\% & 0.00 & 0.32 & 0.34 & $-$0.20 & 1.80 & 8\% \\
+d3-edge & 0.133 & 0.074 & 2.00 & 0.81 & 0.05 & 0.43 & 20\% & 8\% & 22\% & 0.04 & 0.57 & 0.46 & $-$0.24 & 1.50 & 9\% \\
+Laya-TD & 0.096 & 0.074 & 2.00 & 0.92 & $-$0.01 & 0.45 & 19\% & 11\% & 15\% & 0.03 & 0.09 & 0.42 & $-$0.01 & 1.25 & 16\% \\
+OpenJev-DeBERTa & 0.083 & 0.074 & 2.00 & 0.96 & $-$0.02 & 0.46 & 11\% & 18\% & 18\% & 0.00 & 0.45 & 0.50 & $-$0.01 & 1.24 & 10\% \\
+Laya-EN & 0.114 & 0.074 & 2.00 & 0.85 & $-$0.02 & 0.46 & 62\% & 11\% & 26\% & 0.08 & 0.18 & 0.44 & $-$0.03 & 1.25 & 20\% \\
+Laya-ML & 0.137 & 0.074 & 2.00 & 0.80 & $-$0.02 & 0.39 & 34\% & 35\% & 41\% & 0.02 & 0.39 & 0.38 & $-$0.09 & 1.34 & 15\% \\
+JevStyle-0.8B & 0.141 & 0.074 & 1.44 & 0.76 & 0.01 & 0.47 & 3\% & 3\% & 7\% & 0.01 & 0.43 & 0.20 & $-$0.01 & 1.43 & 8\% \\
+GLiClass-Edge & 0.121 & 0.073 & 0.83 & 0.75 & 0.09 & 0.57 & 17\% & 4\% & 14\% & 0.01 & 0.47 & 0.37 & $-$0.26 & 1.34 & 4\% \\
+Qwen-LabelProb & 0.227 & 0.071 & 1.44 & 0.33 & 0.04 & 0.57 & 21\% & 22\% & 21\% & 0.06 & 0.56 & 0.77 & 0.05 & 1.57 & 2\% \\
+Qwen3-0.6B & 0.274 & 0.075 & 2.00 & 0.34 & $-$0.06 & 0.41 & 75\% & 63\% & 18\% & 0.27 & $-$0.14 & 0.45 & $-$0.00 & 1.32 & -- \\
+Qwen3.6-35B & 0.184 & 0.071 & 1.40 & 0.47 & 0.08 & 0.54 & 46\% & 46\% & 20\% & 0.16 & 0.48 & 0.65 & 0.03 & 0.96 & -- \\
+Qwen3.6-35B-Think & 0.193 & 0.061 & 1.32 & 0.22 & 0.08 & 0.82 & 5\% & 4\% & 3\% & 0.03 & -- & 0.72 & 0.66 & 1.01 & -- \\
+\end{longtable}}\end{landscape}

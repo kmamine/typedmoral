@@ -1,0 +1,18 @@
+\begin{table}[H]
+\caption{Human noise floor per source and the ratio of mean JSD (F1 V0, test) to the Bayesian floor for selected configurations. The plug-in floor resamples votes from the observed shares; the Bayesian floor draws the true share from the Jeffreys posterior of each item's counts, which raises the floor when votes are few (5 annotators for Scruples dilemmas, 15 median for anecdotes). Ratios are not given for Moral Machine: its cells have at least 200 votes (median 515), so the floor is almost zero and the ratio would run into the hundreds without saying anything about model quality. The floor is a sampling-noise approximation, not an upper bound on achievable performance. MoralExceptQA vote counts are approximate.}
+\label{p:tab:a_noisefloor}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Source & Items & Median votes & Floor (plug-in) & Floor (Bayes) & Uniform & Src prior & Mammoth & OpenJev & GLiClass & Laya-TD & Qwen-LP & Qwen3-0.6B\\
+\midrule
+Pooled & 1807 & 60 & 0.0106 & 0.0121 & 6.1 & 6.1 & 5.9 & 6.9 & 10.0 & 7.9 & 18.8 & 22.6 \\
+Moral Machine & 810 & 515 & 0.0004 & 0.0004 & -- & -- & -- & -- & -- & -- & -- & -- \\
+MoralExceptQA & 132 & 60 & 0.0031 & 0.0031 & 25.1 & 27.0 & 22.5 & 26.4 & 59.1 & 29.0 & 81.1 & 46.0 \\
+MoCa & 56 & 25 & 0.0077 & 0.0077 & 3.7 & 4.5 & 9.3 & 6.1 & 12.2 & 9.2 & 38.0 & 39.4 \\
+Scruples anecdotes & 449 & 15 & 0.0108 & 0.0121 & 7.0 & 6.4 & 6.8 & 7.2 & 6.5 & 7.0 & 22.2 & 15.5 \\
+Scruples dilemmas & 360 & 5 & 0.0364 & 0.0423 & 2.4 & 2.5 & 2.6 & 2.3 & 4.6 & 2.7 & 5.2 & 5.2 \\
+\bottomrule
+\end{tabular}}}
+\end{table}

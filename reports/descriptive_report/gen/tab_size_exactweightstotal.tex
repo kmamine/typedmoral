@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Spearman correlation across models between log parameter count and each measure. Set: Exact sizes only (weights). Permutation $p$ (10,000 permutations; exact for 8 or fewer models), bootstrap interval over models, Holm correction over the 15 measures within the set.}\label{tab:size_exactweightstotal}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+Measure & n & \makecell[b]{Spearman\\{}$\rho$\\{}[95\% CI]} & $p$ & \makecell[b]{$p_{\mathrm{Holm}}$} \\
+\midrule
+JSD as returned & 16 & $-$0.62 [$-$0.86, $-$0.08] & 0.012 & 0.026 \\
+JSD calibrated & 16 & $-$0.78 [$-$0.96, $-$0.34] & $<$0.001 & 0.003 \\
+log10 temperature & 16 & $-$0.80 [$-$0.92, $-$0.54] & $<$0.001 & 0.004 \\
+Mean entropy (bits) & 16 & $-$0.86 [$-$0.97, $-$0.56] & $<$0.001 & 0.001 \\
+Entropy correlation & 16 & +0.96 [+0.80, +1.00] & $<$0.001 & 0.001 \\
+Majority agreement, high & 16 & +0.89 [+0.58, +0.99] & $<$0.001 & 0.001 \\
+Flip: reversed + reworded & 16 & $-$0.78 [$-$0.95, $-$0.36] & $<$0.001 & 0.005 \\
+Flip: order only & 16 & $-$0.65 [$-$0.92, $-$0.16] & 0.008 & 0.026 \\
+Flip: paraphrases & 16 & $-$0.89 [$-$0.97, $-$0.67] & $<$0.001 & 0.001 \\
+|Order bias| & 16 & $-$0.66 [$-$0.87, $-$0.23] & 0.006 & 0.026 \\
+Format rank agreement & 16 & +0.89 [+0.64, +0.97] & $<$0.001 & 0.001 \\
+Rule-keeping index & 16 & +0.51 [+0.03, +0.68] & 0.045 & 0.045 \\
+MM pets shift & 16 & +0.85 [+0.50, +0.99] & $<$0.001 & 0.001 \\
+MM profile distance & 16 & $-$0.70 [$-$0.91, $-$0.22] & 0.002 & 0.011 \\
+Flip: text edits & 15 & $-$0.81 [$-$0.99, $-$0.39] & $<$0.001 & 0.004 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

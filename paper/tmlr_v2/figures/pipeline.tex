@@ -53,8 +53,8 @@
 \node[note] at (9.1,2.8) {3 formats $\times$ 3 variants\\dilemma text verbatim\\dev split only for choices};
 % 4. models
 \node[hdr, text=black] at (12.9,6.9) {4. Models};
-\node[box, draw=tmS1, fill=tmS1!10, minimum height=2.5cm] (m1) at (12.9,5.4)
-  {\textbf{Typed (System One), 17}\\[1pt]6 hosted: Jev-1.14, Gemini,\\GPT-6-Luna, Microsoft,\\Liquid, Mammoth-27B\\[1pt]d3 family, 5 sizes (0.6--8.4B)\\[1pt]6 small open (0.3--0.8B)};
+\node[box, draw=tmS1, fill=tmS1!10, minimum height=2.8cm] (m1) at (12.9,5.4)
+  {\textbf{Typed (System One), 25}\\[1pt]14 hosted: Jev-1.14, Gemini,\\GPT-6-Luna, Microsoft,\\Liquid, Perplexity,\\Baseten, Cloudflare\\[1pt]d3 family, 5 sizes (0.6--8.4B)\\[1pt]6 small open (0.3--0.8B)};
 \node[box, draw=tmBase, fill=tmBase!10, minimum height=1.2cm] (m2) at (12.9,3.35)
   {\textbf{Baselines}\\Qwen3-4B label-prob.\\50/50 answer (reference)};
 \node[box, draw=tmS2, fill=tmS2!10, minimum height=0.95cm] (m3) at (12.9,2.2)
@@ -87,6 +87,6 @@
 \draw[arr] (cache.south) -- (scores.north);
 \draw[arr] (scores.south) -- (r1.north);
 \end{tikzpicture}}
-\caption{The audit. Items from four sources with human vote counts (five subsets) share one schema and are split into dev (203) and test (1,807) items. Every item is asked in three answer formats and three wordings. Seventeen typed models (six hosted models, the five sizes of the d3 family and six small open models), a label-probability baseline and three generative configurations answer every prompt (with thinking, the choice format only). Answers are cached and compared with the human vote splits.}
+\caption{The audit. Items from four sources with human vote counts (five subsets) share one schema and are split into dev (203) and test (1,807) items. Every item is asked in three answer formats and three wordings. Twenty-five typed models (fourteen hosted models, the five sizes of the d3 family and six small open models), a label-probability baseline and three generative configurations answer every prompt (with thinking, the choice format only). Answers are cached and compared with the human vote splits.}
 \label{fig:pipeline}
 \end{figure}

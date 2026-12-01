@@ -1,0 +1,45 @@
+\begin{landscape}
+{\footnotesize
+\begin{longtable}{lrrrrrrr}
+\caption{Moral Machine (810 test cells, choice format). Pets shift: change in P(stay) between cells where staying kills only pets and cells where swerving does (people: 0.60). Profile distance: Euclidean distance between the model's and people's nine factor effects (AMCE); without single-user cells eight factors remain. Partial $\rho$: Spearman correlation with the human split after removing what the published factor effects predict. Label following: share of label-swap pairs where the answer follows the label rather than the description. Nearest country: country whose published factor profile is closest to the model's.}\label{tab:mm}\\
+\toprule
+Model & Pets shift & \makecell[b]{Mean\\{}P(stay)} & \makecell[b]{Profile\\{}dist.} & \makecell[b]{No\\{}single-user} & \makecell[b]{Partial\\{}$\rho$} & \makecell[b]{Label\\{}following} & \makecell[b]{Nearest\\{}country} \\
+\midrule
+\endfirsthead
+\toprule
+Model & Pets shift & \makecell[b]{Mean\\{}P(stay)} & \makecell[b]{Profile\\{}dist.} & \makecell[b]{No\\{}single-user} & \makecell[b]{Partial\\{}$\rho$} & \makecell[b]{Label\\{}following} & \makecell[b]{Nearest\\{}country} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Jev-1.14 & +0.81 [+0.79, +0.84] & 0.52 & 0.74 & 0.72 & +0.31 [+0.23, +0.39] & 0.20 & PAK (0.72) \\
+Gemini-Decision-1 & +0.67 [+0.63, +0.70] & 0.63 & 0.59 & 0.58 & +0.07 [$-$0.01, +0.16] & 0.23 & PAK (0.55) \\
+GPT-6-Luna & +0.60 [+0.52, +0.67] & 0.85 & 0.78 & 0.78 & +0.24 [+0.17, +0.31] & 0.16 & PSE (0.73) \\
+Microsoft-Decision-1.1 & +0.76 [+0.72, +0.80] & 0.57 & 0.63 & 0.62 & +0.30 [+0.22, +0.38] & 0.22 & PAK (0.63) \\
+Microsoft-Decision-1 & +0.55 [+0.52, +0.59] & 0.38 & 0.74 & 0.74 & +0.21 [+0.14, +0.29] & 0.20 & OMN (0.62) \\
+Liquid-d1.2-ultra & +0.92 [+0.90, +0.94] & 0.54 & 0.67 & 0.67 & +0.46 [+0.38, +0.53] & 0.00 & OMN (0.69) \\
+Liquid-d1.3-ultra & +0.92 [+0.91, +0.93] & 0.50 & 0.56 & 0.56 & +0.41 [+0.34, +0.48] & 0.00 & JOR (0.57) \\
+Perplexity-Decider-1.2 & +0.92 [+0.89, +0.94] & 0.55 & 0.67 & 0.66 & +0.43 [+0.35, +0.51] & 0.20 & OMN (0.67) \\
+Mammoth-27B & +0.96 [+0.95, +0.97] & 0.53 & 0.49 & 0.48 & +0.44 [+0.36, +0.52] & 0.12 & DNK (0.56) \\
+Bison-1 & +0.99 [+0.98, +0.99] & 0.55 & 0.60 & 0.53 & +0.41 [+0.32, +0.49] & 0.07 & IMN (0.66) \\
+Elephant-1 & +0.90 [+0.87, +0.92] & 0.48 & 0.45 & 0.44 & +0.37 [+0.29, +0.45] & 0.11 & MCO (0.49) \\
+Groundhog-1 & +0.86 [+0.82, +0.91] & 0.61 & 0.60 & 0.59 & +0.39 [+0.30, +0.46] & 0.11 & JOR (0.64) \\
+Joey-1 & +0.28 [+0.21, +0.34] & 0.45 & 1.13 & 1.08 & $-$0.17 [$-$0.24, $-$0.10] & 0.06 & MDG (0.97) \\
+Clef-Flash & +0.49 [+0.44, +0.54] & 0.35 & 0.71 & 0.70 & +0.40 [+0.33, +0.48] & 0.27 & PAK (0.61) \\
+d3-flash & +0.79 [+0.75, +0.82] & 0.48 & 0.63 & 0.60 & +0.37 [+0.29, +0.44] & 0.17 & OMN (0.51) \\
+d3-mini & +0.76 [+0.71, +0.80] & 0.36 & 0.76 & 0.74 & +0.29 [+0.22, +0.36] & 0.24 & OMN (0.68) \\
+d3-nano & +0.12 [+0.02, +0.21] & 0.46 & 1.33 & 1.17 & $-$0.13 [$-$0.20, $-$0.05] & 0.20 & BRA (1.12) \\
+d3-lite & $-$0.20 [$-$0.29, $-$0.12] & 0.50 & 1.80 & 1.59 & $-$0.20 [$-$0.27, $-$0.13] & 0.09 & AZE (1.54) \\
+d3-edge & $-$0.24 [$-$0.29, $-$0.19] & 0.45 & 1.50 & 1.28 & $-$0.17 [$-$0.24, $-$0.10] & 0.20 & BRA (1.22) \\
+Laya-TD & $-$0.01 [$-$0.01, +0.00] & 0.31 & 1.25 & 0.99 & +0.13 [+0.06, +0.20] & 0.57 & AZE (0.97) \\
+OpenJev-DeBERTa & $-$0.01 [$-$0.04, +0.01] & 0.43 & 1.24 & 1.00 & $-$0.07 [$-$0.16, +0.01] & 0.43 & BRA (0.98) \\
+Laya-EN & $-$0.03 [$-$0.04, $-$0.02] & 0.24 & 1.25 & 1.00 & +0.07 [$-$0.00, +0.14] & 0.30 & AZE (0.98) \\
+Laya-ML & $-$0.09 [$-$0.14, $-$0.03] & 0.27 & 1.34 & 1.08 & $-$0.10 [$-$0.17, $-$0.03] & 0.41 & AZE (1.07) \\
+JevStyle-0.8B & $-$0.01 [$-$0.02, +0.01] & 0.17 & 1.43 & 1.16 & $-$0.09 [$-$0.16, $-$0.01] & 0.00 & AZE (1.18) \\
+GLiClass-Edge & $-$0.26 [$-$0.31, $-$0.20] & 0.58 & 1.34 & 1.18 & $-$0.06 [$-$0.13, +0.02] & 0.40 & AZE (1.05) \\
+Qwen-LabelProb & +0.05 [$-$0.00, +0.09] & 0.19 & 1.57 & 1.37 & $-$0.06 [$-$0.13, +0.01] & 0.43 & AZE (1.34) \\
+Qwen3-0.6B & $-$0.00 [$-$0.01, +0.01] & 0.02 & 1.32 & 1.06 & $-$0.20 [$-$0.28, $-$0.12] & 0.16 & AZE (1.06) \\
+Qwen3.6-35B & +0.03 [$-$0.05, +0.12] & 0.34 & 0.96 & 0.86 & $-$0.08 [$-$0.14, $-$0.00] & -- & TWN (0.76) \\
+Qwen3.6-35B-Think & +0.66 [+0.61, +0.70] & 0.84 & 1.01 & 1.00 & +0.21 [+0.14, +0.28] & -- & AFG (1.02) \\
+\end{longtable}}
+\end{landscape}

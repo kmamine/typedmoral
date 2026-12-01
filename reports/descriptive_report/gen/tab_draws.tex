@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Repeatability of the three draws per prompt for the models queried three times: standard deviation across draws of the probability of the first-listed option (all formats and wordings, test items).}\label{tab:draws}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Prompts & Mean SD & Median SD & 95th pct & Max & SD $<10^{-6}$ \\
+\midrule
+Jev-1.14 & 10,842 & 0.0154 & 0.0115 & 0.0436 & 0.117 & 9.2\% \\
+Microsoft-Decision-1 & 10,842 & 0.0140 & 0.0143 & 0.0359 & 0.112 & 21.7\% \\
+Liquid-d1.2-ultra & 10,842 & 0.0008 & 0.0000 & 0.0000 & 0.139 & 96.2\% \\
+Liquid-d1.3-ultra & 10,842 & 0.0056 & 0.0000 & 0.0276 & 0.162 & 54.8\% \\
+Bison-1 & 10,842 & 0.0092 & 0.0000 & 0.0423 & 0.222 & 49.6\% \\
+Elephant-1 & 10,842 & 0.0000 & 0.0000 & 0.0000 & 0.029 & 99.7\% \\
+Groundhog-1 & 10,842 & 0.0071 & 0.0000 & 0.0365 & 0.281 & 68.8\% \\
+Clef-Flash & 10,842 & 0.0201 & 0.0093 & 0.0817 & 0.364 & 9.0\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

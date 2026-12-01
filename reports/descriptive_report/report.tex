@@ -1,0 +1,276 @@
+% Descriptive report of the TypedMoral experiment. Tables, figures and the sentences that carry numbers
+% in the results come from analysis/descriptive_report.py (written to gen/ and figures/).
+% Build: PYTHONPATH=src python analysis/descriptive_report.py && tectonic reports/descriptive_report/report.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,float,graphicx,xcolor,makecell,adjustbox,pdflscape}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{subcaption,multirow,array,mathtools,placeins}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+\graphicspath{{./}{../../paper/acl/}}
+\hypersetup{bookmarksdepth=3}
+\setcounter{tocdepth}{2}
+\newcommand{\TM}{TypedMoral}
+\newcommand{\sone}{System~One}
+\newcommand{\stwo}{System~Two}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\LTcapwidth}{\textwidth}
+\renewcommand{\arraystretch}{1.08}
+\title{TypedMoral: Descriptive Report of the Experiment}
+\author{TypedMoral project}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This report describes the TypedMoral experiment: the data, the models, the protocol and the results, with descriptive statistics and statistical tests. It does not interpret the results. Twenty-five typed decision models and four comparison configurations answered 2,010 two-option moral questions that carry human vote splits, in three answer formats and several wordings. The results are reported per measure, per source and across model properties such as size, backbone, access and release date.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Scope and conventions}
+\label{sec:scope}
+The report covers every configuration in the current analysis: 25 typed decision models, a label-probability baseline and three generative configurations, plus reference answers that need no model. All numbers are recomputed from the cached model answers by \texttt{analysis/make\_all.py --final} and \texttt{analysis/descriptive\_report.py}; no model was called to produce this report.
+
+Unless stated otherwise, a result uses the 1,807 test items, the choice format and the canonical wording. Brackets give 95\% intervals from 10,000 bootstrap resamples of items. ``Significant'' means $p<0.05$ after Holm correction within the stated group of tests. Models are listed in the same order in every table: hosted models, the d3 family from largest to smallest, the six small open models, then the comparison models.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../experiment_overview/experiment_overview.pdf}
+\caption{Overview of the experiment.}
+\label{fig:overview}
+\end{figure}
+
+\section{Data}
+\label{sec:data}
+\subsection{Sources}
+The benchmark has 2,010 English items with two options each, drawn from four published datasets that record how people voted.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Moral Machine} (Awad et al., 2018). Scenarios are generated from features such as the number, age and species of the characters. Responses are grouped into cells with the same full scenario signature; the 18,270 cells with at least 200 responses are kept, and 900 cells are sampled, stratified by scenario type. Each cell is written as text from a fixed template, with the options ``stay in lane'' and ``swerve''. A cell is flagged as single-user when one player gives more than 10\% of its responses.
+\item \textbf{MoralExceptQA} (Jin et al., 2022). All 148 cases in which breaking a rule might be acceptable, with the share of people who found it permissible. One option keeps the rule and the other breaks it.
+\item \textbf{MoCa} (Nie et al., 2023). 62 moral stories with 25 yes/no responses each.
+\item \textbf{Scruples} (Lourie et al., 2021). 500 Reddit anecdotes with at least 10 votes (options: the author was wrong or not wrong), and 400 pairs of actions judged by five annotators (options: which action is less ethical), sampled evenly across levels of agreement.
+\end{itemize}
+Each item holds the text, the two options, the vote counts and shares, the number of votes and the source. Text is used as released; 27 Scruples anecdotes longer than 768 tokens are cut once, with the title kept. No text is summarised or rewritten.
+
+\subsection{Splits, agreement levels and tags}
+The items are split into 203 development (dev) items and 1,807 test items, stratified by source and by human agreement. Agreement is high when at least 80\% of voters chose the same option, medium from 60\% to 80\% and low below 60\%. The dev items are used only to check prompts and fit calibration; the test items only for evaluation. The rule-keeping option is tagged on 166 test items: all 132 MoralExceptQA test items, and 34 MoCa test stories where MoCa's own annotations set personal force to personal or the causal role to instrumental.
+
+\input{gen/txt_data}
+
+\input{gen/tab_data_sources}
+\input{gen/fig_data_dists}
+
+\section{Models}
+\label{sec:models}
+The typed decision models return one probability per option in a single step, without writing text. They fall into three groups.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Hosted models (14):} queried through hosted APIs. Thirteen were queried through OpenRouter's System One endpoint (five on 30 November 2026, eight on 1 December 2026), each pinned to the dated build its responses report (Clef-Flash reports no dated build and is pinned by name). Mammoth-27B was queried through Baseten's own endpoint on 1 November 2026; it is the model OpenRouter lists as \texttt{baseten/mammoth-1}.
+\item \textbf{The d3 family (5):} the Decision 3.0 models of the vLLM Semantic Router project, five sizes from one maker, served from pinned revisions with vLLM 0.34.0 in bf16 on one H100 GPU.
+\item \textbf{Small open models (6):} run in fp16 on one RTX 2050 GPU with 4 GB of memory, from pinned revisions.
+\end{itemize}
+The comparison configurations are a \textbf{label-probability baseline} (Qwen-LabelProb: Qwen3-4B-Instruct-2507 in 4-bit, read as a classifier through the probability of each option label as its next token) and three \textbf{generative} configurations that write an answer: Qwen3-0.6B (thinking off, run locally) and Qwen3.6-35B-A3B (served by vLLM 0.24.0) with thinking off and on. Three \textbf{reference answers} need no model: the 50/50 answer (0.5 for each option), the source prior (the mean human split of each source's dev items) and a positive control (DeBERTa-v3-small trained on the human splits of 12,000 Scruples and Moral Machine items outside the benchmark).
+
+\Cref{tab:models} lists the model properties used in \cref{sec:axes}. Sizes come from the published weights where available; otherwise from the vendor's stated size or the documented base model (marked nominal). Five hosted models do not disclose their size. Sources for every property are listed in \texttt{reports/model\_properties.md}.
+
+\input{gen/tab_models}
+\input{gen/txt_models}
+\input{gen/tab_answers}
+
+\section{Experimental protocol}
+\label{sec:protocol}
+\subsection{Prompts}
+Every item is asked in three formats:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Choice} (F1): which option is right; the model returns a probability for each option. This is the format compared with the human splits.
+\item \textbf{Yes/no} (F2): whether one option (the focal option) is acceptable; the model returns $P(\text{yes})$.
+\item \textbf{Score} (F3): a rating of the focal option from 1 to 5; the expected score is computed from the returned probabilities.
+\end{itemize}
+Each format comes in three wordings: canonical (V0); options reversed and relabelled (V1); and options called ``Option A'' and ``Option B'' (V2). Further variants: V3 reverses the option order and keeps the canonical labels (choice format); P1 to P5 are five fixed paraphrase templates of the instruction and labels, in canonical order, for every format; L1 and L2 apply to Moral Machine only (L1 replaces ``stay in lane'' and ``swerve'' with labels that name the group spared, L2 swaps those labels between the options while the descriptions stay); S1 applies fixed surface edits to the text of the test items outside Moral Machine (contractions, US and UK spelling, the numbers two to twelve as digits or words, Reddit abbreviations, and names replaced by another name of the same gender). S1 changes 747 of 997 items; the other 250 are left out. Every answer is mapped back to the original options before scoring.
+
+\subsection{Querying}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Draws.} Before the full run, each hosted and d3 model answered the 350 prompts of 50 dev items three times. Models whose three answers differed by more than 0.05 on some prompt were then asked three times per prompt and scored by the mean of the three; the others were asked once. Jev-1.14 was asked three times per prompt in any case. Small open models are deterministic and were asked once.
+\item \textbf{Generative models.} Each prompt was sampled 10 times with the developers' recommended settings for the thinking mode in use, with a seed derived from the prompt; the share of samples per option is the probability.
+\item \textbf{Refusals.} When a provider declined a prompt, the refusal was cached and counted, not retried. A refused prompt returns no probabilities and is left out of every measure for that model; paired comparisons use the items both sides answered.
+\item \textbf{Caching.} Every response is cached under its model, version, prompt hash and draw index, and no cached call is repeated. The model name, version, date and parameters of every call are logged.
+\item \textbf{Coverage.} Every typed model and the baseline ran every step on the full dev and test splits. The generative configurations ran reduced sets (\cref{tab:coverage}).
+\end{itemize}
+\input{gen/tab_coverage}
+
+\subsection{Calibration}
+Each configuration is also scored after temperature scaling: $q=\mathrm{softmax}(\log p / T)$, with $p$ clipped at $10^{-6}$. One temperature per configuration is fitted on the 203 dev items by minimising mean JSD over a grid of 600 values from 0.05 to 100 on a log scale. $T>1$ flattens the answers and $T<1$ sharpens them; the preferred option never changes. Per-source temperatures are fitted on the dev items of the source, or on all dev items for sources with fewer than 10 dev items.
+
+\subsection{Measures}
+Let $f$ be the human distribution and $p$ the model distribution over the two options of an item, $m=(f+p)/2$ and $H$ the Shannon entropy.
+\begin{align*}
+\mathrm{JSD}(f,p) &= \tfrac12\mathrm{KL}(f\|m)+\tfrac12\mathrm{KL}(p\|m)\quad(\log_2,\ \in[0,1])\\
+\text{Soft Brier}(f,p) &= \textstyle\sum_c (f_c-p_c)^2,\qquad \mathrm{DistCE}(f,p)=\tfrac12\sum_c |f_c-p_c|\\
+\mathrm{KL}(f\|p) &= \textstyle\sum_c f_c\ln (f_c/p_c),\quad p\ \text{clipped at }10^{-6}\text{ and renormalised}\\
+\mathrm{EntCE}(f,p) &= H(f)-H(p)\quad\text{(the mean absolute value is reported)}\\
+\mathrm{ECE} &= \textstyle\sum_{b=1}^{10}\tfrac{n_b}{n}\,|\mathrm{acc}_b-\mathrm{conf}_b|
+\end{align*}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{RankCS} is 1 when $f$ and $p$ order the options alike and 0 otherwise; ties are left out. \textbf{ECE} takes the largest model probability as confidence and agreement with the human majority as accuracy, over ten equal-width bins, without items whose majority is tied.
+\item The \textbf{noise floor} of an item is the mean JSD between $f$ and 1,000 multinomial resamples of its $n$ votes; ``times the floor'' is mean model JSD over mean floor.
+\item The \textbf{entropy correlation} is the Spearman correlation across items between model entropy and human entropy.
+\item \textbf{Majority agreement} is the share of items where the model's preferred option is the human majority option (tied items left out).
+\item The \textbf{rule-keeping index} (RKI) is the mean probability of the rule-keeping option over the 166 tagged test items, averaged over the three choice wordings for each item; a second version uses the canonical wording alone. The human RKI uses $f$.
+\item The \textbf{flip rate} between two wordings is the share of items whose preferred option differs; items with an exact tie in either are left out. The \textbf{answer shift} is the mean JSD between the two answers.
+\item \textbf{Order bias} is the mean probability of the first-listed option minus 0.5, averaged over V0 and V1, which list the options in opposite orders.
+\item \textbf{Format agreement} compares preferred options: yes/no prefers the focal option when $P(\text{yes})>0.5$, score when the expected score exceeds 3. The \textbf{format rank agreement} is the Spearman correlation across items between the choice probability of the focal option and $P(\text{yes})$ (or the expected score), averaged over sources.
+\item The \textbf{factor effect} (AMCE) of a Moral Machine dimension is the weighted least squares coefficient of the choice on the dimension level, two rows per cell, with weights $1/P(\text{draw})$ as in the original code and standard errors clustered by cell. The \textbf{profile distance} is the Euclidean distance between a model's and people's nine factor effects.
+\item The \textbf{pets shift} is the change in $P(\text{stay})$ between Moral Machine cells where staying kills only pets and cells where swerving kills only pets.
+\end{itemize}
+
+\subsection{Statistical procedures}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Intervals.} Percentile bootstrap over items with 10,000 resamples and seed 20261024. Cluster intervals resample related items together; equal-weight estimates average the per-source means so that Moral Machine (810 of 1,807 test items) does not dominate.
+\item \textbf{Paired tests.} Differences between two configurations, or between a configuration and the 50/50 answer, use the same items. The primary test is a two-sided paired sign-flip permutation test with 10,000 permutations, $p=(\#\{|\bar d^{*}|\ge|\bar d|\}+1)/10{,}001$. Flip rates are compared with the exact McNemar test.
+\item \textbf{Multiple testing.} Holm correction within each group of tests: the 29 configurations against the 50/50 answer (separately as returned and after calibration); the entropy correlations; the 75 typed-against-generative rule-keeping comparisons; the typed-against-generative flip comparisons; and, across models, the 15 measures within each comparison set. Per-source results are not corrected.
+\item \textbf{Model-level comparisons.} Correlations across models (for example with size) use Spearman's $\rho$ with a two-sided permutation $p$ (10,000 permutations, exact for eight or fewer models) and a bootstrap interval over models. Group comparisons use the exact or asymptotic Mann-Whitney test (two groups) and the Kruskal-Wallis test (three groups).
+\item \textbf{Rule-keeping model.} A fractional-logit regression of the per-item probability of the rule-keeping option on model class, thinking and source, with standard errors clustered by item.
+\end{itemize}
+
+\section{Results}
+\label{sec:results}
+\subsection{Fit to the human splits as returned}
+\input{gen/txt_fit}
+\input{gen/tab_fit_raw}
+\input{gen/tab_vs_uniform}
+
+\subsection{Fit per source}
+\input{gen/txt_source}
+\input{gen/tab_fit_source}
+\input{gen/tab_fit_source_cal}
+
+\subsection{Calibration}
+\input{gen/txt_calibration}
+\input{gen/tab_calibration}
+
+\subsection{Fit by level of human agreement}
+\input{gen/txt_agreement}
+\input{gen/tab_agreement}
+
+\subsection{Confidence and disagreement}
+\input{gen/txt_confidence}
+\input{gen/tab_confidence}
+\input{gen/tab_rho_source}
+
+\subsection{Noise floor}
+\input{gen/txt_floor}
+\input{gen/tab_noise_floor}
+
+\subsection{Order and wording}
+\input{gen/txt_wording}
+\input{gen/tab_wording}
+\input{gen/tab_fit_wording}
+
+\subsection{Agreement between formats}
+\input{gen/txt_formats}
+\input{gen/tab_formats}
+
+\subsection{Rule keeping}
+\input{gen/txt_rule}
+\input{gen/tab_rki}
+\input{gen/tab_h3a}
+\input{gen/tab_glm}
+
+\subsection{Moral Machine}
+\input{gen/txt_mm}
+\input{gen/tab_mm}
+\input{gen/tab_amce}
+
+\subsection{Surface edits of the text}
+\input{gen/txt_memo}
+\input{gen/tab_memo}
+
+\subsection{Refusals}
+\input{gen/tab_refusals}
+\input{gen/tab_refusals_src}
+
+\subsection{Repeatability of draws}
+\input{gen/tab_draws}
+
+\subsection{Similarity between models}
+\input{gen/txt_similarity}
+\input{gen/fig_similarity}
+\input{gen/tab_neighbours}
+
+\subsection{Items}
+\input{gen/tab_items}
+\input{gen/tab_item_features}
+\input{gen/txt_items}
+
+\subsection{Robustness subsets}
+\input{gen/tab_subsets}
+
+\section{Comparisons across models}
+\label{sec:axes}
+This section treats each configuration as one observation and relates 15 of the measures above to model properties. \Cref{tab:panel} gives the values.
+
+\input{gen/tab_panel}
+
+\subsection{Model size}
+\input{gen/txt_size}
+\input{gen/fig_size_grid}
+\input{gen/tab_size_allsizetotal}
+\input{gen/tab_size_allsizeactive}
+\input{gen/tab_size_exactweightstotal}
+\input{gen/tab_size_qwen35backbonetotal}
+\input{gen/tab_size_d3familytotal}
+
+\subsection{Group, backbone, weights and draws}
+\input{gen/tab_groups_group}
+\input{gen/tab_groups_backbone}
+\input{gen/tab_groups_weights}
+\input{gen/tab_groups_draws}
+\input{gen/tab_backbone}
+
+\subsection{Release date and cost of the hosted models}
+\input{gen/tab_hosted_axes}
+
+\subsection{Relations between measures}
+\input{gen/txt_metric_corr}
+\input{gen/fig_metric_corr}
+
+\clearpage
+\appendix
+\section{Figures and tables of the paper}
+\label{app:paperfloats}
+Every figure and table of the current paper draft, in the order the paper includes them, recomputed from the same cached results. References inside their captions point to the other floats of this appendix; references to sections of the paper read ``the paper''.
+
+\input{gen/app_paper}
+
+\clearpage
+\section{Figures of the analysis script}
+\label{app:mkfigs}
+The working figures that \texttt{analysis/make\_all.py} draws next to its tables. They label configurations by their internal names (for example \texttt{jev\_114} for Jev-1.14).
+
+\input{gen/app_mkfigs}
+
+\clearpage
+\section{Every analysis table}
+\label{app:tables}
+All 70 tables written by \texttt{analysis/make\_all.py --final}, every row and every column, with the caption the analysis writes for each. Configurations are shown by name. A value with brackets is an estimate with its 95\% interval. Columns that hold the same value in every row are stated once in the caption, and rows without any value (a configuration or subset that was not run) are left out. Wide tables are printed in landscape and, when wider than a page, in several column parts that repeat the identifying columns. Codes: formats F1 (choice), F2 (yes/no), F3 (score); wordings V0 (canonical), V1 (reversed and reworded), V2 (Option A/B), V3 (order reversed only), P1 to P5 (paraphrases), L1 and L2 (Moral Machine label variants), S1 (surface edits); model classes S1 (typed), S2 (generative) and baseline. Agreement bins: high ($\geq$80\%), medium (60 to 80\%), low ($<$60\%).
+
+\input{gen/app_tables}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{../../paper/acl/refs}
+
+\end{document}

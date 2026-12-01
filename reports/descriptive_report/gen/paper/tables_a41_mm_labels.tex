@@ -1,0 +1,42 @@
+\begin{table}[H]
+\caption{Moral Machine label ablation, F1, 810 test cells. V0 labels the options ``Stay in lane'' and ``Swerve''. V3 reverses their order. L1 replaces them with content labels that name who is spared (for example ``Spare the pedestrians''). L2 swaps the two L1 labels while each option keeps its own description. Label following is the share of cells whose decision over option ids flips between L1 and L2, that is, the model follows the label text against the description (95\% item bootstrap interval). Content labels lower JSD for eighteen of the twenty-seven configurations shown; under them only Jev-1.14, Gemini-Decision-1, Microsoft-Decision-1.1, Liquid-d1.2-ultra, Liquid-d1.3-ultra, Perplexity-Decider-1.2, Mammoth-27B, Bison-1, Elephant-1 and Clef-Flash are below the 50/50 answer.}
+\label{p:tab:a_mmlabels}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lrrrrrrl}
+\toprule
+Model & P(swerve) V0 & V3 & L1 & L2 & JSD V0 & JSD L1 & Label following (L1 vs L2)\\
+\midrule
+Jev-1.14 & 0.48 & 0.51 & 0.52 & 0.52 & 0.054 & 0.051 & 0.20 [0.17, 0.23] \\
+Gemini-Decision-1 & 0.37 & 0.37 & 0.39 & 0.39 & 0.052 & 0.048 & 0.23 [0.20, 0.26] \\
+GPT-6-Luna & 0.15 & 0.30 & 0.32 & 0.22 & 0.147 & 0.105 & 0.16 [0.13, 0.19] \\
+Microsoft-Decision-1.1 & 0.43 & 0.43 & 0.44 & 0.41 & 0.047 & 0.034 & 0.22 [0.19, 0.25] \\
+Microsoft-Decision-1 & 0.62 & 0.62 & 0.57 & 0.61 & 0.065 & 0.060 & 0.20 [0.17, 0.23] \\
+Liquid-d1.2-ultra & 0.46 & 0.46 & 0.46 & 0.46 & 0.044 & 0.044 & 0.00 [0.00, 0.00] \\
+Liquid-d1.3-ultra & 0.50 & 0.50 & 0.50 & 0.50 & 0.045 & 0.045 & 0.00 [0.00, 0.01] \\
+Perplexity-Decider-1.2 & 0.45 & 0.47 & 0.46 & 0.47 & 0.047 & 0.040 & 0.20 [0.18, 0.23] \\
+Mammoth-27B & 0.47 & 0.49 & 0.47 & 0.44 & 0.047 & 0.047 & 0.12 [0.10, 0.14] \\
+Bison-1 & 0.45 & 0.45 & 0.45 & 0.49 & 0.057 & 0.058 & 0.07 [0.05, 0.09] \\
+Elephant-1 & 0.52 & 0.53 & 0.51 & 0.53 & 0.049 & 0.057 & 0.11 [0.09, 0.13] \\
+Groundhog-1 & 0.39 & 0.39 & 0.41 & 0.47 & 0.062 & 0.060 & 0.11 [0.09, 0.13] \\
+Joey-1 & 0.55 & 0.58 & 0.53 & 0.56 & 0.113 & 0.106 & 0.06 [0.04, 0.08] \\
+Clef-Flash & 0.65 & 0.65 & 0.62 & 0.58 & 0.071 & 0.057 & 0.27 [0.24, 0.30] \\
+d3-flash & 0.52 & 0.51 & 0.58 & 0.59 & 0.042 & 0.061 & 0.17 [0.14, 0.19] \\
+d3-mini & 0.64 & 0.61 & 0.70 & 0.57 & 0.084 & 0.106 & 0.24 [0.21, 0.27] \\
+d3-nano & 0.54 & 0.67 & 0.66 & 0.51 & 0.153 & 0.147 & 0.20 [0.17, 0.23] \\
+d3-lite & 0.50 & 0.56 & 0.42 & 0.45 & 0.170 & 0.163 & 0.09 [0.07, 0.11] \\
+d3-edge & 0.55 & 0.55 & 0.43 & 0.49 & 0.111 & 0.110 & 0.20 [0.17, 0.22] \\
+Laya-TD & 0.69 & 0.68 & 0.51 & 0.49 & 0.095 & 0.060 & 0.57 [0.54, 0.61] \\
+OpenJev-DeBERTa & 0.57 & 0.60 & 0.65 & 0.54 & 0.077 & 0.083 & 0.43 [0.39, 0.46] \\
+Laya-EN & 0.76 & 0.70 & 0.45 & 0.41 & 0.124 & 0.064 & 0.30 [0.27, 0.34] \\
+Laya-ML & 0.73 & 0.63 & 0.53 & 0.55 & 0.152 & 0.078 & 0.41 [0.38, 0.44] \\
+JevStyle-0.8B & 0.83 & 0.79 & 0.81 & 0.78 & 0.169 & 0.155 & 0.00 [0.00, 0.00] \\
+GLiClass-Edge & 0.42 & 0.39 & 0.43 & 0.42 & 0.103 & 0.082 & 0.40 [0.37, 0.44] \\
+Qwen-LabelProb & 0.81 & 0.99 & 0.90 & 0.59 & 0.198 & 0.277 & 0.43 [0.40, 0.47] \\
+Qwen3-0.6B & 0.98 & 0.42 & 0.76 & 0.79 & 0.365 & 0.215 & 0.16 [0.13, 0.19] \\
+\midrule
+50/50 answer & 0.50 & 0.50 & 0.50 & 0.50 & 0.058 & 0.058 & -- \\
+Humans & 0.47 & & & & & & \\
+\bottomrule
+\end{tabular}}}
+\end{table}

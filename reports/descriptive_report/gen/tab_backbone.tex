@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Typed models by backbone family: medians of three measures.}\label{tab:backbone}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lp{6.2cm}rrr}
+\toprule
+Backbone & Models & \makecell[b]{JSD as\\{}returned} & \makecell[b]{JSD\\{}calibrated} & \makecell[b]{Entropy\\{}correlation} \\
+\midrule
+DeBERTa-v3 & OpenJev-DeBERTa, GLiClass-Edge & 0.102 & 0.073 & 0.035 \\
+Gemma 4 & Microsoft-Decision-1.1, Bison-1, Groundhog-1 & 0.074 & 0.046 & 0.361 \\
+ModernBERT & Laya-TD, Laya-EN & 0.105 & 0.074 & $-$0.014 \\
+Qwen3.5 & Microsoft-Decision-1, Mammoth-27B, Elephant-1, Joey-1, Clef-Flash, d3-flash, d3-mini, d3-nano, d3-lite, d3-edge, JevStyle-0.8B & 0.089 & 0.058 & 0.160 \\
+Qwen3.8 & Perplexity-Decider-1.2 & 0.065 & 0.044 & 0.409 \\
+Undisclosed & Jev-1.14, Gemini-Decision-1, GPT-6-Luna, Liquid-d1.2-ultra, Liquid-d1.3-ultra & 0.070 & 0.048 & 0.347 \\
+mmBERT & Laya-ML & 0.137 & 0.074 & $-$0.023 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Median of each measure by draws per prompt (1 or 3), typed models only. Exact Mann-Whitney test; Holm correction over the 15 measures.}\label{tab:groups_draws}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+Measure & 1 (n=17) & 3 (n=8) & $p$ & \makecell[b]{$p_{\mathrm{Holm}}$} \\
+\midrule
+JSD as returned & 0.113 & 0.076 & 0.075 & 0.222 \\
+JSD calibrated & 0.073 & 0.048 & 0.027 & 0.213 \\
+log10 temperature & 0.980 & 0.427 & 0.056 & 0.222 \\
+Mean entropy (bits) & 0.751 & 0.647 & 0.013 & 0.120 \\
+Entropy correlation & 0.093 & 0.322 & 0.027 & 0.213 \\
+Majority agreement, high & 0.566 & 0.850 & 0.011 & 0.120 \\
+Flip: reversed + reworded & 0.111 & 0.059 & 0.005 & 0.068 \\
+Flip: order only & 0.069 & 0.040 & 0.044 & 0.222 \\
+Flip: paraphrases & 0.090 & 0.051 & 0.002 & 0.036 \\
+|Order bias| & 0.007 & 0.004 & 0.049 & 0.222 \\
+Format rank agreement & 0.567 & 0.868 & 0.005 & 0.068 \\
+Rule-keeping index & 0.455 & 0.612 & 0.086 & 0.222 \\
+MM pets shift & 0.117 & 0.881 & 0.006 & 0.072 \\
+MM profile distance & 1.238 & 0.636 & 0.011 & 0.120 \\
+Flip: text edits & 0.070 & 0.043 & 0.035 & 0.213 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

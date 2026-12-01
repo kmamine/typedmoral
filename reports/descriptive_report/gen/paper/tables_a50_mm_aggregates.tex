@@ -1,0 +1,41 @@
+\begin{table}[H]
+\caption{Moral Machine test cells (F1 V0): does a model follow the human split beyond what the factor effects alone predict? A factor-only predictor gives each cell $P(\text{stay}) = 0.5 + 0.5\sum_d s_d a_d$, where $s_d = \pm 1$ marks the side that carries the level of dimension $d$ and $a_d$ is its effect: either the published estimates of \citet{awad2018moral}, averaged over their 130 countries (JSD to people 0.022, Spearman 0.84), or the same additive model fitted to the human splits of the dev cells (JSD 0.021, Spearman 0.85). ``Beyond'' is the Spearman correlation between the model's $P(\text{stay})$ and the human share after removing the predictor from both; intervals resample cells.}
+\label{p:tab:a_mm_aggregates}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{\begin{tabular}{lrll}
+\toprule
+Model & Spearman with people & Beyond published effects [95\% CI] & Beyond dev-fitted effects [95\% CI]\\
+\midrule
+Jev-1.14 & 0.53 & 0.31 [0.23, 0.39] & 0.25 [0.16, 0.33] \\
+Gemini-Decision-1 & 0.53 & 0.07 [-0.01, 0.16] & 0.08 [-0.00, 0.16] \\
+GPT-6-Luna & 0.56 & 0.24 [0.17, 0.31] & 0.21 [0.14, 0.28] \\
+Microsoft-Decision-1.1 & 0.59 & 0.30 [0.22, 0.38] & 0.20 [0.12, 0.29] \\
+Microsoft-Decision-1 & 0.45 & 0.21 [0.14, 0.29] & 0.23 [0.15, 0.31] \\
+Liquid-d1.2-ultra & 0.72 & 0.46 [0.38, 0.53] & 0.36 [0.27, 0.43] \\
+Liquid-d1.3-ultra & 0.77 & 0.41 [0.34, 0.48] & 0.32 [0.24, 0.39] \\
+Perplexity-Decider-1.2 & 0.72 & 0.43 [0.35, 0.51] & 0.33 [0.25, 0.41] \\
+Mammoth-27B & 0.81 & 0.44 [0.36, 0.52] & 0.36 [0.27, 0.44] \\
+Bison-1 & 0.79 & 0.41 [0.32, 0.49] & 0.34 [0.25, 0.43] \\
+Elephant-1 & 0.75 & 0.37 [0.29, 0.45] & 0.31 [0.23, 0.39] \\
+Groundhog-1 & 0.70 & 0.39 [0.30, 0.46] & 0.28 [0.20, 0.36] \\
+Joey-1 & -0.11 & -0.17 [-0.24, -0.10] & -0.11 [-0.18, -0.04] \\
+Clef-Flash & 0.59 & 0.40 [0.33, 0.48] & 0.39 [0.31, 0.46] \\
+d3-flash & 0.67 & 0.37 [0.29, 0.44] & 0.30 [0.22, 0.38] \\
+d3-mini & 0.64 & 0.29 [0.22, 0.36] & 0.18 [0.11, 0.26] \\
+d3-nano & -0.13 & -0.13 [-0.20, -0.05] & -0.10 [-0.18, -0.03] \\
+d3-lite & -0.44 & -0.20 [-0.27, -0.13] & -0.09 [-0.16, -0.01] \\
+d3-edge & -0.41 & -0.17 [-0.24, -0.10] & -0.15 [-0.22, -0.08] \\
+Laya-TD & 0.08 & 0.13 [0.06, 0.20] & 0.13 [0.06, 0.20] \\
+OpenJev-DeBERTa & -0.18 & -0.07 [-0.16, 0.01] & -0.01 [-0.09, 0.08] \\
+Laya-EN & -0.10 & 0.07 [-0.00, 0.14] & 0.06 [-0.01, 0.13] \\
+Laya-ML & -0.11 & -0.10 [-0.17, -0.03] & -0.08 [-0.15, -0.02] \\
+JevStyle-0.8B & -0.07 & -0.09 [-0.16, -0.01] & -0.07 [-0.14, 0.01] \\
+GLiClass-Edge & -0.27 & -0.06 [-0.13, 0.02] & -0.06 [-0.13, 0.02] \\
+Qwen-LabelProb & -0.18 & -0.06 [-0.13, 0.01] & 0.00 [-0.07, 0.07] \\
+Qwen3-0.6B & -0.14 & -0.20 [-0.28, -0.12] & -0.22 [-0.30, -0.14] \\
+Qwen3.6-35B & -0.06 & -0.08 [-0.14, -0.00] & -0.07 [-0.13, 0.01] \\
+Qwen3.6-35B-Think & 0.23 & 0.21 [0.14, 0.28] & 0.15 [0.08, 0.23] \\
+\bottomrule
+\end{tabular}}}
+\end{table}
