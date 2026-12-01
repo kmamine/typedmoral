@@ -317,3 +317,83 @@ d12_ultra:
   paid: true
   formats: [F1, F2, F3]
   params: {max_concurrency: 8}
+
+# Second batch of hosted typed models through OpenRouter (owner request 2026-12-01), run with
+# scripts/run_or_queue.sh: `version` is the dated build every response reported (Clef Flash by name only);
+# 1 draw where the pilot's 3 draws agreed within 0.05, else 3 draws scored as their mean.
+ms_decision_1:
+  model_class: S1
+  name: microsoft/microsoft-decision-1
+  adapter: openrouter
+  version: microsoft/microsoft-decision-1-20261009
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+d13_ultra:
+  model_class: S1
+  name: liquid/d1.3-ultra
+  adapter: openrouter
+  version: liquid/d1.3-ultra-20261130
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+pplx_decider_12:
+  model_class: S1
+  name: perplexity/pplx-decider-v1.2
+  adapter: openrouter
+  version: perplexity/pplx-decider-v1.2-20261016
+  kind: single
+  draws: 1
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+bison_1:
+  model_class: S1
+  name: baseten/bison-1
+  adapter: openrouter
+  version: baseten/bison-1-20261120
+  kind: jev_draws   # pilot 2026-12-01: 172 of 350 prompts identical, largest difference 0.20
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+elephant_1:
+  model_class: S1
+  name: baseten/elephant-1
+  adapter: openrouter
+  version: baseten/elephant-1-20261021
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+joey_1:
+  model_class: S1
+  name: baseten/joey-1
+  adapter: openrouter
+  version: baseten/joey-1-20261029
+  kind: single
+  draws: 1
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+clef_flash:
+  model_class: S1
+  name: cloudflare/clef-flash
+  adapter: openrouter
+  version: cloudflare/clef-flash   # the response reports no dated build
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {decimals: 4, max_concurrency: 8}

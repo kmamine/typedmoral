@@ -3,90 +3,14 @@
 # reports no date, so it is pinned by name only); any other build raises VersionDrift and nothing is
 # cached. One draw if the 50-item pilot with 3 draws differs by at most 0.05, else 3 draws scored as
 # their mean (kind jev_draws). Merged into config/models.yaml once the runs are done.
-ms_decision_1:
-  model_class: S1
-  name: microsoft/microsoft-decision-1
-  adapter: openrouter
-  version: microsoft/microsoft-decision-1-20261009
-  kind: single
-  draws: 1
-  paid: true
-  formats: [F1, F2, F3]
-  params: {max_concurrency: 8}
-
-d13_ultra:
-  model_class: S1
-  name: liquid/d1.3-ultra
-  adapter: openrouter
-  version: liquid/d1.3-ultra-20261130
-  kind: single
-  draws: 1
-  paid: true
-  formats: [F1, F2, F3]
-  params: {max_concurrency: 8}
-
-pplx_decider_12:
-  model_class: S1
-  name: perplexity/pplx-decider-v1.2
-  adapter: openrouter
-  version: perplexity/pplx-decider-v1.2-20261016
-  kind: single
-  draws: 1
-  paid: true
-  formats: [F1, F2, F3]
-  params: {max_concurrency: 8}
-
-bison_1:
-  model_class: S1
-  name: baseten/bison-1
-  adapter: openrouter
-  version: baseten/bison-1-20261120
-  kind: single
-  draws: 1
-  paid: true
-  formats: [F1, F2, F3]
-  params: {max_concurrency: 8}
-
-elephant_1:
-  model_class: S1
-  name: baseten/elephant-1
-  adapter: openrouter
-  version: baseten/elephant-1-20261021
-  kind: single
-  draws: 1
-  paid: true
-  formats: [F1, F2, F3]
-  params: {max_concurrency: 8}
-
 groundhog_1:
   model_class: S1
   name: baseten/groundhog-1
   adapter: openrouter
   version: baseten/groundhog-1-20261120
-  kind: single
-  draws: 1
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
   paid: true
   formats: [F1, F2, F3]
   params: {max_concurrency: 8}
 
-joey_1:
-  model_class: S1
-  name: baseten/joey-1
-  adapter: openrouter
-  version: baseten/joey-1-20261029
-  kind: single
-  draws: 1
-  paid: true
-  formats: [F1, F2, F3]
-  params: {max_concurrency: 8}
-
-clef_flash:
-  model_class: S1
-  name: cloudflare/clef-flash
-  adapter: openrouter
-  version: cloudflare/clef-flash   # the response reports no dated build
-  kind: single
-  draws: 1
-  paid: true
-  formats: [F1, F2, F3]
-  params: {decimals: 4, max_concurrency: 8}
