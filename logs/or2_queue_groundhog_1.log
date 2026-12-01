@@ -1,0 +1,45 @@
+2026-12-01 11:09:11 queue start: groundhog_1
+2026-12-01 11:09:11 ===== groundhog_1
+2026-12-01 11:09:11 start groundhog_1_pilot
+[run] groundhog_1 ...
+[run] groundhog_1: calls 1047, hits 0, parse errors 0, errors 1, wall 132 s, peak VRAM None GB
+2026-12-01 11:11:25 done groundhog_1_pilot
+{"config": "groundhog_1", "model": "baseten/groundhog-1", "version": "baseten/groundhog-1-20261120", "draws": 3, "prompts": 349, "identical": 248, "argmax_changes": 14, "max_diff": 0.4062698515336825, "mean_diff": 0.012964457015713965}
+2026-12-01 11:11:26 groundhog_1: draws differ by more than 0.05, 3 draws (set kind: jev_draws, draws: 3 before scoring)
+2026-12-01 11:11:26 start groundhog_1_dev
+[run] groundhog_1 ...
+[run] groundhog_1: calls 3204, hits 1047, parse errors 0, errors 4, wall 475 s, peak VRAM None GB
+2026-12-01 11:19:23 done groundhog_1_dev
+2026-12-01 11:19:23 start groundhog_1_test
+[run] groundhog_1 ...
+[run] groundhog_1: calls 37542, hits 12, parse errors 0, errors 131, wall 4472 s, peak VRAM None GB
+2026-12-01 12:33:57 done groundhog_1_test
+2026-12-01 12:33:57 start groundhog_1_v3_dev
+[run] groundhog_1 ...
+[run] groundhog_1: calls 609, hits 0, parse errors 0, errors 0, wall 19 s, peak VRAM None GB
+2026-12-01 12:34:17 done groundhog_1_v3_dev
+2026-12-01 12:34:17 start groundhog_1_mm_labels_dev
+[run] groundhog_1 ...
+[run] groundhog_1: calls 540, hits 0, parse errors 0, errors 0, wall 17 s, peak VRAM None GB
+2026-12-01 12:34:36 done groundhog_1_mm_labels_dev
+2026-12-01 12:34:36 start groundhog_1_para_dev
+[run] groundhog_1 ...
+[run] groundhog_1: calls 9135, hits 0, parse errors 0, errors 0, wall 282 s, peak VRAM None GB
+2026-12-01 12:39:19 done groundhog_1_para_dev
+2026-12-01 12:39:19 start groundhog_1_v3_test
+[run] groundhog_1 ...
+[run] groundhog_1: calls 5421, hits 0, parse errors 0, errors 0, wall 166 s, peak VRAM None GB
+2026-12-01 12:42:06 done groundhog_1_v3_test
+2026-12-01 12:42:06 start groundhog_1_mm_labels_test
+[run] groundhog_1 ...
+[run] groundhog_1: calls 4860, hits 0, parse errors 0, errors 0, wall 152 s, peak VRAM None GB
+2026-12-01 12:44:40 done groundhog_1_mm_labels_test
+2026-12-01 12:44:40 start groundhog_1_para_test
+[run] groundhog_1 ...
+[run] groundhog_1: calls 81285, hits 30, parse errors 0, errors 0, wall 2550 s, peak VRAM None GB
+2026-12-01 13:27:12 done groundhog_1_para_test
+2026-12-01 13:27:12 start groundhog_1_s1_test
+[run] groundhog_1 ...
+[run] groundhog_1: calls 2241, hits 750, parse errors 0, errors 0, wall 69 s, peak VRAM None GB
+2026-12-01 13:28:23 done groundhog_1_s1_test
+2026-12-01 13:28:23 queue finished

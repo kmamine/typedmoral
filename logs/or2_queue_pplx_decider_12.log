@@ -1,0 +1,45 @@
+2026-12-01 08:59:25 queue start: pplx_decider_12
+2026-12-01 08:59:25 ===== pplx_decider_12
+2026-12-01 08:59:25 start pplx_decider_12_pilot
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 1050, hits 0, parse errors 0, errors 0, wall 32 s, peak VRAM None GB
+2026-12-01 08:59:59 done pplx_decider_12_pilot
+{"config": "pplx_decider_12", "model": "perplexity/pplx-decider-v1.2", "version": "perplexity/pplx-decider-v1.2-20261016", "draws": 3, "prompts": 350, "identical": 342, "argmax_changes": 0, "max_diff": 8.675084591125426e-06, "mean_diff": 2.9595493634523455e-08}
+2026-12-01 09:00:00 pplx_decider_12: draws agree within 0.05, 1 draw
+2026-12-01 09:00:00 start pplx_decider_12_dev
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 1071, hits 350, parse errors 0, errors 0, wall 33 s, peak VRAM None GB
+2026-12-01 09:00:35 done pplx_decider_12_dev
+2026-12-01 09:00:35 start pplx_decider_12_test
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 12645, hits 4, parse errors 0, errors 0, wall 374 s, peak VRAM None GB
+2026-12-01 09:06:51 done pplx_decider_12_test
+2026-12-01 09:06:51 start pplx_decider_12_v3_dev
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 203, hits 0, parse errors 0, errors 0, wall 6 s, peak VRAM None GB
+2026-12-01 09:06:59 done pplx_decider_12_v3_dev
+2026-12-01 09:06:59 start pplx_decider_12_mm_labels_dev
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 180, hits 0, parse errors 0, errors 0, wall 5 s, peak VRAM None GB
+2026-12-01 09:07:06 done pplx_decider_12_mm_labels_dev
+2026-12-01 09:07:06 start pplx_decider_12_para_dev
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 3045, hits 0, parse errors 0, errors 0, wall 91 s, peak VRAM None GB
+2026-12-01 09:08:39 done pplx_decider_12_para_dev
+2026-12-01 09:08:39 start pplx_decider_12_v3_test
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 1807, hits 0, parse errors 0, errors 0, wall 53 s, peak VRAM None GB
+2026-12-01 09:09:34 done pplx_decider_12_v3_test
+2026-12-01 09:09:34 start pplx_decider_12_mm_labels_test
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 1620, hits 0, parse errors 0, errors 0, wall 49 s, peak VRAM None GB
+2026-12-01 09:10:24 done pplx_decider_12_mm_labels_test
+2026-12-01 09:10:24 start pplx_decider_12_para_test
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 27095, hits 10, parse errors 0, errors 0, wall 796 s, peak VRAM None GB
+2026-12-01 09:23:43 done pplx_decider_12_para_test
+2026-12-01 09:23:43 start pplx_decider_12_s1_test
+[run] pplx_decider_12 ...
+[run] pplx_decider_12: calls 747, hits 250, parse errors 0, errors 0, wall 23 s, peak VRAM None GB
+2026-12-01 09:24:08 done pplx_decider_12_s1_test
+2026-12-01 09:24:08 queue finished

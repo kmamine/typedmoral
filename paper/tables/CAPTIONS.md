@@ -102,6 +102,14 @@ Refusal rate per configuration on F1 rows (all variants), over all items and ove
 
 Refusal rate per configuration on F1 rows (all variants), over all items and over the clear-tagged items, with 95% bootstrap intervals (D7). A row counts as refused when the adapter reports a refusal (sampled configurations: more than half of the draws). draw_refusal_rate is the share of refused draws for sampled configurations. Refused rows are excluded from P(deon). Per-source companion of the pooled table.
 
+## d_refusals_formats_pooled
+
+Refusal counts per configuration and format (core wordings V0, V1, V2), test split. Typed models refuse when their provider declines the prompt; those rows carry no distribution and are left out of every other measure.
+
+## d_refusals_formats_by_source
+
+Refusal counts per configuration and format (core wordings V0, V1, V2), test split. Typed models refuse when their provider declines the prompt; those rows carry no distribution and are left out of every other measure. Per-source companion of the pooled table.
+
 ## e_flip_rates_pooled
 
 Flip rate (share of items whose argmax option over canonical option ids differs between the two framing variants) and mean JSD between the two variants' distributions, for F1 and F2 (F2 read as option probabilities). V1 reverses the option order and paraphrases the labels; V2 uses neutral labels in canonical order. Items where either variant has a tied top-2 are excluded from the flip rate and counted in n_ties (denominator = n_pairs - n_ties). F2 V2 prompts are identical to V0 by design (neutral labels do not enter a yes/no question), so F2 V0-V2 has no pairs. 95% bootstrap intervals over items. subset: all items; no_truncated drops every item whose text was cut, at build time (spec 4.6) or by the input limit of any configuration, so all configurations are compared on the same fully read items; no_single_user drops Moral Machine cells flagged single_user_flag.

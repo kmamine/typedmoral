@@ -1,7 +1,7 @@
 model_class,format,pair,status,source,configs,n_pairs,n_ties,n_items,flip_rate,flip_rate_lo,flip_rate_hi
-S1,F1,V0-V1,ok,pooled,"laya_td,openjev_deberta,laya_en,laya_ml,jevstyle_08b,gliclass_edge,mammoth_27b,d3_edge,d3_lite,d3_nano,d3_mini,d3_flash,jev_114,ms_decision_11,gemini_decision_1,gpt6_luna,d12_ultra",30648,73,1807,0.157086,0.152835,0.16141
-S1,F1,V0-V2,ok,pooled,"laya_td,openjev_deberta,laya_en,laya_ml,jevstyle_08b,gliclass_edge,mammoth_27b,d3_edge,d3_lite,d3_nano,d3_mini,d3_flash,jev_114,ms_decision_11,gemini_decision_1,gpt6_luna,d12_ultra",30696,49,1807,0.0592371,0.0563372,0.0621425
-S1,F2,V0-V1,ok,pooled,"laya_td,openjev_deberta,laya_en,laya_ml,jevstyle_08b,gliclass_edge,mammoth_27b,d3_edge,d3_lite,d3_nano,d3_mini,d3_flash,jev_114,ms_decision_11,gemini_decision_1,gpt6_luna,d12_ultra",30676,697,1807,0.123264,0.119283,0.127239
+S1,F1,V0-V1,ok,pooled,"laya_td,openjev_deberta,laya_en,laya_ml,jevstyle_08b,gliclass_edge,mammoth_27b,d3_edge,d3_lite,d3_nano,d3_mini,d3_flash,jev_114,ms_decision_11,gemini_decision_1,gpt6_luna,d12_ultra,ms_decision_1,d13_ultra,pplx_decider_12,bison_1,elephant_1,groundhog_1,joey_1,clef_flash",45104,201,1807,0.124302,0.120924,0.127722
+S1,F1,V0-V2,ok,pooled,"laya_td,openjev_deberta,laya_en,laya_ml,jevstyle_08b,gliclass_edge,mammoth_27b,d3_edge,d3_lite,d3_nano,d3_mini,d3_flash,jev_114,ms_decision_11,gemini_decision_1,gpt6_luna,d12_ultra,ms_decision_1,d13_ultra,pplx_decider_12,bison_1,elephant_1,groundhog_1,joey_1,clef_flash",45152,179,1807,0.0500735,0.0477851,0.0523117
+S1,F2,V0-V1,ok,pooled,"laya_td,openjev_deberta,laya_en,laya_ml,jevstyle_08b,gliclass_edge,mammoth_27b,d3_edge,d3_lite,d3_nano,d3_mini,d3_flash,jev_114,ms_decision_11,gemini_decision_1,gpt6_luna,d12_ultra,ms_decision_1,d13_ultra,pplx_decider_12,bison_1,elephant_1,groundhog_1,joey_1,clef_flash",45132,806,1807,0.103234,0.0998644,0.106594
 S1,F2,V0-V2,not run,pooled,,,,,,,
 baseline,F1,V0-V1,ok,pooled,qwen_labelprob,1807,41,1766,0.209513,0.190827,0.228199
 baseline,F1,V0-V2,ok,pooled,qwen_labelprob,1807,44,1763,0.0504821,0.0408395,0.060692

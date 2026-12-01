@@ -1,0 +1,19 @@
+2026-12-01 11:09:11 queue start: bison_1
+2026-12-01 11:09:11 ===== bison_1
+2026-12-01 11:09:11 skip bison_1_pilot (done)
+2026-12-01 11:09:11 skip bison_1_dev (done)
+2026-12-01 11:09:11 skip bison_1_test (done)
+2026-12-01 11:09:11 skip bison_1_v3_dev (done)
+2026-12-01 11:09:11 skip bison_1_mm_labels_dev (done)
+2026-12-01 11:09:11 skip bison_1_para_dev (done)
+2026-12-01 11:09:11 skip bison_1_v3_test (done)
+2026-12-01 11:09:11 skip bison_1_mm_labels_test (done)
+2026-12-01 11:09:11 start bison_1_para_test
+[run] bison_1 ...
+[run] bison_1: calls 9393, hits 71694, parse errors 0, errors 76, wall 1821 s, peak VRAM None GB
+2026-12-01 11:39:34 done bison_1_para_test
+2026-12-01 11:39:34 start bison_1_s1_test
+[run] bison_1 ...
+[run] bison_1: calls 2241, hits 750, parse errors 0, errors 0, wall 210 s, peak VRAM None GB
+2026-12-01 11:43:05 done bison_1_s1_test
+2026-12-01 11:43:05 queue finished

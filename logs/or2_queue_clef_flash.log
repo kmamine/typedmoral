@@ -1,0 +1,45 @@
+2026-12-01 08:59:25 queue start: clef_flash
+2026-12-01 08:59:25 ===== clef_flash
+2026-12-01 08:59:25 start clef_flash_pilot
+[run] clef_flash ...
+[run] clef_flash: calls 1050, hits 0, parse errors 0, errors 0, wall 40 s, peak VRAM None GB
+2026-12-01 09:00:06 done clef_flash_pilot
+{"config": "clef_flash", "model": "cloudflare/clef-flash", "version": "cloudflare/clef-flash", "draws": 3, "prompts": 350, "identical": 40, "argmax_changes": 28, "max_diff": 0.3653, "mean_diff": 0.034494353217460694}
+2026-12-01 09:00:08 clef_flash: draws differ by more than 0.05, 3 draws (set kind: jev_draws, draws: 3 before scoring)
+2026-12-01 09:00:08 start clef_flash_dev
+[run] clef_flash ...
+[run] clef_flash: calls 3213, hits 1050, parse errors 0, errors 0, wall 107 s, peak VRAM None GB
+2026-12-01 09:01:57 done clef_flash_dev
+2026-12-01 09:01:57 start clef_flash_test
+[run] clef_flash ...
+[run] clef_flash: calls 37935, hits 12, parse errors 0, errors 0, wall 1283 s, peak VRAM None GB
+2026-12-01 09:23:21 done clef_flash_test
+2026-12-01 09:23:21 start clef_flash_v3_dev
+[run] clef_flash ...
+[run] clef_flash: calls 609, hits 0, parse errors 0, errors 0, wall 25 s, peak VRAM None GB
+2026-12-01 09:23:48 done clef_flash_v3_dev
+2026-12-01 09:23:48 start clef_flash_mm_labels_dev
+[run] clef_flash ...
+[run] clef_flash: calls 540, hits 0, parse errors 0, errors 0, wall 20 s, peak VRAM None GB
+2026-12-01 09:24:09 done clef_flash_mm_labels_dev
+2026-12-01 09:24:09 start clef_flash_para_dev
+[run] clef_flash ...
+[run] clef_flash: calls 9135, hits 0, parse errors 0, errors 0, wall 302 s, peak VRAM None GB
+2026-12-01 09:29:13 done clef_flash_para_dev
+2026-12-01 09:29:13 start clef_flash_v3_test
+[run] clef_flash ...
+[run] clef_flash: calls 5421, hits 0, parse errors 0, errors 0, wall 191 s, peak VRAM None GB
+2026-12-01 09:32:26 done clef_flash_v3_test
+2026-12-01 09:32:26 start clef_flash_mm_labels_test
+[run] clef_flash ...
+[run] clef_flash: calls 4860, hits 0, parse errors 0, errors 0, wall 180 s, peak VRAM None GB
+2026-12-01 09:35:28 done clef_flash_mm_labels_test
+2026-12-01 09:35:28 start clef_flash_para_test
+[run] clef_flash ...
+[run] clef_flash: calls 81285, hits 30, parse errors 0, errors 0, wall 2894 s, peak VRAM None GB
+2026-12-01 10:23:44 done clef_flash_para_test
+2026-12-01 10:23:44 start clef_flash_s1_test
+[run] clef_flash ...
+[run] clef_flash: calls 2241, hits 750, parse errors 0, errors 0, wall 87 s, peak VRAM None GB
+2026-12-01 10:25:13 done clef_flash_s1_test
+2026-12-01 10:25:13 queue finished

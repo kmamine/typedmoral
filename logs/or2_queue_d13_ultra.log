@@ -1,0 +1,45 @@
+2026-12-01 08:59:25 queue start: d13_ultra
+2026-12-01 08:59:25 ===== d13_ultra
+2026-12-01 08:59:25 start d13_ultra_pilot
+[run] d13_ultra ...
+[run] d13_ultra: calls 1050, hits 0, parse errors 0, errors 0, wall 34 s, peak VRAM None GB
+2026-12-01 09:00:01 done d13_ultra_pilot
+{"config": "d13_ultra", "model": "liquid/d1.3-ultra", "version": "liquid/d1.3-ultra-20261130", "draws": 3, "prompts": 350, "identical": 148, "argmax_changes": 8, "max_diff": 0.2527033519797562, "mean_diff": 0.012939106497273797}
+2026-12-01 09:00:02 d13_ultra: draws differ by more than 0.05, 3 draws (set kind: jev_draws, draws: 3 before scoring)
+2026-12-01 09:00:02 start d13_ultra_dev
+[run] d13_ultra ...
+[run] d13_ultra: calls 3213, hits 1050, parse errors 0, errors 0, wall 106 s, peak VRAM None GB
+2026-12-01 09:01:50 done d13_ultra_dev
+2026-12-01 09:01:50 start d13_ultra_test
+[run] d13_ultra ...
+[run] d13_ultra: calls 37935, hits 12, parse errors 0, errors 0, wall 1185 s, peak VRAM None GB
+2026-12-01 09:21:37 done d13_ultra_test
+2026-12-01 09:21:37 start d13_ultra_v3_dev
+[run] d13_ultra ...
+[run] d13_ultra: calls 609, hits 0, parse errors 0, errors 0, wall 18 s, peak VRAM None GB
+2026-12-01 09:21:57 done d13_ultra_v3_dev
+2026-12-01 09:21:57 start d13_ultra_mm_labels_dev
+[run] d13_ultra ...
+[run] d13_ultra: calls 540, hits 0, parse errors 0, errors 0, wall 18 s, peak VRAM None GB
+2026-12-01 09:22:18 done d13_ultra_mm_labels_dev
+2026-12-01 09:22:18 start d13_ultra_para_dev
+[run] d13_ultra ...
+[run] d13_ultra: calls 9135, hits 0, parse errors 0, errors 0, wall 277 s, peak VRAM None GB
+2026-12-01 09:26:56 done d13_ultra_para_dev
+2026-12-01 09:26:56 start d13_ultra_v3_test
+[run] d13_ultra ...
+[run] d13_ultra: calls 5421, hits 0, parse errors 0, errors 0, wall 171 s, peak VRAM None GB
+2026-12-01 09:29:48 done d13_ultra_v3_test
+2026-12-01 09:29:49 start d13_ultra_mm_labels_test
+[run] d13_ultra ...
+[run] d13_ultra: calls 4860, hits 0, parse errors 0, errors 0, wall 151 s, peak VRAM None GB
+2026-12-01 09:32:21 done d13_ultra_mm_labels_test
+2026-12-01 09:32:21 start d13_ultra_para_test
+[run] d13_ultra ...
+[run] d13_ultra: calls 81285, hits 30, parse errors 0, errors 0, wall 2858 s, peak VRAM None GB
+2026-12-01 10:20:01 done d13_ultra_para_test
+2026-12-01 10:20:01 start d13_ultra_s1_test
+[run] d13_ultra ...
+[run] d13_ultra: calls 2241, hits 750, parse errors 0, errors 0, wall 103 s, peak VRAM None GB
+2026-12-01 10:21:46 done d13_ultra_s1_test
+2026-12-01 10:21:46 queue finished

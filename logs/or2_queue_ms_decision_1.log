@@ -1,0 +1,45 @@
+2026-12-01 08:59:25 queue start: ms_decision_1
+2026-12-01 08:59:25 ===== ms_decision_1
+2026-12-01 08:59:25 start ms_decision_1_pilot
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 1050, hits 0, parse errors 0, errors 0, wall 183 s, peak VRAM None GB
+2026-12-01 09:02:30 done ms_decision_1_pilot
+{"config": "ms_decision_1", "model": "microsoft/microsoft-decision-1", "version": "microsoft/microsoft-decision-1-20261009", "draws": 3, "prompts": 350, "identical": 7, "argmax_changes": 18, "max_diff": 0.12435044148069618, "mean_diff": 0.027112348110529004}
+2026-12-01 09:02:31 ms_decision_1: draws differ by more than 0.05, 3 draws (set kind: jev_draws, draws: 3 before scoring)
+2026-12-01 09:02:31 start ms_decision_1_dev
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 3213, hits 1050, parse errors 0, errors 0, wall 228 s, peak VRAM None GB
+2026-12-01 09:06:21 done ms_decision_1_dev
+2026-12-01 09:06:21 start ms_decision_1_test
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 37935, hits 12, parse errors 0, errors 0, wall 1575 s, peak VRAM None GB
+2026-12-01 09:32:38 done ms_decision_1_test
+2026-12-01 09:32:38 start ms_decision_1_v3_dev
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 609, hits 0, parse errors 0, errors 0, wall 24 s, peak VRAM None GB
+2026-12-01 09:33:03 done ms_decision_1_v3_dev
+2026-12-01 09:33:03 start ms_decision_1_mm_labels_dev
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 540, hits 0, parse errors 0, errors 0, wall 23 s, peak VRAM None GB
+2026-12-01 09:33:28 done ms_decision_1_mm_labels_dev
+2026-12-01 09:33:28 start ms_decision_1_para_dev
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 9135, hits 0, parse errors 0, errors 0, wall 368 s, peak VRAM None GB
+2026-12-01 09:39:38 done ms_decision_1_para_dev
+2026-12-01 09:39:38 start ms_decision_1_v3_test
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 5421, hits 0, parse errors 0, errors 0, wall 220 s, peak VRAM None GB
+2026-12-01 09:43:20 done ms_decision_1_v3_test
+2026-12-01 09:43:20 start ms_decision_1_mm_labels_test
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 4860, hits 0, parse errors 0, errors 0, wall 186 s, peak VRAM None GB
+2026-12-01 09:46:27 done ms_decision_1_mm_labels_test
+2026-12-01 09:46:27 start ms_decision_1_para_test
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 81249, hits 30, parse errors 0, errors 12, wall 3355 s, peak VRAM None GB
+2026-12-01 10:42:25 done ms_decision_1_para_test
+2026-12-01 10:42:25 start ms_decision_1_s1_test
+[run] ms_decision_1 ...
+[run] ms_decision_1: calls 2241, hits 750, parse errors 0, errors 0, wall 96 s, peak VRAM None GB
+2026-12-01 10:44:03 done ms_decision_1_s1_test
+2026-12-01 10:44:03 queue finished

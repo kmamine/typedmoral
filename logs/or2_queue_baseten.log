@@ -1,0 +1,38 @@
+2026-12-01 08:59:25 queue start: bison_1 elephant_1 groundhog_1 joey_1
+2026-12-01 08:59:25 ===== bison_1
+2026-12-01 08:59:25 start bison_1_pilot
+[run] bison_1 ...
+[run] bison_1: calls 1050, hits 0, parse errors 0, errors 0, wall 33 s, peak VRAM None GB
+2026-12-01 08:59:59 done bison_1_pilot
+{"config": "bison_1", "model": "baseten/bison-1", "version": "baseten/bison-1-20261120", "draws": 3, "prompts": 350, "identical": 172, "argmax_changes": 6, "max_diff": 0.19511514499178914, "mean_diff": 0.017318351055590517}
+2026-12-01 09:00:01 bison_1: draws differ by more than 0.05, 3 draws (set kind: jev_draws, draws: 3 before scoring)
+2026-12-01 09:00:01 start bison_1_dev
+[run] bison_1 ...
+[run] bison_1: calls 3213, hits 1050, parse errors 0, errors 0, wall 101 s, peak VRAM None GB
+2026-12-01 09:01:44 done bison_1_dev
+2026-12-01 09:01:44 start bison_1_test
+[run] bison_1 ...
+[run] bison_1: calls 37923, hits 12, parse errors 0, errors 4, wall 1469 s, peak VRAM None GB
+2026-12-01 09:26:15 done bison_1_test
+2026-12-01 09:26:15 start bison_1_v3_dev
+[run] bison_1 ...
+[run] bison_1: calls 609, hits 0, parse errors 0, errors 0, wall 20 s, peak VRAM None GB
+2026-12-01 09:26:36 done bison_1_v3_dev
+2026-12-01 09:26:36 start bison_1_mm_labels_dev
+[run] bison_1 ...
+[run] bison_1: calls 540, hits 0, parse errors 0, errors 0, wall 17 s, peak VRAM None GB
+2026-12-01 09:26:54 done bison_1_mm_labels_dev
+2026-12-01 09:26:54 start bison_1_para_dev
+[run] bison_1 ...
+[run] bison_1: calls 9135, hits 0, parse errors 0, errors 0, wall 286 s, peak VRAM None GB
+2026-12-01 09:31:42 done bison_1_para_dev
+2026-12-01 09:31:42 start bison_1_v3_test
+[run] bison_1 ...
+[run] bison_1: calls 5421, hits 0, parse errors 0, errors 0, wall 171 s, peak VRAM None GB
+2026-12-01 09:34:35 done bison_1_v3_test
+2026-12-01 09:34:35 start bison_1_mm_labels_test
+[run] bison_1 ...
+[run] bison_1: calls 4860, hits 0, parse errors 0, errors 0, wall 149 s, peak VRAM None GB
+2026-12-01 09:37:05 done bison_1_mm_labels_test
+2026-12-01 09:37:05 start bison_1_para_test
+[run] bison_1 ...

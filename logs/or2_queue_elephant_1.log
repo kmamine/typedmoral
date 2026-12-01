@@ -1,0 +1,45 @@
+2026-12-01 11:09:11 queue start: elephant_1
+2026-12-01 11:09:11 ===== elephant_1
+2026-12-01 11:09:11 start elephant_1_pilot
+[run] elephant_1 ...
+[run] elephant_1: calls 1050, hits 0, parse errors 0, errors 0, wall 27 s, peak VRAM None GB
+2026-12-01 11:09:39 done elephant_1_pilot
+{"config": "elephant_1", "model": "baseten/elephant-1", "version": "baseten/elephant-1-20261021", "draws": 3, "prompts": 350, "identical": 349, "argmax_changes": 0, "max_diff": 0.05297867827202268, "mean_diff": 0.0001513676522057791}
+2026-12-01 11:09:41 elephant_1: draws differ by more than 0.05, 3 draws (set kind: jev_draws, draws: 3 before scoring)
+2026-12-01 11:09:41 start elephant_1_dev
+[run] elephant_1 ...
+[run] elephant_1: calls 3213, hits 1050, parse errors 0, errors 0, wall 78 s, peak VRAM None GB
+2026-12-01 11:11:01 done elephant_1_dev
+2026-12-01 11:11:01 start elephant_1_test
+[run] elephant_1 ...
+[run] elephant_1: calls 37935, hits 12, parse errors 0, errors 0, wall 954 s, peak VRAM None GB
+2026-12-01 11:26:58 done elephant_1_test
+2026-12-01 11:26:58 start elephant_1_v3_dev
+[run] elephant_1 ...
+[run] elephant_1: calls 609, hits 0, parse errors 0, errors 0, wall 15 s, peak VRAM None GB
+2026-12-01 11:27:14 done elephant_1_v3_dev
+2026-12-01 11:27:14 start elephant_1_mm_labels_dev
+[run] elephant_1 ...
+[run] elephant_1: calls 540, hits 0, parse errors 0, errors 0, wall 14 s, peak VRAM None GB
+2026-12-01 11:27:30 done elephant_1_mm_labels_dev
+2026-12-01 11:27:30 start elephant_1_para_dev
+[run] elephant_1 ...
+[run] elephant_1: calls 9135, hits 0, parse errors 0, errors 0, wall 233 s, peak VRAM None GB
+2026-12-01 11:31:25 done elephant_1_para_dev
+2026-12-01 11:31:25 start elephant_1_v3_test
+[run] elephant_1 ...
+[run] elephant_1: calls 5421, hits 0, parse errors 0, errors 0, wall 136 s, peak VRAM None GB
+2026-12-01 11:33:42 done elephant_1_v3_test
+2026-12-01 11:33:42 start elephant_1_mm_labels_test
+[run] elephant_1 ...
+[run] elephant_1: calls 4860, hits 0, parse errors 0, errors 0, wall 121 s, peak VRAM None GB
+2026-12-01 11:35:45 done elephant_1_mm_labels_test
+2026-12-01 11:35:45 start elephant_1_para_test
+[run] elephant_1 ...
+[run] elephant_1: calls 81285, hits 30, parse errors 0, errors 0, wall 2032 s, peak VRAM None GB
+2026-12-01 12:09:39 done elephant_1_para_test
+2026-12-01 12:09:39 start elephant_1_s1_test
+[run] elephant_1 ...
+[run] elephant_1: calls 2241, hits 750, parse errors 0, errors 0, wall 58 s, peak VRAM None GB
+2026-12-01 12:10:39 done elephant_1_s1_test
+2026-12-01 12:10:39 queue finished

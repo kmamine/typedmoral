@@ -47,7 +47,8 @@ ROW_H = 0.125   # inches per model row in one-row-per-model figures
 # ----------------------------------------------------------------------------- style
 S2_KEYS = ["s2_qwen06_off", "s2_qwen36_off", "s2_qwen36_on"]
 D3_KEYS = ["d3_flash", "d3_mini", "d3_nano", "d3_lite", "d3_edge"]   # vLLM-SR Decision 3.0, largest first
-HOSTED_KEYS = ["jev_114", "gemini_decision_1", "gpt6_luna", "ms_decision_11", "d12_ultra", "mammoth_27b"]
+HOSTED_KEYS = ["jev_114", "gemini_decision_1", "gpt6_luna", "ms_decision_11", "ms_decision_1", "d12_ultra", "d13_ultra",
+               "pplx_decider_12", "mammoth_27b", "bison_1", "elephant_1", "groundhog_1", "joey_1", "clef_flash"]
 ORDER = [*HOSTED_KEYS, *D3_KEYS, "laya_td", "openjev_deberta", "laya_en", "laya_ml", "jevstyle_08b", "gliclass_edge",
          "qwen_labelprob", *S2_KEYS]
 ORDER_U = ORDER + ["baseline_uniform"]
@@ -58,7 +59,9 @@ NAME = {"positive_control_soft": "Positive control", "jev_114": "Jev-1.14", "gem
         "s2_qwen36_off": "Qwen3.6-35B", "s2_qwen36_on": "Qwen3.6-35B-Think",
         "baseline_uniform": "50/50 answer", "human": "Human",
         "d3_edge": "d3-edge", "d3_lite": "d3-lite", "d3_nano": "d3-nano", "d3_mini": "d3-mini",
-        "d3_flash": "d3-flash"}
+        "d3_flash": "d3-flash", "ms_decision_1": "Microsoft-Decision-1", "d13_ultra": "Liquid-d1.3-ultra",
+        "pplx_decider_12": "Perplexity-Decider-1.2", "bison_1": "Bison-1", "elephant_1": "Elephant-1",
+        "groundhog_1": "Groundhog-1", "joey_1": "Joey-1", "clef_flash": "Clef-Flash"}
 # Typed: blue and teal family; baselines grey and black; generative: vermillion and reds.
 # Hosted typed models: one purple family; d3: one green family; small open models: blues and teals.
 COL = {"jev_114": "#3F007D", "gemini_decision_1": "#54278F", "gpt6_luna": "#6A51A3", "ms_decision_11": "#807DBA",
@@ -68,7 +71,10 @@ COL = {"jev_114": "#3F007D", "gemini_decision_1": "#54278F", "gpt6_luna": "#6A51
        "s2_qwen36_on": "#C99A06", "baseline_uniform": "#000000", "human": "#CC79A7",
        # vLLM-SR d3 family: one green hue, darker = larger (names are on the axes and in the legends)
        "d3_flash": "#005A32", "d3_mini": "#238B45", "d3_nano": "#41AB5D", "d3_lite": "#74C476",
-       "d3_edge": "#A1D99B"}
+       "d3_edge": "#A1D99B",
+       # second batch of hosted models: same purple family, alternating dark and light
+       "ms_decision_1": "#4A1486", "d13_ultra": "#756BB1", "pplx_decider_12": "#5E3C99", "bison_1": "#8C6BB1",
+       "elephant_1": "#3B0F70", "groundhog_1": "#9E89C9", "joey_1": "#4D2D8C", "clef_flash": "#7A5BAE"}
 CLASS_COL = {"S1": "#3182BD", "baseline": "#6B6B6B", "S2": "#D55E00"}
 CLASS_NAME = {"S1": "Typed (12)", "baseline": "Label-prob. baseline", "S2": "Generative"}
 SRC_NAME = {"moral_machine": "Moral Machine", "moralexceptqa": "MoralExceptQA", "moca": "MoCa",
@@ -317,6 +323,8 @@ def load_models_yaml():
 
 
 PARAMS = {"jev_114": "--", "gemini_decision_1": "--", "gpt6_luna": "--", "ms_decision_11": "--", "d12_ultra": "--",
+          "ms_decision_1": "--", "d13_ultra": "--", "pplx_decider_12": "--", "bison_1": "--", "elephant_1": "--",
+          "groundhog_1": "--", "joey_1": "--", "clef_flash": "--",
           "mammoth_27b": "27B", "laya_td": "421M", "laya_en": "421M", "laya_ml": "322M",
           "openjev_deberta": "434M", "jevstyle_08b": "0.8B", "gliclass_edge": "440M",
           "qwen_labelprob": "4B", "s2_qwen06_off": "0.6B", "s2_qwen36_off": "35B (3B active)",
@@ -739,7 +747,7 @@ def fig5_rq3_di() -> None:
 def fig6_rq4_flip() -> None:
     fl = sel(rd("e_flip_rates_pooled"), subset="all", source="pooled", status="ok")
     fc = sel(rd("e_flip_by_class_pooled"), status="ok")
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 2.45), gridspec_kw={"width_ratios": [5, 2.6]})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 2.75), gridspec_kw={"width_ratios": [6, 2.2]})
     for j, (pair, hatch) in enumerate((("V0-V1", None), ("V0-V2", "////"))):
         for i, k in enumerate(ORDER):
             r = one(fl, config=k, format="F1", pair=pair)
@@ -749,7 +757,8 @@ def fig6_rq4_flip() -> None:
             a1.errorbar(x, r.flip_rate, yerr=[[r.flip_rate - r.flip_rate_lo], [r.flip_rate_hi - r.flip_rate]],
                         color="k", lw=0.5, capsize=0)
     a1.set_xticks(range(len(ORDER)))
-    a1.set_xticklabels([NAME[k] for k in ORDER], fontsize=5.6, rotation=55, ha="right", rotation_mode="anchor")
+    a1.set_xticklabels([NAME[k] for k in ORDER], fontsize=5.4, rotation=90, ha="center")
+    a1.set_xlim(-0.7, len(ORDER) - 0.3)
     a1.set_ylabel("Share of items whose argmax flips")
     a1.set_title("(a) F1, per configuration", loc="left")
     a1.legend(handles=[Patch(facecolor="0.4", label="V0 to V1 (reversed order + paraphrase)"),

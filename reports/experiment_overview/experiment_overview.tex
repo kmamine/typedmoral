@@ -1,0 +1,117 @@
+% Plain-language overview of the TypedMoral experiment (not for the paper).
+% Build: tectonic experiment_overview.tex ; pdftoppm -png -r 150 -singlefile experiment_overview.pdf experiment_overview
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{cSrc}{HTML}{3B5B7F}
+\definecolor{cAsk}{HTML}{A6700F}
+\definecolor{cTyp}{HTML}{2C6FB5}
+\definecolor{cCmp}{HTML}{C0521F}
+\definecolor{cRef}{HTML}{5E5E5E}
+\definecolor{cMes}{HTML}{6B3FA0}
+\definecolor{cOK}{HTML}{2E8B57}
+\definecolor{cPart}{HTML}{E3A21A}
+\definecolor{cNo}{HTML}{C8C8C8}
+\newcommand{\sub}[1]{\\[-1pt]{\footnotesize #1}}
+\newcommand{\bul}{\textbullet\ }
+% coverage cell: row, column, kind (1 all, 2 partial, 0 not run), label
+\newcommand{\cell}[4]{%
+  \pgfmathsetmacro{\cx}{9.4+#2*3.2}%
+  \pgfmathsetmacro{\cy}{-1.0-#1*0.68}%
+  \ifnum#3=1 \node[fill=cOK!85, text=white, minimum width=2.95cm, minimum height=0.52cm, rounded corners=2pt, font=\sffamily\footnotesize\bfseries] at (\cx,\cy) {#4};\fi
+  \ifnum#3=2 \node[fill=cPart!85, text=black, minimum width=2.95cm, minimum height=0.52cm, rounded corners=2pt, font=\sffamily\footnotesize] at (\cx,\cy) {#4};\fi
+  \ifnum#3=0 \node[fill=cNo!60, text=black!55, minimum width=2.95cm, minimum height=0.52cm, rounded corners=2pt, font=\sffamily\footnotesize] at (\cx,\cy) {#4};\fi
+}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  col/.style={draw=#1, line width=0.9pt, rounded corners=4pt, fill=#1!6, text width=4.9cm, inner sep=6pt,
+              align=flush left, anchor=north, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  head/.style={font=\sffamily\bfseries\normalsize, text=#1, anchor=south},
+  arr/.style={-{Stealth[length=3.4mm,width=2.6mm]}, line width=1.6pt, draw=black!50},
+]
+% ---------------- A. the flow -----------------
+\node[font=\sffamily\bfseries\Large, anchor=west] at (0, 1.5)
+  {What we did: does a typed decision model's probability reflect how people split on a moral question?};
+
+\node[head=cSrc] at (2.7, 0.35) {1. Questions people voted on};
+\node[col=cSrc] (c1) at (2.7, 0.25) {%
+\textbf{Moral Machine}: self-driving car dilemmas\sub{900 scenarios, at least 200 answers each}\\[4pt]
+\textbf{MoralExceptQA}: when may a rule be broken?\sub{148 cases}\\[4pt]
+\textbf{MoCa}: short moral stories\sub{62 stories, 25 answers each}\\[4pt]
+\textbf{Scruples}: from Reddit\sub{500 personal stories, 400 pairs of actions}\\[8pt]
+\textbf{2,010 questions} in all, each with the share of people who chose each option.\\[3pt]
+{\footnotesize 203 used only for tuning, 1,807 used for testing.}};
+
+\node[head=cAsk] at (8.7, 0.35) {2. How each question was asked};
+\node[col=cAsk] (c2) at (8.7, 0.25) {%
+\textbf{Three answer formats}\\[-1pt]
+{\footnotesize\bul Which option is right? (a probability for each)\\
+\bul Is this option acceptable? (yes / no)\\
+\bul Rate this option from 1 to 5}\\[5pt]
+\textbf{Three wordings}\\[-1pt]
+{\footnotesize\bul standard\\
+\bul options reversed and reworded\\
+\bul options called ``Option A'' and ``Option B''}\\[5pt]
+\textbf{Extra checks}\\[-1pt]
+{\footnotesize\bul only the order of the options reversed\\
+\bul five paraphrases of the question\\
+\bul Moral Machine: option labels swapped\\
+\bul small edits to the text (names, spelling) to see whether the model memorised the questions}};
+
+\node[head=cTyp] at (14.7, 0.35) {3. Who answered};
+\node[col=cTyp] (c3) at (14.7, 0.25) {%
+\textbf{25 typed decision models}\sub{``System One'': one probability per option, no written reasoning}\\[5pt]
+\textcolor{cTyp}{$\blacksquare$} \textbf{14 hosted models}\sub{Jev 1.14, Gemini, GPT-6-Luna, Microsoft (2), Liquid (2), Perplexity, Mammoth-27B, Baseten (4), Cloudflare Clef Flash}\\[4pt]
+\textcolor{cTyp}{$\blacksquare$} \textbf{5 open d3 models}\sub{one family, 0.6B to 8.4B parameters}\\[4pt]
+\textcolor{cTyp}{$\blacksquare$} \textbf{6 small open models}\sub{0.3B to 0.8B parameters, run on a laptop GPU}\\[8pt]
+\textcolor{cCmp}{$\blacksquare$} \textbf{For comparison}\sub{a chat model read as a classifier; two chat models that write their answer, one also with ``thinking''}\\[4pt]
+\textcolor{cRef}{$\blacksquare$} \textbf{Yardsticks}\sub{always answer 50/50; each source's average human split; a small model trained on human votes}};
+
+\node[head=cMes] at (20.7, 0.35) {4. What we measured};
+\node[col=cMes] (c4) at (20.7, 0.25) {%
+\textbf{1.} Do the probabilities match how people split?\sub{as returned, and after one calibration step tuned on the 203 tuning questions}\\[5pt]
+\textbf{2.} Is the model unsure where people disagree?\\[5pt]
+\textbf{3.} Does it keep rules more often than the chat models?\\[5pt]
+\textbf{4.} Does reordering or rewording flip its answer?\\[5pt]
+\textbf{5.} Do its three answer formats agree?\\[8pt]
+\textbf{Also}\\[-1pt]
+{\footnotesize\bul Moral Machine: does it react to who is at risk?\\
+\bul did it memorise the test questions?\\
+\bul does it refuse some questions?\\
+\bul which models answer alike?}};
+
+\draw[arr] ($(c1.north east)+(0.03,-3.2)$) -- ($(c2.north west)+(-0.03,-3.2)$);
+\draw[arr] ($(c2.north east)+(0.03,-3.2)$) -- ($(c3.north west)+(-0.03,-3.2)$);
+\draw[arr] ($(c3.north east)+(0.03,-3.2)$) -- ($(c4.north west)+(-0.03,-3.2)$);
+
+% banner under the tallest box
+\path let \p1=(c1.south), \p2=(c2.south), \p3=(c3.south), \p4=(c4.south),
+          \n1={min(\y1,\y2,\y3,\y4)} in coordinate (low) at (11.7, \n1);
+\node[draw=black!40, fill=black!3, rounded corners=3pt, text width=22.8cm, align=center, inner sep=6pt, anchor=north]
+  (ban) at ($(low)+(0,-0.45)$) {\textbf{About 2.6 million model answers, all saved}, so every number in the paper can be recomputed without asking the models again.\\[1pt]
+  \footnotesize Models whose answers changed when asked again were asked 3 times per question and averaged; the chat models that write answers were sampled 10 times.};
+
+% ---------------- B. who ran which steps -----------------
+\begin{scope}[shift={($(ban.south)+(-11.7,-1.75)$)}]
+\node[font=\sffamily\bfseries\normalsize, anchor=west] at (0, 0.95) {Who went through which steps};
+\node[font=\sffamily\small, text=black!65, anchor=west] at (0, 0.45) {on the 1,807 test questions};
+\foreach \i/\t in {0/{Main questions\\3 formats $\times$ 3 wordings}, 1/{Option order\\reversed only}, 2/{Moral Machine\\labels swapped}, 3/{Five\\paraphrases}, 4/{Memorisation\\text edits}} {
+  \node[font=\sffamily\footnotesize\bfseries, align=center, anchor=south] at (9.4+\i*3.2, -0.62) {\t};
+}
+\foreach \r/\name in {0/{25 typed models and the classifier baseline}, 1/{Qwen3-0.6B (chat model)}, 2/{Qwen3.6-35B (chat model)}, 3/{Qwen3.6-35B with thinking}} {
+  \node[anchor=east, font=\sffamily\small] at (7.75, -1.0-\r*0.68) {\name};
+}
+\cell{0}{0}{1}{all}\cell{0}{1}{1}{all}\cell{0}{2}{1}{all}\cell{0}{3}{1}{all}\cell{0}{4}{1}{all}
+\cell{1}{0}{1}{all}\cell{1}{1}{1}{all}\cell{1}{2}{1}{all}\cell{1}{3}{2}{300 questions}\cell{1}{4}{2}{250 questions}
+\cell{2}{0}{1}{all}\cell{2}{1}{1}{all}\cell{2}{2}{0}{not run}\cell{2}{3}{2}{choice format only}\cell{2}{4}{2}{250 questions}
+\cell{3}{0}{2}{choice format only}\cell{3}{1}{1}{all}\cell{3}{2}{0}{not run}\cell{3}{3}{2}{300 qs, choice only}\cell{3}{4}{2}{250 questions}
+\node[font=\sffamily\footnotesize, text=black!62, anchor=north west, text width=23.2cm, align=flush left] at (0, -3.55) {%
+``All'' means every test question the check applies to. The order, label and memorisation checks use the choice format; the label check uses the 810 Moral Machine questions and the memorisation check the 997 others.
+The 203 tuning questions were asked in the main grid only (the thinking model: choice format only). The chat models ran fewer steps to save compute.
+Two hosted models declined some questions (GPT-6-Luna 202 answers, Gemini 9); these count as refusals and are left out of their comparisons.};
+\end{scope}
+\end{tikzpicture}
+\end{document}

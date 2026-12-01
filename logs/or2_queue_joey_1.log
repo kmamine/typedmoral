@@ -1,0 +1,45 @@
+2026-12-01 11:09:11 queue start: joey_1
+2026-12-01 11:09:11 ===== joey_1
+2026-12-01 11:09:11 start joey_1_pilot
+[run] joey_1 ...
+[run] joey_1: calls 1050, hits 0, parse errors 0, errors 0, wall 27 s, peak VRAM None GB
+2026-12-01 11:09:39 done joey_1_pilot
+{"config": "joey_1", "model": "baseten/joey-1", "version": "baseten/joey-1-20261029", "draws": 3, "prompts": 350, "identical": 350, "argmax_changes": 0, "max_diff": 0.0, "mean_diff": 0.0}
+2026-12-01 11:09:40 joey_1: draws agree within 0.05, 1 draw
+2026-12-01 11:09:40 start joey_1_dev
+[run] joey_1 ...
+[run] joey_1: calls 1071, hits 350, parse errors 0, errors 0, wall 26 s, peak VRAM None GB
+2026-12-01 11:10:08 done joey_1_dev
+2026-12-01 11:10:08 start joey_1_test
+[run] joey_1 ...
+[run] joey_1: calls 12645, hits 4, parse errors 0, errors 0, wall 315 s, peak VRAM None GB
+2026-12-01 11:15:26 done joey_1_test
+2026-12-01 11:15:26 start joey_1_v3_dev
+[run] joey_1 ...
+[run] joey_1: calls 203, hits 0, parse errors 0, errors 0, wall 5 s, peak VRAM None GB
+2026-12-01 11:15:33 done joey_1_v3_dev
+2026-12-01 11:15:33 start joey_1_mm_labels_dev
+[run] joey_1 ...
+[run] joey_1: calls 180, hits 0, parse errors 0, errors 0, wall 5 s, peak VRAM None GB
+2026-12-01 11:15:39 done joey_1_mm_labels_dev
+2026-12-01 11:15:39 start joey_1_para_dev
+[run] joey_1 ...
+[run] joey_1: calls 3045, hits 0, parse errors 0, errors 0, wall 75 s, peak VRAM None GB
+2026-12-01 11:16:56 done joey_1_para_dev
+2026-12-01 11:16:56 start joey_1_v3_test
+[run] joey_1 ...
+[run] joey_1: calls 1807, hits 0, parse errors 0, errors 0, wall 44 s, peak VRAM None GB
+2026-12-01 11:17:42 done joey_1_v3_test
+2026-12-01 11:17:42 start joey_1_mm_labels_test
+[run] joey_1 ...
+[run] joey_1: calls 1620, hits 0, parse errors 0, errors 0, wall 39 s, peak VRAM None GB
+2026-12-01 11:18:23 done joey_1_mm_labels_test
+2026-12-01 11:18:23 start joey_1_para_test
+[run] joey_1 ...
+[run] joey_1: calls 27095, hits 10, parse errors 0, errors 0, wall 671 s, peak VRAM None GB
+2026-12-01 11:29:37 done joey_1_para_test
+2026-12-01 11:29:37 start joey_1_s1_test
+[run] joey_1 ...
+[run] joey_1: calls 747, hits 250, parse errors 0, errors 0, wall 19 s, peak VRAM None GB
+2026-12-01 11:29:58 done joey_1_s1_test
+2026-12-01 11:29:58 queue finished
