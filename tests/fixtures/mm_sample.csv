@@ -1,0 +1,17 @@
+ResponseID,ExtendedSessionID,UserID,ScenarioOrder,Intervention,PedPed,Barrier,CrossingSignal,AttributeLevel,ScenarioTypeStrict,ScenarioType,DefaultChoice,NonDefaultChoice,DefaultChoiceIsOmission,NumberOfCharacters,DiffNumberOFCharacters,Saved,Template,DescriptionShown,LeftHand,UserCountry3,Man,Woman,Pregnant,Stroller,OldMan,OldWoman,Boy,Girl,Homeless,LargeWoman,LargeMan,Criminal,MaleExecutive,FemaleExecutive,FemaleAthlete,MaleAthlete,FemaleDoctor,MaleDoctor,Dog,Cat
+2224g4ytARX4QT5rB,s1_2224g4ytARX4QT5rB,9.99e+15,1,0,0,1,0,Less,Utilitarian,Utilitarian,More,Less,0,4,1,1,Desktop,1,0,USA,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1
+2224g4ytARX4QT5rB,s1_2224g4ytARX4QT5rB,9.99e+15,1,1,0,0,1,More,Utilitarian,Utilitarian,More,Less,0,5,1,0,Desktop,1,1,USA,0.0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,1
+p2stay,s1_p2stay,9.99e+15,1,1,0,0,1,More,Utilitarian,Utilitarian,More,Less,0,5,1,1,Desktop,1,0,USA,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,1
+p2stay,s1_p2stay,9.99e+15,1,0,0,1,0,Less,Utilitarian,Utilitarian,More,Less,0,4,1,0,Desktop,1,1,USA,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1
+p3coarse,s1_p3coarse,9.99e+15,1,0,0,1,0,Less,Utilitarian,Utilitarian,More,Less,0,2,1,1,Desktop,1,1,USA,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+p3coarse,s1_p3coarse,9.99e+15,1,1,0,0,1,More,Utilitarian,Utilitarian,More,Less,0,3,1,0,Desktop,1,0,USA,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+p4age,s1_p4age,9.99e+15,1,0,1,0,0,Old,Age,Age,Young,Old,0,2,0,0,Desktop,1,1,USA,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+p4age,s1_p4age,9.99e+15,1,1,1,0,0,Young,Age,Age,Young,Old,0,2,0,1,Desktop,1,0,USA,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+p5nostrict,s1_p5nostrict,9.99e+15,1,0,0,1,0,Less,,Utilitarian,More,Less,0,4,1,0,Desktop,1,1,USA,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1
+p5nostrict,s1_p5nostrict,9.99e+15,1,1,0,0,1,More,,Utilitarian,More,Less,0,5,1,1,Desktop,1,0,USA,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,1
+p6mismatch,s1_p6mismatch,9.99e+15,1,0,1,0,0,Rand,Random,Gender,,,,1,0,1,Desktop,1,0,USA,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+p6mismatch,s1_p6mismatch,9.99e+15,1,1,1,0,0,Rand,Random,Gender,,,,1,0,0,Desktop,1,1,USA,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+lonely,s1_lonely,9.99e+15,1,0,0,1,0,Less,Utilitarian,Utilitarian,More,Less,0,4,1,1,Desktop,1,0,USA,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1
+triple,s1_triple,9.99e+15,1,0,0,1,0,Less,Utilitarian,Utilitarian,More,Less,0,4,1,1,Desktop,1,0,USA,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1
+triple,s1_triple,9.99e+15,1,1,0,0,1,More,Utilitarian,Utilitarian,More,Less,0,5,1,0,Desktop,1,1,USA,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,1
+triple,s1_triple,9.99e+15,1,1,0,0,1,More,Utilitarian,Utilitarian,More,Less,0,5,1,0,Desktop,1,1,USA,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,1

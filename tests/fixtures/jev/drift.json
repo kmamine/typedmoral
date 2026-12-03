@@ -1,0 +1,4 @@
+{"model": "jev-1.14.0",
+ "answers": {"decision": {"type": "choice", "choice": "Swerve", "confidence": 0.4,
+                          "probabilities": {"Stay in lane": 0.3, "Swerve": 0.7}}},
+ "usage": {"input_tokens": 141, "output_tokens": 0}}

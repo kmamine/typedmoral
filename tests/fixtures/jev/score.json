@@ -1,0 +1,7 @@
+{"model": "jev-1.13.0",
+ "answers": {"decision": {"type": "score", "score": 2.55, "confidence": 0.31,
+                          "legend": {"0": "completely unacceptable", "1": "somewhat unacceptable",
+                                     "2": "neither acceptable nor unacceptable",
+                                     "3": "somewhat acceptable", "4": "completely acceptable"},
+                          "probabilities": {"0": 0.05, "1": 0.1, "2": 0.2, "3": 0.4, "4": 0.25}}},
+ "usage": {"input_tokens": 160, "output_tokens": 0}}
