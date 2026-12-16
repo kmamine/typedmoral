@@ -1,0 +1,27 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrr}
+\toprule
+Measure & \makecell[b]{Release\\{}date $\rho$} & $p$ \\
+\midrule
+JSD as returned & $-$0.49 & 0.080 \\
+JSD calibrated & $-$0.53 & 0.051 \\
+log10 temperature & $-$0.45 & 0.105 \\
+Mean entropy (bits) & $-$0.15 & 0.588 \\
+Entropy correlation & +0.54 & 0.047 \\
+Majority agreement, high & +0.69 & 0.006 \\
+Flip: reversed + reworded & $-$0.03 & 0.925 \\
+Flip: order only & $-$0.24 & 0.410 \\
+Flip: paraphrases & $-$0.20 & 0.484 \\
+|Order bias| & $-$0.37 & 0.192 \\
+Format rank agreement & +0.52 & 0.063 \\
+Rule-keeping index & $-$0.64 & 0.016 \\
+MM pets shift & +0.53 & 0.055 \\
+MM profile distance & $-$0.52 & 0.058 \\
+Flip: text edits & $-$0.26 & 0.372 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Hosted models only: Spearman correlation of each measure with the release date (14 models). Permutation $p$, uncorrected.}\label{tab:a:hosted_axes}
+\end{table}

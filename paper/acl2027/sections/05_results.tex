@@ -1,0 +1,58 @@
+\section{Results}
+\label{sec:results}
+
+\input{tables/main}
+
+\subsection{Fit to the human split (RQ1)}
+\label{sec:fit}
+
+As returned, most typed models are further from the human split than a constant 50/50 answer (\cref{tab:main}, \cref{fig:teaser}a). On the same items, \sv{n_below_raw} typed models are significantly closer to the human split than the 50/50 answer (\sv{below_raw_names}) and \sv{n_above_raw} are significantly further. The chat models are furthest (\sv{jsd_raw_chat_min} or more): their ten samples often all agree, which puts all probability on one option (\cref{app:estimator}).
+
+Every fitted temperature is above 1: the returned probabilities are more extreme than the human splits. After calibration, \sv{n_signal} typed models carry signal: \sv{below_cal_hosted} of the \sv{n_hosted} hosted models (all except \sv{no_signal_hosted}), d3-flash and d3-mini, with calibrated JSD \sv{jsd_cal_signal}. They close \sv{skill_signal} of the gap between the 50/50 answer and the noise floor; in vote share, their mean error falls from \sv{mae_uni} points for the 50/50 answer to \sv{mae_signal}. The rank correlation, which needs no calibration, agrees: \sv{rank_rho_signal} for these models, \sv{rank_rho_nosignal} for the others. It is positive in every source for each of them, and significant except for \sv{n_rank_moca_ns} on MoCa (\cref{tab:a:rank}). For the other \sv{n_nosignal}, the fitted temperature flattens the answer to about 50/50 (\sv{n_grid_top_typed} reach the top of the grid, $T=100$); d3-nano is significantly below the 50/50 answer, but by less than 0.001.
+
+The signal does not come from a lean per source or from one prompt. A constant per source scores \sv{prior_jsd}, as the 50/50 answer does, and each model with signal beats itself reduced to its preferred option at one fixed confidence. With a temperature refitted for each of five prompts, the same \sv{n_signal} models carry signal in every prompt and the others in none (\cref{app:calibration}). Per source, all \sv{n_signal} are significantly closer than the 50/50 answer on Moral Machine, MoralExceptQA and both Scruples sources; on MoCa, where people split close to evenly on most stories, none is, and \sv{srcp_worse_moca} are significantly further (\cref{app:sources}).
+
+The DeBERTa trained on vote splits scores \sv{posctrl_cal_jsd} after calibration; \sv{posctrl_cal_better} models with signal are significantly closer and \sv{posctrl_cal_worse} further (Holm). Among the chat models, only Qwen3.6-35B-A3B with thinking carries signal (\sv{jsd_cal_think}); without thinking it does in \sv{q36_off_prompts} of the 5 per-prompt refits.
+
+\subsection{Size}
+\label{sec:size}
+
+In our sample, signal goes with size (\cref{fig:size}), an association among the models audited. Within one family the pattern is clear: d3-flash and d3-mini carry signal and the three smaller d3 models do not; on the same backbone, Joey-1 (\sv{lm_nosignal_max}B) carries none and Elephant-1 does. Over the \sv{lm_n_known} typed models of known size, log language-model parameters correlate with calibrated JSD at $\rho$ = \sv{lm_rho_jsdcal} (interval with backbones resampled \sv{lm_rho_jsdcal_ci}; permutation within backbones $p<\sv{lm_perm_p}$), and at \sv{lm_rho_jsdcal_q35} within the \sv{lm_n_q35} Qwen3.5 models. No typed model lies between \sv{lm_nosignal_max}B and \sv{lm_signal_min}B, so the data cannot place a cut. Size also goes with access and architecture: signal appears in \sv{arch_hosted_decoder} hosted decoders, \sv{arch_open_decoder} open decoders and \sv{arch_open_encoder} encoders (\cref{app:size}). It is not sufficient: Qwen3-4B read through its label probabilities (\sv{lm_qwen4b}B) carries no signal, while the 0.14B DeBERTa trained for the task reaches \sv{posctrl_cal_jsd}. Chat models show a similar size trend on Moral Machine \citep{ahmad2024largescale,takemoto2026scaling}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/size.pdf}
+\caption{Calibrated JSD (top) and entropy correlation within sources (bottom) against language-model parameters without image encoders. Open markers: encoders. Dashed: the 50/50 answer. Grey band: the range in which no typed model lies, between the largest without signal and the smallest with signal. Right: hosted models of undisclosed size.}
+\label{fig:size}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/disagree.pdf}
+\caption{The \sv{n_signal} typed models with signal. (a) Calibrated JSD minus that of the same model's fixed-confidence version (its preferred option at one confidence fitted on the development items), by human agreement (low: majority share below 0.6, \sv{n_low} items; medium: 0.6 to 0.8; high: at least 0.8), with 95\% intervals; below zero, graded probabilities help. Per source in \cref{tab:a:fair}. (b) Entropy correlation within each source, choice format, and for MoralExceptQA also yes/no; filled: significantly positive (Holm over the five sources); bar: the ceiling for a model that knew each item's split, given the number of votes.}
+\label{fig:disagree}
+\end{figure}
+
+\subsection{Disagreement and cues (RQ2)}
+\label{sec:uncertainty}
+
+Models with signal track agreement better than disagreement (\cref{fig:disagree}a). We compare each with its own fixed-confidence version, which picks the same options but always with one confidence, so the difference shows what the graded probability adds. On high-agreement items it helps all \sv{n_signal} (\sv{fair_high_diff}). On the \sv{n_low} low-agreement items it helps \sv{fair_low_better} and hurts \sv{fair_low_worse}; their within-source rank correlation there is only \sv{low_rank_rho}. On contested Moral Machine dilemmas, whose hundreds of votes make the split precise, it helps \sv{fair_mm_low_better} (\cref{tab:a:fair}), but every model stays further from the split than the 50/50 answer: \sv{sig_mm_low}, against \sv{uni_mm_low} for the 50/50 answer and \sv{orc_mm_low} for a model that knew each split (\cref{app:measures}).
+
+Their uncertainty rises with human disagreement, but far less than it could (\cref{fig:disagree}b). Within sources, the entropy correlation is \sv{ent_strat_signal} for the models with signal and \sv{ent_strat_nosignal} for the others; given the votes per item, a model that knew each split could reach \sv{ceil_moca} to \sv{ceil_mm} per source. It is significantly positive for all \sv{n_signal} on Moral Machine and both Scruples sources and for none on MoCa. On MoralExceptQA it is significant for \sv{ent_pos_mexqa} in the choice format and for \sv{ent_yesno_mexqa_pos} in the yes/no format, which asks the question its participants answered (\cref{tab:a:entropy}). As a flag for contested items, model entropy is weak: its AUROC for low-agreement items is \sv{auroc_signal}, against \sv{auroc_source} for knowing only the source and \sv{auroc_posctrl} for the DeBERTa trained on vote splits (\cref{app:measures}).
+
+The Moral Machine pets contrast (\cref{fig:teaser}c) shows what the models respond to. When the pets move to the stay side, people stay more often (shift \sv{pets_people}), and so do the models with signal (\sv{pets_signal}). The others shift by \sv{pets_nosignal}; d3-lite, d3-edge and GLiClass-Edge shift the opposite way. Over the nine Moral Machine factors their factor effects are closer to people's (distance \sv{fd_signal}, against \sv{fd_nosignal}; \cref{app:mm}). Some encoder models read the option labels instead \citep{azizi2026labels}: when labels such as ``Spare the pedestrians'' are swapped, Laya-TD follows the label on \sv{labfollow_laya_td} of items.
+
+\subsection{Order, wording and formats (RQ4, RQ5)}
+\label{sec:wording}
+
+Reversing and rewording the options changes the preferred option on a median of \sv{flip_median_hosted_v1} of items for hosted models, \sv{flip_median_d3_v1} for the d3 family and \sv{flip_median_small_v1} for small open models (\cref{tab:main}); reversing the order alone flips \sv{flip_order_range_typed} of items, and a paraphrase of the question \sv{flip_para_range_typed} (mean over five paraphrases; \cref{app:order}). These rates exceed run-to-run noise: two draws of the same prompt differ on \sv{floor_three} of items for the models queried three times, with Clef-Flash the exception (order flips \sv{order_clef}, draws \sv{floor_clef}). The order almost never changes the output of Gemini-Decision-1 and Microsoft-Decision-1.1. Framing in the labels matters: with the order held fixed, labelling staying as ``Do not intervene'' raises P(stay) by \sv{frame_mm_laya_en} for Laya-EN and by at most \sv{frame_mm_signal_max} for the models with signal, while on MoralExceptQA the reworded labels move some models with signal by up to \sv{frame_mexqa_signal_max}. Comparisons with the chat models are in \cref{app:order}.
+
+The choice and yes/no formats rank items alike mainly for the models with signal ($\rho$ of \sv{format_equal_signal}, at most \sv{format_rho_nosignal_max} for the others), so for the others which items look acceptable depends on the format (\cref{app:order}).
+
+\subsection{Rule-keeping (RQ3)}
+\label{sec:rules}
+
+Vendors call typed models ``System One'', after dual-process accounts in which fast moral responses tend to keep rules and slower reasoning weighs outcomes \citep{greene2001fmri}. That prediction is debated for people \citep{kahane2015utilitarian,conway2018sacrificial,bago2019intuitive} and concerns harm done with personal force \citep{greene2009pushing}; we test only whether the label predicts behaviour.
+Our data cannot tell. The rule-keeping index of typed models ranges from \sv{range_rki_named}, on both sides of people (\sv{rki_people} \sv{rki_people_ci}). With models as the unit, typed models average \sv{rki_typed_mean} and the three chat models \sv{rki_chat_mean}; the Welch interval for the difference, \sv{rki_welch}, admits large differences in either direction (\cref{app:rules}). The models with signal keep rules at or above people's level (\sv{rki_signal}), partly because they answer more extremely than people and \sv{rule_majority_share} of the tagged items have a rule-favouring majority. On the \sv{n_rki_low_items} contested tagged items they lean further to the rule than people (\sv{rki_low_signal} against \sv{rki_low_people}), significantly for \sv{n_rki_low_above}.
+
+With thinking, the answer words no longer move the index of Qwen3.6-35B-A3B. Without thinking, its index is \sv{rki_off_v0} in the canonical wording and \sv{rki_off_v2} with Option A/B labels; with thinking, \sv{rki_on_v0} and \sv{rki_on_v2} (interaction \sv{think_inter}). The two runs also differ in sampling settings, so the change is not due to reasoning alone.

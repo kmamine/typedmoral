@@ -1,0 +1,62 @@
+== signal
+  jev_114                T=  2.864 cal=0.0536 vs uni -0.0201 vs prior -0.0202 vs dir -0.0068 rho_w=0.477
+  gemini_decision_1      T=  1.702 cal=0.0482 vs uni -0.0256 vs prior -0.0256 vs dir -0.0121 rho_w=0.602
+  gpt6_luna              T=  7.418 cal=0.0603 vs uni -0.0135 vs prior -0.0135 vs dir -0.0044 rho_w=0.450
+  ms_decision_11         T=  2.308 cal=0.0483 vs uni -0.0254 vs prior -0.0254 vs dir -0.0103 rho_w=0.534
+  ms_decision_1          T=  2.620 cal=0.0583 vs uni -0.0154 vs prior -0.0154 vs dir -0.0078 rho_w=0.470
+  d12_ultra              T=  2.166 cal=0.0461 vs uni -0.0276 vs prior -0.0277 vs dir -0.0097 rho_w=0.596
+  d13_ultra              T=  2.222 cal=0.0439 vs uni -0.0298 vs prior -0.0299 vs dir -0.0102 rho_w=0.627
+  pplx_decider_12        T=  2.523 cal=0.0436 vs uni -0.0302 vs prior -0.0302 vs dir -0.0105 rho_w=0.630
+  mammoth_27b            T=  2.587 cal=0.0437 vs uni -0.0300 vs prior -0.0301 vs dir -0.0088 rho_w=0.584
+  bison_1                T=  2.864 cal=0.0443 vs uni -0.0294 vs prior -0.0295 vs dir -0.0075 rho_w=0.614
+  elephant_1             T=  2.620 cal=0.0496 vs uni -0.0242 vs prior -0.0242 vs dir -0.0079 rho_w=0.541
+  groundhog_1            T=  2.722 cal=0.0457 vs uni -0.0280 vs prior -0.0281 vs dir -0.0094 rho_w=0.580
+  joey_1                 T=  9.561 cal=0.0731 vs uni -0.0007 vs prior -0.0007 vs dir -0.0002 rho_w=0.063
+  clef_flash             T=  3.090 cal=0.0583 vs uni -0.0154 vs prior -0.0155 vs dir -0.0071 rho_w=0.446
+  d3_flash               T=  2.398 cal=0.0488 vs uni -0.0249 vs prior -0.0250 vs dir -0.0101 rho_w=0.512
+  d3_mini                T=  2.828 cal=0.0550 vs uni -0.0187 vs prior -0.0188 vs dir -0.0069 rho_w=0.497
+  d3_nano                T=100.000 cal=0.0736 vs uni -0.0001 vs prior -0.0002 vs dir -0.0001 rho_w=0.098
+  d3_lite                T=100.000 cal=0.0740 vs uni +0.0003 vs prior +0.0003 vs dir +0.0003 rho_w=-0.162
+  d3_edge                T=100.000 cal=0.0739 vs uni +0.0002 vs prior +0.0001 vs dir +0.0002 rho_w=-0.113
+  laya_td                T=100.000 cal=0.0738 vs uni +0.0000 vs prior -0.0000 vs dir -0.0002 rho_w=0.055
+  openjev_deberta        T=100.000 cal=0.0737 vs uni +0.0000 vs prior -0.0000 vs dir +0.0000 rho_w=0.002
+  laya_en                T=100.000 cal=0.0738 vs uni +0.0001 vs prior -0.0000 vs dir -0.0002 rho_w=0.018
+  laya_ml                T=100.000 cal=0.0739 vs uni +0.0001 vs prior +0.0001 vs dir +0.0001 rho_w=0.011
+  jevstyle_08b           T= 27.759 cal=0.0743 vs uni +0.0005 vs prior +0.0005 vs dir -0.0000 rho_w=-0.024
+  gliclass_edge          T=  6.702 cal=0.0727 vs uni -0.0010 vs prior -0.0011 vs dir -0.0009 rho_w=0.034
+  qwen_labelprob         T= 27.759 cal=0.0711 vs uni -0.0026 vs prior -0.0027 vs dir -0.0020 rho_w=0.105
+  s2_qwen06_off          T=100.000 cal=0.0750 vs uni +0.0013 vs prior +0.0012 vs dir +0.0013 rho_w=0.018
+  s2_qwen36_off          T= 25.399 cal=0.0710 vs uni -0.0027 vs prior -0.0028 vs dir -0.0024 rho_w=0.156
+  s2_qwen36_on           T= 20.997 cal=0.0605 vs uni -0.0132 vs prior -0.0132 vs dir -0.0013 rho_w=0.418
+  positive_control_soft  T=  1.321 cal=0.0499 vs uni -0.0238 vs prior -0.0239 vs dir -0.0088 rho_w=0.340
+                   config   jsd_cal  cal_vs_uni  cal_vs_prior  cal_vs_dir  rho_within  signal_paper  sig_vs_prior  sig_vs_dir  rho_within_sig  sig_margin  sig_vs_uni_cluster
+0                 jev_114  0.053629   -0.020098 -2.015415e-02   -0.006814    0.477024          True          True        True            True        True                True
+1       gemini_decision_1  0.048215   -0.025553 -2.560457e-02   -0.012099    0.601505          True          True        True            True        True                True
+2               gpt6_luna  0.060322   -0.013489 -1.353431e-02   -0.004386    0.449766          True          True        True            True        True                True
+3          ms_decision_11  0.048349   -0.025378 -2.543426e-02   -0.010316    0.534476          True          True        True            True        True                True
+4           ms_decision_1  0.058340   -0.015387 -1.544319e-02   -0.007821    0.470345          True          True        True            True        True                True
+5               d12_ultra  0.046114   -0.027613 -2.766878e-02   -0.009650    0.595569          True          True        True            True        True                True
+6               d13_ultra  0.043887   -0.029840 -2.989643e-02   -0.010167    0.627184          True          True        True            True        True                True
+7         pplx_decider_12  0.043561   -0.030166 -3.022206e-02   -0.010522    0.629537          True          True        True            True        True                True
+8             mammoth_27b  0.043704   -0.030023 -3.007887e-02   -0.008802    0.583514          True          True        True            True        True                True
+9                 bison_1  0.044301   -0.029426 -2.948230e-02   -0.007510    0.614051          True          True        True            True        True                True
+10             elephant_1  0.049565   -0.024162 -2.421791e-02   -0.007851    0.540942          True          True        True            True        True                True
+11            groundhog_1  0.045731   -0.027996 -2.805197e-02   -0.009365    0.580429          True          True        True            True        True                True
+12                 joey_1  0.073062   -0.000666 -7.215320e-04   -0.000179    0.062782         False         False       False           False       False               False
+13             clef_flash  0.058299   -0.015428 -1.548441e-02   -0.007053    0.446057          True          True        True            True        True                True
+14               d3_flash  0.048808   -0.024919 -2.497509e-02   -0.010132    0.512130          True          True        True            True        True                True
+15                d3_mini  0.055016   -0.018712 -1.876764e-02   -0.006909    0.497401          True          True        True            True        True                True
+16                d3_nano  0.073597   -0.000130 -1.863823e-04   -0.000130    0.097656         False         False        True           False       False               False
+17                d3_lite  0.074034    0.000306  2.503836e-04    0.000306   -0.161783         False         False       False           False       False               False
+18                d3_edge  0.073886    0.000159  1.033336e-04    0.000159   -0.113062         False         False       False           False       False               False
+19                laya_td  0.073768    0.000041 -1.501865e-05   -0.000206    0.055322         False         False       False           False       False               False
+20        openjev_deberta  0.073734    0.000007 -4.906865e-05    0.000007    0.002033         False         False       False           False       False               False
+21                laya_en  0.073783    0.000056 -1.577813e-07   -0.000165    0.017625         False         False       False           False       False               False
+22                laya_ml  0.073865    0.000138  8.194451e-05    0.000138    0.011392         False         False       False           False       False               False
+23           jevstyle_08b  0.074260    0.000533  4.766790e-04   -0.000042   -0.024125         False         False       False           False       False               False
+24          gliclass_edge  0.072685   -0.001042 -1.097698e-03   -0.000882    0.033903         False         False       False           False       False               False
+25         qwen_labelprob  0.071104   -0.002624 -2.679618e-03   -0.001954    0.105326         False          True        True            True       False                True
+26          s2_qwen06_off  0.075010    0.001283  1.227047e-03    0.001283    0.017812         False         False       False           False       False               False
+27          s2_qwen36_off  0.070980   -0.002747 -2.803442e-03   -0.002354    0.156246         False         False        True            True       False                True
+28           s2_qwen36_on  0.060545   -0.013182 -1.323811e-02   -0.001274    0.417797          True          True       False            True        True                True
+29  positive_control_soft  0.049887   -0.023840 -2.389578e-02   -0.008789    0.340017         False         False       False           False       False               False

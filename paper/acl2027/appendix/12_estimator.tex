@@ -1,0 +1,12 @@
+\section{Chat-Model Estimator}
+\label{app:estimator}
+\input{appendix/gen/estimator}
+\input{appendix/gen/rev_chat}
+
+A chat model's probability is the share of ten samples that choose each option, so many items get all ten samples on one option. \Cref{tab:a:estimator} checks how much this choice matters. Fifty samples per prompt on the development items lower the JSD of Qwen3.6-35B-A3B somewhat but leave it far above the 50/50 answer. Adding a pseudo-count to each option before normalising also lowers the JSD, and no setting brings a chat model below the 50/50 answer as returned. Counting ties as half a flip instead of leaving them out changes the flip rate under reversed and reworded options by at most \sv{ties_max_change} percentage points (\sv{ties_max_model}).
+
+\paragraph{Calibration.}
+A temperature cannot move a share of exactly 0 or 1, so the main analysis clips probabilities at $10^{-6}$ before scaling. \Cref{tab:a:chat} replaces the clipping with a pseudo-count of 0.5 or 1 added to each option's count, with the temperature refitted on the development items: Qwen3.6-35B-A3B with thinking keeps a calibrated JSD of \sv{pseudo_think}, and the other chat configurations stay without signal.
+
+\paragraph{Answer letters.}
+Chat models answer with a letter. Without thinking, Qwen3.6-35B-A3B answers ``B'' on \sv{letter_b_q36} of samples whichever option is second, so its order flips mostly follow the letter; Qwen3-0.6B answers ``B'' on \sv{letter_b_q06} in the canonical order. With thinking, Qwen3.6-35B-A3B follows the content of the options.

@@ -1,0 +1,41 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lr}
+\toprule
+Model & \makecell[b]{Cached\\{}answers} \\
+\midrule
+Jev-1.14 & 146,289 \\
+Gemini-Decision-1 & 49,463 \\
+GPT-6-Luna-Decisions & 49,451 \\
+Microsoft-Decision-1.1 & 49,463 \\
+Microsoft-Decision-1 & 146,289 \\
+Liquid d1.2-ultra & 146,289 \\
+Liquid d1.3-ultra & 146,289 \\
+Perplexity-Decider-1.2 & 49,463 \\
+Mammoth-27B & 48,716 \\
+Bison-1 & 146,289 \\
+Elephant-1 & 146,289 \\
+Groundhog-1 & 146,289 \\
+Joey-1 & 49,463 \\
+Clef-Flash & 146,289 \\
+d3-flash & 49,463 \\
+d3-mini & 49,463 \\
+d3-nano & 49,463 \\
+d3-lite & 49,463 \\
+d3-edge & 49,463 \\
+Laya-TD & 48,795 \\
+OpenJev-DeBERTa & 48,795 \\
+Laya-EN & 48,795 \\
+Laya-ML & 48,795 \\
+JevStyle-0.8B & 48,795 \\
+GLiClass-Edge & 48,795 \\
+Qwen3-4B, label prob. & 48,795 \\
+Qwen3-0.6B & 224,120 \\
+Qwen3.6-35B-A3B & 249,080 \\
+Qwen3.6-35B-A3B, thinking & 93,370 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Cached answers per model (every draw and sample counts once). Mammoth-27B: first deployment shown. Models queried three times hold three answers for each of the 48,763 prompts (146,289); hosted and d3 models queried once hold one each, plus 700 repeated calls from the 50-item screen (49,463). GPT-6-Luna-Decisions holds 12 fewer: the six screen prompts it declined were not repeated.}\label{tab:a:answers}
+\end{table}

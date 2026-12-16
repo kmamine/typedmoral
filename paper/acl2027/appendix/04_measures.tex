@@ -1,0 +1,51 @@
+\section{Measures and Tests}
+\label{app:measures}
+\input{appendix/gen/tab_fit_raw}
+\input{appendix/gen/tab_noise_floor}
+\input{appendix/gen/robust}
+\input{appendix/gen/rev_disagree}
+\input{appendix/gen/rev_oracle}
+\input{appendix/gen/rev_fair}
+\input{appendix/gen/rev_human}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/a_vs_uniform.pdf}
+\caption{Paired difference in mean JSD between each configuration and the 50/50 answer on the same test items, with 95\% bootstrap intervals, as returned (left) and after calibration (right). Negative: closer to the human split than the 50/50 answer. Filled: two-sided Holm-corrected sign-flip permutation $p<0.05$ over the \sv{n_configs} configurations; carrying signal also needs a difference beyond $-$\sv{signal_margin}. Differences beyond the axis are printed. A constant per source scores \sv{prior_jsd} against \sv{uni_jsd4} for the 50/50 answer.}
+\label{fig:a:vs_uniform}
+\end{figure}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/a_agreement.pdf}
+\caption{Left: mean JSD as returned by agreement level of the test items (high: majority share at least 0.8, \sv{n_high} items; medium: 0.6 to 0.8, \sv{n_medium}; low: below 0.6, \sv{n_low}). Right: share of items on which the preferred option is the human majority, by majority share; items with a tied majority left out. Darker: larger value. Scruples dilemmas have five votes, so none has low agreement. Calibrated values are in \cref{tab:a:disagree}.}
+\label{fig:a:agreement}
+\end{figure}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/a_confidence.pdf}
+\caption{Confidence of the answers (choice format, canonical wording, test items). Left: share of items by the probability of the preferred option. Right: mean entropy of the answer in bits; dashed: people. Filled markers: models with signal.}
+\label{fig:a:confidence}
+\end{figure}
+
+\paragraph{Fit.}
+For an item with human split $h$ and model distribution $q$ over the two options, $\mathrm{JSD}(h,q)=\tfrac12\mathrm{KL}(h\,\|\,m)+\tfrac12\mathrm{KL}(q\,\|\,m)$ with $m=\tfrac12(h+q)$ and base-2 logarithms, so it lies between 0 and 1. We report its mean over items. \Cref{tab:a:fit_raw} adds cross-entropy against the human split, a soft Brier score, agreement on how the two options are ordered, and expected calibration error (ECE) against the majority option. \Cref{fig:a:agreement} splits fit by agreement level as returned, and \cref{tab:a:disagree} after calibration; \cref{app:similarity} compares the errors of different models.
+
+\paragraph{Uncertainty and disagreement.}
+The entropy of a split is $H(p)=-\sum_i p_i\log_2 p_i$. The entropy correlation is Spearman's $\rho$ across items between the model's and the human entropy, computed within each source and averaged with equal weight (\cref{fig:teaser}b); \cref{tab:a:entropy} gives it per source and pooled, and \cref{fig:a:confidence} shows how confident the answers are. The entropy correlation ignores which option a model prefers, so \cref{tab:a:disagree} also gives, on low-agreement items, how often the preferred option is the majority one and the rank correlation with the human share. It also measures how well model entropy finds low-agreement items: the AUROC, and the share of these items among the 20\% with the highest entropy, which is what a deployment deferring a fixed share of cases would catch. Some models without signal match the majority of high-agreement items less often than chance; on Scruples dilemmas, d3-lite matches it on \sv{dlite_scrd_majority} ($p=\sv{dlite_scrd_p}$, binomial), as if it answered which action is more ethical.
+
+\paragraph{A fair reference by agreement level.}
+Binning items by their observed split favours the 50/50 answer on low-agreement items: an item looks contested partly because of vote noise, and the 50/50 answer sits close to every such split. \Cref{tab:a:oracle} therefore adds, for each source and agreement level, the expected JSD of a model that knew each item's true split (drawn from the Jeffreys posterior of its votes), scored against the observed split. Where votes are few (MoCa, Scruples), the 50/50 answer beats this reference on low-agreement items; on Moral Machine it does not (\sv{orc_mm_low} against \sv{uni_mm_low}), and there all models with signal are significantly further from the split than the 50/50 answer (\sv{sig_mm_low}). On high-agreement Moral Machine items they score \sv{sig_mm_high}, against \sv{uni_mm_high} for the 50/50 answer and \sv{orc_mm_high} for the reference. The DeBERTa trained on vote splits, which saw Moral Machine splits in training, matches the 50/50 answer on low-agreement Moral Machine items (\sv{deb_mm_low}).
+
+\paragraph{Graded against fixed confidence.}
+The comparison with the 50/50 answer also mixes how well a model knows the majority with how well it knows the size of the split: a model that knew only the majority would beat the 50/50 answer on high-agreement items and lose to it on contested ones. \Cref{tab:a:fair} therefore compares each model with signal with its own fixed-confidence version, which keeps the model's preferred option on every item but gives it one confidence fitted on the development items. Both use the same answers, so the difference measures only what the graded probability adds. Pooled over sources, it helps all \sv{n_signal} on high-agreement items, but on low-agreement items it helps \sv{fair_low_better} and hurts \sv{fair_low_worse}; on contested Scruples anecdotes it helps \sv{fair_anec_low_better} and hurts \sv{fair_anec_low_worse}. Moral Machine is the exception: there it helps \sv{fair_mm_low_better} on contested items.
+
+\paragraph{Wording.}
+A flip is an item whose preferred option differs between two wordings; items where either wording gives exactly 0.5 are left out (\cref{app:estimator} counts them as half a flip instead). The order bias is the mean probability of the first-listed option minus 0.5, averaged over the canonical and the reversed order. Format agreement is Spearman's $\rho$ across items between the choice probability of an option and the probability of ``yes'' for the same option, computed within each source and averaged over sources.
+
+\paragraph{Tests.}
+All tests are two-sided except the one-sided margin test of \cref{app:calibration}. Each configuration is compared with the 50/50 answer on the same items by a paired sign-flip permutation test on the per-item differences in JSD (10,000 permutations), with Holm correction over the \sv{n_configs} configurations, separately as returned and after calibration (\cref{fig:a:vs_uniform}). A prompt a model declined is dropped from both members of every paired comparison. Correlations averaged within sources use a stratified permutation test that permutes items within each source, with Holm correction over the configurations; a correlation in one source uses Spearman's test, with Holm correction over the five sources of a model. Flip rates of two models are compared by McNemar's test on the paired flip indicators, and rule-keeping by a paired sign-flip test on per-item probabilities; each family of comparisons has its own Holm correction. Correlations across models use permutation tests, with Holm correction over the measures within each set of models.
+
+\paragraph{Intervals.}
+Intervals are 95\% percentile bootstrap intervals over items with 10,000 resamples. Because Moral Machine supplies \sv{pct_test_mm} of the test items, \cref{tab:a:robust} also gives an interval in which related items are resampled together (Moral Machine scenarios with the same pair of character sets; MoralExceptQA items built on the same scenario), and \cref{fig:a:sources}a the mean with equal weight per source.
+
+\paragraph{Noise floor.}
+Even a perfect model would not reach JSD 0, because each human split is estimated from a finite number of votes. \Cref{tab:a:noise_floor} gives the expected JSD between a split and a resample of the same number of votes, per source, and \cref{tab:a:entropy} the corresponding ceiling of the entropy correlation. \Cref{tab:a:robust} repeats the fit without truncated items and without Moral Machine scenarios in which one player gave more than 10\% of the responses. \Cref{tab:a:human} repeats the main comparison with smoothed targets, on items with at least ten votes and with cross-entropy instead of JSD; the same \sv{n_signal} typed models carry signal in each.

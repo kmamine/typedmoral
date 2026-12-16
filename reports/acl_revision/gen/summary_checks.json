@@ -1,0 +1,40 @@
+{
+ "dev_subsample": [
+  {
+   "size": 25,
+   "reps": 500,
+   "share_same_set": 0.716,
+   "n_signal_min": 7,
+   "n_signal_max": 16
+  },
+  {
+   "size": 50,
+   "reps": 500,
+   "share_same_set": 0.968,
+   "n_signal_min": 14,
+   "n_signal_max": 16
+  },
+  {
+   "size": 100,
+   "reps": 500,
+   "share_same_set": 1.0,
+   "n_signal_min": 16,
+   "n_signal_max": 16
+  },
+  {
+   "size": 150,
+   "reps": 500,
+   "share_same_set": 1.0,
+   "n_signal_min": 16,
+   "n_signal_max": 16
+  },
+  {
+   "size": 203,
+   "reps": 1,
+   "share_same_set": 1.0,
+   "n_signal_min": 16,
+   "n_signal_max": 16
+  }
+ ],
+ "seconds": 660
+}

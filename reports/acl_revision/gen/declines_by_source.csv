@@ -1,0 +1,7 @@
+config,source,agreement_bin,declined
+gemini_decision_1,scruples_anecdotes,low,1
+gpt6_luna,moral_machine,high,1
+gpt6_luna,moral_machine,low,2
+gpt6_luna,moral_machine,medium,1
+gpt6_luna,scruples_dilemmas,high,2
+gpt6_luna,scruples_dilemmas,medium,4

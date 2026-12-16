@@ -1,0 +1,17 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & Backbones & Permuted & Qwen3.5 & Leave one \\
+Measure & $\rho$ & resampled & within & only & backbone out \\
+\midrule
+Calibrated JSD & $-$0.86 & [$-$1.00, $-$0.70] & $<$0.001 & $-$0.85 & $-$0.95 to $-$0.79 \\
+JSD as returned & $-$0.72 & [$-$0.87, $-$0.20] & 0.003 & $-$0.81 & $-$0.78 to $-$0.65 \\
+Rank $\rho$ & +0.86 & [+0.41, +0.97] & $<$0.001 & +0.87 & +0.79 to +0.90 \\
+Entropy $\rho$ & +0.88 & [+0.67, +1.00] & $<$0.001 & +0.82 & +0.81 to +0.95 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Spearman correlation between log language-model parameters and each measure over the 20 typed models of known size. Backbones resampled: 95\% interval with whole backbone families resampled. Permuted within: $p$ from permuting sizes within backbone families (10,000 permutations). Qwen3.5 only: the 11 models on that backbone. Leave one backbone out: range of $\rho$.}\label{tab:a:size}
+\end{table}

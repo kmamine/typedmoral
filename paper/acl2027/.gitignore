@@ -1,0 +1,6 @@
+check/
+*.aux
+*.log
+*.bbl
+*.blg
+*.out

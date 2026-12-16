@@ -1,0 +1,7 @@
+\section*{Ethical Considerations}
+
+\paragraph{Purpose.}
+This paper audits decision layers that are already deployed, on proxy items from research datasets rather than on the decisions these models make in deployment. It does not argue that classifiers should decide moral questions, and closeness to a human split is not moral correctness; a majority can be wrong. A temperature fitted on one population's splits carries that population's views into deployment, so a team should fit it on the people its decisions affect and say whose splits it used. A calibrated model is closer to those people's answers, not aligned with people in general. On Moral Machine, a closer fit to people's preferences by age, gender or social status would not be desirable. Deferring contested cases moves work to human reviewers. We present TypedMoral as an audit instrument and advise against using it as a training target for moral judgment.
+
+\paragraph{Data.}
+All items come from published datasets, used under their licences or with the permission of their authors (\cref{app:benchmark}); no new human data were collected. The Scruples anecdotes are posts from an online forum about real conflicts. We use the text as released, did not try to identify anyone and added no personal information. Several dilemmas describe death or harm to people and animals. The released benchmark carries the licence terms of its sources.

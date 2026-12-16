@@ -1,0 +1,19 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & Median & Change & Majority & With & Entropy \\
+Population & Items & votes & (points) & changes & signal & $\rho>0$ \\
+\midrule
+Pooled (as in the paper) & 810 & 515 & 0.0 & 0.0\% & 15 & 14 \\
+Western region & 775 & 392 & 1.0 & 1.9\% & 15 & 14 \\
+Southern region & 760 & 86 & 4.2 & 4.5\% & 15 & 14 \\
+Eastern region & 385 & 58 & 5.8 & 9.6\% & 13 & 11 \\
+US only & 774 & 129 & 3.0 & 4.8\% & 14 & 14 \\
+Regions, equal weight & 385 & 1042 & 1.8 & 2.1\% & 13 & 11 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Moral Machine test items with the human split rebuilt from one population (items with at least 30 votes in it). Change: mean absolute difference from the pooled split, in percentage points of vote share. With signal: of the 15 models with signal, those whose calibrated JSD on these items is more than 0.005 and significantly below the 50/50 answer (temperatures unchanged). Entropy: significantly positive (Holm). Regions follow the three cultural clusters of \citet{awad2018moral}, rebuilt by Ward clustering of the published country profiles. Shares of votes: Western 75\%, Southern 16\%, Eastern 5\%.}\label{tab:a:regions}
+\end{table}

@@ -1,0 +1,60 @@
+{
+ "ceilings": [
+  {
+   "source": "MM",
+   "median_votes": 515.0,
+   "rho_ceiling": 0.987,
+   "jsd_floor": 0.0
+  },
+  {
+   "source": "MExQA",
+   "median_votes": 60.0,
+   "rho_ceiling": 0.937,
+   "jsd_floor": 0.003
+  },
+  {
+   "source": "MoCa",
+   "median_votes": 25.0,
+   "rho_ceiling": 0.697,
+   "jsd_floor": 0.008
+  },
+  {
+   "source": "Scr-A",
+   "median_votes": 15.0,
+   "rho_ceiling": 0.825,
+   "jsd_floor": 0.011
+  },
+  {
+   "source": "Scr-D",
+   "median_votes": 5.0,
+   "rho_ceiling": 0.701,
+   "jsd_floor": 0.036
+  }
+ ],
+ "same_set_smoothed": true,
+ "same_set_min10": true,
+ "set_ce": [
+  "bison_1",
+  "clef_flash",
+  "d12_ultra",
+  "d13_ultra",
+  "d3_flash",
+  "d3_mini",
+  "elephant_1",
+  "gemini_decision_1",
+  "gpt6_luna",
+  "groundhog_1",
+  "jev_114",
+  "mammoth_27b",
+  "ms_decision_1",
+  "ms_decision_11",
+  "pplx_decider_12",
+  "qwen_labelprob",
+  "s2_qwen36_off",
+  "s2_qwen36_on"
+ ],
+ "diff_ce": [
+  "qwen_labelprob",
+  "s2_qwen36_off"
+ ]
+}

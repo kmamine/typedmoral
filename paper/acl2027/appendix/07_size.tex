@@ -1,0 +1,8 @@
+\section{Size and Other Model Properties}
+\label{app:size}
+\input{appendix/gen/rev_size}
+\input{appendix/gen/rev_arch}
+\input{appendix/gen/tab_groups_group}
+\input{appendix/gen/tab_hosted_axes}
+
+Size is the number of language-model parameters without image encoders or multi-token-prediction layers, counted from the released weight files; for Microsoft-Decision-1 and Microsoft-Decision-1.1, whose weights are not public, it is that of the documented base model. Mixture-of-experts models are placed at their total size; their active parameters are in \cref{tab:main}. Fine-tunes of the same base model can differ in size: the weight files of Joey-1 and Elephant-1 store a separate output layer (0.5B and 1.0B parameters) and those of the d3 models do not, so Joey-1 counts 2.4B against 1.9B for d3-nano, and Elephant-1 9.0B against 7.9B for d3-flash. \Cref{tab:a:size} correlates log size with the main measures over the \sv{lm_n_known} typed models of known size. Eleven of them share the Qwen3.5 backbone and several are fine-tunes of the same base model, so the models are not independent draws: the table resamples whole backbone families for its intervals, permutes sizes only within families, and repeats the correlation within Qwen3.5 and with each family left out. The measures are correlated with each other, so their correlations with size are not separate confirmations. \Cref{tab:a:arch} shows that size goes together with access and architecture: every encoder is small and open, and every hosted model of known size but Joey-1 has at least 8.9B. \Cref{tab:a:groups_group} compares the three groups of typed models, and \cref{tab:a:hosted_axes} relates the hosted models' measures to their release date.

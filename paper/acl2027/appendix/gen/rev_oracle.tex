@@ -1,0 +1,35 @@
+\begin{table*}[!tp]
+\centering\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & & Knew the & 50/50 & Models with & Closer / further & Further than & Trained on \\
+Source & Agreement & Items & split & answer & signal & than 50/50 & knew the split & vote splits \\
+\midrule
+All sources & low & 363 & 0.0049 & 0.0022 & 0.012 to 0.022 & 0 / 15 & 15 & 0.0124 \\
+ & medium & 806 & 0.0090 & 0.0273 & 0.022 to 0.031 & 2 / 2 & 15 & 0.0132 \\
+ & high & 638 & 0.0141 & 0.1731 & 0.081 to 0.122 & 15 / 0 & 15 & 0.1175 \\
+\midrule
+Moral Machine & low & 176 & 0.0004 & 0.0024 & 0.005 to 0.015 & 0 / 15 & 15 & 0.0024 \\
+ & medium & 396 & 0.0004 & 0.0336 & 0.013 to 0.033 & 12 / 0 & 15 & 0.0014 \\
+ & high & 238 & 0.0004 & 0.1402 & 0.055 to 0.114 & 15 / 0 & 15 & 0.0469 \\
+\midrule
+MoralExceptQA & low & 23 & 0.0024 & 0.0028 & 0.009 to 0.045 & 0 / 14 & 15 & 0.0026 \\
+ & medium & 49 & 0.0028 & 0.0356 & 0.018 to 0.045 & 5 / 0 & 15 & 0.0334 \\
+ & high & 60 & 0.0032 & 0.1432 & 0.038 to 0.115 & 15 / 0 & 15 & 0.1372 \\
+\midrule
+MoCa & low & 15 & 0.0069 & 0.0017 & 0.016 to 0.056 & 0 / 15 & 12 & 0.0030 \\
+ & medium & 31 & 0.0070 & 0.0213 & 0.014 to 0.050 & 1 / 3 & 15 & 0.0211 \\
+ & high & 10 & 0.0068 & 0.0900 & 0.034 to 0.076 & 6 / 0 & 15 & 0.0834 \\
+\midrule
+Scruples anecdotes & low & 149 & 0.0103 & 0.0019 & 0.014 to 0.034 & 0 / 15 & 15 & 0.0267 \\
+ & medium & 150 & 0.0099 & 0.0332 & 0.030 to 0.049 & 0 / 2 & 15 & 0.0402 \\
+ & high & 150 & 0.0129 & 0.2180 & 0.083 to 0.151 & 15 / 0 & 15 & 0.1520 \\
+\midrule
+Scruples dilemmas & medium & 180 & 0.0290 & 0.0073 & 0.007 to 0.040 & 0 / 14 & 2 & 0.0099 \\
+ & high & 180 & 0.0373 & 0.1935 & 0.098 to 0.170 & 15 / 0 & 15 & 0.1774 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Calibrated JSD by source and agreement level against a fair reference. Knew the split: the expected JSD of a model that knew each item's true split, scored against the observed split (true split drawn from the Jeffreys posterior of the item's votes). Items are binned on their observed split, so on low-agreement items the 50/50 answer can score below this reference where votes are few (MoCa, Scruples); on Moral Machine, with hundreds of votes per item, it cannot. Closer / further than 50/50 and further than knew the split: counts of the 15 models with signal whose paired 95\% interval excludes zero. Trained on vote splits: the DeBERTa reference after calibration.}\label{tab:a:oracle}
+\end{table*}

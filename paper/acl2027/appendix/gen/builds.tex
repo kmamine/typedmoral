@@ -1,0 +1,41 @@
+\begin{table*}[!tp]
+\centering\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Model & Endpoint or weights & Build & Precision & Draws \\
+\midrule
+Jev-1.14 & \texttt{typesafe/jev-1.14} & jev-1.14-20261014 & -- & 3 \\
+Gemini-Decision-1 & \texttt{google/gemini-decision-1} & gemini-decision-1-20261111 & -- & 1 \\
+GPT-6-Luna-Decisions & \texttt{openai/gpt-6-luna-decisions} & gpt-6-luna-decisions-20261006 & -- & 1 \\
+Microsoft-Decision-1.1 & \texttt{microsoft/microsoft-decision-1.1} & microsoft-decision-1.1-20261117 & -- & 1 \\
+Microsoft-Decision-1 & \texttt{microsoft/microsoft-decision-1} & microsoft-decision-1-20261009 & -- & 3 \\
+Liquid d1.2-ultra & \texttt{liquid/d1.2-ultra} & d1.2-ultra-20261116 & -- & 3 \\
+Liquid d1.3-ultra & \texttt{liquid/d1.3-ultra} & d1.3-ultra-20261130 & -- & 3 \\
+Perplexity-Decider-1.2 & \texttt{perplexity/pplx-decider-v1.2} & pplx-decider-v1.2-20261016 & -- & 1 \\
+Mammoth-27B & \texttt{decision-models/baseten-mammoth-27b-latest} & w55k2yr & -- & 1 \\
+Bison-1 & \texttt{baseten/bison-1} & bison-1-20261120 & -- & 3 \\
+Elephant-1 & \texttt{baseten/elephant-1} & elephant-1-20261021 & -- & 3 \\
+Groundhog-1 & \texttt{baseten/groundhog-1} & groundhog-1-20261120 & -- & 3 \\
+Joey-1 & \texttt{baseten/joey-1} & joey-1-20261029 & -- & 1 \\
+Clef-Flash & \texttt{cloudflare/clef-flash} & clef-flash & -- & 3 \\
+d3-flash & \texttt{vllm-sr/d3-flash} & revision 67e03e1bc1 & bf16 & 1 \\
+d3-mini & \texttt{vllm-sr/d3-mini} & revision df99bf4ca4 & bf16 & 1 \\
+d3-nano & \texttt{vllm-sr/d3-nano} & revision 8198c9f763 & bf16 & 1 \\
+d3-lite & \texttt{vllm-sr/d3-lite} & revision 6c01fba14e & bf16 & 1 \\
+d3-edge & \texttt{vllm-sr/d3-edge} & revision bee5e872f7 & bf16 & 1 \\
+Laya-TD & \texttt{convaiinnovations/laya-typed-decisions} & revision e929ae5cf6 & fp16 & 1 \\
+OpenJev-DeBERTa & \texttt{com-kotobalabs/open-jev-deberta-v3-large} & revision 188ee67a5c & fp16 & 1 \\
+Laya-EN & \texttt{convaiinnovations/laya} & revision 7b928d828b & fp16 & 1 \\
+Laya-ML & \texttt{convaiinnovations/laya-multilingual} & revision 1720e3e335 & fp16 & 1 \\
+JevStyle-0.8B & \texttt{chaoliangUNSW/Jev-Style-0.8B-Decision-v3} & revision b023d1f9c7 & bf16 & 1 \\
+GLiClass-Edge & \texttt{knowledgator/gliclass-v4-edge} & revision 885af1af8a & bf16 & 1 \\
+Qwen3-4B, label prob. & \texttt{Qwen/Qwen3-4B-Instruct-2507} & revision cdbee75f17 & 4-bit NF4 & 1 \\
+Qwen3-0.6B & \texttt{Qwen/Qwen3-0.6B} & revision c1899de289 & bf16 & 10 samples \\
+Qwen3.6-35B-A3B & \texttt{Qwen/Qwen3.6-35B-A3B} & vllm-0.24.0 & -- & 10 samples \\
+Qwen3.6-35B-A3B, thinking & \texttt{Qwen/Qwen3.6-35B-A3B} & vllm-0.24.0 & -- & 10 samples \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Endpoints, pinned builds and draws. Hosted models are pinned to the dated build their responses report (Clef-Flash reports none); open weights to a repository revision. Qwen3.6-35B-A3B was served with vLLM 0.24.0, which reports no weight revision; the runs are identified by the chat template (hash 139397e9) and the configuration (hash c1ece4bd without thinking, 18fcd4d3 with). The d3 models were served with vLLM 0.34.0. Precision is given where we chose it. For Mammoth-27B, the surface edits (\cref{app:memo}) use build q92r7k9 for both the original and the edited text.}\label{tab:a:builds}
+\end{table*}

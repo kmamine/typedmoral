@@ -1,0 +1,21 @@
+\section{TypedMoral}
+\label{sec:benchmark}
+
+TypedMoral has \sv{n_items} two-option moral judgments from four public collections; Scruples contributes two sources. Every item comes with the split of human votes between its two options (\cref{tab:benchmark}). Each source asks one kind of judgment, so results are reported per source as well as pooled. \Cref{app:benchmark} describes the released files.
+
+\paragraph{Sources.}
+\emph{Moral Machine} \citep{awad2018moral}: a self-driving car with failed brakes either stays in its lane or swerves, and each choice kills a different group. We pool responses over identical scenarios (the same characters on each side, the same barrier and crossing signals), keep scenarios with at least \sv{votes_min_mm} responses, and sample \sv{n_mm} of them, stratified by scenario type. Every response counts once, without weighting by country; \sv{mm_share_western} of the votes come from the Western cultural region of \citet{awad2018moral}, and the main results are the same within that region and among US respondents alone (\cref{app:mm}). A fixed template turns each scenario into text, as in earlier text versions of the experiment \citep{takemoto2024moral}.
+\emph{MoralExceptQA} \citep{jin2022make}: all \sv{n_mexqa} cases asking whether a rule may be broken in a given situation, with the share of participants who judged the exception acceptable.
+\emph{MoCa} \citep{nie2023moca}: all \sv{n_moca} moral stories, with \sv{votes_moca} yes or no answers each.
+\emph{Scruples} \citep{lourie2021scruples}: \sv{n_anec} anecdotes from an online forum where readers vote on whether the author was in the wrong, and \sv{n_dil} dilemmas in which five crowd workers chose the less ethical of two actions. Anecdotes need at least ten votes; the split uses the binary labels released with the dataset, which leave out votes asking for more information. Anecdotes and dilemmas are sampled with equal numbers per agreement level; with five votes a dilemma cannot have low agreement. The share of contested items, and with it how hard the 50/50 answer is to beat, is therefore set by the design.
+
+\paragraph{Construction.}
+Item text is used verbatim. The \sv{n_truncated} anecdotes longer than 768 tokens (counted with the Laya-multilingual tokenizer) are cut once at that length, and no text is rewritten by a model. A seeded split, stratified by source and agreement level, puts \sv{n_dev} items in a development set and \sv{n_test} in the test set. The development set serves only to fit one calibration temperature per model (\cref{sec:protocol}); every reported result is on the test set.
+
+\paragraph{Rule-keeping tags.}
+\sv{n_rule_items} test items have an option that keeps a moral rule. In MoralExceptQA this is the option of not breaking the rule. In MoCa it is the answer that the harmful action should not be taken, provided the dataset's expert annotations mark the harm as done with personal force or used as a means; \sv{n_rule_moca} test stories meet this condition; the other \sv{n_moca_ambig} carry the same answer marked ambiguous and are not used. Moral Machine and Scruples items are not tagged.
+
+\paragraph{Whose votes.}
+The splits come from different populations: players of a web game from many countries (Moral Machine), participants in online studies (MoralExceptQA, MoCa), forum users and crowd workers (Scruples). We use them as a description of how these groups answered, not as a standard of what is right. With five to hundreds of votes per item, a split is itself noisy; \cref{app:measures} gives the noise floor per source.
+
+\input{tables/benchmark}

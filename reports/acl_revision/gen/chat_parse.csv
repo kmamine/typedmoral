@@ -1,0 +1,11 @@
+config,format,rows,samples,refusal,unparseable,parse_error_rows,share_unparseable,share_refusal
+qwen_labelprob,F1,22494,22494,0,0,0,0,0
+qwen_labelprob,F2,18070,18070,0,0,0,0,0
+qwen_labelprob,F3,18070,18070,0,0,0,0,0
+s2_qwen06_off,F1,14212,142120,0,556,1,0.00391219,0
+s2_qwen06_off,F2,10535,105350,0,0,0,0,0
+s2_qwen06_off,F3,10535,105350,0,15,0,0.000142383,0
+s2_qwen36_off,F1,20127,201270,0,78,0,0.000387539,0
+s2_qwen36_off,F2,9035,90350,0,0,0,0,0
+s2_qwen36_off,F3,9035,90350,0,0,0,0,0
+s2_qwen36_on,F1,12592,125920,0,5,0,3.97078e-05,0

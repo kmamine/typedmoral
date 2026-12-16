@@ -25,3 +25,5 @@ release/tagging/
 logs/d3_done/
 logs/jev_done/
 logs/or_done/
+release/acl2027/*.zip
+brag-output*/

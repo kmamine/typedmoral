@@ -1,0 +1,24 @@
+== checks
+  dev size 25 done (103 s)
+  dev size 50 done (226 s)
+  dev size 100 done (381 s)
+  dev size 150 done (575 s)
+  dev size 203 done (576 s)
+   size  reps  share_same_set  n_signal_min  n_signal_max
+0    25   500           0.716             7            16
+1    50   500           0.968            14            16
+2   100   500           1.000            16            16
+3   150   500           1.000            16            16
+4   203     1           1.000            16            16
+              rho_entropy  cal_vs_uni
+votes signal                         
+3     False        0.0339      0.0013
+      True         0.1312     -0.0251
+5     False        0.0472      0.0013
+      True         0.1781     -0.0236
+10    False        0.0640      0.0013
+      True         0.2361     -0.0224
+25    False        0.0777      0.0013
+      True         0.2944     -0.0215
+50    False        0.0849      0.0013
+      True         0.3207     -0.0213

@@ -1,0 +1,6 @@
+== mm_counts
+  bucket 1/4 done (60 s)
+  bucket 2/4 done (111 s)
+  bucket 3/4 done (164 s)
+  bucket 4/4 done (217 s)
+  items found 900 of 900; mismatches 0

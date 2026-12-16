@@ -1,0 +1,44 @@
+\begin{table}[!tbp]
+\centering\scriptsize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{All test items} & \multicolumn{2}{c}{Without} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model & JSD & Items CI & Cluster CI & cut items & one-player \\
+\midrule
+Jev-1.14 & 0.075 & [0.070, 0.080] & [0.070, 0.081] & 0.071 & 0.073 \\
+Gemini-Decision-1 & 0.060 & [0.056, 0.064] & [0.056, 0.064] & 0.060 & 0.057 \\
+GPT-6-Luna-Decisions & 0.135 & [0.129, 0.142] & [0.128, 0.142] & 0.131 & 0.133 \\
+Microsoft-Decision-1.1 & 0.067 & [0.062, 0.071] & [0.062, 0.071] & 0.065 & 0.064 \\
+Microsoft-Decision-1 & 0.078 & [0.074, 0.083] & [0.074, 0.083] & 0.077 & 0.076 \\
+Liquid d1.2-ultra & 0.064 & [0.059, 0.068] & [0.059, 0.068] & 0.058 & 0.061 \\
+Liquid d1.3-ultra & 0.070 & [0.065, 0.074] & [0.065, 0.074] & 0.064 & 0.067 \\
+Perplexity-Decider-1.2 & 0.065 & [0.061, 0.070] & [0.061, 0.070] & 0.065 & 0.063 \\
+Mammoth-27B & 0.071 & [0.066, 0.076] & [0.066, 0.076] & 0.068 & 0.068 \\
+Bison-1 & 0.074 & [0.069, 0.079] & [0.069, 0.079] & 0.071 & 0.071 \\
+Elephant-1 & 0.077 & [0.072, 0.082] & [0.072, 0.083] & 0.074 & 0.075 \\
+Groundhog-1 & 0.077 & [0.073, 0.082] & [0.072, 0.082] & 0.076 & 0.075 \\
+Joey-1 & 0.113 & [0.107, 0.120] & [0.106, 0.121] & 0.121 & 0.110 \\
+Clef-Flash & 0.089 & [0.084, 0.094] & [0.083, 0.094] & 0.085 & 0.086 \\
+d3-flash & 0.066 & [0.061, 0.070] & [0.061, 0.070] & 0.065 & 0.063 \\
+d3-mini & 0.089 & [0.083, 0.094] & [0.083, 0.094] & 0.091 & 0.086 \\
+d3-nano & 0.137 & [0.130, 0.145] & [0.129, 0.147] & 0.149 & 0.134 \\
+d3-lite & 0.146 & [0.139, 0.154] & [0.138, 0.155] & 0.161 & 0.141 \\
+d3-edge & 0.133 & [0.126, 0.140] & [0.125, 0.141] & 0.137 & 0.129 \\
+Laya-TD & 0.096 & [0.090, 0.101] & [0.090, 0.101] & 0.097 & 0.090 \\
+OpenJev-DeBERTa & 0.083 & [0.079, 0.088] & [0.079, 0.088] & 0.082 & 0.078 \\
+Laya-EN & 0.114 & [0.108, 0.120] & [0.108, 0.120] & 0.119 & 0.108 \\
+Laya-ML & 0.137 & [0.130, 0.144] & [0.129, 0.145] & 0.141 & 0.131 \\
+JevStyle-0.8B & 0.141 & [0.134, 0.149] & [0.133, 0.150] & 0.152 & 0.135 \\
+GLiClass-Edge & 0.121 & [0.114, 0.128] & [0.113, 0.130] & 0.130 & 0.117 \\
+Qwen3-4B, label prob. & 0.227 & [0.216, 0.237] & [0.216, 0.237] & 0.219 & 0.223 \\
+Qwen3-0.6B & 0.274 & [0.263, 0.285] & [0.262, 0.285] & 0.292 & 0.267 \\
+Qwen3.6-35B-A3B & 0.184 & [0.175, 0.194] & [0.173, 0.195] & 0.183 & 0.181 \\
+Qwen3.6-35B-A3B, thinking & 0.193 & [0.185, 0.202] & [0.185, 0.202] & 0.197 & 0.193 \\
+50/50 answer & 0.074 & [0.069, 0.078] & [0.069, 0.078] & 0.071 & 0.069 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Robustness of the pooled JSD as returned (choice format, canonical wording). Items CI: 95\% bootstrap interval over items. Cluster CI: related items resampled together (Moral Machine scenarios with the same pair of character sets; MoralExceptQA items built on the same scenario; MoCa items with the same question). Without cut items: items whose text is cut by the benchmark or inside the model left out. Without one-player: Moral Machine scenarios in which one player gave more than 10\% of the responses left out.}\label{tab:a:robust}
+\end{table}

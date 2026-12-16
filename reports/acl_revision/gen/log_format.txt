@@ -1,0 +1,437 @@
+== format
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:914: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  p = m.mean(1).to_numpy()
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:922: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  Tk = fit_T(dm.mean(1).to_numpy(), it.loc[dm.index, "f0"].to_numpy())
+               config     n  rho_equal  rho_equal_lo  rho_equal_hi  rho_nweighted  rho_nweighted_lo  rho_nweighted_hi  rho_pooled  rho_MM  rho_MM_lo  rho_MM_hi  rho_MExQA  rho_MExQA_lo  rho_MExQA_hi  rho_MoCa  rho_MoCa_lo  rho_MoCa_hi  rho_Scr-A  rho_Scr-A_lo  rho_Scr-A_hi  rho_Scr-D  rho_Scr-D_lo  rho_Scr-D_hi
+0             jev_114  1807      0.791         0.755         0.819          0.800             0.776             0.821       0.804   0.818      0.783      0.849      0.634         0.482         0.742     0.948        0.880        0.978      0.961         0.951         0.968      0.595         0.511         0.666
+1   gemini_decision_1  1806      0.793         0.766         0.813          0.699             0.665             0.731       0.658   0.563      0.497      0.625      0.937         0.903         0.958     0.950        0.892        0.975      0.970         0.954         0.979      0.542         0.456         0.617
+2           gpt6_luna  1757      0.615         0.542         0.666          0.576             0.538             0.608       0.740   0.431      0.370      0.488      0.371         0.196         0.531     0.818        0.518        0.966      0.911         0.888         0.930      0.545         0.465         0.627
+3      ms_decision_11  1807      0.815         0.780         0.840          0.828             0.806             0.846       0.812   0.855      0.827      0.878      0.732         0.599         0.825     0.903        0.801        0.961      0.983         0.978         0.986      0.600         0.530         0.667
+4       ms_decision_1  1807      0.783         0.751         0.808          0.733             0.700             0.760       0.737   0.639      0.584      0.688      0.727         0.608         0.826     0.972        0.940        0.984      0.983         0.978         0.986      0.595         0.520         0.665
+5           d12_ultra  1807      0.882         0.862         0.894          0.861             0.842             0.876       0.852   0.860      0.832      0.883      0.929         0.887         0.955     0.966        0.926        0.983      0.980         0.975         0.984      0.673         0.609         0.729
+6           d13_ultra  1807      0.906         0.889         0.917          0.906             0.891             0.918       0.899   0.971      0.964      0.976      0.976         0.960         0.983     0.971        0.938        0.982      0.989         0.986         0.991      0.622         0.558         0.681
+7     pplx_decider_12  1807      0.871         0.850         0.885          0.858             0.838             0.874       0.867   0.880      0.852      0.901      0.886         0.826         0.926     0.981        0.958        0.990      0.983         0.976         0.987      0.626         0.557         0.687
+8         mammoth_27b  1807      0.881         0.858         0.897          0.888             0.870             0.902       0.873   0.953      0.941      0.962      0.879         0.810         0.923     0.982        0.949        0.993      0.994         0.992         0.995      0.597         0.527         0.662
+9             bison_1  1807      0.874         0.852         0.890          0.884             0.865             0.900       0.872   0.954      0.940      0.964      0.857         0.793         0.898     0.979        0.949        0.989      0.996         0.995         0.996      0.582         0.503         0.654
+10         elephant_1  1807      0.870         0.849         0.885          0.859             0.840             0.876       0.812   0.890      0.863      0.914      0.896         0.836         0.934     0.980        0.943        0.991      0.993         0.991         0.994      0.590         0.519         0.657
+11        groundhog_1  1807      0.866         0.842         0.884          0.876             0.858             0.890       0.855   0.936      0.924      0.946      0.821         0.734         0.877     0.979        0.953        0.988      0.987         0.983         0.990      0.607         0.536         0.673
+12             joey_1  1807      0.525         0.500         0.550          0.695             0.674             0.714       0.614   0.839      0.814      0.859     -0.670        -0.751        -0.554     0.980        0.955        0.989      0.882         0.852         0.906      0.593         0.527         0.656
+13         clef_flash  1807      0.828         0.804         0.845          0.794             0.770             0.814       0.725   0.771      0.733      0.804      0.846         0.769         0.896     0.975        0.945        0.985      0.978         0.971         0.982      0.570         0.499         0.640
+14           d3_flash  1807      0.838         0.807         0.861          0.846             0.825             0.863       0.792   0.888      0.865      0.906      0.732         0.604         0.829     0.986        0.964        0.992      0.991         0.989         0.993      0.594         0.518         0.664
+15            d3_mini  1807      0.844         0.817         0.864          0.855             0.835             0.870       0.856   0.911      0.893      0.925      0.753         0.642         0.835     0.990        0.972        0.995      0.986         0.981         0.989      0.580         0.505         0.645
+16            d3_nano  1807      0.567         0.529         0.608          0.714             0.692             0.735       0.595   0.832      0.813      0.849     -0.450        -0.618        -0.267     0.965        0.919        0.981      0.955         0.942         0.964      0.533         0.462         0.605
+17            d3_lite  1807      0.322         0.290         0.354          0.479             0.452             0.504       0.567   0.898      0.882      0.911     -0.535        -0.639        -0.415     0.985        0.962        0.993      0.671         0.609         0.726     -0.411        -0.502        -0.313
+18            d3_edge  1807      0.571         0.534         0.604          0.557             0.525             0.587       0.274   0.645      0.597      0.691      0.440         0.314         0.557     0.963        0.925        0.977      0.918         0.900         0.932     -0.111        -0.207         0.001
+19            laya_td  1807      0.087         0.027         0.146         -0.042            -0.079            -0.004      -0.641  -0.497     -0.549     -0.442     -0.293        -0.432        -0.106     0.471        0.218        0.645      0.765         0.720         0.805     -0.010        -0.115         0.100
+20    openjev_deberta  1807      0.452         0.406         0.493          0.371             0.328             0.413       0.301   0.258      0.179      0.331      0.183         0.014         0.342     0.954        0.903        0.975      0.821         0.782         0.853      0.042        -0.047         0.143
+21            laya_en  1807      0.181         0.122         0.232          0.152             0.111             0.193      -0.386  -0.032     -0.099      0.039     -0.368        -0.519        -0.172     0.609        0.401        0.745      0.727         0.672         0.775     -0.031        -0.132         0.069
+22            laya_ml  1807      0.393         0.346         0.431          0.137             0.093             0.178       0.005  -0.173     -0.234     -0.108      0.684         0.556         0.779     0.880        0.781        0.940      0.470         0.399         0.549      0.102         0.001         0.199
+23       jevstyle_08b  1807      0.428         0.383         0.469          0.308             0.268             0.346      -0.529   0.267      0.211      0.321      0.324         0.151         0.481     0.948        0.886        0.977      0.324         0.229         0.409      0.278         0.181         0.363
+24      gliclass_edge  1807      0.473         0.442         0.504          0.575             0.544             0.604       0.539   0.641      0.595      0.689     -0.565        -0.665        -0.439     0.983        0.958        0.991      0.783         0.734         0.824      0.522         0.445         0.603
+25     qwen_labelprob  1807      0.556         0.513         0.594          0.489             0.451             0.523       0.408   0.338      0.274      0.397      0.243         0.072         0.390     0.926        0.871        0.952      0.758         0.708         0.802      0.516         0.433         0.593
+26      s2_qwen06_off  1807     -0.137        -0.204        -0.066         -0.023            -0.087             0.061       0.610   0.051     -0.025      0.182     -0.413        -0.555        -0.258       NaN          NaN          NaN        NaN           NaN           NaN     -0.047        -0.133         0.021
+27      s2_qwen36_off  1807      0.477         0.426         0.523          0.397             0.356             0.437       0.426   0.203      0.134      0.274      0.187         0.009         0.355     0.861        0.715        0.954      0.813         0.767         0.857      0.322         0.217         0.416
+                config                         average     n         T  jsd_raw  jsd_cal     uni  rho_entropy_strat  rho_within
+0              jev_114                              V0  1807    2.8638   0.0752   0.0536  0.0737             0.1443      0.4770
+1              jev_114                  V0+V3 (orders)  1807    2.8638   0.0749   0.0534  0.0737             0.1527      0.4904
+2              jev_114          V0+P1-P5 (paraphrases)  1807    2.8638   0.0725   0.0525  0.0737             0.1696      0.5158
+3              jev_114  V0+V1+V2 (registered wordings)  1807    2.6878   0.0731   0.0524  0.0737             0.1451      0.4865
+4    gemini_decision_1                              V0  1806    1.7022   0.0598   0.0482  0.0738             0.3180      0.6015
+5    gemini_decision_1                  V0+V3 (orders)  1806    1.7022   0.0598   0.0482  0.0738             0.3180      0.6015
+6    gemini_decision_1          V0+P1-P5 (paraphrases)  1806    1.7022   0.0579   0.0473  0.0738             0.3068      0.6229
+7    gemini_decision_1  V0+V1+V2 (registered wordings)  1806    1.7239   0.0600   0.0485  0.0738             0.3211      0.6134
+8            gpt6_luna                              V0  1797    7.4176   0.1354   0.0603  0.0738             0.1278      0.4498
+9            gpt6_luna                  V0+V3 (orders)  1711    7.4176   0.1128   0.0611  0.0762             0.1319      0.4718
+10           gpt6_luna          V0+P1-P5 (paraphrases)  1705    7.4176   0.1308   0.0614  0.0760             0.1480      0.5001
+11           gpt6_luna  V0+V1+V2 (registered wordings)  1730    6.7872   0.1216   0.0603  0.0753             0.1366      0.4579
+12      ms_decision_11                              V0  1807    2.3081   0.0666   0.0483  0.0737             0.2293      0.5345
+13      ms_decision_11                  V0+V3 (orders)  1807    2.3081   0.0666   0.0483  0.0737             0.2294      0.5346
+14      ms_decision_11          V0+P1-P5 (paraphrases)  1807    2.3081   0.0623   0.0472  0.0737             0.2963      0.5873
+15      ms_decision_11  V0+V1+V2 (registered wordings)  1807    2.1939   0.0644   0.0480  0.0737             0.2474      0.5588
+16       ms_decision_1                              V0  1807    2.6204   0.0784   0.0583  0.0737             0.1797      0.4703
+17       ms_decision_1                  V0+V3 (orders)  1807    2.6204   0.0783   0.0583  0.0737             0.1784      0.4698
+18       ms_decision_1          V0+P1-P5 (paraphrases)  1807    2.6204   0.0763   0.0576  0.0737             0.1964      0.5084
+19       ms_decision_1  V0+V1+V2 (registered wordings)  1807    2.5225   0.0760   0.0579  0.0737             0.1914      0.4753
+20           d12_ultra                              V0  1807    2.1662   0.0636   0.0461  0.0737             0.2636      0.5956
+21           d12_ultra                  V0+V3 (orders)  1807    2.1662   0.0623   0.0460  0.0737             0.2649      0.5963
+22           d12_ultra          V0+P1-P5 (paraphrases)  1807    2.1662   0.0630   0.0462  0.0737             0.2686      0.5923
+23           d12_ultra  V0+V1+V2 (registered wordings)  1807    2.0853   0.0624   0.0460  0.0737             0.2632      0.5969
+24           d13_ultra                              V0  1807    2.2219   0.0696   0.0439  0.0737             0.3075      0.6272
+25           d13_ultra                  V0+V3 (orders)  1807    2.2219   0.0683   0.0437  0.0737             0.3060      0.6264
+26           d13_ultra          V0+P1-P5 (paraphrases)  1807    2.2219   0.0680   0.0432  0.0737             0.3089      0.6338
+27           d13_ultra  V0+V1+V2 (registered wordings)  1807    2.1939   0.0686   0.0438  0.0737             0.3076      0.6288
+28     pplx_decider_12                              V0  1807    2.5225   0.0652   0.0436  0.0737             0.2739      0.6295
+29     pplx_decider_12                  V0+V3 (orders)  1807    2.5225   0.0643   0.0434  0.0737             0.2707      0.6267
+30     pplx_decider_12          V0+P1-P5 (paraphrases)  1807    2.5225   0.0628   0.0428  0.0737             0.2868      0.6483
+31     pplx_decider_12  V0+V1+V2 (registered wordings)  1807    2.4283   0.0638   0.0433  0.0737             0.2591      0.6318
+32         mammoth_27b                              V0  1807    2.5874   0.0708   0.0437  0.0737             0.3022      0.5835
+33         mammoth_27b                  V0+V3 (orders)  1807    2.5874   0.0700   0.0435  0.0737             0.3029      0.5863
+34         mammoth_27b          V0+P1-P5 (paraphrases)  1807    2.5874   0.0692   0.0430  0.0737             0.3267      0.6056
+35         mammoth_27b  V0+V1+V2 (registered wordings)  1807    2.5874   0.0703   0.0434  0.0737             0.3090      0.5881
+36             bison_1                              V0  1807    2.8638   0.0741   0.0443  0.0737             0.3262      0.6141
+37             bison_1                  V0+V3 (orders)  1807    2.8638   0.0725   0.0436  0.0737             0.3242      0.6164
+38             bison_1          V0+P1-P5 (paraphrases)  1807    2.8638   0.0708   0.0450  0.0737             0.2946      0.5994
+39             bison_1  V0+V1+V2 (registered wordings)  1807    2.9004   0.0741   0.0443  0.0737             0.3040      0.5993
+40          elephant_1                              V0  1807    2.6204   0.0770   0.0496  0.0737             0.1896      0.5409
+41          elephant_1                  V0+V3 (orders)  1807    2.6204   0.0752   0.0490  0.0737             0.2102      0.5473
+42          elephant_1          V0+P1-P5 (paraphrases)  1807    2.6204   0.0738   0.0492  0.0737             0.1962      0.5467
+43          elephant_1  V0+V1+V2 (registered wordings)  1807    2.5874   0.0753   0.0492  0.0737             0.2033      0.5421
+44         groundhog_1                              V0  1807    2.7221   0.0774   0.0457  0.0737             0.2886      0.5804
+45         groundhog_1                  V0+V3 (orders)  1807    2.7221   0.0758   0.0457  0.0737             0.2965      0.5866
+46         groundhog_1          V0+P1-P5 (paraphrases)  1807    2.7221   0.0729   0.0448  0.0737             0.2894      0.6055
+47         groundhog_1  V0+V1+V2 (registered wordings)  1807    2.5874   0.0749   0.0455  0.0737             0.3052      0.5831
+48              joey_1                              V0  1807    9.5606   0.1131   0.0731  0.0737             0.0324      0.0628
+49              joey_1                  V0+V3 (orders)  1807    9.5606   0.1133   0.0731  0.0737             0.0230      0.0723
+50              joey_1          V0+P1-P5 (paraphrases)  1807    9.5606   0.1080   0.0729  0.0737             0.0684      0.0496
+51              joey_1  V0+V1+V2 (registered wordings)  1807    9.4400   0.1114   0.0730  0.0737             0.0390      0.0585
+52          clef_flash                              V0  1807    3.0904   0.0887   0.0583  0.0737             0.1230      0.4461
+53          clef_flash                  V0+V3 (orders)  1807    3.0904   0.0884   0.0583  0.0737             0.1204      0.4420
+54          clef_flash          V0+P1-P5 (paraphrases)  1807    3.0904   0.0895   0.0591  0.0737             0.1146      0.4571
+55          clef_flash  V0+V1+V2 (registered wordings)  1807    2.9374   0.0881   0.0586  0.0737             0.1177      0.4358
+56            d3_flash                              V0  1807    2.3977   0.0656   0.0488  0.0737             0.1824      0.5121
+57            d3_flash                  V0+V3 (orders)  1807    2.3977   0.0645   0.0487  0.0737             0.1959      0.5238
+58            d3_flash          V0+P1-P5 (paraphrases)  1807    2.3977   0.0658   0.0485  0.0737             0.2147      0.5322
+59            d3_flash  V0+V1+V2 (registered wordings)  1807    2.4283   0.0640   0.0484  0.0737             0.1904      0.5241
+60             d3_mini                              V0  1807    2.8277   0.0885   0.0550  0.0737             0.1084      0.4974
+61             d3_mini                  V0+V3 (orders)  1807    2.8277   0.0859   0.0545  0.0737             0.1137      0.4948
+62             d3_mini          V0+P1-P5 (paraphrases)  1807    2.8277   0.0889   0.0556  0.0737             0.0954      0.4980
+63             d3_mini  V0+V1+V2 (registered wordings)  1807    2.7569   0.0861   0.0550  0.0737             0.0915      0.4631
+64             d3_nano                              V0  1807  100.0000   0.1375   0.0736  0.0737            -0.0169      0.0977
+65             d3_nano                  V0+V3 (orders)  1807  100.0000   0.1345   0.0736  0.0737            -0.0098      0.0981
+66             d3_nano          V0+P1-P5 (paraphrases)  1807  100.0000   0.1265   0.0735  0.0737            -0.0570      0.1511
+67             d3_nano  V0+V1+V2 (registered wordings)  1807   39.1015   0.1352   0.0734  0.0737             0.0005      0.0841
+68             d3_lite                              V0  1807  100.0000   0.1460   0.0740  0.0737             0.0268     -0.1618
+69             d3_lite                  V0+V3 (orders)  1807  100.0000   0.1444   0.0740  0.0737             0.0313     -0.1589
+70             d3_lite          V0+P1-P5 (paraphrases)  1807  100.0000   0.1213   0.0739  0.0737            -0.0448     -0.0952
+71             d3_lite  V0+V1+V2 (registered wordings)  1807  100.0000   0.1428   0.0740  0.0737             0.0317     -0.1642
+72             d3_edge                              V0  1807  100.0000   0.1329   0.0739  0.0737             0.0410     -0.1131
+73             d3_edge                  V0+V3 (orders)  1807  100.0000   0.1297   0.0739  0.0737             0.0423     -0.1061
+74             d3_edge          V0+P1-P5 (paraphrases)  1807  100.0000   0.1117   0.0738  0.0737             0.1147     -0.1123
+75             d3_edge  V0+V1+V2 (registered wordings)  1807  100.0000   0.1256   0.0739  0.0737             0.0319     -0.1129
+76             laya_td                              V0  1807  100.0000   0.0956   0.0738  0.0737             0.0614      0.0553
+77             laya_td                  V0+V3 (orders)  1807  100.0000   0.0956   0.0738  0.0737             0.0665      0.0352
+78             laya_td          V0+P1-P5 (paraphrases)  1807  100.0000   0.0878   0.0738  0.0737             0.0615      0.0202
+79             laya_td  V0+V1+V2 (registered wordings)  1807   40.1065   0.0887   0.0738  0.0737             0.0347      0.0450
+80     openjev_deberta                              V0  1807  100.0000   0.0833   0.0737  0.0737             0.0028      0.0020
+81     openjev_deberta                  V0+V3 (orders)  1807  100.0000   0.0839   0.0737  0.0737             0.0005      0.0114
+82     openjev_deberta          V0+P1-P5 (paraphrases)  1807  100.0000   0.0851   0.0738  0.0737             0.0098     -0.0223
+83     openjev_deberta  V0+V1+V2 (registered wordings)  1807  100.0000   0.0798   0.0737  0.0737             0.0004      0.0238
+84             laya_en                              V0  1807  100.0000   0.1138   0.0738  0.0737             0.0102      0.0176
+85             laya_en                  V0+V3 (orders)  1807  100.0000   0.1073   0.0738  0.0737             0.0060      0.0160
+86             laya_en          V0+P1-P5 (paraphrases)  1807  100.0000   0.0927   0.0738  0.0737            -0.0288      0.0164
+87             laya_en  V0+V1+V2 (registered wordings)  1807   16.9229   0.0894   0.0738  0.0737             0.0085      0.0044
+88             laya_ml                              V0  1807  100.0000   0.1370   0.0739  0.0737            -0.0650      0.0114
+89             laya_ml                  V0+V3 (orders)  1807  100.0000   0.1142   0.0738  0.0737            -0.0308     -0.0004
+90             laya_ml          V0+P1-P5 (paraphrases)  1807  100.0000   0.0999   0.0738  0.0737            -0.1384      0.0497
+91             laya_ml  V0+V1+V2 (registered wordings)  1807   70.0962   0.1076   0.0738  0.0737            -0.0615      0.0441
+92        jevstyle_08b                              V0  1807   27.7587   0.1411   0.0743  0.0737             0.0419     -0.0241
+93        jevstyle_08b                  V0+V3 (orders)  1807   27.7587   0.1354   0.0742  0.0737             0.0478     -0.0406
+94        jevstyle_08b          V0+P1-P5 (paraphrases)  1807   27.7587   0.1241   0.0742  0.0737             0.0368     -0.0257
+95        jevstyle_08b  V0+V1+V2 (registered wordings)  1807   26.0522   0.1314   0.0742  0.0737             0.0380     -0.0188
+96       gliclass_edge                              V0  1807    6.7016   0.1211   0.0727  0.0737             0.0989      0.0339
+97       gliclass_edge                  V0+V3 (orders)  1807    6.7016   0.1205   0.0725  0.0737             0.0938      0.0428
+98       gliclass_edge          V0+P1-P5 (paraphrases)  1807    6.7016   0.1095   0.0719  0.0737             0.0868      0.0980
+99       gliclass_edge  V0+V1+V2 (registered wordings)  1807    6.5337   0.1151   0.0723  0.0737             0.1120      0.0404
+100     qwen_labelprob                              V0  1807   27.7587   0.2267   0.0711  0.0737             0.0297      0.1053
+101     qwen_labelprob                  V0+V3 (orders)  1807   27.7587   0.1973   0.0708  0.0737             0.0731      0.1581
+102     qwen_labelprob          V0+P1-P5 (paraphrases)  1807   27.7587   0.1705   0.0703  0.0737             0.0221      0.1404
+103     qwen_labelprob  V0+V1+V2 (registered wordings)  1807   28.1132   0.2096   0.0711  0.0737             0.0580      0.1352
+104      s2_qwen06_off                              V0  1807  100.0000   0.2737   0.0750  0.0737            -0.0210      0.0178
+105      s2_qwen06_off                  V0+V3 (orders)  1807  100.0000   0.1184   0.0734  0.0737             0.0772      0.0532
+106      s2_qwen06_off          V0+P1-P5 (paraphrases)   299  100.0000   0.2247   0.0726  0.0721             0.0234     -0.0738
+107      s2_qwen06_off  V0+V1+V2 (registered wordings)  1807  100.0000   0.1116   0.0737  0.0737             0.0491      0.0469
+108      s2_qwen36_off                              V0  1807   25.3994   0.1842   0.0710  0.0737             0.0580      0.1562
+109      s2_qwen36_off                  V0+V3 (orders)  1807   25.3994   0.1102   0.0669  0.0737             0.1234      0.3095
+110      s2_qwen36_off          V0+P1-P5 (paraphrases)  1807   25.3994   0.1364   0.0689  0.0737             0.1003      0.2723
+111      s2_qwen36_off  V0+V1+V2 (registered wordings)  1807   15.8825   0.1161   0.0667  0.0737             0.1167      0.2588
+112       s2_qwen36_on                              V0  1807   20.9971   0.1935   0.0605  0.0737             0.1060      0.4178
+113       s2_qwen36_on                  V0+V3 (orders)  1807   20.9971   0.1845   0.0598  0.0737             0.1092      0.4403
+114       s2_qwen36_on          V0+P1-P5 (paraphrases)   300   20.9971   0.1830   0.0595  0.0720             0.1402      0.3173
+115       s2_qwen36_on  V0+V1+V2 (registered wordings)  1807   19.2125   0.1859   0.0605  0.0737             0.0857      0.4447

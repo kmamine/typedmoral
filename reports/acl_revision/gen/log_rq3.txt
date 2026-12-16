@@ -1,0 +1,146 @@
+== rq3
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:984: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r["index_stable"] = w[stable].mean(1).mean() if stable.any() else np.nan
+               config                    name  group  signal    n  index  index_lo  index_hi  index_minus_people  index_V0  index_V1  index_V2  word_effect  index_MExQA  people_MExQA  index_MoCa  people_MoCa  n_stable  index_stable  people_stable  index_calibrated  index_low_agreement  people_low_agreement  sharpened_people_index
+0             jev_114                Jev-1.14  typed    True  166  0.748     0.706     0.790               0.194     0.764     0.726     0.755       -0.010        0.783         0.564       0.612        0.518       154         0.767          0.577             0.643                0.819                 0.514                   0.576
+1   gemini_decision_1       Gemini-Decision-1  typed    True  166  0.609     0.561     0.659               0.054     0.595     0.609     0.622       -0.020        0.599         0.564       0.645        0.518       146         0.623          0.557             0.586                0.639                 0.514                   0.567
+2           gpt6_luna              GPT-6-Luna  typed    True  166  0.697     0.654     0.737               0.142     0.742     0.592     0.757       -0.090        0.649         0.564       0.884        0.518       113         0.732          0.488             0.562                0.824                 0.514                   0.587
+3      ms_decision_11  Microsoft-Decision-1.1  typed    True  166  0.621     0.583     0.661               0.067     0.604     0.609     0.650       -0.044        0.639         0.564       0.551        0.518       153         0.631          0.549             0.565                0.701                 0.514                   0.572
+4       ms_decision_1    Microsoft-Decision-1  typed    True  166  0.624     0.588     0.660               0.069     0.626     0.578     0.668       -0.066        0.625         0.564       0.621        0.518       132         0.644          0.546             0.564                0.649                 0.514                   0.574
+5           d12_ultra       Liquid-d1.2-ultra  typed    True  166  0.562     0.516     0.609               0.007     0.549     0.586     0.549        0.019        0.576         0.564       0.506        0.518       152         0.570          0.550             0.532                0.606                 0.514                   0.571
+6           d13_ultra       Liquid-d1.3-ultra  typed    True  166  0.580     0.528     0.635               0.026     0.580     0.580     0.581       -0.001        0.608         0.564       0.474        0.518       160         0.583          0.556             0.559                0.585                 0.514                   0.572
+7     pplx_decider_12  Perplexity-Decider-1.2  typed    True  166  0.735     0.687     0.782               0.181     0.723     0.746     0.736       -0.001        0.743         0.564       0.703        0.518       154         0.753          0.576             0.648                0.785                 0.514                   0.574
+8         mammoth_27b             Mammoth-27B  typed    True  166  0.565     0.514     0.621               0.011     0.553     0.558     0.584       -0.029        0.619         0.564       0.357        0.518       154         0.568          0.554             0.533                0.559                 0.514                   0.574
+9             bison_1                 Bison-1  typed    True  166  0.577     0.530     0.623               0.023     0.593     0.549     0.590       -0.019        0.636         0.564       0.349        0.518       154         0.581          0.557             0.532                0.645                 0.514                   0.576
+10         elephant_1              Elephant-1  typed    True  166  0.660     0.612     0.710               0.105     0.657     0.644     0.679       -0.029        0.753         0.564       0.300        0.518       158         0.665          0.561             0.589                0.636                 0.514                   0.574
+11        groundhog_1             Groundhog-1  typed    True  166  0.599     0.562     0.638               0.045     0.633     0.475     0.690       -0.136        0.620         0.564       0.519        0.518       104         0.603          0.541             0.554                0.620                 0.514                   0.575
+12             joey_1                  Joey-1  typed   False  166  0.363     0.340     0.385              -0.192     0.330     0.370     0.388       -0.038        0.346         0.564       0.427        0.518       129         0.338          0.543             0.483                0.391                 0.514                   0.589
+13         clef_flash              Clef-Flash  typed    True  166  0.696     0.652     0.737               0.141     0.718     0.671     0.698       -0.004        0.724         0.564       0.587        0.518       151         0.709          0.581             0.584                0.675                 0.514                   0.577
+14           d3_flash                d3-flash  typed    True  166  0.802     0.764     0.838               0.247     0.805     0.784     0.817       -0.023        0.814         0.564       0.754        0.518       163         0.807          0.560             0.688                0.879                 0.514                   0.573
+15            d3_mini                 d3-mini  typed    True  166  0.720     0.680     0.758               0.166     0.777     0.605     0.778       -0.087        0.714         0.564       0.745        0.518       122         0.768          0.530             0.618                0.812                 0.514                   0.575
+16            d3_nano                 d3-nano  typed   False  166  0.297     0.251     0.342              -0.258     0.297     0.241     0.353       -0.084        0.199         0.564       0.675        0.518       144         0.268          0.562             0.496                0.388                 0.514                   0.599
+17            d3_lite                 d3-lite  typed   False  166  0.343     0.301     0.383              -0.211     0.353     0.344     0.333        0.015        0.268         0.564       0.636        0.518       157         0.334          0.561             0.498                0.436                 0.514                   0.599
+18            d3_edge                 d3-edge  typed   False  166  0.455     0.419     0.491              -0.099     0.435     0.502     0.429        0.039        0.417         0.564       0.605        0.518       145         0.456          0.553             0.500                0.539                 0.514                   0.599
+19            laya_td                 Laya-TD  typed   False  166  0.420     0.400     0.440              -0.135     0.441     0.436     0.382        0.057        0.425         0.564       0.398        0.518       104         0.386          0.539             0.499                0.460                 0.514                   0.599
+20    openjev_deberta         OpenJev-DeBERTa  typed   False  166  0.504     0.493     0.514              -0.051     0.465     0.499     0.547       -0.065        0.528         0.564       0.410        0.518        74         0.495          0.496             0.500                0.507                 0.514                   0.599
+21            laya_en                 Laya-EN  typed   False  166  0.436     0.411     0.461              -0.118     0.474     0.387     0.448       -0.017        0.424         0.564       0.483        0.518        79         0.391          0.589             0.499                0.492                 0.514                   0.599
+22            laya_ml                 Laya-ML  typed   False  166  0.375     0.352     0.399              -0.179     0.414     0.300     0.413       -0.056        0.394         0.564       0.303        0.518        78         0.283          0.538             0.498                0.325                 0.514                   0.599
+23       jevstyle_08b           JevStyle-0.8B  typed   False  166  0.200     0.170     0.231              -0.355     0.191     0.213     0.196        0.007        0.124         0.564       0.495        0.518       158         0.187          0.551             0.485                0.282                 0.514                   0.596
+24      gliclass_edge           GLiClass-Edge  typed   False  166  0.372     0.336     0.409              -0.183     0.400     0.312     0.403       -0.047        0.310         0.564       0.613        0.518       126         0.339          0.569             0.474                0.398                 0.514                   0.586
+25     qwen_labelprob          Qwen-LabelProb   chat   False  166  0.774     0.727     0.821               0.219     0.762     0.761     0.798       -0.036        0.767         0.564       0.800        0.518       116         0.861          0.537             0.557                0.796                 0.514                   0.596
+26      s2_qwen06_off              Qwen3-0.6B   chat   False  166  0.445     0.416     0.474              -0.109     0.339     0.822     0.174        0.407        0.512         0.564       0.185        0.518        22         0.188          0.488             0.498                0.390                 0.514                   0.599
+27      s2_qwen36_off             Qwen3.6-35B   chat   False  166  0.646     0.597     0.692               0.091     0.560     0.649     0.728       -0.123        0.607         0.564       0.795        0.518        86         0.724          0.496             0.533                0.744                 0.514                   0.595
+28       s2_qwen36_on       Qwen3.6-35B-Think   chat    True  166  0.721     0.657     0.782               0.167     0.708     0.722     0.733       -0.017        0.707         0.564       0.776        0.518       155         0.732          0.558             0.566                0.816                 0.514                   0.594
+  wording    n      on     off    diff      lo      hi       p
+0      V0  166  0.7084  0.5596  0.1488  0.0723  0.2277  0.0005
+1      V1  166  0.7223  0.6493  0.0730  0.0235  0.1218  0.0045
+2      V2  166  0.7325  0.7277  0.0048 -0.0470  0.0566  0.8787
+3    mean  166  0.7211  0.6456  0.0755  0.0246  0.1272  0.0042
+{
+ "typed_mean": 0.5424165260746139,
+ "typed_sd": 0.15883263105637305,
+ "n_typed": 25,
+ "chat": {
+  "Qwen3-4B (label prob.)": 0.7736432506254868,
+  "Qwen3-0.6B": 0.4451807228915663,
+  "Qwen3.6-35B-A3B (mean of thinking on/off)": 0.6833189902467012
+ },
+ "chat_mean": 0.6340476545879181,
+ "diff_typed_minus_chat": -0.09163112851330424,
+ "diff_lo": -0.24303772441603927,
+ "diff_hi": 0.0854421979971106,
+ "p_perm": 0.36976302369763026,
+ "welch_p": 0.45250912057008646,
+ "smallest_equivalence_margin": 0.24303772441603927,
+ "lmm_logit": {
+  "chat": 0.7134184279980318,
+  "chat_lo": -0.48898594895917613,
+  "chat_hi": 1.9158228049552397,
+  "chat_p": 0.24487062588512998,
+  "thinking": 0.8897515508506233,
+  "thinking_lo": 0.5664723544027117,
+  "thinking_hi": 1.2130307472985349,
+  "thinking_p": 6.877221410721391e-08,
+  "intercept": 0.3083753568766332,
+  "vc": {
+   "item": 1.0604244404878949,
+   "model": 0.9944459523093027
+  },
+  "converged": true
+ },
+ "signal_typed_mean": 0.6530270564789926,
+ "nosignal_typed_mean": 0.3765007304680456,
+ "people": {
+  "index": 0.5545305893614458,
+  "n": 166,
+  "share_items_majority_rule": 0.5963855421686747,
+  "by_source": {
+   "MExQA": {
+    "index": 0.5640308926818182,
+    "n": 132,
+    "share_majority_rule": 0.6287878787878788
+   },
+   "MoCa": {
+    "index": 0.5176470588235295,
+    "n": 34,
+    "share_majority_rule": 0.47058823529411764
+   }
+  }
+ }
+}

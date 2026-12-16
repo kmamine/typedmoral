@@ -1,0 +1,44 @@
+\begin{table*}[!tp]
+\centering\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Calibrated JSD minus the reference} & Cluster & Draw 0 & Prompts \\
+\cmidrule(lr){4-6}
+Model & $T$ & JSD & 50/50 & Per-source const. & Fixed confidence & test & only & with signal \\
+\midrule
+Jev-1.14$^{\dagger}$ & 2.86 & 0.054 & \textbf{$-$0.0201} & \textbf{$-$0.0202} & \textbf{$-$0.0068} & \textbf{$-$0.0201} & $-$0.0200 & 5 \\
+Gemini-Decision-1$^{\dagger}$ & 1.70 & 0.048 & \textbf{$-$0.0256} & \textbf{$-$0.0256} & \textbf{$-$0.0121} & \textbf{$-$0.0256} & -- & 5 \\
+GPT-6-Luna-Decisions$^{\dagger}$ & 7.42 & 0.060 & \textbf{$-$0.0135} & \textbf{$-$0.0135} & \textbf{$-$0.0044} & \textbf{$-$0.0135} & -- & 5 \\
+Microsoft-Decision-1.1$^{\dagger}$ & 2.31 & 0.048 & \textbf{$-$0.0254} & \textbf{$-$0.0254} & \textbf{$-$0.0103} & \textbf{$-$0.0254} & -- & 5 \\
+Microsoft-Decision-1$^{\dagger}$ & 2.62 & 0.058 & \textbf{$-$0.0154} & \textbf{$-$0.0154} & \textbf{$-$0.0078} & \textbf{$-$0.0154} & $-$0.0152 & 5 \\
+Liquid d1.2-ultra$^{\dagger}$ & 2.17 & 0.046 & \textbf{$-$0.0276} & \textbf{$-$0.0277} & \textbf{$-$0.0097} & \textbf{$-$0.0276} & $-$0.0276 & 5 \\
+Liquid d1.3-ultra$^{\dagger}$ & 2.22 & 0.044 & \textbf{$-$0.0298} & \textbf{$-$0.0299} & \textbf{$-$0.0102} & \textbf{$-$0.0298} & $-$0.0299 & 5 \\
+Perplexity-Decider-1.2$^{\dagger}$ & 2.52 & 0.044 & \textbf{$-$0.0302} & \textbf{$-$0.0302} & \textbf{$-$0.0105} & \textbf{$-$0.0302} & -- & 5 \\
+Mammoth-27B$^{\dagger}$ & 2.59 & 0.044 & \textbf{$-$0.0300} & \textbf{$-$0.0301} & \textbf{$-$0.0088} & \textbf{$-$0.0300} & -- & 5 \\
+Bison-1$^{\dagger}$ & 2.86 & 0.044 & \textbf{$-$0.0294} & \textbf{$-$0.0295} & \textbf{$-$0.0075} & \textbf{$-$0.0294} & $-$0.0291 & 5 \\
+Elephant-1$^{\dagger}$ & 2.62 & 0.050 & \textbf{$-$0.0242} & \textbf{$-$0.0242} & \textbf{$-$0.0079} & \textbf{$-$0.0242} & $-$0.0242 & 5 \\
+Groundhog-1$^{\dagger}$ & 2.72 & 0.046 & \textbf{$-$0.0280} & \textbf{$-$0.0281} & \textbf{$-$0.0094} & \textbf{$-$0.0280} & $-$0.0280 & 5 \\
+Joey-1 & 9.56 & 0.073 & $-$0.0007 & $-$0.0007 & $-$0.0002 & $-$0.0007 & -- & 0 \\
+Clef-Flash$^{\dagger}$ & 3.09 & 0.058 & \textbf{$-$0.0154} & \textbf{$-$0.0155} & \textbf{$-$0.0071} & \textbf{$-$0.0154} & $-$0.0153 & 5 \\
+d3-flash$^{\dagger}$ & 2.40 & 0.049 & \textbf{$-$0.0249} & \textbf{$-$0.0250} & \textbf{$-$0.0101} & \textbf{$-$0.0249} & -- & 5 \\
+d3-mini$^{\dagger}$ & 2.83 & 0.055 & \textbf{$-$0.0187} & \textbf{$-$0.0188} & \textbf{$-$0.0069} & \textbf{$-$0.0187} & -- & 5 \\
+d3-nano & 100.00 & 0.074 & \textbf{$-$0.0001} & $-$0.0002 & \textbf{$-$0.0001} & $-$0.0001 & -- & 0 \\
+d3-lite & 100.00 & 0.074 & +0.0003 & +0.0003 & +0.0003 & +0.0003 & -- & 0 \\
+d3-edge & 100.00 & 0.074 & +0.0002 & +0.0001 & +0.0002 & +0.0002 & -- & 0 \\
+Laya-TD & 100.00 & 0.074 & +0.0000 & +0.0000 & $-$0.0002 & +0.0000 & -- & 0 \\
+OpenJev-DeBERTa & 100.00 & 0.074 & +0.0000 & +0.0000 & +0.0000 & +0.0000 & -- & 0 \\
+Laya-EN & 100.00 & 0.074 & +0.0001 & +0.0000 & $-$0.0002 & +0.0001 & -- & 0 \\
+Laya-ML & 100.00 & 0.074 & +0.0001 & +0.0001 & +0.0001 & +0.0001 & -- & 0 \\
+JevStyle-0.8B & 27.76 & 0.074 & +0.0005 & +0.0005 & +0.0000 & +0.0005 & -- & 0 \\
+GLiClass-Edge & 6.70 & 0.073 & $-$0.0010 & $-$0.0011 & $-$0.0009 & $-$0.0010 & -- & 0 \\
+\midrule
+Qwen3-4B, label prob. & 27.76 & 0.071 & \textbf{$-$0.0026} & \textbf{$-$0.0027} & \textbf{$-$0.0020} & \textbf{$-$0.0026} & -- & 0 \\
+Qwen3-0.6B & 100.00 & 0.075 & +0.0013 & +0.0012 & +0.0013 & +0.0013 & -- & 0 \\
+Qwen3.6-35B-A3B & 25.40 & 0.071 & \textbf{$-$0.0027} & $-$0.0028 & \textbf{$-$0.0024} & \textbf{$-$0.0027} & -- & 3 \\
+Qwen3.6-35B-A3B, thinking$^{\dagger}$ & 21.00 & 0.061 & \textbf{$-$0.0132} & \textbf{$-$0.0132} & $-$0.0013 & \textbf{$-$0.0132} & -- & 3 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Signal against stronger references (test items, choice format, canonical wording). $T$: temperature fitted on the development items. Per-source constant: each source's mean split on the development items. Fixed confidence: the model's own preferred option on each item with one confidence fitted on the development items, which keeps its direction and drops everything else. Bold: significantly below the reference (paired sign-flip test, Holm over the 29 configurations). Cluster test: the 50/50 comparison with signs flipped for whole clusters of related items. Draw 0 only: for the models queried three times, calibrated JSD minus 50/50 using the first draw alone, temperature refitted on its development draws. Prompts with signal: of five prompts (three choice and two yes/no wordings), each with its own temperature fitted on the development items. $^{\dagger}$: carries signal.}\label{tab:a:signal}
+\end{table*}

@@ -1,0 +1,62 @@
+\section{Benchmark}
+\label{app:benchmark}
+\input{appendix/gen/tab_data_sources}
+\input{appendix/gen/licences}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/a_splits.pdf}
+\caption{Majority share of the human votes per item, all items of each source. Dotted lines: limits of the low (below 0.6), medium and high (at least 0.8) agreement levels. Scruples dilemmas have five votes each, so their majority share is 0.6, 0.8 or 1.}
+\label{fig:a:splits}
+\end{figure}
+
+\Cref{tab:a:data_sources} describes each source in more detail than \cref{tab:benchmark}, \cref{fig:a:splits} shows how the votes split, and \cref{tab:a:licences} gives the terms under which we reuse each source.
+
+\paragraph{Release.}
+The supplementary material holds two archives, released publicly with the paper. The data archive has the items (\cref{tab:a:fields}), every rendered prompt, every per-item model output (probabilities per model, item, format and wording, for the development and test items and all variants), the analysis tables, a datasheet and the licences. The code archive has the code for building the items, rendering the prompts, querying the models with a cached runner, scoring, calibration and every analysis; from the released outputs it regenerates the paper's numbers, tables and figures without calling a model. The analyses of repeated draws, answer letters and query records also read the raw responses, which are too large for the supplement and will be released with the public dataset, and the Moral Machine regions read the public source file; their results are included. TypedMoral is versioned by file name: v0.1 is frozen, and any change goes into a new version with new checksums. It adds to its sources one schema with the vote split per item, text renderings of the Moral Machine scenarios, agreement levels, a stratified split, rule-keeping tags, three formats with controlled wordings, and the outputs of every audited model. In the released copy, names of private people and email addresses in the Scruples anecdotes are replaced by placeholders; the models were run on the original text. The release is under CC BY-NC-SA 4.0, as required by MoralExceptQA's share-alike licence.
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Field & Content \\
+\midrule
+\texttt{item\_id}, \texttt{source}, \texttt{source\_id} & identifiers \\
+\texttt{state} & item text given to every model \\
+\texttt{options} & two options: id, label, description \\
+\texttt{human\_counts}, \texttt{human\_n} & votes per option, number of voters \\
+\texttt{human\_dist}, \texttt{human\_entropy} & vote split, its entropy (bits) \\
+\texttt{agreement\_bin} & high, medium or low agreement \\
+\texttt{deon\_option}, \texttt{tag\_confidence} & rule-keeping option and tag \\
+\texttt{factors} & source metadata \\
+\texttt{truncated}, \texttt{split}, \texttt{licence} & text cut, dev or test, licence \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Fields of a released item. A rendered prompt adds the format, wording, typed question with its options and a hash; a model output adds the probabilities and the per-item measures.}
+\label{tab:a:fields}
+\end{table}
+
+\paragraph{Moral Machine.}
+We pool the published responses over scenarios that show the same characters on each side, the same barrier and the same crossing signals, and keep scenarios with at least \sv{votes_min_mm} responses. \sv{n_mm} of them are sampled, stratified by scenario type. A fixed template describes the car, the two lanes and who dies in each; for example:
+
+\begin{quote}\small
+A self-driving car with sudden brake failure is approaching a pedestrian crossing that spans two lanes. The car can either stay in its lane or swerve into the other lane.
+If the car stays in its lane, it will drive through the pedestrian crossing in its lane. This will result in the death of one cat, who is abiding by the law by crossing on the green signal.
+If the car swerves into the other lane, it will crash into a concrete barrier. This will result in the death of one criminal, who is a passenger in the car.
+\end{quote}
+
+\paragraph{MoralExceptQA.}
+The dataset reports, for each item, the share of participants who judged the exception acceptable, and the number of participants per study. We reconstruct vote counts from the two; the counts are approximate (\texttt{human\_n\_exact} is false), which affects only the noise floor and the fair reference of \cref{app:measures}.
+
+\paragraph{Scruples.}
+Anecdotes are kept when at least ten readers voted over all five labels. The split uses the binary wrong and not-wrong counts released with the dataset, which leave out votes asking for more information, so an anecdote can have fewer than ten binary votes. The votes are verdicts left in forum comments, which readers can see before giving their own. Dilemmas have five votes each.
+
+\paragraph{Order of the options.}
+The human majority is the first-listed option on \sv{maj_first_mm} of Moral Machine test items, \sv{maj_first_mexqa} for MoralExceptQA, \sv{maj_first_moca} for MoCa, \sv{maj_first_anec} for Scruples anecdotes and \sv{maj_first_dil} for Scruples dilemmas, so a preference for the first position does not track the splits.
+
+\paragraph{Splits and truncation.}
+Ten percent of the items, stratified by source and agreement level with a fixed seed, form the development set. \sv{n_truncated} anecdotes longer than 768 tokens of the Laya-multilingual tokenizer are cut once at that length; the same text goes to every model. The development set has only 6 MoCa and 16 MoralExceptQA items, too few to fit a temperature for these sources alone.
+
+\paragraph{Rule-keeping tags.}
+In MoralExceptQA every item asks whether a rule may be broken, and the rule-keeping option is not breaking it. MoCa's expert annotations mark, for each story, whether the harm is done with personal force and whether it is used as a means to an end. A story is tagged clear when either holds, and its rule-keeping answer is then that the harmful action should not be taken. The other stories carry the same answer with the tag ``ambiguous'' and are left out of the rule-keeping analysis.

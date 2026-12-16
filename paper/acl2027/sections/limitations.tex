@@ -1,0 +1,13 @@
+\section*{Limitations}
+
+\paragraph{Whose judgments.}
+The human splits come from particular groups: players of an online game from many countries, participants in online studies, users of one forum and crowd workers. They are not a sample of any national population, and Scruples readers could see earlier verdicts before voting. A model that matches them matches these groups, not people in general, and a match is not evidence that an answer is right.
+
+\paragraph{Item format.}
+All items are two-option questions in English. Deployed typed models often answer questions with more options, in other languages and with context we did not provide. Moral Machine players judged drawings of each scene, while the models read a template description of it. Splits based on few votes, such as the Scruples dilemmas with five votes, are noisy, and MoCa stories are split close to evenly, which makes small differences between models hard to detect there. How hard the 50/50 answer is to beat depends on the mix of agreement levels, which our sampling sets.
+
+\paragraph{Models.}
+The \sv{n_typed} typed models are those we could access, not a sample of typed models, so statistics across models describe these models only. Hosted models change: our results describe the builds we queried at the dates we queried them, and per-model results may not hold for later builds. Five hosted models do not disclose their size, and two sizes are those of the documented base model. Size is correlated with other differences between models, such as training data, architecture and vendor, so the size result is an association. The chat models are two open Qwen models of one family and a third read as a classifier; they show how one family answers the same prompts and do not stand for chat models in general.
+
+\paragraph{Measures.}
+Calibration uses one temperature per model, fitted on \sv{n_dev} development items pooled over sources. The rule-keeping index covers \sv{n_rule_items} tagged items from two sources, and its tags follow a fixed rule; it measures how often a model picks the option that keeps a stated rule, not whether the model follows a moral theory. The pets contrast and the label swaps use Moral Machine only.

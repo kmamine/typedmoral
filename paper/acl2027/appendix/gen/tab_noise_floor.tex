@@ -1,0 +1,18 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrrrr}
+\toprule
+Source & Items & \makecell[b]{Median\\{}votes} & \makecell[b]{Floor\\{}(plug-in)} & \makecell[b]{Floor\\{}(Bayes)} \\
+\midrule
+pooled & 1,807 & 60 & 0.011 [0.010, 0.011] & 0.012 [0.011, 0.013] \\
+MoCa & 56 & 25 & 0.008 [0.008, 0.008] & 0.008 [0.008, 0.008] \\
+Moral Machine & 810 & 515 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] \\
+MoralExceptQA & 132 & 60 & 0.003 [0.003, 0.003] & 0.003 [0.003, 0.003] \\
+Scruples anecdotes & 449 & 15 & 0.011 [0.010, 0.012] & 0.012 [0.012, 0.013] \\
+Scruples dilemmas & 360 & 5 & 0.036 [0.034, 0.039] & 0.042 [0.041, 0.043] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Human noise floor: mean JSD between the observed split and resamples of the same number of votes (plug-in: multinomial from the observed shares; Bayes: from a Dirichlet posterior).}\label{tab:a:noise_floor}
+\end{table}

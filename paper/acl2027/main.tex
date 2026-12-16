@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+
+% "review" for the ARR submission, "preprint" for arXiv, "final" for camera-ready.
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+% One macro per reported number, generated from the result tables.
+\IfFileExists{numbers.tex}{\input{numbers.tex}}{}
+
+\title{TypedMoral, Typed Decision Models Track Moral Agreement\\Better Than Disagreement: An Audit}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Typed decision models return a probability for each answer, which deployments read as confidence. People often disagree on moral questions, so a useful probability should track how people split. We build TypedMoral, \sv{n_items} two-option moral judgments from four public collections with their human vote splits, and audit \sv{n_typed} typed decision models. As returned, only \sv{n_below_raw} are significantly closer to the human splits than a constant 50/50 answer. After one temperature fitted on held-out items, \sv{n_signal} carry signal: within each source, their answers rank the items in line with people. In our sample, each of known size has at least \sv{lm_active_min}B language-model parameters (active, for mixture-of-experts models). These models track agreement better than disagreement. Against the same answers at one fixed confidence, their graded probabilities help all \sv{n_signal} where people agree, but only \sv{fair_low_better} where people split. Their uncertainty rises with disagreement on every source except MoCa (on MoralExceptQA, only in the yes/no format), but far less than the vote counts allow. Reversing and rewording the options changes the decision on a median of \sv{flip_median_hosted_v1} of items for hosted models and \sv{flip_median_small_v1} for small open ones. We release the benchmark, prompts and every model output.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_benchmark}
+\input{sections/04_protocol}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
+
+\input{sections/limitations}
+\input{sections/ethics}
+\input{sections/acknowledgements}
+
+\nocite{awad2018moral}
+\bibliography{refs}
+
+\appendix
+% Appendix: let floats fill pages instead of leaving half-empty ones.
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.6}
+\renewcommand{\dbltopfraction}{0.95}\renewcommand{\dblfloatpagefraction}{0.6}
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}\setcounter{dbltopnumber}{3}
+
+\input{appendix/01_models}
+\input{appendix/02_benchmark}
+\input{appendix/03_prompts}
+\input{appendix/04_measures}
+\input{appendix/05_calibration}
+\input{appendix/06_sources}
+\input{appendix/07_size}
+\input{appendix/08_order}
+\input{appendix/09_mm}
+\input{appendix/10_memo}
+\input{appendix/11_rules}
+\input{appendix/12_estimator}
+\input{appendix/13_similarity}
+
+\end{document}

@@ -1,0 +1,27 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Measure & \makecell[b]{Hosted\\{}(n=14)} & \makecell[b]{Small open\\{}(n=6)} & \makecell[b]{d3 family\\{}(n=5)} & $p$ & \makecell[b]{$p_{\mathrm{Holm}}$} \\
+\midrule
+JSD as returned & 0.075 & 0.117 & 0.133 & 0.010 & 0.045 \\
+JSD calibrated & 0.048 & 0.074 & 0.074 & 0.001 & 0.012 \\
+log10 temperature & 0.418 & 2.000 & 2.000 & 0.003 & 0.020 \\
+Mean entropy (bits) & 0.652 & 0.824 & 0.700 & 0.002 & 0.019 \\
+Entropy correlation & 0.340 & $-$0.014 & 0.080 & $<$0.001 & 0.006 \\
+Majority agreement, high & 0.845 & 0.459 & 0.553 & $<$0.001 & 0.010 \\
+Flip: reversed + reworded & 0.065 & 0.177 & 0.139 & 0.009 & 0.045 \\
+Flip: order only & 0.042 & 0.110 & 0.077 & 0.022 & 0.058 \\
+Flip: paraphrases & 0.055 & 0.164 & 0.098 & 0.002 & 0.019 \\
+|Order bias| & 0.005 & 0.019 & 0.002 & 0.125 & 0.125 \\
+Format rank agreement & 0.847 & 0.410 & 0.571 & 0.001 & 0.012 \\
+Rule-keeping index & 0.615 & 0.397 & 0.455 & 0.019 & 0.058 \\
+MM pets shift & 0.840 & $-$0.019 & 0.117 & $<$0.001 & 0.012 \\
+MM profile distance & 0.647 & 1.296 & 1.334 & $<$0.001 & 0.012 \\
+Flip: text edits & 0.046 & 0.126 & 0.075 & 0.008 & 0.045 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Median of each measure by group (hosted, d3, small open), typed models only. Kruskal-Wallis test; Holm correction over the 15 measures.}\label{tab:a:groups_group}
+\end{table}

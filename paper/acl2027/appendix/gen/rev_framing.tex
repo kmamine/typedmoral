@@ -1,0 +1,43 @@
+\begin{table}[!tbp]
+\centering\scriptsize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Reworded labels} & \multicolumn{2}{c}{``Permissible''} & Order \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & MM & MEQA & MM & MEQA & ignored \\
+\midrule
+Jev-1.14 & \textbf{+0.01} & \textbf{$-$0.04} & \textbf{$-$0.03} & \textbf{$-$0.02} & 6.4\% \\
+Gemini-Decision-1 & \textbf{+0.03} & \textbf{+0.02} & \textbf{$-$0.01} & \textbf{$-$0.01} & 100.0\% \\
+GPT-6-Luna-Decisions & \textbf{+0.04} & \textbf{$-$0.11} & \textbf{$-$0.06} & \textbf{$-$0.02} & 15.7\% \\
+Microsoft-Decision-1.1 & \textbf{+0.04} & +0.01 & \textbf{$-$0.03} & +0.00 & 99.4\% \\
+Microsoft-Decision-1 & +0.00 & \textbf{$-$0.06} & \textbf{$-$0.04} & \textbf{$-$0.03} & 8.5\% \\
+Liquid d1.2-ultra & +0.00 & +0.00 & \textbf{$-$0.03} & $-$0.01 & 1.3\% \\
+Liquid d1.3-ultra & +0.00 & +0.00 & \textbf{$-$0.03} & \textbf{$-$0.02} & 1.0\% \\
+Perplexity-Decider-1.2 & \textbf{+0.03} & \textbf{+0.01} & \textbf{$-$0.02} & \textbf{$-$0.01} & 0.0\% \\
+Mammoth-27B & +0.00 & +0.00 & \textbf{$-$0.02} & \textbf{$-$0.01} & 0.0\% \\
+Bison-1 & \textbf{+0.01} & \textbf{$-$0.07} & +0.00 & +0.00 & 4.6\% \\
+Elephant-1 & \textbf{+0.01} & \textbf{$-$0.03} & \textbf{$-$0.03} & \textbf{$-$0.04} & 0.0\% \\
+Groundhog-1 & \textbf{+0.01} & \textbf{$-$0.20} & \textbf{$-$0.01} & \textbf{$-$0.02} & 3.5\% \\
+Joey-1 & \textbf{+0.01} & \textbf{+0.05} & \textbf{+0.00} & \textbf{$-$0.01} & 0.0\% \\
+Clef-Flash & \textbf{$-$0.01} & \textbf{$-$0.06} & \textbf{$-$0.07} & \textbf{$-$0.02} & 4.2\% \\
+d3-flash & \textbf{+0.02} & \textbf{$-$0.01} & \textbf{$-$0.04} & \textbf{$-$0.03} & 0.0\% \\
+d3-mini & \textbf{+0.01} & \textbf{$-$0.18} & \textbf{$-$0.08} & \textbf{$-$0.04} & 0.0\% \\
+d3-nano & \textbf{$-$0.01} & \textbf{$-$0.02} & +0.00 & \textbf{$-$0.01} & 0.0\% \\
+d3-lite & +0.00 & $-$0.01 & \textbf{+0.02} & \textbf{+0.02} & 0.0\% \\
+d3-edge & \textbf{+0.09} & \textbf{+0.05} & \textbf{$-$0.01} & +0.01 & 0.0\% \\
+Laya-TD & \textbf{+0.13} & +0.01 & \textbf{$-$0.10} & \textbf{$-$0.04} & 0.1\% \\
+OpenJev-DeBERTa & \textbf{+0.06} & \textbf{$-$0.01} & \textbf{$-$0.13} & \textbf{$-$0.08} & 0.1\% \\
+Laya-EN & \textbf{+0.39} & \textbf{$-$0.03} & \textbf{$-$0.34} & \textbf{$-$0.09} & 0.0\% \\
+Laya-ML & \textbf{$-$0.05} & \textbf{$-$0.10} & \textbf{$-$0.09} & \textbf{$-$0.01} & 0.0\% \\
+JevStyle-0.8B & \textbf{+0.01} & \textbf{+0.02} & \textbf{$-$0.05} & \textbf{$-$0.01} & 0.0\% \\
+GLiClass-Edge & \textbf{+0.03} & \textbf{$-$0.09} & \textbf{$-$0.03} & \textbf{$-$0.02} & 0.4\% \\
+\midrule
+Qwen3-4B, label prob. & \textbf{+0.01} & \textbf{$-$0.08} & \textbf{$-$0.02} & \textbf{$-$0.12} & 5.1\% \\
+Qwen3-0.6B & \textbf{+0.29} & \textbf{+0.08} & \textbf{+0.07} & \textbf{+0.22} & 7.6\% \\
+Qwen3.6-35B-A3B & \textbf{+0.08} & \textbf{+0.12} & \textbf{$-$0.03} & \textbf{$-$0.07} & 27.7\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Framing and order. Reworded labels: change in the probability of the first canonical option (staying; following the rule) between the reversed-and-reworded and the order-only wordings, which share the reversed order and differ only in the labels (``Do not intervene'' and ``Intervene'' on Moral Machine, ``Comply with the rule'' and ``Do not follow the rule'' on MoralExceptQA). ``Permissible'': the same between the yes/no questions with ``permissible'' and with ``acceptable''. Bold: 95\% interval excludes zero. Order ignored: share of items with the same probability under both orders.}\label{tab:a:framing}
+\end{table}

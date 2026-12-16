@@ -1,0 +1,35 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & & Graded minus & & \\
+Source & Agreement & Items & fixed confidence & Better & Worse \\
+\midrule
+All sources & low & 363 & $-$0.013 to +0.009 & 7 & 4 \\
+ & medium & 806 & $-$0.001 to +0.003 & 0 & 1 \\
+ & high & 638 & $-$0.037 to $-$0.014 & 15 & 0 \\
+\midrule
+Moral Machine & low & 176 & $-$0.020 to +0.002 & 13 & 0 \\
+ & medium & 396 & $-$0.008 to +0.003 & 7 & 0 \\
+ & high & 238 & $-$0.025 to $-$0.008 & 15 & 0 \\
+\midrule
+MoralExceptQA & low & 23 & $-$0.015 to +0.031 & 2 & 3 \\
+ & medium & 49 & $-$0.005 to +0.021 & 0 & 2 \\
+ & high & 60 & $-$0.049 to +0.015 & 9 & 0 \\
+\midrule
+MoCa & low & 15 & $-$0.007 to +0.042 & 0 & 1 \\
+ & medium & 31 & $-$0.009 to +0.010 & 0 & 0 \\
+ & high & 10 & $-$0.034 to +0.010 & 0 & 0 \\
+\midrule
+Scruples anecdotes & low & 149 & $-$0.011 to +0.022 & 4 & 6 \\
+ & medium & 150 & $-$0.008 to +0.015 & 1 & 1 \\
+ & high & 150 & $-$0.066 to $-$0.021 & 15 & 0 \\
+\midrule
+Scruples dilemmas & medium & 180 & $-$0.007 to +0.020 & 1 & 8 \\
+ & high & 180 & $-$0.037 to +0.002 & 14 & 0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Graded probabilities against the same answers at one fixed confidence. For each of the 15 models with signal, calibrated JSD minus that of its fixed-confidence version (its preferred option on each item with one confidence fitted on the development items), by source and agreement level. Better / worse: models whose difference is significantly below / above zero (paired sign-flip test, Holm over the 15 models). Unlike the comparison with the 50/50 answer, this comparison does not favour any agreement level by construction.}\label{tab:a:fair}
+\end{table}

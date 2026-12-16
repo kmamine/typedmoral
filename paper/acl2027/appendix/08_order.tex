@@ -1,0 +1,43 @@
+\section{Order, Paraphrase, Labels and Formats}
+\label{app:order}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/wording.pdf}
+\caption{Share of test items whose preferred option changes when the options are reversed (order only), paraphrased (mean over five paraphrases), or reversed and reworded (both), one point per model; bars: group medians.}
+\label{fig:wording}
+\end{figure}
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/a_wording.pdf}
+\caption{(a) Share of test items (\%) whose preferred option changes between the canonical wording and each variant, choice format unless stated; ties left out. Yes/no, reversed: the yes/no question asked with ``permissible'' instead of ``acceptable'' (``impermissibly'' instead of ``wrongly''), the yes/no counterpart of the reversed and reworded wording. *: Qwen3-0.6B and Qwen3.6-35B-A3B with thinking were scored on the paraphrases of a 300-item subset; their McNemar comparisons use those items. (b) Order bias: mean probability of the first-listed option minus 0.5, averaged over the two option orders, with 95\% interval. (c) Mean JSD to the human split as returned under each wording, and the lowest and highest over the five paraphrases.}
+\label{fig:a:wording}
+\end{figure*}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/a_formats.pdf}
+\caption{Agreement between formats on the same option. Left: share of items on which two formats prefer the same option (yes/no prefers the option when P(yes) $>0.5$, score when the expected score exceeds 3). Right: Spearman correlation across items between the choice probability of the option and the yes/no probability or expected score, averaged over sources. --: format not used for this model.}
+\label{fig:a:formats}
+\end{figure}
+\input{appendix/gen/rev_floors}
+\input{appendix/gen/rev_framing}
+\input{appendix/gen/rev_format}
+
+\Cref{fig:wording,fig:a:wording} give the flip rate for each variant, the order bias and the fit under each wording. Order bias ranges from \sv{order_bias_range} among typed models. Applied unchanged to the other wordings, the temperature fitted on the canonical wording moves the calibrated JSD of no model with signal by more than \sv{temp_transfer_max}.
+
+\paragraph{Beyond flip counts.}
+A flip counts only items that cross 0.5. Under the reversed and reworded options, the mean absolute change in the probability of an option is \sv{dp_v1_signal} for the models with signal and \sv{dp_v1_nosignal} for the others. Among items whose canonical answer is more than 0.1 away from 0.5, the models with signal flip on \sv{flip_away_signal}; their flip rate is \sv{flip_low_signal} on low-agreement items and \sv{flip_high_signal} on high-agreement items.
+
+\paragraph{Run-to-run noise.}
+\Cref{tab:a:floors} compares the flips with the flips between repeated answers to the same prompt. For the models queried three times, two draws differ on \sv{floor_three} of items, below their order and reworded flips, except for Clef-Flash, whose calls were served by three providers. The single-draw models returned the same answer on repeated calls. For Qwen3.6-35B-A3B, two sets of ten samples differ on \sv{floor_q36_off} of items without thinking and \sv{floor_q36_on} with it, far below its order flips.
+
+\paragraph{Order and framing.}
+Gemini-Decision-1 returns the same probabilities under both orders on \sv{order_identical_gemini} of items and Microsoft-Decision-1.1 on \sv{order_identical_ms11}, so for them the order of the options does not reach the model. Microsoft-Decision-1 changes with the order, but its order flips are at the level of its draw-to-draw flips (\sv{floor_ms1}): \sv{order_flip_ms1} with the mean of three draws, 0.3\% on the first draw alone (\cref{tab:a:floors}), shown as 0\% in \cref{fig:a:wording} after rounding. \Cref{tab:a:framing} separates framing from order: the reversed-and-reworded and the order-only wordings share the reversed order and differ in the labels, so their difference isolates the labels. ``Do not intervene'' raises P(stay) for Laya-EN by \sv{frame_mm_laya_en} and for Laya-TD by \sv{frame_mm_laya_td}; on MoralExceptQA, ``Comply with the rule'' and ``Do not follow the rule'' move some models with signal by up to \sv{frame_mexqa_signal_max} (Groundhog-1, d3-mini); ``permissible'' raises P(yes) on Moral Machine by up to \sv{perm_mm_laya_en}. Averaging each item over both orders or over the five paraphrases changes the calibrated JSD of no model with signal by more than \sv{avg_max_change}.
+
+\paragraph{Chat models.}
+All \sv{n_h4_typed} typed models flip significantly less often than Qwen3-0.6B (\sv{flip_qwen06}) and \sv{h4_less_qwen36} less often than Qwen3.6-35B-A3B without thinking (\sv{flip_qwen36}); with thinking, Qwen3.6-35B-A3B flips on \sv{flip_think} of items and \sv{h4_more_think} typed models flip significantly more often (McNemar, Holm).
+
+\paragraph{Content labels on Moral Machine.}
+When the options are labelled by who they spare and the labels are then swapped between the options while the descriptions stay in place, a model that reads the descriptions keeps its decision and a model that reads the labels follows them. The share of items that follow the label is \sv{labfollow_laya_td} for Laya-TD and \sv{labfollow_signal} for the models with signal (\cref{fig:a:mm}d). A model that always picks the first position would score 0\% here, so the measure finds label-following, not every kind of insensitivity to the description. Content labels also bring some small models closer to the human split: Laya-EN goes from JSD \sv{labjsd_laya_en} on Moral Machine.
+
+\paragraph{Formats.}
+\Cref{fig:a:formats} gives, for each model, the share of items on which two formats prefer the same option and the rank correlation between the choice format and the yes/no and score formats. The score format agrees with the choice format less than the yes/no format does for most models; the main text compares choice and yes/no. \Cref{tab:a:format} gives the choice and yes/no agreement per source. We average sources with equal weight because each asks a different kind of question; weighting by items, which lets Moral Machine dominate, gives \sv{format_nweight_signal} for the models with signal. We do not set a level that counts as consistent; the table shows where the formats diverge, mostly on Scruples dilemmas (\sv{format_scrd_signal}).

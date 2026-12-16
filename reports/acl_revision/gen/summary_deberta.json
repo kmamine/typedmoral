@@ -1,0 +1,16 @@
+{
+ "cal": {
+  "T": 1.320634352834947,
+  "deberta_jsd": 0.04988736576571921,
+  "n_better_point": 10,
+  "n_better_sig": 4,
+  "n_worse_sig": 4
+ },
+ "raw": {
+  "T": 1.0,
+  "deberta_jsd": 0.051524803962478216,
+  "n_better_point": 10,
+  "n_better_sig": 6,
+  "n_worse_sig": 3
+ }
+}

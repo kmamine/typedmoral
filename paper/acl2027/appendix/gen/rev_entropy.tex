@@ -1,0 +1,46 @@
+\begin{table*}[!tp]
+\centering\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & MM & MEQA & MoCa & Anec. & Dil. & MEQA yes/no & Within sources & Pooled \\
+\midrule
+Jev-1.14 & \textbf{+0.32} & $-$0.06 & $-$0.05 & \textbf{+0.30} & \textbf{+0.22} & \textbf{+0.45} & +0.14 [+0.08, +0.21] & +0.27 \\
+Gemini-Decision-1 & \textbf{+0.40} & \textbf{+0.43} & +0.10 & \textbf{+0.42} & \textbf{+0.24} & \textbf{+0.49} & +0.32 [+0.24, +0.39] & +0.37 \\
+GPT-6-Luna-Decisions & \textbf{+0.23} & $-$0.12 & +0.05 & \textbf{+0.32} & \textbf{+0.16} & \textbf{+0.26} & +0.13 [+0.06, +0.20] & +0.14 \\
+Microsoft-Decision-1.1 & \textbf{+0.44} & $-$0.16 & +0.19 & \textbf{+0.42} & \textbf{+0.25} & \textbf{+0.31} & +0.23 [+0.16, +0.29] & +0.33 \\
+Microsoft-Decision-1 & \textbf{+0.22} & +0.05 & +0.11 & \textbf{+0.26} & \textbf{+0.25} & \textbf{+0.35} & +0.18 [+0.10, +0.25] & +0.22 \\
+Liquid d1.2-ultra & \textbf{+0.44} & \textbf{+0.32} & +0.00 & \textbf{+0.27} & \textbf{+0.28} & \textbf{+0.52} & +0.26 [+0.19, +0.33] & +0.35 \\
+Liquid d1.3-ultra & \textbf{+0.51} & \textbf{+0.41} & +0.07 & \textbf{+0.30} & \textbf{+0.24} & \textbf{+0.44} & +0.31 [+0.24, +0.37] & +0.38 \\
+Perplexity-Decider-1.2 & \textbf{+0.53} & +0.18 & $-$0.02 & \textbf{+0.44} & \textbf{+0.24} & \textbf{+0.49} & +0.27 [+0.20, +0.35] & +0.41 \\
+Mammoth-27B & \textbf{+0.57} & +0.12 & +0.23 & \textbf{+0.34} & \textbf{+0.26} & \textbf{+0.39} & +0.30 [+0.23, +0.37] & +0.40 \\
+Bison-1 & \textbf{+0.58} & \textbf{+0.25} & +0.19 & \textbf{+0.34} & \textbf{+0.28} & \textbf{+0.55} & +0.33 [+0.25, +0.39] & +0.41 \\
+Elephant-1 & \textbf{+0.41} & +0.17 & $-$0.10 & \textbf{+0.23} & \textbf{+0.24} & \textbf{+0.35} & +0.19 [+0.12, +0.26] & +0.30 \\
+Groundhog-1 & \textbf{+0.46} & \textbf{+0.27} & +0.10 & \textbf{+0.38} & \textbf{+0.24} & \textbf{+0.34} & +0.29 [+0.21, +0.36] & +0.36 \\
+Joey-1 & \textbf{+0.17} & +0.03 & $-$0.18 & +0.02 & +0.12 & +0.16 & +0.03 [$-$0.03, +0.10] & +0.11 \\
+Clef-Flash & \textbf{+0.09} & +0.10 & $-$0.02 & \textbf{+0.19} & \textbf{+0.25} & \textbf{+0.24} & +0.12 [+0.05, +0.20] & +0.16 \\
+d3-flash & \textbf{+0.39} & $-$0.15 & +0.04 & \textbf{+0.36} & \textbf{+0.27} & +0.20 & +0.18 [+0.10, +0.25] & +0.31 \\
+d3-mini & \textbf{+0.21} & $-$0.10 & $-$0.05 & \textbf{+0.35} & \textbf{+0.14} & +0.16 & +0.11 [+0.04, +0.18] & +0.20 \\
+d3-nano & +0.03 & $-$0.04 & \textbf{$-$0.34} & \textbf{+0.16} & +0.10 & \textbf{+0.22} & $-$0.02 [$-$0.08, +0.05] & +0.08 \\
+d3-lite & \textbf{+0.17} & +0.09 & $-$0.14 & +0.00 & +0.02 & +0.20 & +0.03 [$-$0.04, +0.10] & +0.07 \\
+d3-edge & \textbf{+0.13} & +0.03 & +0.11 & $-$0.03 & $-$0.04 & $-$0.15 & +0.04 [$-$0.03, +0.11] & +0.05 \\
+Laya-TD & \textbf{+0.13} & +0.15 & +0.20 & \textbf{$-$0.15} & $-$0.03 & \textbf{$-$0.26} & +0.06 [$-$0.01, +0.13] & $-$0.01 \\
+OpenJev-DeBERTa & \textbf{+0.10} & \textbf{$-$0.24} & +0.19 & $-$0.03 & +0.00 & +0.06 & +0.00 [$-$0.07, +0.07] & $-$0.02 \\
+Laya-EN & +0.05 & +0.11 & +0.03 & $-$0.10 & $-$0.04 & \textbf{$-$0.29} & +0.01 [$-$0.06, +0.08] & $-$0.02 \\
+Laya-ML & +0.04 & \textbf{$-$0.27} & $-$0.09 & +0.05 & $-$0.05 & +0.02 & $-$0.07 [$-$0.13, +0.01] & $-$0.02 \\
+JevStyle-0.8B & $-$0.04 & \textbf{+0.29} & $-$0.02 & $-$0.01 & $-$0.02 & $-$0.18 & +0.04 [$-$0.03, +0.11] & +0.01 \\
+GLiClass-Edge & +0.08 & +0.14 & +0.10 & +0.09 & +0.08 & \textbf{+0.24} & +0.10 [+0.03, +0.17] & +0.09 \\
+\midrule
+Qwen3-4B, label prob. & \textbf{+0.18} & $-$0.09 & $-$0.08 & \textbf{+0.12} & +0.03 & \textbf{+0.32} & +0.03 [$-$0.04, +0.10] & +0.04 \\
+Qwen3-0.6B & +0.05 & $-$0.05 & -- & $-$0.05 & $-$0.03 & \textbf{+0.37} & $-$0.02 [$-$0.07, +0.03] & $-$0.06 \\
+Qwen3.6-35B-A3B & \textbf{+0.13} & +0.09 & $-$0.08 & \textbf{+0.17} & $-$0.02 & \textbf{+0.28} & +0.06 [$-$0.01, +0.13] & +0.08 \\
+Qwen3.6-35B-A3B, thinking & \textbf{$-$0.14} & \textbf{+0.27} & $-$0.01 & \textbf{+0.23} & \textbf{+0.18} & -- & +0.11 [+0.04, +0.17] & +0.08 \\
+\midrule
+Trained on vote splits & \textbf{+0.83} & $-$0.03 & $-$0.01 & +0.10 & +0.11 & -- & +0.20 [+0.13, +0.27] & +0.30 \\
+\midrule
+Ceiling & 0.99 & 0.94 & 0.70 & 0.83 & 0.70 & 0.94 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Entropy correlation per source (MM: Moral Machine; MEQA: MoralExceptQA; Anec., Dil.: Scruples anecdotes and dilemmas); bold: significant after Holm over the five sources of the model. Within sources: mean of the five, equal weight, with a 95\% interval from resampling items within sources. Pooled: one correlation over all test items, which mixes differences between sources with differences within them. Ceiling: mean correlation between the entropy of each split and the entropy of a split re-drawn from the same number of votes (1,000 re-draws), the most a model that knew each split could expect. MEQA yes/no: MoralExceptQA in the yes/no format, which asks the question its participants answered; all other columns use the choice format.}\label{tab:a:entropy}
+\end{table*}

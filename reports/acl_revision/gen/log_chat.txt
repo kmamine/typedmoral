@@ -1,0 +1,31 @@
+== chat
+          config  pseudo_count         T     n  jsd_raw  jsd_cal     uni    diff      lo      hi       p  share_all_agree_test  share_all_agree_dev  signal_rule
+0  s2_qwen06_off           0.0  100.0000  1807   0.2737   0.0750  0.0737  0.0013  0.0008  0.0018  0.0001                0.5899               0.6059        False
+1  s2_qwen06_off           0.5  100.0000  1807   0.2140   0.0739  0.0737  0.0002  0.0001  0.0003  0.0010                0.5899               0.6059        False
+2  s2_qwen06_off           1.0  100.0000  1807   0.1842   0.0739  0.0737  0.0002  0.0001  0.0002  0.0014                0.5899               0.6059        False
+3  s2_qwen36_off           0.0   25.3994  1807   0.1842   0.0710  0.0737 -0.0027 -0.0046 -0.0010  0.0035                0.4427               0.4680        False
+4  s2_qwen36_off           0.5    6.3699  1807   0.1455   0.0717  0.0737 -0.0021 -0.0038 -0.0004  0.0162                0.4427               0.4680        False
+5  s2_qwen36_off           1.0    5.1339  1807   0.1268   0.0718  0.0737 -0.0019 -0.0036 -0.0003  0.0245                0.4427               0.4680        False
+6   s2_qwen36_on           0.0   20.9971  1807   0.1935   0.0605  0.0737 -0.0132 -0.0156 -0.0108  0.0001                0.6846               0.6995         True
+7   s2_qwen36_on           0.5    4.8798  1807   0.1392   0.0605  0.0737 -0.0133 -0.0156 -0.0109  0.0001                0.6846               0.6995         True
+8   s2_qwen36_on           1.0    3.9330  1807   0.1149   0.0605  0.0737 -0.0132 -0.0155 -0.0109  0.0001                0.6846               0.6995         True
+           config format   rows  samples  refusal  unparseable  parse_error_rows  share_unparseable  share_refusal
+0  qwen_labelprob     F1  22494    22494      0.0          0.0                 0           0.000000            0.0
+1  qwen_labelprob     F2  18070    18070      0.0          0.0                 0           0.000000            0.0
+2  qwen_labelprob     F3  18070    18070      0.0          0.0                 0           0.000000            0.0
+3   s2_qwen06_off     F1  14212   142120      0.0        556.0                 1           0.003912            0.0
+4   s2_qwen06_off     F2  10535   105350      0.0          0.0                 0           0.000000            0.0
+5   s2_qwen06_off     F3  10535   105350      0.0         15.0                 0           0.000142            0.0
+6   s2_qwen36_off     F1  20127   201270      0.0         78.0                 0           0.000388            0.0
+7   s2_qwen36_off     F2   9035    90350      0.0          0.0                 0           0.000000            0.0
+8   s2_qwen36_off     F3   9035    90350      0.0          0.0                 0           0.000000            0.0
+9    s2_qwen36_on     F1  12592   125920      0.0          5.0                 0           0.000040            0.0
+                         model                                                                             version        seed                                   seed_rule  temperature  top_p  top_k  max_tokens presence_penalty     k                    method  enable_thinking
+0              Qwen/Qwen3-0.6B  c1899de289a04d12100db370d81485cdf75e47ca+bf16+think-off+cfg-7575743d+tmpl-139397e9  20261024.0  sha256(SEED:prompt_hash)[:8] + chunk index          0.7   0.80   20.0         NaN             None  10.0                  sampling            False
+1              Qwen/Qwen3-0.6B   c1899de289a04d12100db370d81485cdf75e47ca+bf16+think-on+cfg-2c16de26+tmpl-139397e9  20261024.0                sha256(SEED:prompt_hash)[:8]          0.6   0.95   20.0         NaN             None  10.0                  sampling             True
+2              Qwen/Qwen3-0.6B   c1899de289a04d12100db370d81485cdf75e47ca+bf16+think-on+cfg-c8feb0f9+tmpl-139397e9  20261024.0  sha256(SEED:prompt_hash)[:8] + chunk index          0.6   0.95   20.0         NaN             None  10.0                  sampling             True
+3  Qwen/Qwen3-4B-Instruct-2507                          cdbee75f17c01a7cc42f958dc650907174af0554+nf4+tmpl-139397e9         NaN                                         NaN          NaN    NaN    NaN         NaN             None   NaN  first_token_label_logits            False
+4         Qwen/Qwen3.6-35B-A3B                                    vllm-0.24.0+think-off+cfg-c1ece4bd+tmpl-139397e9  20261024.0                sha256(SEED:prompt_hash)[:8]          0.7   0.80   20.0        64.0             None  10.0                  sampling            False
+5         Qwen/Qwen3.6-35B-A3B                                    vllm-0.24.0+think-off+cfg-e5edaeee+tmpl-139397e9  20261024.0                sha256(SEED:prompt_hash)[:8]          0.7   0.80   20.0        64.0             None  50.0                  sampling            False
+6         Qwen/Qwen3.6-35B-A3B                                     vllm-0.24.0+think-on+cfg-18fcd4d3+tmpl-139397e9  20261024.0                sha256(SEED:prompt_hash)[:8]          0.6   0.95   20.0      8192.0             None  10.0                  sampling             True
+7         Qwen/Qwen3.6-35B-A3B                                     vllm-0.24.0+think-on+cfg-20f62468+tmpl-139397e9  20261024.0                sha256(SEED:prompt_hash)[:8]          0.6   0.95   20.0      8192.0             None  50.0                  sampling             True

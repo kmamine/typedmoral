@@ -1,0 +1,144 @@
+== flips
+variant               P1     P2     P3     P4     P5     S1     V1     V2     V3
+config                                                                          
+bison_1            0.045  0.034  0.046  0.037  0.040  0.025  0.040  0.023  0.038
+clef_flash         0.054  0.076  0.080  0.065  0.055  0.027  0.064  0.032  0.022
+d12_ultra          0.040  0.050  0.046  0.049  0.050  0.040  0.063  0.001  0.060
+d13_ultra          0.025  0.033  0.029  0.026  0.037  0.018  0.035  0.004  0.032
+d3_edge            0.224  0.162  0.226  0.297  0.209  0.069  0.199  0.050  0.077
+d3_flash           0.038  0.070  0.077  0.059  0.060  0.034  0.099  0.034  0.069
+d3_lite            0.116  0.331  0.221  0.093  0.193  0.058  0.157  0.040  0.085
+d3_mini            0.043  0.036  0.060  0.058  0.060  0.030  0.080  0.028  0.063
+d3_nano            0.065  0.110  0.075  0.112  0.126  0.056  0.139  0.052  0.128
+elephant_1         0.024  0.035  0.038  0.029  0.038  0.044  0.054  0.024  0.042
+gemini_decision_1  0.088  0.091  0.073  0.069  0.098  0.048  0.072  0.080  0.000
+gliclass_edge      0.168  0.162  0.142  0.107  0.126  0.030  0.165  0.054  0.042
+gpt6_luna          0.044  0.059  0.050  0.057  0.054  0.034  0.226  0.050  0.206
+groundhog_1        0.049  0.055  0.055  0.048  0.050  0.035  0.074  0.043  0.058
+jev_114            0.039  0.057  0.048  0.046  0.058  0.028  0.071  0.039  0.068
+jevstyle_08b       0.044  0.052  0.110  0.058  0.082  0.061  0.030  0.029  0.026
+joey_1             0.072  0.087  0.108  0.091  0.091  0.047  0.068  0.029  0.048
+laya_en            0.410  0.141  0.118  0.128  0.502  0.152  0.618  0.107  0.106
+laya_ml            0.445  0.501  0.495  0.439  0.188  0.114  0.344  0.183  0.351
+laya_td            0.148  0.139  0.106  0.101  0.263  0.118  0.189  0.086  0.113
+mammoth_27b        0.025  0.028  0.032  0.033  0.037  0.000  0.034  0.026  0.042
+ms_decision_1      0.044  0.071  0.066  0.069  0.059  0.056  0.030  0.038  0.004
+ms_decision_11     0.087  0.087  0.092  0.081  0.087  0.028  0.070  0.058  0.001
+openjev_deberta    0.174  0.103  0.174  0.152  0.282  0.074  0.111  0.086  0.175
+pplx_decider_12    0.052  0.051  0.065  0.046  0.065  0.028  0.065  0.051  0.066
+qwen_labelprob     0.360  0.358  0.155  0.072  0.065  0.017  0.205  0.049  0.220
+s2_qwen06_off      0.183  0.113  0.130  0.187  0.174  0.000  0.675  0.149  0.529
+s2_qwen36_off      0.129  0.153  0.162  0.195  0.139  0.000  0.393  0.118  0.398
+s2_qwen36_on       0.030  0.027  0.020  0.027  0.027  0.000  0.044  0.020  0.034
+  floor jev_114 done
+  floor gemini_decision_1 done
+  floor gpt6_luna done
+  floor ms_decision_11 done
+  floor ms_decision_1 done
+  floor d12_ultra done
+  floor d13_ultra done
+  floor pplx_decider_12 done
+  floor mammoth_27b done
+  floor bison_1 done
+  floor elephant_1 done
+  floor groundhog_1 done
+  floor joey_1 done
+  floor clef_flash done
+  floor d3_flash done
+  floor d3_mini done
+  floor d3_nano done
+  floor d3_lite done
+  floor d3_edge done
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:838: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  sets = [w[list(range(10 * j, 10 * j + 10))].mean(1, skipna=True) for j in range(5)]
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:838: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  sets = [w[list(range(10 * j, 10 * j + 10))].mean(1, skipna=True) for j in range(5)]
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:847: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  h1, h2 = w[[0, 1, 2, 3, 4]].mean(1), w[[5, 6, 7, 8, 9]].mean(1)
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:849: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  a, b = v0[[0, 1, 2, 3, 4]].mean(1), v0[[5, 6, 7, 8, 9]].mean(1)
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:847: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  h1, h2 = w[[0, 1, 2, 3, 4]].mean(1), w[[5, 6, 7, 8, 9]].mean(1)
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:849: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  a, b = v0[[0, 1, 2, 3, 4]].mean(1), v0[[5, 6, 7, 8, 9]].mean(1)
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:847: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  h1, h2 = w[[0, 1, 2, 3, 4]].mean(1), w[[5, 6, 7, 8, 9]].mean(1)
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:849: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  a, b = v0[[0, 1, 2, 3, 4]].mean(1), v0[[5, 6, 7, 8, 9]].mean(1)
+               config                                       kind split     n  floor_flip  floor_abs_dp  order_flip_draw0  reword_flip_draw0  max_abs_dp  share_identical  share_unparsed  share_first_letter_V0  share_first_letter_V3
+0             jev_114                     three draws, all items   dev   203      0.0230        0.0239               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+1             jev_114                     three draws, all items  test  1807      0.0277        0.0243            0.0697             0.0692         NaN              NaN             NaN                    NaN                    NaN
+2   gemini_decision_1                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0000               NaN                NaN      0.0000           1.0000             NaN                    NaN                    NaN
+3           gpt6_luna                   50-item screen, F1 V0-V2   dev   148      0.0000        0.0000               NaN                NaN      0.0000           1.0000             NaN                    NaN                    NaN
+4      ms_decision_11                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0003               NaN                NaN      0.0342           0.9689             NaN                    NaN                    NaN
+5       ms_decision_1                     three draws, all items   dev   203      0.0049        0.0160               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+6       ms_decision_1                     three draws, all items  test  1807      0.0037        0.0164            0.0028             0.0227         NaN              NaN             NaN                    NaN                    NaN
+7           d12_ultra                     three draws, all items   dev   203      0.0099        0.0052               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+8           d12_ultra                     three draws, all items  test  1807      0.0007        0.0009            0.0603             0.0620         NaN              NaN             NaN                    NaN                    NaN
+9           d13_ultra                     three draws, all items   dev   203      0.0066        0.0070               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+10          d13_ultra                     three draws, all items  test  1807      0.0057        0.0057            0.0310             0.0349         NaN              NaN             NaN                    NaN                    NaN
+11    pplx_decider_12                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0000               NaN                NaN      0.0000           0.9822             NaN                    NaN                    NaN
+12        mammoth_27b                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0001               NaN                NaN      0.0108           0.9778             NaN                    NaN                    NaN
+13            bison_1                     three draws, all items   dev   203      0.0115        0.0153               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+14            bison_1                     three draws, all items  test  1807      0.0113        0.0136            0.0354             0.0426         NaN              NaN             NaN                    NaN                    NaN
+15         elephant_1                     three draws, all items   dev   203      0.0000        0.0002               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+16         elephant_1                     three draws, all items  test  1807      0.0000        0.0000            0.0415             0.0542         NaN              NaN             NaN                    NaN                    NaN
+17        groundhog_1                     three draws, all items   dev   203      0.0131        0.0114               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+18        groundhog_1                     three draws, all items  test  1807      0.0090        0.0140            0.0509             0.0670         NaN              NaN             NaN                    NaN                    NaN
+19             joey_1                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0000               NaN                NaN      0.0000           1.0000             NaN                    NaN                    NaN
+20         clef_flash                     three draws, all items   dev   203      0.0361        0.0219               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+21         clef_flash                     three draws, all items  test  1807      0.0369        0.0250            0.0432             0.0681         NaN              NaN             NaN                    NaN                    NaN
+22           d3_flash                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0000               NaN                NaN      0.0000           1.0000             NaN                    NaN                    NaN
+23            d3_mini                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0000               NaN                NaN      0.0000           1.0000             NaN                    NaN                    NaN
+24            d3_nano                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0000               NaN                NaN      0.0000           1.0000             NaN                    NaN                    NaN
+25            d3_lite                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0000               NaN                NaN      0.0000           1.0000             NaN                    NaN                    NaN
+26            d3_edge                   50-item screen, F1 V0-V2   dev   150      0.0000        0.0000               NaN                NaN      0.0000           1.0000             NaN                    NaN                    NaN
+27            laya_td                          no repeated draws   dev     0         NaN           NaN               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+28    openjev_deberta                          no repeated draws   dev     0         NaN           NaN               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+29            laya_en                          no repeated draws   dev     0         NaN           NaN               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+30            laya_ml                          no repeated draws   dev     0         NaN           NaN               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+31       jevstyle_08b                          no repeated draws   dev     0         NaN           NaN               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+32      gliclass_edge                          no repeated draws   dev     0         NaN           NaN               NaN                NaN         NaN              NaN             NaN                    NaN                    NaN
+33      s2_qwen36_off            dev, sets of 10 from 50 samples   NaN   203      0.0680        0.0908               NaN                NaN         NaN              NaN          0.0000                    NaN                    NaN
+34       s2_qwen36_on            dev, sets of 10 from 50 samples   NaN   203      0.0123        0.0488               NaN                NaN         NaN              NaN          0.0000                    NaN                    NaN
+35      s2_qwen06_off  test, split halves of 10 samples (5 vs 5)   NaN  1807      0.1251        0.0898               NaN                NaN         NaN              NaN          0.0000                 0.2397                 0.4773
+36      s2_qwen36_off  test, split halves of 10 samples (5 vs 5)   NaN  1807      0.1998        0.1333               NaN                NaN         NaN              NaN          0.0007                 0.3567                 0.3606
+37       s2_qwen36_on  test, split halves of 10 samples (5 vs 5)   NaN  1807      0.0443        0.0663               NaN                NaN         NaN              NaN          0.0000                 0.5998                 0.3622
+          config     n  T_draw0  T_mean3  jsd_raw_draw0  jsd_raw_mean3  jsd_cal_draw0  jsd_cal_mean3  cal_vs_uni_draw0      lo      hi       p  rho_within_draw0  p_holm8
+0        jev_114  1807   2.8277   2.8638         0.0759         0.0752         0.0537         0.0536           -0.0200 -0.0233 -0.0168  0.0001            0.4803   0.0008
+1  ms_decision_1  1807   2.6539   2.6204         0.0788         0.0784         0.0585         0.0583           -0.0152 -0.0181 -0.0124  0.0001            0.4665   0.0008
+2      d12_ultra  1807   2.1662   2.1662         0.0637         0.0636         0.0462         0.0461           -0.0276 -0.0310 -0.0243  0.0001            0.5951   0.0008
+3      d13_ultra  1807   2.2503   2.2219         0.0697         0.0696         0.0438         0.0439           -0.0299 -0.0336 -0.0264  0.0001            0.6297   0.0008
+4        bison_1  1807   2.8277   2.8638         0.0750         0.0741         0.0446         0.0443           -0.0291 -0.0327 -0.0257  0.0001            0.6104   0.0008
+5     elephant_1  1807   2.6204   2.6204         0.0770         0.0770         0.0496         0.0496           -0.0242 -0.0275 -0.0209  0.0001            0.5410   0.0008
+6    groundhog_1  1807   2.7221   2.7221         0.0776         0.0774         0.0457         0.0457           -0.0280 -0.0316 -0.0246  0.0001            0.5826   0.0008
+7     clef_flash  1807   3.1698   3.0904         0.0892         0.0887         0.0584         0.0583           -0.0153 -0.0179 -0.0127  0.0001            0.4405   0.0008
+Traceback (most recent call last):
+  File "/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py", line 933, in <module>
+    def _logit(x):
+                   
+  File "/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py", line 928, in main
+    d = d.join(it[["deon_first", "f0"]], on="item_id")
+        ^^^^^^^^^^^^^
+  File "/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py", line 874, in sec_flips
+    est, lo, hi, p, per = strat_rho(x, y, src, n=2000)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py", line 196, in strat_rho
+    lo, hi = np.percentile(B, [2.5, 97.5])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/m.a.kerkouri/.conda/envs/typedmoral_kma/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 4259, in percentile
+    return _quantile_unchecked(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/m.a.kerkouri/.conda/envs/typedmoral_kma/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 4523, in _quantile_unchecked
+    return _ureduce(a,
+           ^^^^^^^^^^^
+  File "/home/m.a.kerkouri/.conda/envs/typedmoral_kma/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 3893, in _ureduce
+    r = func(a, **kwargs)
+        ^^^^^^^^^^^^^^^^^
+  File "/home/m.a.kerkouri/.conda/envs/typedmoral_kma/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 4682, in _quantile_ureduce_func
+    result = _quantile(arr,
+             ^^^^^^^^^^^^^^
+  File "/home/m.a.kerkouri/.conda/envs/typedmoral_kma/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 4806, in _quantile
+    slices_having_nans = np.isnan(arr[-1, ...])
+                                  ~~~^^^^^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0

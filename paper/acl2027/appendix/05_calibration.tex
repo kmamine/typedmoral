@@ -1,0 +1,25 @@
+\section{Calibration and Signal}
+\label{app:calibration}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/a_calibration.pdf}
+\caption{Fitted temperature per configuration (marker) and the 2.5 to 97.5 percentile range of temperatures refitted on 10,000 bootstrap resamples of the development items (line). Right: share of refits at the top of the grid ($T=100$). Filled markers and dark bars: models with signal.}
+\label{fig:a:calibration}
+\end{figure}
+\input{appendix/gen/rev_signal}
+\input{appendix/gen/rev_dev}
+
+\paragraph{Fit.}
+For each model we fit one temperature $T$ on the \sv{n_dev} development items, choice format and canonical wording, by minimising mean JSD over 600 values from 0.05 to 100, and apply $q_i\propto p_i^{1/T}$ to the test items. Probabilities are clipped at $10^{-6}$ first, so that a sampled share of 0 or 1 can move; \cref{app:estimator} replaces the clipping with a pseudo-count. $T>1$ flattens the answer and $T<1$ sharpens it. \Cref{fig:a:calibration} gives each temperature, the range of temperatures refitted on bootstrap resamples of the development items, and the share of refits at the top of the grid. Models with signal never reach the top. Seven of the ten models without signal reach it in most refits; JevStyle-0.8B, Joey-1 and GLiClass-Edge settle at finite temperatures, but their calibrated JSD stays within 0.002 of the 50/50 answer.
+
+\paragraph{The margin.}
+A model carries signal when its calibrated JSD is significantly below that of the 50/50 answer by more than \sv{signal_margin}. Any margin from \sv{margin_range} selects the same \sv{n_signal} typed models. A one-sided test of the null hypothesis that the model is less than \sv{margin_test} (10\% of the gap between the 50/50 answer and the noise floor) below the 50/50 answer, with Holm correction, selects the same \sv{n_sig_margin_typed}.
+
+\paragraph{Stronger references.}
+\Cref{tab:a:signal} compares each model with two references that know more than the 50/50 answer: a constant per source, the mean split of the source's development items, and the model's own preferred option on each item with one confidence fitted on the development items. The per-source constant scores the same as the 50/50 answer on the test items, because each source was sampled across agreement levels. The fixed-confidence version keeps everything about the model except how its confidence varies across items; all \sv{n_sig_vs_dir_typed} typed models with signal beat it, so their confidence carries information beyond their choice of option.
+
+\paragraph{Other fits.}
+Fitting a bias towards the first-listed option together with the temperature, on the canonical and reversed orders, changes no calibrated JSD by more than \sv{bias_max_change}. Fitting the temperature by log loss instead of JSD, one temperature per source (\cref{fig:a:sources}b uses the pooled one), or one temperature per prompt (three choice and two yes/no wordings, last column of \cref{tab:a:signal}) gives the same \sv{n_signal} models with signal. We keep JSD as the main criterion because it is bounded and treats both options alike; the binomial log-likelihood of the votes gives the same models (\cref{tab:a:human}).
+
+\paragraph{How much data the fit needs.}
+\Cref{tab:a:dev} refits the temperatures on random subsets of the development items. With 100 or 150 items, all 500 subsets select the same models with signal, as does the full set; with 50, \sv{dev50_same} of subsets do, and with 25, \sv{dev25_same}, the models that drop being those closest to the margin. A temperature fitted without one source's development items changes that source's calibrated JSD by at most 0.008 (\cref{tab:a:dev}). On Moral Machine, the advantage over the 50/50 answer holds when each item's split is re-drawn from as few as three votes (calibrated JSD minus 50/50 of \sv{mm_votes_jsd_3} on average for the models with signal), while their entropy correlation falls from \sv{mm_votes_rho_50} with 50 votes to \sv{mm_votes_rho_10} with 10 and \sv{mm_votes_rho_3} with 3.

@@ -1,0 +1,5 @@
+access2,arch,n,n_signal,lm_b_min,lm_b_max
+hosted,decoder,9,8,2.39038,32.1066
+hosted,undisclosed,5,5,,
+open,decoder,10,3,0.493729,34.6606
+open,encoder,5,0,0.321909,0.439791

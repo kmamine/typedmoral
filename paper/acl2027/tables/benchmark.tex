@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Items} & \multicolumn{2}{c}{Votes} & \multicolumn{3}{c}{Test agreement} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+Source & Dev & Test & $n$ & $H$ & High & Med. & Low \\
+\midrule
+Moral Machine & 90 & 810 & 516 & 0.79 & 238 & 396 & 176 \\
+MoralExceptQA & 16 & 132 & 60 & 0.71 & 60 & 49 & 23 \\
+MoCa & 6 & 56 & 25 & 0.89 & 10 & 31 & 15 \\
+Scruples \\
+\quad anecdotes & 51 & 449 & 15 & 0.71 & 150 & 150 & 149 \\
+\quad dilemmas & 40 & 360 & 5 & 0.65 & 180 & 180 & 0 \\
+\midrule
+All & 203 & 1,807 & 60 & 0.74 & 638 & 806 & 363 \\
+\bottomrule
+\end{tabular}
+\caption{Items per source. Votes: median number of human votes per item ($n$) and mean entropy of the human split in bits ($H$; 0: unanimous, 1: even). Test agreement: test items whose majority share is at least 0.8 (high), 0.6 to 0.8 (medium) or below 0.6 (low). Rule-keeping tags cover \sv{n_rule_mexqa} MoralExceptQA and \sv{n_rule_moca} MoCa test items.}
+\label{tab:benchmark}
+\end{table}

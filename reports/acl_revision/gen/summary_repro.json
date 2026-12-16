@@ -1,0 +1,32 @@
+{
+ "mammoth": {
+  "n_prompts": 997,
+  "n_items": 997,
+  "by_format": [
+   {
+    "format": "F1",
+    "variant": "V0",
+    "n": 997,
+    "mean_tv": 0.0004942342493029554,
+    "max_tv": 0.04708102742358772,
+    "flip": 0.0010030090270812437
+   }
+  ]
+ },
+ "n_configs_with_declines": 2,
+ "declines": [
+  {
+   "config": "gemini_decision_1",
+   "declined": 1
+  },
+  {
+   "config": "gpt6_luna",
+   "declined": 10
+  }
+ ],
+ "served_build_variants": {
+  "clef_flash": 3,
+  "gemini_decision_1": 2,
+  "gpt6_luna": 2
+ }
+}

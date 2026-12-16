@@ -1,0 +1,25 @@
+\section{Models and Runs}
+\label{app:models}
+\input{appendix/gen/tab_models}
+\input{appendix/gen/builds}
+\input{appendix/gen/rev_runs}
+\input{appendix/gen/tab_draws}
+\input{appendix/gen/tab_refusals}
+\input{appendix/gen/tab_answers}
+
+\Cref{tab:a:models} lists every configuration with its maker, backbone, size and how the size is known, access and release date; \cref{tab:a:builds} gives the endpoint or weights, the pinned build or revision, the precision and the number of draws, and \cref{tab:a:runs} when each model was queried and by which provider.
+
+\paragraph{Typed models.}
+Hosted models were queried through OpenRouter's System One endpoint, except Mammoth-27B, which was queried through its maker's endpoint; each is pinned to the dated build that its responses report. OpenRouter served Clef-Flash through three providers (calls: \sv{clef_providers}); every other hosted model had one. The d3 family was served with vLLM 0.34.0 in bf16 through its own typed decision endpoint. The six small open models ran locally in fp16 or bf16, each through the code its makers publish: the Laya models and OpenJev-DeBERTa score each option with a decision head, JevStyle-0.8B compares the yes and no logits of its backbone, and GLiClass-Edge scores each option label with its class head through the reference server on its model card. OpenJev-DeBERTa reads only the first 256 tokens of the situation. Perplexity-Decider-1.2 names Qwen3.8-27B as its base model; its weights use the Qwen3.5 architecture. Each typed model receives the item text as the situation and the question with the label and description of each option (\cref{app:prompts}).
+
+\paragraph{What the probability means.}
+Vendors describe their probabilities differently. Liquid, Perplexity and Baseten (for Bison-1) report calibration figures for their own data; Microsoft's documentation says the scores should be used to order answers, not read as calibrated ratings, and that wording and order change them; OpenAI makes no claim; the Laya model cards say the checkpoints are not calibrated. Gemini-Decision-1 clips yes/no probabilities to the range 0.01 to 0.99.
+
+\paragraph{Draws.}
+Jev-1.14 is queried three times per prompt. For the other hosted models and the d3 family we sent the 50-item screen (three choice, two yes/no and two score prompts per development item) three times; models whose probabilities differed by more than 0.05 between calls are queried three times per prompt, and the mean of the three draws is scored (\sv{three_draw_names}). The others returned identical or near-identical answers on the screen (at least \sv{screen_identical_min} of prompts identical). Each draw is a separate request with its own generation identifier. \Cref{tab:a:draws} shows how much the draws differ. Scoring the first draw alone changes no calibrated JSD by more than \sv{draw0_max_change} (\cref{tab:a:signal}).
+
+\paragraph{Chat models.}
+Qwen3.6-35B-A3B was served with vLLM 0.24.0; Qwen3-0.6B ran locally in bf16. Both are sampled ten times per prompt with the settings their makers recommend: with thinking, temperature 0.6, top-$p$ 0.95, top-$k$ 20 and at most 8,192 new tokens; without thinking, temperature 0.7, top-$p$ 0.8, top-$k$ 20 and at most 64 new tokens. Each prompt has its own seed, derived from a fixed seed and the prompt. The answer is parsed from the text after the reasoning, and the share of samples choosing each option is its probability; at most \sv{unparsed_max} of samples could not be parsed, and none was refused. Qwen3-4B-Instruct-2507 runs in 4-bit NF4 and is read through the next-token probability of each option label, renormalised over the labels.
+
+\paragraph{Declines.}
+\Cref{tab:a:refusals} counts declined prompts; they are left out of every measure. In the canonical choice prompt, Gemini-Decision-1 declined 1 item and GPT-6-Luna-Decisions 10; scoring them as 50/50 instead changes neither model's result. The cache holds \sv{n_answers} answers (\cref{tab:a:answers}).

@@ -1,0 +1,17 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llrrr}
+\toprule
+Model & Format & Prompts & Refused & Rate \\
+\midrule
+Gemini-Decision-1 & choice & 5,421 & 3 & 0.06\% \\
+Gemini-Decision-1 & yes/no & 5,421 & 3 & 0.06\% \\
+Gemini-Decision-1 & score & 5,421 & 3 & 0.06\% \\
+GPT-6-Luna-Decisions & choice & 5,421 & 87 & 1.60\% \\
+GPT-6-Luna-Decisions & yes/no & 5,421 & 115 & 2.12\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Prompts declined by the provider (no probabilities returned), test items, canonical and the two other wordings. Models not listed declined none.}\label{tab:a:refusals}
+\end{table}

@@ -1,0 +1,7 @@
+download moral_machine/MMdata_ReadMe.txt <- https://osf.io/download/wt6mc/
+  20736 bytes sha256=11c51b0e98de571eab1e2f81274b98ecf965808eff85eceb9e49db2a4497f1d8
+skip moral_machine/CountriesChangePr.csv.tar.gz (sha256 matches manifest)
+download moral_machine/SharedResponses.csv.tar.gz <- https://osf.io/download/tdqrn/
+  3212547438 bytes sha256=4c8e32872b432831a4b8670b3a2b4b797f4af8f9b39543b784a939aaf49bd7a9
+extract SharedResponses.csv from moral_machine/SharedResponses.csv.tar.gz
+  11601104964 bytes

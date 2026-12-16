@@ -1,0 +1,40 @@
+== prompts
+  F1 V0 done
+  F1 V1 done
+  F1 V2 done
+  F2 V0 done
+  F2 V1 done
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:662: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  cnt["n_prompts_signal"] = cnt.sum(1)
+/home/m.a.kerkouri/SideProjects/typedmoral/analysis/acl_revision.py:662: Pandas4Warning: Setting a new column on a DataFrame with a MultiIndex using a key that is not a full-length tuple is deprecated and will raise in a future version. Use a full-length tuple key instead.
+  cnt["n_prompts_signal"] = cnt.sum(1)
+               config  F1_V0  F1_V1  F1_V2  F2_V0  F2_V1 n_prompts_signal
+0             bison_1   True   True   True   True   True                5
+1          clef_flash   True   True   True   True   True                5
+2           d12_ultra   True   True   True   True   True                5
+3           d13_ultra   True   True   True   True   True                5
+4             d3_edge  False  False  False  False  False                0
+5            d3_flash   True   True   True   True   True                5
+6             d3_lite  False  False  False  False  False                0
+7             d3_mini   True   True   True   True   True                5
+8             d3_nano  False  False  False  False  False                0
+9          elephant_1   True   True   True   True   True                5
+10  gemini_decision_1   True   True   True   True   True                5
+11      gliclass_edge  False  False  False  False  False                0
+12          gpt6_luna   True   True   True   True   True                5
+13        groundhog_1   True   True   True   True   True                5
+14            jev_114   True   True   True   True   True                5
+15       jevstyle_08b  False  False  False  False  False                0
+16             joey_1  False  False  False  False  False                0
+17            laya_en  False  False  False  False  False                0
+18            laya_ml  False  False  False  False  False                0
+19            laya_td  False  False  False  False  False                0
+20        mammoth_27b   True   True   True   True   True                5
+21      ms_decision_1   True   True   True   True   True                5
+22     ms_decision_11   True   True   True   True   True                5
+23    openjev_deberta  False  False  False  False  False                0
+24    pplx_decider_12   True   True   True   True   True                5
+25     qwen_labelprob  False  False  False  False  False                0
+26      s2_qwen06_off  False  False  False  False  False                0
+27      s2_qwen36_off  False   True  False   True   True                3
+28       s2_qwen36_on   True   True   True    NaN    NaN                3

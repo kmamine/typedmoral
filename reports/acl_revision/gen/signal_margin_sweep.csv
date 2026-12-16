@@ -1,0 +1,17 @@
+margin,n_models,n_typed,models
+0,19,16,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;d3_nano;qwen_labelprob;s2_qwen36_off;s2_qwen36_on
+0.001,18,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;qwen_labelprob;s2_qwen36_off;s2_qwen36_on
+0.002,18,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;qwen_labelprob;s2_qwen36_off;s2_qwen36_on
+0.003,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.004,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.005,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.006,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.007,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.008,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.009,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.01,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.011,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.012,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.013,16,15,jev_114;gemini_decision_1;gpt6_luna;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini;s2_qwen36_on
+0.014,14,14,jev_114;gemini_decision_1;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini
+0.015,14,14,jev_114;gemini_decision_1;ms_decision_11;ms_decision_1;d12_ultra;d13_ultra;pplx_decider_12;mammoth_27b;bison_1;elephant_1;groundhog_1;clef_flash;d3_flash;d3_mini

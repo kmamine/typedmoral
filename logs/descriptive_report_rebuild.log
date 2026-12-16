@@ -1,0 +1,32 @@
+[report] data
+[report] models
+[report] scores
+[report] fit
+[report] wording, formats, rules, MM
+[report] axes
+[appendix] paper floats
+[appendix] analysis figures
+[appendix] full tables
+[report] done
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+warning: gen/tab_backbone:14: Underfull \hbox (badness 10000) in paragraph at lines 14--14
+warning: gen/app_paper:26: Overfull \vbox (319.38516pt too high) has occurred while \output is active
+warning: gen/app_paper:30: Overfull \vbox (436.36581pt too high) has occurred while \output is active
+warning: gen/app_paper:36: Overfull \vbox (136.86412pt too high) has occurred while \output is active
+note: Running BibTeX on report.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: gen/tab_backbone:14: Underfull \hbox (badness 10000) in paragraph at lines 14--14
+warning: gen/app_paper:26: Overfull \vbox (319.38516pt too high) has occurred while \output is active
+warning: gen/app_paper:30: Overfull \vbox (436.36581pt too high) has occurred while \output is active
+warning: gen/app_paper:36: Overfull \vbox (136.86412pt too high) has occurred while \output is active
+note: Rerunning TeX because "report.aux" changed ...
+warning: gen/tab_backbone:14: Underfull \hbox (badness 10000) in paragraph at lines 14--14
+warning: gen/app_paper:26: Overfull \vbox (319.38516pt too high) has occurred while \output is active
+warning: gen/app_paper:30: Overfull \vbox (436.36581pt too high) has occurred while \output is active
+warning: gen/app_paper:36: Overfull \vbox (136.86412pt too high) has occurred while \output is active
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `report.pdf` (4.039462089538574 MiB)
+note: Skipped writing 4 intermediate files (use --keep-intermediates to keep them)
+exit 0

@@ -1,0 +1,24 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Comparison & Estimate \\
+\midrule
+Typed models (mean, SD) & 0.54 (0.16) \\
+Chat models (mean of three) & 0.63 \\
+Typed minus chat, Welch interval & $-$0.09 [$-$0.47, +0.28] \\
+\quad permutation $p$ & 0.37 \\
+Mixed model: chat (logit) & +0.71 [$-$0.49, +1.92] \\
+Mixed model: thinking (logit) & +0.89 [+0.57, +1.21] \\
+\midrule
+Thinking, canonical & +0.149 [+0.072, +0.228] \\
+Thinking, reversed and reworded & +0.073 [+0.023, +0.122] \\
+Thinking, Option A/B & +0.005 [$-$0.047, +0.057] \\
+Thinking, mean of three & +0.076 [+0.025, +0.127] \\
+Thinking, canonical minus Option A/B & +0.144 [+0.097, +0.193] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Rule-keeping at the model level. Qwen3.6-35B-A3B with and without thinking counts as one chat model (their mean). Welch interval: $t$ interval for a difference in means with unequal variances, with the three chat models as the second group. Mixed model: the logit of each model's per-item index with crossed random intercepts for model and item, a chat indicator and a thinking indicator, so that thinking is compared within Qwen3.6-35B-A3B. The mixed-model coefficients are on the logit of each item's probability, which weighs items near 0 or 1 more than the index does, so the thinking coefficient is larger than the change in the index. Thinking rows: paired difference on the same items, with thinking minus without.}\label{tab:a:rules_models}
+\end{table}

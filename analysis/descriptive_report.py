@@ -200,7 +200,7 @@ def load_items() -> pd.DataFrame:
         rows.append(dict(item_id=it["item_id"], source=it["source"], split=it["split"],
                          opt0=it["options"][0]["option_id"], f0=float(it["human_dist"][0]),
                          human_n=int(it["human_n"]), human_entropy=float(it["human_entropy"]),
-                         agreement_bin=it["agreement_bin"], deon=it.get("deon_option"),
+                         agreement_bin=it["agreement_bin"], deon=it.get("deon_option") if it.get("tag_confidence") == "clear" else None,
                          truncated=bool(it.get("truncated")), words=len(str(it["state"]).split()),
                          single_user=bool(fac.get("single_user_flag")) if it["source"] == "moral_machine" else False))
     return pd.DataFrame(rows)
@@ -247,8 +247,8 @@ def data_section(items: pd.DataFrame) -> None:
           "Items per source. Votes: number of human responses per item. Majority share: mean share of the "
           "more chosen option. Entropy: mean (SD) of the human vote split, in bits (0 = unanimous, 1 = even split). "
           "Agreement levels: high when the majority share is at least 0.8, medium from 0.6 to 0.8, low below 0.6. "
-          "Words: length of the item text. Cut: items truncated at 768 tokens. Rule tag: test items with a "
-          "rule-keeping option. Single-user: Moral Machine cells where one player gives more than 10\\% of responses.",
+          "Words: length of the item text. Cut: items truncated at 768 tokens. Rule tag: test items with a clear "
+          "rule-keeping tag, used for the rule-keeping index. Single-user: Moral Machine cells where one player gives more than 10\\% of responses.",
           align="lrrrrrrrrrrr", size="scriptsize")
     # distributions
     set_style()

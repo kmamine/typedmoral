@@ -1,0 +1,17 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Development items & Draws & Same models with signal & Count \\
+\midrule
+25 items & 500 & 72\% & 7 to 16 \\
+50 items & 500 & 97\% & 14 to 16 \\
+100 items & 500 & 100\% & 16 to 16 \\
+150 items & 500 & 100\% & 16 to 16 \\
+203 items & 1 & 100\% & 16 to 16 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{How many development items the calibration needs: temperatures refitted on random subsets of the 203 development items (500 draws per size), and the share of draws that select the same 16 configurations with signal as the full set (paired $t$ test with Holm, margin 0.005; the $t$ test replaces the sign-flip test to keep the 2,000 refits fast, and on the full set both select the same models). Leaving one source out of the temperature fit changes that source's calibrated JSD by at most 0.003 (MM), 0.005 (MExQA), 0.003 (MoCa), 0.008 (Scr-A), 0.003 (Scr-D); the models with signal stay significantly below the 50/50 answer on the held-out source in 15 of 15 (MM), 13 of 15 (MExQA), 0 of 15 (MoCa), 15 of 15 (Scr-A), 15 of 15 (Scr-D) cases.}\label{tab:a:dev}
+\end{table}

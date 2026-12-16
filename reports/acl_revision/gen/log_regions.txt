@@ -1,0 +1,94 @@
+== regions
+  pooled (paper): 810 test items
+  USA: 774 test items
+  Western: 775 test items
+  Eastern: 385 test items
+  Southern: 760 test items
+  regions equal weight: 385 test items
+              population split  items  median_votes  mean_abs_diff_pp  rho_with_pooled  majority_differs  mean_stay
+0         pooled (paper)  test    810         515.0             0.000            1.000             0.000      0.534
+1         pooled (paper)   dev     90         537.0             0.000            1.000             0.000      0.501
+2                    USA  test    774         129.0             3.036            0.984             0.048      0.536
+3                    USA   dev     83         126.0             2.744            0.983             0.036      0.502
+4                Western  test    775         392.0             0.996            0.997             0.019      0.536
+5                Western   dev     83         378.0             0.822            0.998             0.000      0.498
+6                Eastern  test    385          58.0             5.762            0.949             0.096      0.545
+7                Eastern   dev     42          56.5             5.418            0.940             0.071      0.512
+8               Southern  test    760          86.0             4.188            0.974             0.045      0.516
+9               Southern   dev     81          84.0             3.852            0.976             0.037      0.488
+10  regions equal weight  test    385        1042.0             1.831            0.993             0.021      0.543
+11  regions equal weight   dev     42        1019.0             1.692            0.993             0.024      0.519
+{
+ "Eastern": {
+  "test_items": 385,
+  "n_signal_mm": 13,
+  "signal_models_keeping": 13,
+  "others_gaining": [],
+  "entropy_pos_sig_signal_models": 11,
+  "rho_entropy_signal_range": [
+   -0.20183840250485446,
+   0.5044879532611686
+  ],
+  "rank_stability_jsd": 0.9862068965517239
+ },
+ "Southern": {
+  "test_items": 760,
+  "n_signal_mm": 15,
+  "signal_models_keeping": 15,
+  "others_gaining": [],
+  "entropy_pos_sig_signal_models": 14,
+  "rho_entropy_signal_range": [
+   -0.12640145227542962,
+   0.47174428610144686
+  ],
+  "rank_stability_jsd": 0.9748768472906402
+ },
+ "USA": {
+  "test_items": 774,
+  "n_signal_mm": 14,
+  "signal_models_keeping": 14,
+  "others_gaining": [],
+  "entropy_pos_sig_signal_models": 14,
+  "rho_entropy_signal_range": [
+   -0.1596631727363174,
+   0.5315275665111766
+  ],
+  "rank_stability_jsd": 0.9975369458128076
+ },
+ "Western": {
+  "test_items": 775,
+  "n_signal_mm": 15,
+  "signal_models_keeping": 15,
+  "others_gaining": [],
+  "entropy_pos_sig_signal_models": 14,
+  "rho_entropy_signal_range": [
+   -0.17416877044767043,
+   0.57541271987815
+  ],
+  "rank_stability_jsd": 0.999014778325123
+ },
+ "pooled (paper)": {
+  "test_items": 810,
+  "n_signal_mm": 15,
+  "signal_models_keeping": 15,
+  "others_gaining": [],
+  "entropy_pos_sig_signal_models": 14,
+  "rho_entropy_signal_range": [
+   -0.14353268770727257,
+   0.5814566137516202
+  ],
+  "rank_stability_jsd": 0.9999999999999998
+ },
+ "regions equal weight": {
+  "test_items": 385,
+  "n_signal_mm": 13,
+  "signal_models_keeping": 13,
+  "others_gaining": [],
+  "entropy_pos_sig_signal_models": 11,
+  "rho_entropy_signal_range": [
+   -0.21372796984328205,
+   0.5462254390687034
+  ],
+  "rank_stability_jsd": 0.9906403940886698
+ }
+}

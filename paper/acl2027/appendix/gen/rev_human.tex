@@ -1,0 +1,43 @@
+\begin{table}[!tbp]
+\centering\scriptsize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Smoothed & At least & Cross-entropy & $T$ \\
+Model & targets & 10 votes & minus 50/50 (bits) & (log loss) \\
+\midrule
+Jev-1.14 & \textbf{$-$0.0147} & \textbf{$-$0.0189} & \textbf{$-$0.061 [$-$0.072, $-$0.051]} & 3.64 \\
+Gemini-Decision-1 & \textbf{$-$0.0194} & \textbf{$-$0.0249} & \textbf{$-$0.086 [$-$0.098, $-$0.074]} & 2.06 \\
+GPT-6-Luna-Decisions & \textbf{$-$0.0106} & \textbf{$-$0.0138} & \textbf{$-$0.043 [$-$0.052, $-$0.034]} & 9.56 \\
+Microsoft-Decision-1.1 & \textbf{$-$0.0183} & \textbf{$-$0.0248} & \textbf{$-$0.083 [$-$0.094, $-$0.073]} & 2.90 \\
+Microsoft-Decision-1 & \textbf{$-$0.0102} & \textbf{$-$0.0127} & \textbf{$-$0.049 [$-$0.058, $-$0.041]} & 3.33 \\
+Liquid d1.2-ultra & \textbf{$-$0.0215} & \textbf{$-$0.0269} & \textbf{$-$0.093 [$-$0.104, $-$0.083]} & 2.55 \\
+Liquid d1.3-ultra & \textbf{$-$0.0235} & \textbf{$-$0.0302} & \textbf{$-$0.101 [$-$0.113, $-$0.090]} & 2.59 \\
+Perplexity-Decider-1.2 & \textbf{$-$0.0232} & \textbf{$-$0.0303} & \textbf{$-$0.101 [$-$0.112, $-$0.091]} & 3.09 \\
+Mammoth-27B & \textbf{$-$0.0229} & \textbf{$-$0.0302} & \textbf{$-$0.101 [$-$0.111, $-$0.090]} & 3.25 \\
+Bison-1 & \textbf{$-$0.0236} & \textbf{$-$0.0290} & \textbf{$-$0.101 [$-$0.112, $-$0.090]} & 3.51 \\
+Elephant-1 & \textbf{$-$0.0183} & \textbf{$-$0.0245} & \textbf{$-$0.080 [$-$0.090, $-$0.070]} & 3.25 \\
+Groundhog-1 & \textbf{$-$0.0208} & \textbf{$-$0.0267} & \textbf{$-$0.094 [$-$0.105, $-$0.083]} & 3.33 \\
+Joey-1 & $-$0.0002 & +0.0009 & $-$0.002 [$-$0.004, +0.000] & 12.32 \\
+Clef-Flash & \textbf{$-$0.0107} & \textbf{$-$0.0123} & \textbf{$-$0.050 [$-$0.058, $-$0.041]} & 3.79 \\
+d3-flash & \textbf{$-$0.0189} & \textbf{$-$0.0240} & \textbf{$-$0.081 [$-$0.091, $-$0.072]} & 2.97 \\
+d3-mini & \textbf{$-$0.0146} & \textbf{$-$0.0177} & \textbf{$-$0.062 [$-$0.071, $-$0.053]} & 3.38 \\
+d3-nano & $-$0.0001 & +0.0000 & +0.000 [$-$0.001, +0.000] & 100.00 \\
+d3-lite & +0.0003 & +0.0003 & +0.001 [+0.001, +0.001] & 100.00 \\
+d3-edge & +0.0002 & +0.0002 & +0.001 [+0.000, +0.001] & 100.00 \\
+Laya-TD & +0.0000 & +0.0000 & +0.000 [+0.000, +0.000] & 100.00 \\
+OpenJev-DeBERTa & +0.0000 & +0.0000 & +0.000 [+0.000, +0.000] & 100.00 \\
+Laya-EN & +0.0001 & +0.0001 & +0.000 [+0.000, +0.000] & 100.00 \\
+Laya-ML & +0.0001 & +0.0002 & +0.001 [+0.000, +0.001] & 100.00 \\
+JevStyle-0.8B & +0.0004 & +0.0007 & +0.002 [+0.001, +0.003] & 31.51 \\
+GLiClass-Edge & $-$0.0004 & +0.0009 & $-$0.003 [$-$0.008, +0.001] & 8.42 \\
+\midrule
+Qwen3-4B, label prob. & $-$0.0017 & $-$0.0015 & \textbf{$-$0.008 [$-$0.013, $-$0.004]} & 34.88 \\
+Qwen3-0.6B & +0.0013 & +0.0015 & +0.005 [+0.003, +0.007] & 100.00 \\
+Qwen3.6-35B-A3B & $-$0.0018 & $-$0.0022 & \textbf{$-$0.009 [$-$0.014, $-$0.004]} & 32.32 \\
+Qwen3.6-35B-A3B, thinking & \textbf{$-$0.0098} & \textbf{$-$0.0115} & \textbf{$-$0.043 [$-$0.050, $-$0.036]} & 25.08 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Robustness to the human reference: calibrated JSD minus the 50/50 answer with Dirichlet(1,1) posterior-mean targets (temperature refitted on the development items with the same targets), and on the 1,429 test items with at least ten votes; cross-entropy of the vote shares with the temperature fitted by log loss, minus that of the 50/50 answer (1 bit). Bold: significant and, for JSD, more than 0.005 below (Holm over the 29 configurations).}\label{tab:a:human}
+\end{table}

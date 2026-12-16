@@ -1,0 +1,11 @@
+source,split,n,share_majority_first,share_tie,mean_f0
+moca,dev,6,0.833333,0,0.633333
+moca,test,56,0.660714,0,0.534286
+moral_machine,dev,90,0.444444,0,0.500639
+moral_machine,test,810,0.51358,0.00123457,0.534167
+moralexceptqa,dev,16,0.375,0,0.453509
+moralexceptqa,test,132,0.628788,0.00757576,0.564031
+scruples_anecdotes,dev,51,0.529412,0.0392157,0.434592
+scruples_anecdotes,test,449,0.371938,0.0690423,0.405433
+scruples_dilemmas,dev,40,0.725,0,0.625
+scruples_dilemmas,test,360,0.538889,0,0.522778

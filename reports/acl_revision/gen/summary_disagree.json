@@ -1,0 +1,46 @@
+{
+ "signal_models_per_source": {
+  "MM": {
+   "pos_sig_holm5": 15,
+   "neg_sig_holm5": 1,
+   "pos_sig_holm145": 14,
+   "negative_point": 1
+  },
+  "MExQA": {
+   "pos_sig_holm5": 6,
+   "neg_sig_holm5": 0,
+   "pos_sig_holm145": 3,
+   "negative_point": 5
+  },
+  "MoCa": {
+   "pos_sig_holm5": 0,
+   "neg_sig_holm5": 0,
+   "pos_sig_holm145": 0,
+   "negative_point": 6
+  },
+  "Scr-A": {
+   "pos_sig_holm5": 16,
+   "neg_sig_holm5": 0,
+   "pos_sig_holm145": 16,
+   "negative_point": 0
+  },
+  "Scr-D": {
+   "pos_sig_holm5": 16,
+   "neg_sig_holm5": 0,
+   "pos_sig_holm145": 13,
+   "negative_point": 0
+  }
+ },
+ "rho_strat_signal_range": [
+  0.10597377496408333,
+  0.32619754026857745
+ ],
+ "rho_strat_sig_holm": 16,
+ "auroc_signal_range": [
+  0.4705514703045548,
+  0.7140900315163725
+ ],
+ "auroc_source_only": 0.5817021893576918,
+ "auroc_deberta": 0.6481918149004525,
+ "seconds": 138
+}

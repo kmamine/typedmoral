@@ -1,0 +1,31 @@
+\section{Rule-Keeping}
+\label{app:rules}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/a_rki.pdf}
+\caption{Rule-keeping index: mean probability of the rule-keeping option over the \sv{n_rule_items} tagged test items, averaged over three wordings, with 95\% interval; +: canonical wording only; grey band: people, with 95\% interval. Right: per source (|: MoralExceptQA; $\times$: MoCa); lines: people per source (dashed: MoralExceptQA; dotted: MoCa).}
+\label{fig:a:rki}
+\end{figure}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/a_h3a.pdf}
+\caption{Difference in the rule-keeping index between each typed model and each chat configuration on the same tagged items (positive: the typed model keeps the rule more often). *: Holm-corrected sign-flip permutation $p<0.05$ over the \sv{n_h3a} comparisons. For about half of the typed models the sign depends on which chat configuration is the comparator.}
+\label{fig:a:h3a}
+\end{figure}
+\input{appendix/gen/rev_rules_models}
+\input{appendix/gen/rev_rules}
+
+The rule-keeping index of a model is its mean returned probability of the rule-keeping option over the \sv{n_rule_items} tagged test items (\sv{n_rule_mexqa} from MoralExceptQA, \sv{n_rule_moca} from MoCa), averaged over the canonical, reversed-and-reworded and neutral-label wordings; for people it is the mean human share of that option. \Cref{fig:a:rki} reports it per source and for the canonical wording alone.
+
+\paragraph{Typed against chat models.}
+The comparison concerns models, so \cref{tab:a:rules_models} treats each model as one observation: the 25 typed models against the three chat models, with Qwen3.6-35B-A3B counted once. Qwen3-4B is read through its label probabilities, a typed readout, but its backbone is a chat model, so it stays on the chat side; moving it would leave two chat models, too few for any comparison. The Welch interval for the difference, \sv{rki_welch}, is wide because the typed models spread from \sv{range_rki_typed} and only three chat models are available; it cannot show either a difference or the absence of one. A mixed model with crossed random effects for model and item gives the same conclusion. \Cref{fig:a:h3a} gives the paired comparisons of each typed model with each chat configuration; for about half of the typed models their sign depends on the comparator.
+
+\paragraph{What the index reflects.}
+A single choice mixes rule-keeping with concern for outcomes, which process-dissociation designs separate \citep{conway2013deontological}; the index does not, and it describes choices, not a moral theory.
+\Cref{tab:a:rules} gives the index in each wording, on items whose answer does not change with the wording, after calibration, on low-agreement items and per source. In the Option A/B wording, where the labels carry no words such as ``Break the rule'', models with signal range from \sv{rki_v2_signal} and the others from \sv{rki_v2_nosignal}; the answer words move the index of typed models by \sv{rki_word_typed}. People favour the rule on \sv{rule_majority_share} of tagged items (\sv{rule_majority_mexqa} on MoralExceptQA, \sv{rule_majority_moca} on MoCa), so a model that fits the splits but answers more extremely keeps rules more often than people: people's splits made as extreme as each model's answers give \sv{rki_sharpened}. Of the models with signal, \sv{n_rki_signal_in_people} lie inside the people interval and the others above it. On the \sv{n_rki_low_items} low-agreement tagged items, where people's index is \sv{rki_low_people}, the models with signal range from \sv{rki_low_signal}, significantly above people for \sv{n_rki_low_above} (paired sign-flip test, Holm over the \sv{n_signal} models). The 34 MoCa items, where the rule is not to harm by personal force or as a means, are the closest match to the dual-process prediction; there people's index is \sv{rki_people_moca} and typed models range from \sv{rki_moca_range}, with no pattern by group.
+
+\paragraph{Moral Machine.}
+Staying in the lane rather than swerving is an omission. People prefer it slightly (factor effect \sv{omission_people}); the models with signal range from \sv{omission_signal}, and Qwen3.6-35B-A3B goes from \sv{omission_q36_off} without thinking to \sv{omission_q36_on} with it, in the same direction as its rule-keeping index.
+
+\paragraph{Thinking.}
+Thinking raises the index of Qwen3.6-35B-A3B by \sv{think_mean} over the three wordings: \sv{think_v0} canonical, \sv{think_v1} reversed and reworded, \sv{think_v2} with Option A/B labels (paired on the same items). The rise comes from the labelled wordings. With Option A/B labels the index is \sv{rki_off_v2} without thinking and \sv{rki_on_v2} with it; in the canonical wording, whose labels name the rule, it is \sv{rki_off_v0} and \sv{rki_on_v0}. Thinking thus removes the effect of the answer words (\sv{think_inter}, \cref{tab:a:rules_models}) rather than shifting the index as a whole. With thinking the model also samples with a lower temperature, a higher top-$p$ and a larger token limit (\cref{app:models}).

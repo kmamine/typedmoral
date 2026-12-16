@@ -1,0 +1,26 @@
+{
+ "n_prompts": 5,
+ "signal_in_all": [
+  "bison_1",
+  "clef_flash",
+  "d12_ultra",
+  "d13_ultra",
+  "d3_flash",
+  "d3_mini",
+  "elephant_1",
+  "gemini_decision_1",
+  "gpt6_luna",
+  "groundhog_1",
+  "jev_114",
+  "mammoth_27b",
+  "ms_decision_1",
+  "ms_decision_11",
+  "pplx_decider_12"
+ ],
+ "signal_models_not_all": {
+  "s2_qwen36_on": 3
+ },
+ "others_with_any": {
+  "s2_qwen36_off": 3
+ }
+}

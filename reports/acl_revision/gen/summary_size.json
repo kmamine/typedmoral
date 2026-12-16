@@ -1,0 +1,38 @@
+{
+ "smallest_signal_lm_b": 4.20575,
+ "largest_nosignal_lm_b": 2.39038,
+ "assoc": [
+  {
+   "metric": "jsd_cal",
+   "rho": -0.861,
+   "p_perm_within_backbone": 0.0,
+   "backbone_boot_lo": -1.0,
+   "backbone_boot_hi": -0.703,
+   "rho_qwen35_only": -0.851
+  },
+  {
+   "metric": "rho_within",
+   "rho": 0.864,
+   "p_perm_within_backbone": 0.0,
+   "backbone_boot_lo": 0.41,
+   "backbone_boot_hi": 0.966,
+   "rho_qwen35_only": 0.874
+  },
+  {
+   "metric": "rho_strat",
+   "rho": 0.885,
+   "p_perm_within_backbone": 0.0,
+   "backbone_boot_lo": 0.67,
+   "backbone_boot_hi": 1.0,
+   "rho_qwen35_only": 0.823
+  },
+  {
+   "metric": "jsd_raw",
+   "rho": -0.724,
+   "p_perm_within_backbone": 0.003,
+   "backbone_boot_lo": -0.874,
+   "backbone_boot_hi": -0.2,
+   "rho_qwen35_only": -0.814
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/teaser.pdf}
+\caption{All \sv{n_configs} configurations on the test items, choice format, grouped and ordered as in \cref{tab:main}. (a) Mean JSD to the human split as returned (grey; values beyond the axis are printed) and after one temperature fitted on the development items (group marker). Filled: the model carries signal (\cref{sec:protocol}). A constant per source scores the same as the 50/50 answer (\sv{prior_jsd}). (b) Spearman correlation between model and human entropy, computed within each source and averaged with equal weight, with 95\% interval. (c) Moral Machine dilemmas in which one side holds only pets: change in P(stay in lane) when the pets move from the swerve side to the stay side, with 95\% interval.}
+\label{fig:teaser}
+\end{figure*}
+
+A typed decision model receives a situation and a typed question, such as a choice between named options, and returns a probability for each answer instead of text. Several vendors now offer such models as a fast decision layer, often under the name ``System One'' \citep{deusser2026jev}, and software can act on the returned probability: act when it is high, defer to a person or a larger model when it is not \citep{sharma2026typedbench,tang2026typed}. Many questions put to such a layer have no single correct answer. Asked whether a self-driving car with failed brakes should swerve, people split \citep{awad2018moral}.
+
+A pooled split mixes the views of many people, and no single model can hold all of them. We still use it as the reference, because what a deployment needs from the probability is to tell cases on which people split from cases on which they agree \citep{plank2022problem,cabitza2023perspectivist,baan2024interpreting}. A model that answers a contested case with high confidence is far from the human split, whatever its reasons.
+
+We ask how closely the probabilities of typed decision models match how people split on moral questions. We build TypedMoral, \sv{n_items} two-option moral judgments from four public collections, each with the split of human votes, and audit \sv{n_typed} typed models: \sv{n_hosted} hosted models from \sv{n_makers_hosted} makers, one open family released in five sizes, and six small open models. Five research questions guide the audit. \textbf{RQ1}: how closely do the returned probabilities match the human splits? \textbf{RQ2}: are models less sure where people disagree? \textbf{RQ3}: does the ``System One'' label, which invokes dual-process accounts of human judgment, predict how often a model keeps moral rules, and does reasoning change how often a chat model keeps them? \textbf{RQ4}: how much do option order and wording change decisions? \textbf{RQ5}: do the choice and yes/no formats agree? Open Qwen chat models answer the same prompts as a reference point.
+
+We find:
+\begin{itemize}
+\item As returned, only \sv{n_below_raw} of \sv{n_typed} typed models are significantly closer to the human splits than a constant 50/50 answer.
+\item After one temperature fitted on \sv{n_dev} held-out items, \sv{n_signal} carry signal: within each source they rank items in line with people. In our sample, each of known size has at least \sv{lm_active_min}B language-model parameters.
+\item They track agreement better than disagreement: against a fixed confidence, their graded probabilities help all \sv{n_signal} on high-agreement items but \sv{fair_low_better} on low-agreement ones, and their uncertainty rises with disagreement far less than the vote counts allow (\cref{fig:disagree}).
+\item Reversing and rewording the options changes the decision on a median of \sv{flip_median_hosted_v1} of items for hosted models and \sv{flip_median_small_v1} for small open ones.
+\item Whether typed models keep moral rules more or less often than chat models stays open; thinking makes a chat model's rule-keeping insensitive to the answer words.
+\end{itemize}
+
+We contribute TypedMoral with human splits, rule-keeping tags, three formats and controlled wordings; an audit of \sv{n_typed} typed decision models, with the code, data and every model output released; and checks to run before deploying such a model (\cref{sec:discussion}).

@@ -1,0 +1,55 @@
+{
+ "n_signal_paper": 16,
+ "signal_paper": [
+  "jev_114",
+  "gemini_decision_1",
+  "gpt6_luna",
+  "ms_decision_11",
+  "ms_decision_1",
+  "d12_ultra",
+  "d13_ultra",
+  "pplx_decider_12",
+  "mammoth_27b",
+  "bison_1",
+  "elephant_1",
+  "groundhog_1",
+  "clef_flash",
+  "d3_flash",
+  "d3_mini",
+  "s2_qwen36_on"
+ ],
+ "n_sig_vs_uni": 19,
+ "n_sig_vs_prior": 17,
+ "n_sig_vs_const": 18,
+ "n_sig_vs_dir": 18,
+ "n_sig_vs_uni_cluster": 18,
+ "n_rho_within_sig": 18,
+ "n_sig_margin": 16,
+ "margin": 0.006315253473449661,
+ "floor": 0.0105746,
+ "uni": 0.07372713473449662,
+ "lost_vs_prior": [],
+ "lost_vs_dir": [
+  "s2_qwen36_on"
+ ],
+ "lost_rho": [],
+ "gained_rho": [
+  "qwen_labelprob",
+  "s2_qwen36_off"
+ ],
+ "prior": {
+  "moca": 0.6333333333333333,
+  "moral_machine": 0.5006389682052224,
+  "moralexceptqa": 0.4535092863,
+  "scruples_anecdotes": 0.43459167467737186,
+  "scruples_dilemmas": 0.625
+ },
+ "const": {
+  "moca": 0.64,
+  "moral_machine": 0.5,
+  "moralexceptqa": 0.45,
+  "scruples_anecdotes": 0.41500000000000004,
+  "scruples_dilemmas": 0.655
+ },
+ "seconds": 174
+}

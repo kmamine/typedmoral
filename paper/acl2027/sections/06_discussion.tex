@@ -1,0 +1,14 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{The interface is not a class.}
+All typed models share one interface, but not one behaviour: the best come close to the DeBERTa trained on vote splits, while the worst carry no signal and flip often, like the small Qwen chat model we ran. An audit of one typed model says little about another.
+
+\paragraph{Agreement, not disagreement.}
+After calibration, the best models predict well how people answer when most of them agree, but say little about how strongly people split when they disagree: there their graded probabilities often add nothing to a fixed confidence, and their uncertainty rises with disagreement far less than the vote counts allow. A deployment that wants to defer contested cases cannot rely on the model's probability to find them.
+
+\paragraph{Signal and confidence are separate.}
+Answers of the models with signal are more extreme than the human splits (temperatures of \sv{temp_signal_all}), so a threshold on the probability marks contested cases as settled. Recalibrating moves fixed thresholds; deferring a fixed share of the least confident answers \citep{geifman2017selective} is unaffected.
+
+\paragraph{Checks before deployment.}
+Before placing a typed model in front of contested decisions, teams can run four checks on items with human splits from their domain. (1) Fit one temperature on about a hundred such items (\cref{app:calibration}; \citealp{guo2017calibration,jiang2021how}) and compare with a 50/50 answer. (2) Check, per kind of question, that the model's uncertainty rises where people disagree. (3) Swap the order of the options, reword them, and ask in each format the deployment uses \citep{sclar2024quantifying}; count how many decisions change. (4) Repeat calls and record the build that answered. Passing them on proxy items does not certify a model for contested decisions.

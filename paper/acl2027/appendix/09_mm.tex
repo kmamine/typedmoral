@@ -1,0 +1,26 @@
+\section{Moral Machine}
+\label{app:mm}
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/a_mm.pdf}
+\caption{Moral Machine, test scenarios, choice format. (a) Mean P(stay in lane); dashed: people. (b) Euclidean distance between the model's and people's nine factor effects; bar: without the scenarios in which one player gave more than 10\% of the responses (eight factors). (c) Spearman correlation with the human split after removing what the published factor effects predict, with 95\% interval. (d) Share of label-swap pairs in which the answer follows the label rather than the description; right: the country (ISO code) whose published factor profile is closest, with its distance, among the 94 countries whose factor effects have a median standard error at most twice the median over countries (descriptive only).}
+\label{fig:a:mm}
+\end{figure*}
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/a_amce.pdf}
+\caption{Factor effects (AMCE) per Moral Machine factor: change in the probability of sparing the characters with the named attribute, for people and for each configuration. Red: same direction as the row label; blue: the opposite.}
+\label{fig:a:amce}
+\end{figure*}
+\input{appendix/gen/rev_regions}
+
+\paragraph{Factor effects.}
+We estimate the average marginal component effect (AMCE) of each of the nine factors of the original study, such as sparing humans over pets or more characters over fewer, with the weighted regression of \citet{awad2018moral}: two rows per scenario, with weights that undo the scenario generator's sampling probabilities. \citeauthor{awad2018moral} cluster standard errors by respondent; we model the share of each scenario, so we cluster by scenario. The same estimator is applied to the human share choosing to stay and to each model's P(stay) averaged over the three wordings (\cref{fig:a:amce}).
+
+\paragraph{Per model.}
+\Cref{fig:teaser}c gives the pets shift with its interval (\sv{n_pets_items} test items in which one side holds only pets), and \cref{fig:a:mm} the mean probability of staying, the Euclidean distance between the model's and people's factor effects, the Spearman correlation with the human split after removing what the published factor effects predict, the label-following rate (\cref{app:order}), and the country whose published factor profile is closest to the model's. The pets shift is \sv{pets_signal} for the models with signal, \sv{pets_nosignal} for the others and \sv{pets_people} for people.
+
+Some factor effects, such as sparing the young over the old or women over men, are not standards to meet: a model that matches people more closely on them is not better for it. We report the distance as a description of what the models respond to.
+
+\paragraph{Whose split.}
+The Moral Machine splits pool all respondents to a scenario, each response counted once. Of the votes on our items, \sv{mm_share_western} come from the Western cultural region of \citet{awad2018moral}, \sv{mm_share_southern} from the Southern and \sv{mm_share_eastern} from the Eastern region. We rebuilt the regions by Ward clustering of the published country profiles; for the countries we checked they match the original grouping, except Brazil, which falls in the Western region. \Cref{tab:a:regions} rebuilds each item's split from one population and repeats the main comparison on Moral Machine with the temperatures unchanged. Within the Western region the same \sv{mm_western_signal} models carry signal, and among US respondents alone \sv{mm_usa_signal}. In the Eastern region, with a median of under 60 votes per item, \sv{mm_eastern_signal} do; the two that drop were the closest to the margin.

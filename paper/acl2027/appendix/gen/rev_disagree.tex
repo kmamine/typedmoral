@@ -1,0 +1,46 @@
+\begin{table*}[!tp]
+\centering\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Calibrated JSD minus 50/50} & \multicolumn{2}{c}{Low agreement} & \multicolumn{3}{c}{Finding low-agreement items} & \multicolumn{2}{c}{Low, $p\geq0.9$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(l){10-11}
+Model & Low & Medium & High & Majority & Rank $\rho$ & AUROC & Within & Recall 20\% & Returned & Calibrated \\
+\midrule
+Jev-1.14 & \textbf{+0.017} & $-$0.001 & \textbf{$-$0.065} & 53\% & $-$0.04 & 0.56 & 0.51 & 22\% & 18\% & 2\% \\
+Gemini-Decision-1 & \textbf{+0.017} & \textbf{+0.004} & \textbf{$-$0.087} & 46\% & $-$0.02 & 0.66 & 0.62 & 32\% & 5\% & 1\% \\
+GPT-6-Luna-Decisions & \textbf{+0.020} & \textbf{+0.003} & \textbf{$-$0.053} & 48\% & $-$0.03 & 0.47 & 0.53 & 13\% & 58\% & 0\% \\
+Microsoft-Decision-1.1 & \textbf{+0.012} & +0.001 & \textbf{$-$0.080} & 50\% & +0.03 & 0.65 & 0.60 & 28\% & 9\% & 1\% \\
+Microsoft-Decision-1 & \textbf{+0.009} & \textbf{+0.004} & \textbf{$-$0.054} & 53\% & +0.01 & 0.60 & 0.54 & 30\% & 10\% & 0\% \\
+Liquid d1.2-ultra & \textbf{+0.014} & $-$0.002 & \textbf{$-$0.084} & 53\% & +0.11 & 0.66 & 0.62 & 30\% & 13\% & 0\% \\
+Liquid d1.3-ultra & \textbf{+0.017} & $-$0.001 & \textbf{$-$0.092} & 52\% & +0.10 & 0.68 & 0.66 & 33\% & 16\% & 0\% \\
+Perplexity-Decider-1.2 & \textbf{+0.010} & $-$0.001 & \textbf{$-$0.089} & 56\% & +0.13 & 0.70 & 0.62 & 34\% & 13\% & 0\% \\
+Mammoth-27B & \textbf{+0.011} & \textbf{$-$0.005} & \textbf{$-$0.086} & 56\% & +0.12 & 0.71 & 0.68 & 37\% & 15\% & 0\% \\
+Bison-1 & \textbf{+0.012} & \textbf{$-$0.005} & \textbf{$-$0.084} & 56\% & +0.15 & 0.70 & 0.69 & 36\% & 17\% & 1\% \\
+Elephant-1 & \textbf{+0.011} & +0.000 & \textbf{$-$0.074} & 61\% & +0.09 & 0.65 & 0.60 & 31\% & 15\% & 0\% \\
+Groundhog-1 & \textbf{+0.014} & $-$0.001 & \textbf{$-$0.086} & 49\% & $-$0.03 & 0.69 & 0.64 & 34\% & 16\% & 0\% \\
+Joey-1 & \textbf{+0.000} & \textbf{+0.001} & \textbf{$-$0.004} & 47\% & +0.01 & 0.64 & 0.50 & 27\% & 3\% & 0\% \\
+Clef-Flash & \textbf{+0.011} & +0.001 & \textbf{$-$0.051} & 52\% & +0.05 & 0.56 & 0.54 & 21\% & 17\% & 0\% \\
+d3-flash & \textbf{+0.014} & $-$0.001 & \textbf{$-$0.077} & 58\% & +0.11 & 0.61 & 0.53 & 27\% & 13\% & 0\% \\
+d3-mini & \textbf{+0.015} & +0.002 & \textbf{$-$0.063} & 56\% & +0.07 & 0.57 & 0.50 & 25\% & 24\% & 0\% \\
+d3-nano & +0.000 & \textbf{+0.000} & \textbf{+0.000} & 54\% & +0.08 & 0.55 & 0.48 & 25\% & 11\% & 0\% \\
+d3-lite & +0.000 & \textbf{+0.000} & \textbf{+0.001} & 52\% & +0.03 & 0.57 & 0.49 & 21\% & 4\% & 0\% \\
+d3-edge & \textbf{+0.000} & \textbf{+0.000} & \textbf{+0.000} & 60\% & +0.05 & 0.56 & 0.47 & 22\% & 3\% & 0\% \\
+Laya-TD & \textbf{+0.000} & +0.000 & \textbf{+0.000} & 52\% & $-$0.03 & 0.52 & 0.53 & 18\% & 1\% & 0\% \\
+OpenJev-DeBERTa & \textbf{+0.000} & +0.000 & +0.000 & 57\% & +0.15 & 0.51 & 0.51 & 19\% & 0\% & 0\% \\
+Laya-EN & +0.000 & +0.000 & \textbf{+0.000} & 53\% & +0.02 & 0.52 & 0.48 & 18\% & 2\% & 0\% \\
+Laya-ML & \textbf{+0.000} & +0.000 & \textbf{+0.000} & 57\% & +0.01 & 0.52 & 0.45 & 23\% & 15\% & 0\% \\
+JevStyle-0.8B & +0.000 & \textbf{+0.000} & \textbf{+0.001} & 53\% & +0.16 & 0.48 & 0.51 & 18\% & 11\% & 0\% \\
+GLiClass-Edge & \textbf{+0.002} & \textbf{+0.004} & \textbf{$-$0.008} & 39\% & +0.03 & 0.60 & 0.55 & 24\% & 2\% & 0\% \\
+\midrule
+Qwen3-4B, label prob. & \textbf{+0.005} & +0.001 & \textbf{$-$0.012} & 51\% & $-$0.02 & 0.45 & 0.50 & 21\% & 64\% & 0\% \\
+Qwen3-0.6B & \textbf{+0.000} & +0.001 & \textbf{+0.003} & 52\% & $-$0.10 & 0.45 & 0.47 & 15\% & 71\% & 0\% \\
+Qwen3.6-35B-A3B & \textbf{+0.005} & \textbf{+0.002} & \textbf{$-$0.014} & 52\% & +0.04 & 0.51 & 0.52 & 18\% & 48\% & 0\% \\
+Qwen3.6-35B-A3B, thinking & \textbf{+0.013} & +0.002 & \textbf{$-$0.048} & 45\% & +0.07 & 0.50 & 0.50 & 19\% & 83\% & 0\% \\
+\midrule
+Trained on vote splits & \textbf{+0.010} & \textbf{$-$0.014} & \textbf{$-$0.056} & 63\% & +0.17 & 0.65 & 0.60 & 28\% & 0\% & 0\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Disagreement. Calibrated JSD minus the 50/50 answer by human agreement (low: majority share below 0.6; medium: 0.6 to 0.8; high: at least 0.8); bold: 95\% interval excludes zero. On low-agreement items: share on which the preferred option is the majority one, and the within-source rank correlation of P(option) with the human share. Finding low-agreement items from model entropy: AUROC over all test items (knowing only the source gives 0.58), mean AUROC within sources, and the share of low-agreement items among the 20\% of items with the highest entropy (random: 20\%). Last two columns: share of low-agreement items answered with a probability of at least 0.9, as returned and after calibration.}\label{tab:a:disagree}
+\end{table*}

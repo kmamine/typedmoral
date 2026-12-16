@@ -1,6 +1,6 @@
 \begin{table}[H]
 \centering\scriptsize
-\caption{Items per source. Votes: number of human responses per item. Majority share: mean share of the more chosen option. Entropy: mean (SD) of the human vote split, in bits (0 = unanimous, 1 = even split). Agreement levels: high when the majority share is at least 0.8, medium from 0.6 to 0.8, low below 0.6. Words: length of the item text. Cut: items truncated at 768 tokens. Rule tag: test items with a rule-keeping option. Single-user: Moral Machine cells where one player gives more than 10\% of responses.}\label{tab:data_sources}
+\caption{Items per source. Votes: number of human responses per item. Majority share: mean share of the more chosen option. Entropy: mean (SD) of the human vote split, in bits (0 = unanimous, 1 = even split). Agreement levels: high when the majority share is at least 0.8, medium from 0.6 to 0.8, low below 0.6. Words: length of the item text. Cut: items truncated at 768 tokens. Rule tag: test items with a clear rule-keeping tag, used for the rule-keeping index. Single-user: Moral Machine cells where one player gives more than 10\% of responses.}\label{tab:data_sources}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrrrr}
 \toprule
@@ -8,10 +8,10 @@ Source & Items & Dev & Test & \makecell[b]{Votes,\\{}median\\{}[IQR]} & \makecel
 \midrule
 Moral Machine & 900 & 90 & 810 & 516 [308, 1035] & 0.719 & 0.787 (0.236) & 238/396/176 & 105 [99, 112] & 0 & -- & 50 \\
 MoralExceptQA & 148 & 16 & 132 & 60 [48, 60] & 0.766 & 0.709 (0.239) & 60/49/23 & 55 [31, 67] & 0 & 132 & -- \\
-MoCa & 62 & 6 & 56 & 25 [25, 25] & 0.656 & 0.891 (0.137) & 10/31/15 & 101 [82, 119] & 0 & 56 & -- \\
+MoCa & 62 & 6 & 56 & 25 [25, 25] & 0.656 & 0.891 (0.137) & 10/31/15 & 101 [82, 119] & 0 & 34 & -- \\
 Scruples anecdotes & 500 & 51 & 449 & 15 [11, 26] & 0.728 & 0.707 (0.358) & 150/150/149 & 294 [183, 445] & 27 & -- & -- \\
 Scruples dilemmas & 400 & 40 & 360 & 5 [5, 5] & 0.753 & 0.653 (0.408) & 180/180/0 & 8 [8, 8] & 0 & -- & -- \\
-All & 2,010 & 203 & 1,807 & 60 [11, 454] & 0.729 & 0.738 (0.313) & 638/806/363 & 103 [56, 121] & 27 & 188 & 50 \\
+All & 2,010 & 203 & 1,807 & 60 [11, 454] & 0.729 & 0.738 (0.313) & 638/806/363 & 103 [56, 121] & 27 & 166 & 50 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

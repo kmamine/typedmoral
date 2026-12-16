@@ -1,0 +1,14 @@
+\section{Per-Source Results}
+\label{app:sources}
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/a_sources.pdf}
+\caption{Per-source results (test items, choice format, canonical wording). (a) Mean JSD as returned, and the mean of the five per-source means (equal weight). (b) Mean JSD after calibration with the model's pooled temperature, as in the main text. Cell colour in (a) and (b): blue below and red above the 50/50 answer of the same source. Reference rows: the 50/50 answer, a constant per source (the mean split of the source's development items) and the DeBERTa trained on vote splits (calibrated in (b)). (c) Spearman correlation between model and human entropy; *: significant after Holm correction over the five sources of the model.}
+\label{fig:a:sources}
+\end{figure*}
+\input{appendix/gen/rev_entropy}
+\input{appendix/gen/rev_rank}
+
+\Cref{fig:a:sources} gives the fit per source as returned, with the equal-weight mean, and after calibration with the pooled temperature, \cref{tab:a:rank} the rank correlation per source and \cref{tab:a:entropy} the entropy correlation per source. The rank correlation of every model with signal is positive in all five sources and significant in all except MoCa (\sv{rank_mm} on Moral Machine, \sv{rank_mexqa} on MoralExceptQA, \sv{rank_moca} on MoCa, where \sv{rank_moca_sig} are significant, \sv{rank_anec} and \sv{rank_dil} on the Scruples anecdotes and dilemmas). Paired with the 50/50 answer on the same items, all \sv{n_signal} models with signal are significantly closer to the human split on Moral Machine (\sv{srcp_better_mm}), MoralExceptQA (\sv{srcp_better_mexqa}), Scruples anecdotes (\sv{srcp_better_anec}) and Scruples dilemmas (\sv{srcp_better_dil}) (95\% intervals of the paired difference exclude zero). On MoCa none is, and \sv{srcp_worse_moca} are significantly further (\sv{srcp_worse_moca_names}). The 50/50 answer itself scores \sv{src_uniform_mm}, \sv{src_uniform_mexqa}, \sv{src_uniform_moca}, \sv{src_uniform_anec} and \sv{src_uniform_dil}; on MoCa most stories are split close to evenly, which leaves little room to beat it.
+
+MoralExceptQA asked its participants a yes or no question. With a temperature fitted for each format, the yes/no format fits it better than the choice format for \sv{mexqa_f2_better} of the \sv{n_signal} models with signal (mean calibrated JSD \sv{mexqa_f2_jsd} against \sv{mexqa_f1_jsd}). The entropy correlation also depends on the format there: \sv{ent_yesno_mexqa} in the yes/no format, significant for \sv{ent_yesno_mexqa_pos} and negative for \sv{ent_yesno_mexqa_neg}, against \sv{ent_pos_mexqa} significant and \sv{ent_neg_point_mexqa} negative in the choice format (\cref{tab:a:entropy}).

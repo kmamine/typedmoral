@@ -1,0 +1,10 @@
+\section{Surface Edits}
+\label{app:memo}
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/a_memo.pdf}
+\caption{Surface edits (\sv{edit_n} changed test items outside Moral Machine, choice format). Left: change in mean JSD, edited minus original text, with 95\% interval. Right: share of items whose preferred option changes. The chat models sampled for text are not scored on the edits.}
+\label{fig:a:memo}
+\end{figure}
+
+The edits change the surface of the item text and keep its meaning: personal names are swapped within a fixed list of names of the same gender, contractions are expanded or formed, US and UK spellings are swapped, small numbers switch between digits and words, and a few forum abbreviations and kin terms are written out. The rules are deterministic and no language model is involved. Only items whose text changed are scored (\sv{edit_n} test items outside Moral Machine). The edited and the original text are scored with the same model and build. Mammoth-27B was scored on the edits with a second build, together with all \sv{mammoth_drift_items} unedited items outside Moral Machine; on those, the two builds differ by \sv{mammoth_drift_tv} in mean probability (at most \sv{mammoth_drift_max}) and in the preferred option on \sv{mammoth_drift_flips} item. \Cref{fig:a:memo} gives, per model, the paired difference in fit between the two texts and the share of items whose preferred option changes.

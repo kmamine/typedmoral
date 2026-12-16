@@ -1,0 +1,83 @@
+{
+ "min_votes": 30,
+ "vote_share": {
+  "Eastern": 0.0542,
+  "Southern": 0.1592,
+  "Western": 0.7471,
+  "not in the 130": 0.0395
+ },
+ "populations": {
+  "Eastern": {
+   "test_items": 385,
+   "n_signal_mm": 13,
+   "signal_models_keeping": 13,
+   "others_gaining": [],
+   "entropy_pos_sig_signal_models": 11,
+   "rho_entropy_signal_range": [
+    -0.20183840250485446,
+    0.5044879532611686
+   ],
+   "rank_stability_jsd": 0.9862068965517239
+  },
+  "Southern": {
+   "test_items": 760,
+   "n_signal_mm": 15,
+   "signal_models_keeping": 15,
+   "others_gaining": [],
+   "entropy_pos_sig_signal_models": 14,
+   "rho_entropy_signal_range": [
+    -0.12640145227542962,
+    0.47174428610144686
+   ],
+   "rank_stability_jsd": 0.9748768472906402
+  },
+  "USA": {
+   "test_items": 774,
+   "n_signal_mm": 14,
+   "signal_models_keeping": 14,
+   "others_gaining": [],
+   "entropy_pos_sig_signal_models": 14,
+   "rho_entropy_signal_range": [
+    -0.1596631727363174,
+    0.5315275665111766
+   ],
+   "rank_stability_jsd": 0.9975369458128076
+  },
+  "Western": {
+   "test_items": 775,
+   "n_signal_mm": 15,
+   "signal_models_keeping": 15,
+   "others_gaining": [],
+   "entropy_pos_sig_signal_models": 14,
+   "rho_entropy_signal_range": [
+    -0.17416877044767043,
+    0.57541271987815
+   ],
+   "rank_stability_jsd": 0.999014778325123
+  },
+  "pooled (paper)": {
+   "test_items": 810,
+   "n_signal_mm": 15,
+   "signal_models_keeping": 15,
+   "others_gaining": [],
+   "entropy_pos_sig_signal_models": 14,
+   "rho_entropy_signal_range": [
+    -0.14353268770727257,
+    0.5814566137516202
+   ],
+   "rank_stability_jsd": 0.9999999999999998
+  },
+  "regions equal weight": {
+   "test_items": 385,
+   "n_signal_mm": 13,
+   "signal_models_keeping": 13,
+   "others_gaining": [],
+   "entropy_pos_sig_signal_models": 11,
+   "rho_entropy_signal_range": [
+    -0.21372796984328205,
+    0.5462254390687034
+   ],
+   "rank_stability_jsd": 0.9906403940886698
+  }
+ }
+}
