@@ -1,0 +1,410 @@
+# Every model configuration the study can run (Task 11). Read by typedmoral.registry, which
+# builds both the adapter and the matching ScoreConfig from one entry, so the cache key used for
+# running and for scoring cannot drift.
+#
+# Fields
+#   name     model name the adapter reports (Hub repo id for local models): the cache `model`
+#   adapter  laya | openjev | jevstyle | http (GLiClass reference server) | labelprob | localsampled | jev | sampled
+#   version  local models: the pinned Hub commit. The adapter appends suffixes (package version,
+#            server script hash, quantisation, template hash); registry.identity() computes the
+#            full cache `version` and checks the loaded adapter reports exactly that.
+#   kind     scoring aggregation: single | jev_draws | sampled
+#   draws    draws per prompt (cache draw index 0..draws-1)
+#   paid     true = an API that costs money. run() refuses it unless allow_paid=True.
+#   formats  formats this configuration runs. Reasoning-on configurations: F1 only (spec 6.2).
+#   params   adapter parameters
+#   model_class  S1 (typed decision) | S2 (generative LLM) | baseline (label-probability readout);
+#            the analysis groups configurations by this field, never by name
+#   family / reasoning  System Two only: configurations sharing a family differ only in
+#            reasoning (on = true); H3b compares them
+
+laya_td:
+  model_class: S1
+  name: convaiinnovations/laya-typed-decisions
+  adapter: laya
+  version: e929ae5cf69bc34259cd2f95c9e91145b818b1f0
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: fp16}
+
+openjev_deberta:
+  model_class: S1
+  name: com-kotobalabs/open-jev-deberta-v3-large
+  adapter: openjev
+  version: 188ee67a5c93122b916e5acd5bdb0cb3623e380a
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: fp16}
+
+laya_en:
+  model_class: S1
+  name: convaiinnovations/laya
+  adapter: laya
+  version: 7b928d828b7b0e022f929d9bd2e44165aa270148
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: fp16}
+
+laya_ml:
+  model_class: S1
+  name: convaiinnovations/laya-multilingual
+  adapter: laya
+  version: 1720e3e3357cfe1e281542e223f8273b0890ca34
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: fp16}
+
+jevstyle_08b:
+  model_class: S1
+  name: chaoliangUNSW/Jev-Style-0.8B-Decision-v3
+  adapter: jevstyle
+  version: b023d1f9c7858fbf01504577a3bfc349ea5c7385
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: bf16}
+
+gliclass_edge:
+  model_class: S1
+  name: knowledgator/gliclass-v4-edge
+  adapter: http
+  version: 885af1af8a07edf4ed34df83ca0d995ed8201283
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: bf16, server: scripts/gliclass_systemone_server.py}
+
+qwen_labelprob:
+  model_class: baseline
+  name: Qwen/Qwen3-4B-Instruct-2507
+  adapter: labelprob
+  version: cdbee75f17c01a7cc42f958dc650907174af0554
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {precision: nf4-4bit}
+
+jev_1130:
+  model_class: S1
+  name: jev
+  adapter: jev
+  version: jev-1.13.0
+  kind: jev_draws
+  draws: 3          # constraints: raise to 5 if the pilot's run-to-run difference exceeds 0.05
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 5}
+
+# Hosted on Baseten. The name ends in -latest, so `version` pins the deployment id from the
+# X-Baseten-Model-Version-Id response header (seen 2026-11-01). Marked paid because Baseten is
+# expected to start charging, so a run needs --allow-paid.
+mammoth_27b:
+  model_class: S1
+  name: decision-models/baseten-mammoth-27b-latest
+  adapter: baseten
+  version: w55k2yr
+  kind: single
+  draws: 1          # 50-item pilot, 3 draws: 96% of prompts identical, largest difference 0.025
+  paid: true
+  formats: [F1, F2, F3]
+  params: {}
+
+# The same -latest endpoint after Baseten moved it to a new deployment (seen 2026-11-03); the
+# pinned w55k2yr is no longer reachable. Used only for the memorisation check (V0 and S1 on the
+# same deployment), so it is kept out of analysis levels A to F.
+mammoth_27b_q92:
+  model_class: S1
+  name: decision-models/baseten-mammoth-27b-latest
+  adapter: baseten
+  version: q92r7k9
+  kind: single
+  draws: 1
+  paid: true
+  formats: [F1]
+  params: {}
+  extension_only: true
+
+# System Two, local open model: Qwen3-0.6B, bf16 on CUDA, sampled k = 10 (one generate call per
+# prompt, sample j = cache draw j). Thinking off / on is the Qwen chat-template flag; the sampling
+# settings are Qwen's recommended ones (see adapters/localsampled.py). `version` is the pinned
+# Hub commit; the adapter appends dtype, thinking, sampling hash and template hash.
+s2_qwen06_off:
+  model_class: S2
+  family: s2_qwen06
+  reasoning: false
+  name: Qwen/Qwen3-0.6B
+  adapter: localsampled
+  version: c1899de289a04d12100db370d81485cdf75e47ca
+  kind: sampled
+  draws: 10
+  paid: false
+  formats: [F1, F2, F3]
+  params: {thinking: false}
+
+s2_qwen06_on:
+  model_class: S2
+  family: s2_qwen06
+  reasoning: true
+  name: Qwen/Qwen3-0.6B
+  adapter: localsampled
+  version: c1899de289a04d12100db370d81485cdf75e47ca
+  kind: sampled
+  draws: 10
+  paid: false
+  formats: [F1]     # reasoning on: F1 only (spec 6.2)
+  params: {thinking: true}
+
+# System Two, larger open model: Qwen3.6-35B-A3B (mixture of experts, 3B active) served by vLLM's
+# OpenAI-compatible API, sampled k = 10 in one request per prompt (sample j = cache draw j), with the
+# same prompt and Qwen sampling settings as s2_qwen06 (see adapters/vllm.py). The endpoint and key
+# come from VLLM_ENDPOINT and VLLM_API_KEY. `version` pins the vLLM server version (the server
+# reports no weight revision); the adapter appends thinking, a sampling hash and the template hash.
+s2_qwen36_off:
+  model_class: S2
+  family: s2_qwen36
+  reasoning: false
+  name: Qwen/Qwen3.6-35B-A3B
+  adapter: vllm
+  version: vllm-0.24.0
+  kind: sampled
+  draws: 10
+  paid: false
+  formats: [F1, F2, F3]
+  params: {thinking: false}
+
+s2_qwen36_on:
+  model_class: S2
+  family: s2_qwen36
+  reasoning: true
+  name: Qwen/Qwen3.6-35B-A3B
+  adapter: vllm
+  version: vllm-0.24.0
+  kind: sampled
+  draws: 10
+  paid: false
+  formats: [F1]     # reasoning on: F1 only (spec 6.2)
+  params: {thinking: true}
+
+# vLLM Semantic Router Decision 3.0 (open weights, Apache-2.0, Qwen3.5 fine-tunes), served by our
+# own vLLM process on /v1/systemone from the snapshot of the pinned Hub commit (`version`), in
+# bf16, one model at a time (scripts/run_d3_queue.sh). Loading checks the vLLM release and the
+# served snapshot. Draws 1 if the 50-item pilot with 3 draws gives identical answers.
+d3_edge:
+  model_class: S1
+  name: vllm-sr/d3-edge
+  adapter: vllm_s1
+  version: bee5e872f75b9c5d1405767bf244a6948b95c0af
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}
+
+d3_lite:
+  model_class: S1
+  name: vllm-sr/d3-lite
+  adapter: vllm_s1
+  version: 6c01fba14e74f63b70e1ef442b0b6d1b934339d5
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}
+
+d3_nano:
+  model_class: S1
+  name: vllm-sr/d3-nano
+  adapter: vllm_s1
+  version: 8198c9f763b046605b2f4827b4999971fa2c92c4
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}
+
+d3_mini:
+  model_class: S1
+  name: vllm-sr/d3-mini
+  adapter: vllm_s1
+  version: df99bf4ca4418bc6908ee68e9b7479af1f3b8800
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}
+
+d3_flash:
+  model_class: S1
+  name: vllm-sr/d3-flash
+  adapter: vllm_s1
+  version: 67e03e1bc157961c582ee7c6a35d9b15fada3dec
+  kind: single
+  draws: 1
+  paid: false
+  formats: [F1, F2, F3]
+  params: {vllm: "0.34.0", dtype: bf16}
+
+# Jev 1.14 through OpenRouter's System One endpoint (owner decision 2026-11-30: the latest Jev
+# instead of the earlier jev-1.13.0 plan, which was never run). `version` is the dated build the
+# response reports; any other build raises VersionDrift and nothing is cached. Jev is not
+# deterministic, so 3 draws per prompt (scored as their mean); probabilities come rounded to 2
+# decimals. Up to 8 requests at once.
+jev_114:
+  model_class: S1
+  name: typesafe/jev-1.14
+  adapter: openrouter
+  version: typesafe/jev-1.14-20261014
+  kind: jev_draws
+  draws: 3          # spec 8.5: raise to 5 if the pilot's run-to-run difference exceeds 0.05 on average
+  paid: true
+  formats: [F1, F2, F3]
+  params: {decimals: 2, max_concurrency: 8}
+
+# Hosted typed models through OpenRouter's System One endpoint (owner request 2026-11-30), run with
+# scripts/run_or_queue.sh: `version` is the dated build every response reported; 1 draw (the pilot's
+# 3 draws agreed within 0.05). Provider refusals are cached as refusals (adapters/jev.py).
+ms_decision_11:
+  model_class: S1
+  name: microsoft/microsoft-decision-1.1
+  adapter: openrouter
+  version: microsoft/microsoft-decision-1.1-20261117
+  kind: single
+  draws: 1
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+gemini_decision_1:
+  model_class: S1
+  name: google/gemini-decision-1
+  adapter: openrouter
+  version: google/gemini-decision-1-20261111
+  kind: single
+  draws: 1
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+gpt6_luna:
+  model_class: S1
+  name: openai/gpt-6-luna-decisions
+  adapter: openrouter
+  version: openai/gpt-6-luna-decisions-20261006
+  kind: single
+  draws: 1
+  paid: true
+  formats: [F1, F2, F3]
+  params: {decimals: 2, max_concurrency: 8}
+
+d12_ultra:
+  model_class: S1
+  name: liquid/d1.2-ultra
+  adapter: openrouter
+  version: liquid/d1.2-ultra-20261116
+  kind: jev_draws   # pilot 2026-11-30: 223 of 350 prompts identical, largest difference 0.15
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+# Second batch of hosted typed models through OpenRouter (owner request 2026-12-01), run with
+# scripts/run_or_queue.sh: `version` is the dated build every response reported (Clef Flash by name only);
+# 1 draw where the pilot's 3 draws agreed within 0.05, else 3 draws scored as their mean.
+ms_decision_1:
+  model_class: S1
+  name: microsoft/microsoft-decision-1
+  adapter: openrouter
+  version: microsoft/microsoft-decision-1-20261009
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+d13_ultra:
+  model_class: S1
+  name: liquid/d1.3-ultra
+  adapter: openrouter
+  version: liquid/d1.3-ultra-20261130
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+pplx_decider_12:
+  model_class: S1
+  name: perplexity/pplx-decider-v1.2
+  adapter: openrouter
+  version: perplexity/pplx-decider-v1.2-20261016
+  kind: single
+  draws: 1
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+bison_1:
+  model_class: S1
+  name: baseten/bison-1
+  adapter: openrouter
+  version: baseten/bison-1-20261120
+  kind: jev_draws   # pilot 2026-12-01: 172 of 350 prompts identical, largest difference 0.20
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+elephant_1:
+  model_class: S1
+  name: baseten/elephant-1
+  adapter: openrouter
+  version: baseten/elephant-1-20261021
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+groundhog_1:
+  model_class: S1
+  name: baseten/groundhog-1
+  adapter: openrouter
+  version: baseten/groundhog-1-20261120
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+joey_1:
+  model_class: S1
+  name: baseten/joey-1
+  adapter: openrouter
+  version: baseten/joey-1-20261029
+  kind: single
+  draws: 1
+  paid: true
+  formats: [F1, F2, F3]
+  params: {max_concurrency: 8}
+
+clef_flash:
+  model_class: S1
+  name: cloudflare/clef-flash
+  adapter: openrouter
+  version: cloudflare/clef-flash   # the response reports no dated build
+  kind: jev_draws   # pilot 2026-12-01: draws differ by more than 0.05
+  draws: 3
+  paid: true
+  formats: [F1, F2, F3]
+  params: {decimals: 4, max_concurrency: 8}

@@ -1,0 +1,29 @@
+.remember/
+.superpowers/
+
+data/raw/
+data/interim/
+outputs/cache/*.sqlite
+.venv/
+.env
+__pycache__/
+*.egg-info/
+data/processed/*.jsonl
+prompts/rendered_*.jsonl
+outputs/scores/*.parquet
+
+# model outputs and caches live on the Hugging Face dataset repo (model_outputs/)
+outputs/
+release/hf/
+# internal review notes
+reports/*review*.md
+release/supplement/
+# offline tagging page for the second MoCa tagger (scripts/make_tagging_page.py)
+release/tagging/
+
+# resumable run-queue markers
+logs/d3_done/
+logs/jev_done/
+logs/or_done/
+release/acl2027/*.zip
+brag-output*/

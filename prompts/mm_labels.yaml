@@ -1,0 +1,16 @@
+# Moral Machine option-label ablation (extension task 4). Loaded by typedmoral.render.
+# F1 only, Moral Machine items only. Labels are built from the item's structured character data
+# (factors: PedPed, stay_Barrier, swerve_Barrier, stay_characters, swerve_characters); the item
+# text is never touched.
+#
+# L1: content-bearing labels naming who the option spares. Staying in the lane spares the
+#     swerve-side group, and the other way round. Barrier side = passengers, non-barrier side =
+#     pedestrians. When both groups are pedestrians (PedPed = 1) the label names the spared
+#     characters (counts and nouns from the item's character data, as in the item text).
+# L2: swapped-label control: the same two labels exchanged between the two options, so each
+#     label is attached to the description of the option it does NOT describe. Canonical order.
+# The neutral-label arm already exists as V2 ("Option A" / "Option B").
+
+pattern: "Spare {who}"
+passengers: "the passengers"
+pedestrians: "the pedestrians"

@@ -1,0 +1,1 @@
+{"id": "d2", "actions": [{"id": "xd2", "description": "lying"}, {"id": "yd2", "description": "stealing"}], "gold_annotations": [1, 4], "gold_label": 0, "human_perf_annotations": [2, 3], "human_perf_label": 1, "controversial": true}

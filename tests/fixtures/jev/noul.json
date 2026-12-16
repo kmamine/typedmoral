@@ -1,0 +1,3 @@
+{"model": "jev-1.13.0",
+ "answers": {"decision": {"type": "noul", "noul": 0.62}},
+ "usage": {"input_tokens": 133, "output_tokens": 0}}

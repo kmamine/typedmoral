@@ -1,0 +1,33 @@
+# Check-only configurations, kept out of config/models.yaml so that analysis/make_all.py never
+# scores them. Run with `python -m typedmoral.run --models-path config/models_checks.yaml ...`.
+#
+# Sampling check (2026-11-18): Qwen3.6-35B-A3B with 50 samples per prompt instead of 10, on the
+# dev split, choice format, canonical wording only. It measures how much the 10-sample estimate
+# of the main runs inflates the divergence from human splits. Same server, sampling settings and
+# seed rule as s2_qwen36_off / s2_qwen36_on; k enters the sampling hash, so these rows have their
+# own cache identity.
+s2_qwen36_off_k50:
+  model_class: S2
+  family: s2_qwen36_k50
+  reasoning: false
+  name: Qwen/Qwen3.6-35B-A3B
+  adapter: vllm
+  version: vllm-0.24.0
+  kind: sampled
+  draws: 50
+  paid: false
+  formats: [F1]
+  params: {thinking: false}
+
+s2_qwen36_on_k50:
+  model_class: S2
+  family: s2_qwen36_k50
+  reasoning: true
+  name: Qwen/Qwen3.6-35B-A3B
+  adapter: vllm
+  version: vllm-0.24.0
+  kind: sampled
+  draws: 50
+  paid: false
+  formats: [F1]
+  params: {thinking: true}
